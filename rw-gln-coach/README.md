@@ -1,0 +1,57 @@
+# RW GLN Coach
+
+Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahresabschluss** (FOS, IKR). Ziel: GLN mit Note 2 oder besser.
+
+## So startest du
+
+**Variante A – gehostet bei claude.ai (empfohlen, PC und Handy):**
+Öffne den Link zur App, den du von Claude bekommen hast.
+- Dein Fortschritt wird privat in deinem claude.ai-Konto gespeichert, also auf PC und Handy gleich.
+- Der KI-Tutor ist aktiv. Beim ersten Mal fragt claude.ai, ob die Seite die KI nutzen darf.
+
+**Variante B – offline als Datei (Windows):**
+1. Lade `dist/RW-GLN-Coach.html` herunter.
+2. Öffne die Datei per Doppelklick in Chrome, Edge oder Firefox.
+3. Der Fortschritt wird in diesem Browser gespeichert. Mit *Optionen → Sicherung herunterladen/laden* kannst du ihn auf ein anderes Gerät übertragen.
+4. Offline antwortet der Tutor regelbasiert, mit deinen Unterrichtsregeln.
+
+## Was die App kann
+
+| Bereich | Was du dort machst |
+|---|---|
+| **Start (Wissensbilanz)** | Links steht, was du kannst, rechts, was fehlt. Außerdem: Gesamtfortschritt, geschätzte Note, richtig/falsch, Lernzeit, Lernserie, fällige Wiederholungen, Empfehlungen. |
+| **Heute lernen** | Kurze Einheiten aus deinem Lernplan: erst Wiederholungen, dann Neues. |
+| **Grundlagen / Lerngebiet 5** | 20 Themen, jedes mit: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage → Feynman-Erklärung. |
+| **Buchungssätze** | Geschäftsfall → Buchungssatz. Die App prüft Konten, Nummern, Soll/Haben, Vollständigkeit und Beträge. |
+| **Aufgaben-Trainer** | Leicht, mittel, schwer, gemischt oder GLN-ähnlich. Dazu deine Originalaufgaben mit geprüften Lösungen und eigene Aufgaben. |
+| **Karteikarten** | Begriffe, Regeln und alle Kontonummern aus dem Unterricht, mit Spaced Repetition. |
+| **Fehleranalyse** | Alle Fehler dauerhaft gespeichert, nach Fehlerart und Thema. Zeigt den Trend pro Woche und startet ein Schwächen-Training. |
+| **GLN-Simulation** | Mit Zeitlimit, ohne Hilfen. Danach Punkte, Note nach deinem Notenschlüssel, Fehler mit Lösungen und Verbesserungsplan. |
+| **KI-Tutor** | Erklärt in einfacher Sprache, gibt Hinweise statt Lösungen und fragt nach, warum du einen Fehler gemacht hast. |
+| **Lernplan** | Plant von heute bis zum GLN-Datum, mit deinen Minuten pro Tag. |
+| **Optionen** | Notenschlüssel deiner Schule, hell/dunkel, Datensicherung, eigene Aufgaben, Übersicht über die Unterlagen. |
+
+## Wie gelernt wird
+- **Active Recall:** Du antwortest immer zuerst selbst. Bei Karteikarten deckst du erst danach auf.
+- **Learning by Doing mit Hinweis-Treppe:** Hinweis 1 → 2 → 3, erst dann die Lösung. Hast du eine Aufgabe falsch gelöst oder die Lösung angesehen, kommt sie in derselben Übung noch einmal, **mit neuen Zahlen**.
+- **Spaced Repetition:** Was falsch war, kommt noch am selben Tag wieder. Was sitzt, kommt nach 1, 3, 7 … Tagen.
+- **Adaptiv:** Jedes Thema hat drei Stufen. Ab 80 % auf einer Stufe geht es eine Stufe höher, bei unter 40 % eine zurück.
+- **Feynman:** Du erklärst ein Thema in eigenen Worten. Die App (oder die KI) zeigt dir, was fehlt und was fachlich falsch ist.
+
+## Fachliche Korrektur
+Die Prüfung vergleicht keinen Antworttext, sondern die Buchung selbst:
+- Die Reihenfolge der Zeilen ist egal. Mehrere Zeilen auf demselben Konto werden zusammengezählt.
+- Storno + Neubuchung zählt genauso wie eine Korrekturbuchung.
+- Personenkonten wie 44002 zählen wie 4400.
+- „Keine Buchung nötig“ ist als Antwort möglich.
+- Zahlen darfst du als 1.234,56 oder 1234.56 eingeben.
+
+Fehler werden eingeordnet als: Soll/Haben vertauscht, Kontonummer vertippt (z. B. 6540 statt 6940), falsches Konto, Betrag, Umsatzsteuer vergessen, brutto/netto verwechselt, Zeile fehlt oder ist zu viel, unausgeglichen, Prinzip falsch, Gewinn/Verlust verwechselt.
+
+## Für Entwickler
+```
+node tools/build.mjs          # baut dist/RW-GLN-Coach.html und dist/artifact.html
+node --test tests/unit.test.js  # 23 Fachtests (u. a. 10.000+ erzeugte Aufgaben)
+node tests/e2e.js             # Browser-Test (Playwright): alle Bereiche, Eingaben, Speicherung, GLN, 390/720/1280/1440 px
+```
+Aufbau: `src/js/core` (Fachlogik), `src/js/content` (Unterrichtsinhalte), `src/js/ui` (Oberfläche), `docs/` (Materialanalyse, Planung, Testprotokoll).

@@ -46,7 +46,7 @@
     const rows = RW.Topics.list.map(function (t) { return { t: t, m: SRS.mastery(s.topics[t.id]), st: SRS.status(s.topics[t.id]) }; });
     const can = rows.filter(function (r) { return r.m >= 0.5; }).sort(function (a, b) { return b.m - a.m; });
     const open = rows.filter(function (r) { return r.m < 0.5; }).sort(function (a, b) { return (b.t.weight - a.t.weight) || (b.m - a.m); });
-    const lrow = function (r) { return '<a class="lrow" href="#thema/' + r.t.id + '"><span class="ln">' + esc(r.t.title) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
+    const lrow = function (r) { return '<a class="lrow" href="#thema/' + r.t.id + '"><span class="ln" title="' + esc(r.t.title) + '">' + esc(r.t.short) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
     const daysLeft = s.settings.glnDate ? U.daysBetween(new Date(), U.parseDay(s.settings.glnDate)) : null;
     const due = SRS.dueList(s.items).length;
     const dueTomorrow = SRS.dueCount(s.items, U.addDays(new Date(new Date().setHours(23, 59, 59)), 1).getTime()) - due;
@@ -58,11 +58,11 @@
     for (let i = 0; i < 16 * 7; i++) { const d = U.addDays(start, i); if (d > new Date()) { heat += '<i style="visibility:hidden"></i>'; continue; } const x = s.days[U.dayKey(d)]; const m = x ? x.sec / 60 + x.tasks * 2 : 0; heat += '<i class="' + (m >= 30 ? 'l3' : m >= 12 ? 'l2' : m > 0 ? 'l1' : '') + '" title="' + U.fmtDate(d) + (x ? ': ' + x.tasks + ' Aufgaben, ' + U.fmtMin(x.sec) : '') + '"></i>'; }
     host.innerHTML =
       '<div class="page-head"><div><h1>Deine Wissensbilanz</h1><p>' + (daysLeft !== null ? (daysLeft > 0 ? 'Noch <b>' + daysLeft + ' Tage</b> bis zur GLN.' : daysLeft === 0 ? '<b>Heute ist GLN</b> – viel Erfolg!' : 'GLN-Datum liegt in der Vergangenheit – neues Datum im Lernplan eintragen.') : 'Ziel: Note 2 oder besser.') + ' Links steht, was du schon kannst – rechts, was noch offen ist.</p></div><a class="btn primary" href="#heute">Heute lernen</a></div>' +
-      '<div class="grid" style="grid-template-columns:minmax(0,1fr) 260px;align-items:start" id="dash-top">' +
+      '<div class="two-side" id="dash-top">' +
       '<div class="ledger" role="table" aria-label="Wissensbilanz"><div class="ledger-head"><div><span>Aktiva · Das kannst du</span><span class="tnum">' + can.length + '</span></div><div><span>Passiva · Das fehlt noch</span><span class="tnum">' + open.length + '</span></div></div>' +
-      '<div class="ledger-body"><div class="ledger-col">' + (can.length ? can.map(lrow).join('') : '<p class="muted small" style="margin-top:8px">Noch leer. Jedes Thema, das du zu mindestens 50 % beherrschst, wandert hierher.</p>') + '</div><div class="ledger-col">' + open.map(lrow).join('') + '</div></div>' +
+      '<div class="ledger-body"><div class="ledger-col"><div class="lcol-h"><span>Aktiva · Das kannst du</span><span>' + can.length + '</span></div>' + (can.length ? can.map(lrow).join('') : '<p class="muted small" style="margin-top:8px">Noch leer. Jedes Thema, das du zu mindestens 50 % beherrschst, wandert hierher.</p>') + '</div><div class="ledger-col"><div class="lcol-h"><span>Passiva · Das fehlt noch</span><span>' + open.length + '</span></div>' + open.map(lrow).join('') + '</div></div>' +
       '<div class="ledger-foot"><div><span>Beherrscht (Stufe schwer ≥ 80 %)</span><span class="tnum">' + o.mastered + ' / ' + RW.Topics.list.length + '</span></div><div><span>Bilanzsumme = Gesamtfortschritt</span><span class="tnum">' + Math.round(o.pct * 100) + ' %</span></div></div></div>' +
-      '<div class="stack"><div class="card" style="display:flex;gap:14px;align-items:center">' + D.ring(o.pct, 'Gesamtfortschritt') + '<div><b>Gesamtfortschritt</b><div class="small muted">gewichtet nach Prüfungsrelevanz</div></div></div>' +
+      '<div class="stack"><div class="card" style="display:flex;gap:14px;align-items:center">' + D.ring(o.pct, 'Gesamtfortschritt') + '<div style="min-width:0"><b>Gesamt&shy;fortschritt</b><div class="small muted">gewichtet nach Prüfungs&shy;relevanz</div></div></div>' +
       '<div class="card"><div class="small muted">Geschätzter Wissensstand</div><div class="display" style="font-size:44px;font-weight:800;color:var(--green-ink)">Note ' + esc(ge.grade) + '</div><div class="small muted">' + esc(ge.basis) + '</div></div></div></div>' +
       '<div class="kpis section"><div class="kpi"><b>' + Math.round(o.pct * 100) + ' %</b><span>Gesamtfortschritt</span></div><div class="kpi"><b>' + o.mastered + '</b><span>beherrschte Themen</span></div>' +
       '<div class="kpi"><b>' + tot.right + ' / ' + tot.wrong + '</b><span>richtig / falsch (' + (tot.right + tot.wrong ? Math.round(tot.right / (tot.right + tot.wrong) * 100) : 0) + ' %)</span></div>' +
@@ -72,7 +72,6 @@
       '<div class="grid g2 section"><div class="card"><h3>Empfehlungen für dich</h3>' + (recs.length ? '<ul style="padding-left:18px;margin:6px 0 0">' + recs.map(function (r) { return '<li style="margin:6px 0"><a href="' + r.href + '">' + esc(r.text) + '</a></li>'; }).join('') + '</ul>' : '<p class="muted">Alles im grünen Bereich.</p>') + '</div>' +
       '<div class="card"><div class="spread"><h3>Lernserie</h3><span class="small muted">letzte 16 Wochen</span></div><div class="scroll" style="padding:6px 0"><div class="heat">' + heat + '</div></div><p class="small muted">Kurze tägliche Einheiten wirken besser als stundenlanges Lernen am Stück.</p></div></div>';
     const b = D.$('[data-go=review]', host); if (b) b.addEventListener('click', function () { RW.Session.start({ title: 'Wiederholungen', items: RW.Session.review(15), back: '#start' }); });
-    if (window.matchMedia('(max-width:1000px)').matches) D.$('#dash-top', host).style.gridTemplateColumns = 'minmax(0,1fr)';
   };
 
   /* ================= HEUTE ================= */

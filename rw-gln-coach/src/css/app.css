@@ -52,6 +52,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;background:var(--spine);color:var(--spine-ink);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
  .topbar .t{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:18px;flex:1}
  .topbar button{background:none;border:0;color:inherit;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+ .topbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:12px;color:var(--muted);text-decoration:none}
  .tabbar a[aria-current=page]{color:var(--green-ink);font-weight:600}
@@ -119,6 +120,11 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numer
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:70;display:grid;place-items:center;padding:16px}
 .modal{background:var(--bg);border-radius:14px;padding:22px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 
+.two-side{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+@media (max-width:1000px){.two-side{grid-template-columns:minmax(0,1fr)}}
+.res-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px}
+@media (max-width:600px){.res-top{grid-template-columns:minmax(0,1fr);gap:12px}}
+
 /* ---------- Wissensbilanz (Dashboard-Bild) ---------- */
 .ledger{border:2px solid var(--green);border-radius:12px;overflow:hidden;background:var(--bg)}
 .ledger-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--green);color:#fff}
@@ -129,17 +135,18 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numer
 .ledger-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px)}
 .ledger-col{padding:6px 16px 10px;min-height:220px}
 .ledger-col+.ledger-col{border-left:2px solid var(--green)}
-.lrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;align-items:center;gap:10px;height:34px;font-size:15px;text-decoration:none;color:inherit}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 42px;align-items:center;gap:10px;height:34px;font-size:15px;text-decoration:none;color:inherit}
 .lrow:hover .ln{text-decoration:underline}
 .lrow .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow .lv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .ledger-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:3px double var(--green)}
 .ledger-foot div{padding:10px 16px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
 .ledger-foot div+div{border-left:2px solid var(--green)}
-@media (max-width:640px){.ledger-body,.ledger-head,.ledger-foot{grid-template-columns:minmax(0,1fr)}.ledger-col+.ledger-col,.ledger-head div+div,.ledger-foot div+div{border-left:0;border-top:2px solid var(--green)}.ledger-col{min-height:0}.lrow{grid-template-columns:minmax(0,1fr) 70px 40px}}
-.ring{position:relative;width:132px;height:132px;flex:none}
+.lcol-h{display:none}
+@media (max-width:640px){.ledger-head{display:none}.lcol-h{display:flex;justify-content:space-between;gap:8px;margin:-6px -16px 4px;padding:10px 16px;background:var(--green);color:#fff;font-family:Archivo,system-ui,sans-serif;font-weight:800}.ledger-body,.ledger-foot{grid-template-columns:minmax(0,1fr)}.ledger-col+.ledger-col,.ledger-head div+div,.ledger-foot div+div{border-left:0;border-top:2px solid var(--green)}.ledger-col{min-height:0}.lrow{grid-template-columns:minmax(0,1fr) 70px 40px}}
+.ring{position:relative;width:104px;height:104px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Archivo,system-ui,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Archivo,system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px}
 .heat i{border-radius:3px;background:var(--rule)}
 .heat i.l1{background:color-mix(in srgb,var(--green) 30%,var(--rule))}

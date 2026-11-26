@@ -189,6 +189,11 @@
       practice: ['guv'] }
   ];
 
+  const SHORT = { 'g-bilanz': 'Bilanz & Konten', 'g-buchungssatz': 'Buchungssatz', 'g-erfolg': 'Aufwand, Ertrag, GuV', 'g-ust': 'Umsatz- & Vorsteuer', 'g-ikr': 'IKR & Kontonummern',
+    'g-stoffe': 'Stoffeinkauf & Privat', 'g-afa': 'Abschreibungen', 'g-rechnen': 'Prozent & Währung', 'lg5-ja': '5.1 Jahresabschluss', 'lg5-sollist': '5.2.1 Soll-/Ist-Abgleich',
+    'lg5-abgr': '5.2.2 Abgrenzung', 'lg5-rap': '5.2.2 ARAP / PRAP', 'lg5-rst': '5.2 Rückstellungen', 'lg5-grunds': '5.3 Grundsätze', 'lg5-av': '5.3.3 Anlagevermögen',
+    'lg5-uv': '5.3.4 Umlaufvermögen', 'lg5-ford': '5.3.5 Forderungen', 'lg5-fw': '5.4 Fremdwährung', 'lg5-bilanz': '5.5 Bilanz & Rücklagen', 'lg5-guv': '5.6 GuV-Gliederung' };
+  list.forEach(function (t) { t.short = SHORT[t.id] || t.title; });
   const byId = {}; list.forEach(function (t) { byId[t.id] = t; });
   list.forEach(function (t) { if (t.ex) t.exampleText = t.ex.text; });
   RW.Topics = { list: list, byId: byId,
