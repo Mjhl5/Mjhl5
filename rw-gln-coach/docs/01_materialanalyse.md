@@ -21,8 +21,9 @@ Legende: ✅ geprüft und richtig · ❌ Fehler gefunden · ⚠️ unleserlich o
 | F1 | Fotos Skript | S. 12, 14, 15, 16, 17, 18, eine Seite ohne Nummer (5.3 d/e), 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 | – |
 | F2 | Fotos Aufgabenblätter | 308 ✍️, 309 ✍️, 312 (leer), 313 (leer), 345 (leer), 349/350/352 (leer), 359 ✍️, 360 ✍️, 362/372/378 (leer) | teilweise |
 | F3 | Beamer-Fotos (Lehrer-Lösungen, „LÖ“) | 5.2.2 Zeitliche Abgrenzung (b, c, Lückentext e) · 5.3.3 Zusatzmaterial Nr. 337 + 339 · 5.3.5 Forderungen LÖ · **Abschlussprüfung FOS REWE 2014 Lösung** (3.3, 3.4, 4.2, 4.3, 4.4) | ja (Lehrerlösung = höchste Priorität) |
+| F4 | Beamer-Fotos, Batch 4 | **Abschlussprüfung FOS REWE 2015 Lösung**: 3.2 (PRAP, Geschäftsfall zum Buchungssatz), permanente Durchschnittswertermittlung, 4.2.2 (Fremdwährung CZK) | ja ✅ |
 
-Doppelt geschickt: Nr. 359, Nr. 360, S. 26. Inhaltlich gleich, wird nur einmal verwendet.
+Doppelt geschickt: Nr. 359, Nr. 360, S. 26, FOS 2014 4.4. Inhaltlich gleich, wird nur einmal verwendet.
 
 ---
 
@@ -53,6 +54,11 @@ Doppelt geschickt: Nr. 359, Nr. 360, S. 26. Inhaltlich gleich, wird nur einmal v
   - **Vorsteuer-Regel (Lehrer):** „Rechnung da → Steuer ja // Rechnung nein → Steuer nein“. Liegt bis 31.12. keine Rechnung vor, wird die Vorsteuer erst im neuen Jahr gebucht. In den Aufgaben ist deshalb mit **„V“** eine zweite Variante gekennzeichnet.
   - Umsatzsteuerpflichtige Beispiele: Provision des Handelsvertreters, Stromabrechnung, Wartungsvertrag.
   - Aktive und passive Rechnungsabgrenzung (**2900 / 4900**): Aufgabe 312 verwendet 2900. ❓ Die Skriptseiten dazu fehlen (vermutlich S. 5–11).
+  - **PRAP in der FOS-Prüfung 2015, 3.2** (2,5 P): Der Buchungssatz `2800 4.500 an 5401 1.500 / 4900 3.000` ist gegeben, gesucht ist der Geschäftsfall. Lösung: Miete für von uns vermietete Geschäftsräume für Dezember bis Februar (4.500 €) wird bereits am 1.12. überwiesen. Dezember (1.500) ist Ertrag des alten Jahres, Januar und Februar (3.000) kommen in die PRAP.
+    - Hier wird die Abgrenzung **direkt bei Zahlung** gebucht.
+    - Aufgabe 312 bucht dagegen zuerst voll auf das Ertragskonto, grenzt am 31.12. ab (`Ertrag an 4900`) und löst am 1.1. auf (`4900 an Ertrag`).
+    - Beide Wege sind fachlich gleichwertig. Die App muss beide als richtig werten.
+    - Die Prüfung bestätigt außerdem: Passive Abgrenzung = **4900**, nicht 3900 (siehe Fehler in 4.4).
 - **5.2 c) Rückstellungen (S. 12)**
   - Rückstellungen werden am 31.12. gebildet für Aufwand des alten Jahres, dessen Höhe und/oder Fälligkeit ungewiss ist (ungewisse Verbindlichkeiten). Sonstige Verbindlichkeiten dagegen haben bekannte Höhe und Fälligkeit.
   - § 249 HGB: Steuernachzahlungen, Prozesskosten, Garantie, Pensionen, unterlassene Instandhaltung, drohende Verluste aus schwebenden Geschäften.
@@ -97,6 +103,7 @@ Doppelt geschickt: Nr. 359, Nr. 360, S. 26. Inhaltlich gleich, wird nur einmal v
   - Abschlussbuchung: `4400 an 8010` bzw. `4250 an 8010`.
   - **Handnotiz „Für GLN und Prüfung – sehr wichtig!!“:** Das Imparitätsprinzip besagt, dass nicht realisierte Verluste ausgewiesen werden müssen und nicht realisierte Gewinne grundsätzlich nicht ausgewiesen werden dürfen.
   - FOS-Prüfung 2014, 4.2–4.4: Zugang `6000 6.875,00 an 44002`. Am 31.12.2013 musste 6.707,32 € angesetzt werden, weil bei Restlaufzeit ≤ 1 Jahr zum DKMK am Abschlussstichtag bewertet wird. Beurteilung: Imparitätsprinzip durchbrochen. (Punkte: 4.3 = 1,5 P (0,5 + 1,0); 4.4 = 1,5 P; 3.4 = 2 P.)
+  - FOS-Prüfung 2015, 4.2.2 (2 + 2 P): Am 31.12.2014 gilt 683.550,00 CZK ÷ 27,8142 CZK/€ = **24.575,58 €**. Der Zugangswert war 24.723,75 € (entspricht einem Kurs von 27,6475). Restlaufzeit ≤ 1 Jahr → Wert am Abschlussstichtag → nicht realisierter Gewinn **148,17 €**, Buchung `4400 an 5430 148,17`. ✅ nachgerechnet. (Die Buchungszeile selbst ist auf dem Foto abgeschnitten. Nach Skript S. 25 lautet sie `4400 an 5430`, in der Prüfung eventuell mit Kreditorenkonto 440xx.)
 
 ### 5.5 Gliederung der Bilanz (S. 26)
 - Kleine KapG nach § 266: Aktiva A (I–III), B (I–IV), C · Passiva A (I–V), B, C, D.
@@ -219,6 +226,38 @@ Alle Buchungssätze sind in sich stimmig: Soll = Haben, USt 19 % richtig (300 �
 - **S. 19 (einfacher Durchschnitt):** 13.000 Stück, 26.650 € → Ø **2,05 €**. Inventur 5.000 Stück, Tageswert 2,30 € → Bilanzansatz **10.250 €** (strenges NWP: 2,05 < 2,30).
 - **S. 20 (permanenter Durchschnitt):** Endbestand 5.000 Stück, **11.050 €** (Ø 2,21 €). Alle Zwischenwerte gehen glatt auf.
 - **Nr. 345:** Endbestand 2.500 Stück. Exakt gerechnet 135.032,47 €; mit Ø auf 2 Nachkommastellen gerundet 135.035,00 €. ❓ Welche Rundung verlangt der Lehrer?
+- **FOS 2015, permanente Durchschnittswertermittlung (LÖ):** ✅ alle Zeilen nachgerechnet.
+
+  | Vorgang | Menge | Ø-AK | Wert |
+  |---|---|---|---|
+  | AB | 800 | 4,20 | 3.360,00 |
+  | − Abgang | 200 | 4,20 | 840,00 |
+  | = Bestand | 600 | 4,20 | 2.520,00 |
+  | + Zugang | 400 | 4,00 | 1.600,00 |
+  | = Bestand | 1.000 | 4,12 | 4.120,00 |
+  | − Abgang | 400 | 4,12 | 1.648,00 |
+  | = Bestand | 600 | 4,12 | 2.472,00 |
+  | + Zugang | 600 | 4,08 | 2.448,00 |
+  | = Bestand | 1.200 | 4,10 | 4.920,00 |
+  | − Abgang | 200 | 4,10 | 820,00 |
+  | = Bestand | 1.000 | **4,10** | **4.100,00** |
+
+  Auf dem Foto sind die Werte durch die Perspektive um eine Zeile verschoben. Die Zuordnung oben ist rechnerisch eindeutig. Format der Lehrer-Tabelle: Spalten **Menge | AK je Einheit | Wert**, Zeilen AB / Abgang / Bestand / Zugang …
+
+### 4.8 Prüfungsformat (aus FOS-Abschlussprüfungen 2014/2015 – wichtig für die GLN-Simulation)
+Die Aufgabentypen und Punkte stammen aus den Lehrer-Lösungen:
+
+| Typ | Beispiel | Punkte |
+|---|---|---|
+| Buchungssatz bilden (Tabelle Konto-Soll / €-Soll / Konto-Haben / €-Haben) | FOS 2014 3.3, 4.2 | je nach Umfang |
+| **Umgekehrt: Geschäftsfall zu einem gegebenen Buchungssatz formulieren** | FOS 2015 3.2 | 2,5 P |
+| Wertansatz berechnen + begründen | FOS 2014 4.3 (0,5 + 1,0) | 1,5 P |
+| Bewertung nach HGB beurteilen (Prinzip nennen) | FOS 2014 4.4 | 1,5 P |
+| Beispiele nennen (Rückstellungen nach § 249) | FOS 2014 3.4 | 2 P (1 je Beispiel) |
+| Durchschnittswertermittlung in Tabellenform | FOS 2015 | ? |
+| Bewerten + „Buchen Sie gegebenenfalls“ | FOS 2015 4.2.2 | 2 + 2 P |
+
+→ Die App braucht neben dem Buchungssatz-Trainer auch: **Rückwärtsaufgaben** (Buchungssatz → Geschäftsfall), **Begründungsfragen** mit Schlüsselbegriffen (NWP, HWP, Imparitätsprinzip, Realisationsprinzip …), **Rechentabellen** und „ggf. buchen“-Aufgaben, bei denen auch „keine Buchung“ richtig sein kann.
 
 ---
 
@@ -244,7 +283,7 @@ Alle Buchungssätze sind in sich stimmig: Soll = Haben, USt 19 % richtig (300 �
 - **Skriptseiten 5–11 und 13.** Vermutlich zeitliche Abgrenzung: sonstige Forderungen/Verbindlichkeiten, ARAP/PRAP, Aufgabenverweise.
 - **Aufgabentexte** zu allen Nummern (308, 309, 312, 313, 318, 320, 337, 338, 339, 344, 345, 349–352, 359, 360, 362, 372, 378, 398, 399, 400). Die Blätter enthalten nur Lösungstabellen. Die Aufgaben stammen vermutlich aus dem Lehrbuch (Schmolke/Deitermann, IKR). Ohne Aufgabentext kann ich Kontenwahl und Beträge nicht vollständig prüfen und keine originalgetreue Simulation bauen.
 - Lösungen zu 313, 318, 320, 338, 344, 345, 351, 398, 399, 400.
-- **Abschlussprüfung FOS REWE 2014** vollständig (Aufgaben + Lösung + Punkte). Bisher sind nur Ausschnitte 3.3–4.4 da.
+- **Abschlussprüfungen FOS REWE 2014 und 2015** vollständig (Aufgaben + Lösung + Punkte). Bisher sind nur Ausschnitte da: 2014 3.3–4.4; 2015 3.2, Durchschnittswerttabelle, 4.2.2. Die Aufgabenstellung der Durchschnittstabelle 2015 und die Buchungszeile zu 4.2.2 fehlen.
 - GLN-Termin, Umfang, Notenschlüssel der Schule, Hilfsmittel (Kontenrahmen erlaubt?).
 - Weitere Lerngebiete, die in der GLN vorkommen (nur LG 5 oder auch frühere Kapitel?).
 
