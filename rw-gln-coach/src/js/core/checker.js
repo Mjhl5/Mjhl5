@@ -211,7 +211,8 @@
     if (want.length > 1) { const hit = got.filter(function (g) { return want.indexOf(g) >= 0; }).length; const wrong = got.length - hit; score = U.clamp((hit - wrong) / want.length, 0, 1); }
     const types = [part.errType || 'begriff'];
     const rev = want.map(function (i) { return part.options[i]; }).join(' · ');
-    return { correct: false, score: score, types: types, issues: [{ types: types, hint: part.hintWrong || 'Noch nicht richtig – lies die Antworten genau.', reveal: 'Richtig: ' + rev + (part.why ? ' – ' + part.why : '') }] };
+    const ww = part.wrongWhy && got.length === 1 ? part.wrongWhy[got[0]] : '';
+    return { correct: false, score: score, types: types, issues: [{ types: types, hint: ww || part.hintWrong || 'Noch nicht richtig – lies die Antworten genau.', reveal: 'Richtig: ' + rev + (part.why ? ' – ' + part.why : '') }] };
   }
 
   /** Freitext: Schlüsselbegriffe (mit Synonymen) zählen. keywords: [[synonym1, synonym2], …] */

@@ -32,6 +32,16 @@
       feynman: [['werteverzehr', 'verbrauch', 'kosten'], ['wertezuwachs', 'einnahme', 'erloes'], ['eigenkapital'], ['soll'], ['haben']],
       practice: ['g-erfolg'] },
 
+    { id: 'g-begriffe', area: 'grund', stage: 'A', ch: 'G3b', title: 'Geld oder Erfolg? Periodengerechte Zuordnung', weight: 4,
+      kw: ['einzahlung', 'auszahlung', 'einnahme', 'ausgabe', 'periodengerecht', 'periode', 'geld fliesst'],
+      simple: '„Geld fließt“ (Einzahlung/Auszahlung) und „Erfolg entsteht“ (Ertrag/Aufwand) sind zwei verschiedene Dinge – und sie passieren oft in verschiedenen Jahren. Aufwand und Ertrag gehören in das Jahr, in dem sie <b>wirtschaftlich entstehen</b>, egal wann bezahlt wird (§ 252 Nr. 5 HGB).',
+      rule: 'Erfolg im alten Jahr, Geld erst im neuen → <b>4890</b> (Aufwand) / <b>2690</b> (Ertrag). Geld schon im alten Jahr, Erfolg im neuen → <b>2900</b> ARAP (Aufwand) / <b>4900</b> PRAP (Ertrag). Beides im gleichen Jahr → keine Abgrenzung.',
+      ex: { text: 'Die Miete für Dezember (2.000 €) wird erst am 10. Januar überwiesen. Am 31.12. gehört der Aufwand ins alte Jahr, die Zahlung ist noch offen.', lines: [['S', '6700', 2000], ['H', '4890', 2000]] },
+      conflict: 'Im Unterricht (Lückentext 5.2.2) werden „Einnahme/Ausgabe“ im Sinne von „Geld fließt“ verwendet. In der Fachliteratur sind Einnahmen/Ausgaben weiter gefasst (sie zählen auch Forderungen und Verbindlichkeiten mit). Für die Abgrenzungsbuchungen macht das keinen Unterschied – die App folgt der Sprechweise deines Unterrichts.',
+      check: { q: 'Ein Kunde überweist eine offene Rechnung. Ist das ein Ertrag?', options: ['Nein – es ist nur eine Einzahlung', 'Ja – wir bekommen Geld'], answer: 0, why: 'Der Ertrag entstand schon beim Verkauf.' },
+      feynman: [['einzahlung', 'auszahlung', 'geld'], ['aufwand'], ['ertrag'], ['jahr', 'periode', 'geschaeftsjahr'], ['abgrenz']],
+      practice: ['g-begriffe'] },
+
     { id: 'g-ust', area: 'grund', stage: 'A', ch: 'G4', title: 'Umsatzsteuer und Vorsteuer', weight: 4,
       kw: ['umsatzsteuer', 'vorsteuer', 'ust', 'netto', 'brutto', '19'],
       simple: 'Beim Einkauf zahlen wir Umsatzsteuer an den Lieferanten – für uns ist das <b>Vorsteuer</b> (2600), eine Forderung ans Finanzamt. Beim Verkauf kassieren wir Umsatzsteuer vom Kunden – das ist <b>Umsatzsteuer</b> (4800), eine Schuld beim Finanzamt.',
@@ -189,7 +199,7 @@
       practice: ['guv'] }
   ];
 
-  const SHORT = { 'g-bilanz': 'Bilanz & Konten', 'g-buchungssatz': 'Buchungssatz', 'g-erfolg': 'Aufwand, Ertrag, GuV', 'g-ust': 'Umsatz- & Vorsteuer', 'g-ikr': 'IKR & Kontonummern',
+  const SHORT = { 'g-bilanz': 'Bilanz & Konten', 'g-buchungssatz': 'Buchungssatz', 'g-erfolg': 'Aufwand, Ertrag, GuV', 'g-begriffe': 'Geld oder Erfolg?', 'g-ust': 'Umsatz- & Vorsteuer', 'g-ikr': 'IKR & Kontonummern',
     'g-stoffe': 'Stoffeinkauf & Privat', 'g-afa': 'Abschreibungen', 'g-rechnen': 'Prozent & Währung', 'lg5-ja': '5.1 Jahresabschluss', 'lg5-sollist': '5.2.1 Soll-/Ist-Abgleich',
     'lg5-abgr': '5.2.2 Abgrenzung', 'lg5-rap': '5.2.2 ARAP / PRAP', 'lg5-rst': '5.2 Rückstellungen', 'lg5-grunds': '5.3 Grundsätze', 'lg5-av': '5.3.3 Anlagevermögen',
     'lg5-uv': '5.3.4 Umlaufvermögen', 'lg5-ford': '5.3.5 Forderungen', 'lg5-fw': '5.4 Fremdwährung', 'lg5-bilanz': '5.5 Bilanz & Rücklagen', 'lg5-guv': '5.6 GuV-Gliederung' };

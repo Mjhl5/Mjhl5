@@ -43,11 +43,11 @@
     const isOrig = !!task.orig;
     host.innerHTML = '<article class="task" id="' + id + '">' +
       '<div class="task-head"><h3>' + (task.examNo ? 'Aufgabe ' + task.examNo + ': ' : '') + U.esc(task.title) + '</h3><div class="row">' +
-      (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span></div></div>' +
+      (opt.chips === false ? '' : (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span>') + '</div></div>' +
       '<div class="task-text">' + task.text + '</div>' + (task.source && !exam ? '<div class="task-text src">' + U.esc(task.source) + '</div>' : '') +
       task.parts.map(function (p, i) { return partHTML(p, i, id, exam); }).join('') +
       (exam ? '' : '<div class="hintbox" hidden></div><div class="explain" hidden></div><div class="task-foot">' +
-        '<button type="button" class="btn" data-act="hint">Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button><span class="grow"></span>' +
+        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + '<span class="grow"></span>' +
         '<button type="button" class="btn ghost" data-act="reveal" hidden>Lösung zeigen</button><button type="button" class="btn primary" data-act="check">Prüfen</button><button type="button" class="btn green" data-act="next" hidden>' + U.esc(opt.nextLabel || 'Weiter') + '</button></div>') + '</article>';
     const root = D.$('#' + id, host);
     D.datalist();
@@ -117,7 +117,7 @@
       task.parts.forEach(function (_, i) { lock(i); });
       const ex = D.$('.explain', root);
       if (task.explain) { ex.innerHTML = '<b>' + (st.revealed ? 'So geht’s' : 'Erklärung') + ':</b> ' + task.explain; ex.hidden = false; }
-      D.$('[data-act=check]', root).hidden = true; D.$('[data-act=reveal]', root).hidden = true; D.$('[data-act=hint]', root).hidden = true;
+      D.$('[data-act=check]', root).hidden = true; D.$('[data-act=reveal]', root).hidden = true; const hb = D.$('[data-act=hint]', root); if (hb) hb.hidden = true;
       const nx = D.$('[data-act=next]', root); nx.hidden = false; nx.focus();
       if (opt.onDone) opt.onDone({ score: st.first.score, hints: st.hints, revealed: st.revealed, attempts: st.attempts, results: st.first.results });
     }
@@ -132,10 +132,13 @@
       st.attempts++;
       if (!st.first) st.first = snapshot(results);
       results.forEach(function (r, i) { if (r.correct && !st.ok[i]) { st.ok[i] = true; lock(i); } });
+      const allOk = results.every(function (r) { return r.correct; });
+      if (opt.oneShot && !allOk) { showFeedback(results, true); finish(results); if (opt.onCheck) opt.onCheck(results, false, st); return; }
       showFeedback(results, false);
-      if (results.every(function (r) { return r.correct; })) { finish(results); return; }
-      D.$('[data-act=reveal]', root).hidden = false;
-      if (st.attempts >= 2) D.toast('Tipp: Hol dir einen Hinweis oder frag den Tutor, warum.');
+      if (opt.onCheck) opt.onCheck(results, allOk, st);
+      if (allOk) { finish(results); return; }
+      if (!opt.oneShot) D.$('[data-act=reveal]', root).hidden = false;
+      if (st.attempts >= 2 && !opt.hideHelp) D.toast('Tipp: Hol dir einen Hinweis oder frag den Tutor, warum.');
     }
     function reveal() {
       if (st.done) return;

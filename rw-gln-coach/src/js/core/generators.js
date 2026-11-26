@@ -189,6 +189,52 @@
       parts: [num('Betrag in €', amt / rate, { formula: true })], hints: ['Der Kurs sagt, wie viel Fremdwährung 1 € kostet.', 'Euro = Fremdwährung ÷ Kurs'], explain: n(amt, 0) + ' ' + cur.c + ' ÷ ' + n(rate, 4) + ' = ' + e(U.r2(amt / rate)) + '.' };
   } });
 
+  reg({ id: 'g-begriffe', topic: 'g-begriffe', title: 'Geld oder Erfolg? Periodengerecht zuordnen', levels: [1, 2, 3], gen: function (r, lv) {
+    const b = r.step(300, 8000, 50);
+    if (lv === 1) {
+      const O = ['Aufwand und Auszahlung', 'Auszahlung, aber kein Aufwand', 'Aufwand, aber noch keine Auszahlung', 'Ertrag und Einzahlung', 'Einzahlung, aber kein Ertrag', 'Ertrag, aber noch keine Einzahlung'];
+      const c = r.pick([
+        { t: 'Ein Kunde überweist eine offene Rechnung über ' + e(b) + '.', a: 4, w: 'Der Ertrag entstand schon beim Verkauf. Jetzt wird nur die Forderung zu Bankguthaben (2800 an 2400).' },
+        { t: 'Wir verkaufen eigene Erzeugnisse für ' + e(b) + ' netto auf Ziel.', a: 5, w: 'Verdient ist das Geld mit dem Verkauf (Ertrag 5000), der Kunde zahlt aber erst später (2400 an 5000 / 4800).' },
+        { t: 'Wir tilgen ' + e(b) + ' unseres Darlehens per Banküberweisung.', a: 1, w: 'Geld fließt ab, aber das Unternehmen wird nicht ärmer – die Schuld wird um denselben Betrag kleiner (4250 an 2800).' },
+        { t: 'Wir begleichen eine Liefererrechnung über ' + e(b) + ' per Bank.', a: 1, w: 'Nur eine Schuld wird bezahlt (4400 an 2800). Der Aufwand wurde schon beim Einkauf gebucht.' },
+        { t: 'Wir überweisen die Löhne für den laufenden Monat: ' + e(b) + '.', a: 0, w: 'Lohn ist Werteverzehr (6200), gleichzeitig fließt Geld ab.' },
+        { t: 'Die Bank schreibt uns Zinsen für den laufenden Monat gut: ' + e(b) + '.', a: 3, w: 'Zinsen sind Ertrag (5710) und gehen gleichzeitig auf dem Konto ein.' },
+        { t: 'Wir nehmen ein Darlehen über ' + e(b * 10) + ' auf; die Bank schreibt den Betrag gut.', a: 4, w: 'Geld kommt herein, verdient haben wir aber nichts – wir müssen es zurückzahlen (2800 an 4250).' },
+        { t: 'Ein Handwerker repariert eine Maschine und schickt die Rechnung über ' + e(b) + ' netto; wir zahlen erst in 30 Tagen.', a: 2, w: 'Die Reparatur ist Werteverzehr (6160), bezahlt wird aber erst später (an 4400).' }]);
+      return { title: 'Geld fließt – oder Erfolg entsteht?', text: c.t + ' Was liegt vor?', parts: [ch('Einordnung', O, c.a, { why: c.w, errType: 'begriff' })],
+        hints: ['Frage 1: Ändert sich Kasse oder Bank? (Ein-/Auszahlung)', 'Frage 2: Wird das Unternehmen reicher oder ärmer – oder wird nur getauscht? (Ertrag/Aufwand)'], explain: c.w };
+    }
+    const x = r.pick([{ k: 'aw', w: 'Miete für unsere Lagerhalle', acc: '6700' }, { k: 'aw', w: 'Zinsen für unser Bankdarlehen', acc: '7510' }, { k: 'aw', w: 'Beitrag zur Kfz-Versicherung', acc: '6900' },
+      { k: 'er', w: 'Miete für eine von uns vermietete Garage', acc: '5401' }, { k: 'er', w: 'Zinsen für ein von uns gewährtes Darlehen', acc: '5710' }]);
+    const aw = x.k === 'aw';
+    const mode = r.pick(['spaet', 'spaet', 'voraus', 'voraus', 'gleich']);
+    let t, yearOld, idx, lines;
+    if (mode === 'spaet') {
+      t = aw ? 'Für Dezember fallen ' + e(b) + ' ' + x.w + ' an. Die Überweisung erfolgt erst am 10. Januar.' : 'Für Dezember stehen uns ' + e(b) + ' ' + x.w + ' zu. Das Geld geht erst am 8. Januar auf unserem Konto ein.';
+      yearOld = true; idx = aw ? 1 : 0; lines = aw ? [['S', x.acc, b], ['H', '4890', b]] : [['S', '2690', b], ['H', x.acc, b]];
+    } else if (mode === 'voraus') {
+      t = 'Am 20. Dezember ' + (aw ? 'überweisen wir ' : 'erhalten wir ') + e(b) + ' ' + x.w + ' für den Januar im Voraus. Der Betrag wurde voll als ' + (aw ? 'Aufwand' : 'Ertrag') + ' gebucht.';
+      yearOld = false; idx = aw ? 2 : 3; lines = aw ? [['S', '2900', b], ['H', x.acc, b]] : [['S', x.acc, b], ['H', '4900', b]];
+    } else {
+      t = 'Am 15. Dezember ' + (aw ? 'überweisen wir ' : 'erhalten wir ') + e(b) + ' ' + x.w + ' für den Dezember.';
+      yearOld = true; idx = 4; lines = [];
+    }
+    t = 'Das Geschäftsjahr ist das Kalenderjahr. ' + t;
+    const why = mode === 'gleich' ? 'Geld und ' + (aw ? 'Aufwand' : 'Ertrag') + ' liegen beide im alten Jahr – nichts abzugrenzen.'
+      : mode === 'spaet' ? (aw ? 'Aufwand im alten Jahr, Zahlung erst im neuen → wir schulden noch etwas: 4890 Sonstige Verbindlichkeiten.' : 'Ertrag im alten Jahr, Geld erst im neuen → uns schuldet noch jemand etwas: 2690 Sonstige Forderungen.')
+        : (aw ? 'Geld schon im alten Jahr bezahlt, Aufwand gehört ins neue Jahr → 2900 Aktive Rechnungsabgrenzung.' : 'Geld schon im alten Jahr erhalten, Ertrag gehört ins neue Jahr → 4900 Passive Rechnungsabgrenzung.');
+    const EW = aw ? 'Aufwand' : 'Ertrag';
+    if (lv === 2) {
+      return { title: 'Welches Jahr?', text: t, parts: [ch('Zu welchem Geschäftsjahr gehört der ' + EW + '?', ['altes Jahr', 'neues Jahr'], yearOld ? 0 : 1, { why: 'Entscheidend ist der Zeitraum der Leistung (' + (yearOld ? 'Dezember' : 'Januar') + '), nicht der Zahltag.', errType: 'prinzip' }),
+        ch('Ist am 31.12. eine Abgrenzungsbuchung nötig?', ['Ja', 'Nein'], mode === 'gleich' ? 1 : 0, { why: why, errType: 'prinzip' })],
+        hints: ['Für welchen Monat ist die Leistung? Das bestimmt das Jahr des ' + EW + 's.', 'In welchem Jahr fließt das Geld? Liegen beide Jahre auseinander, musst du abgrenzen.'], explain: why };
+    }
+    return { title: 'Welche Abgrenzung?', text: t, parts: [ch('Was brauchst du am 31.12.?', ['2690 Sonstige Forderungen', '4890 Sonstige Verbindlichkeiten', '2900 Aktive Rechnungsabgrenzung', '4900 Passive Rechnungsabgrenzung', 'Keine Abgrenzung nötig'], idx, { why: why, errType: 'prinzip' }),
+      bk('Buchung am 31.12.', lines)],
+      hints: ['Ist es Aufwand oder Ertrag? Und fließt das Geld später oder schon vorher?', 'Geld später → 2690/4890. Geld vorher → 2900/4900. Gleiches Jahr → nichts.'], explain: why + (lines.length ? ' Buchung: ' + bookTxt(lines) + '.' : '') };
+  } });
+
   /* ======================= LG 5.2.1 SOLL-/IST-ABGLEICH ======================= */
 
   reg({ id: 'sollist', topic: 'lg5-sollist', title: 'Inventurdifferenzen buchen', levels: [1, 2, 3], gen: function (r, lv) {

@@ -12,7 +12,7 @@
   function fresh() {
     return { v: 1, created: Date.now(), updatedAt: 0,
       settings: { theme: 'auto', glnDate: '', minutesPerDay: 30, daysPerWeek: 5, gradeKey: DEFAULT_GRADES.slice(), sizeClasses: 'skript', examMinutes: 90, name: '' },
-      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, onboarded: false };
+      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, onboarded: false };
   }
   function migrate(s) {
     const f = fresh();
@@ -61,6 +61,7 @@
     if (meta.topic) {
       lvInfo = SRS.updateTopic(s.topics[meta.topic], meta.revealed ? Math.min(score, 0.3) : score, meta.level || 1, now);
       s.topics[meta.topic] = lvInfo.tp;
+      if (RW.Lesson) lvInfo.lesson = RW.Lesson.onResult(meta.topic, meta.revealed ? 0 : score);
     }
     // Fehler dauerhaft speichern
     (meta.results || []).forEach(function (r) {
@@ -114,7 +115,7 @@
   /* ---------- Geräteübergreifend (claude.ai-Artifact, db-Fähigkeit) ---------- */
   function split(s) {
     return {
-      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, onboarded: s.onboarded },
+      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, onboarded: s.onboarded },
       log: { updatedAt: s.updatedAt, errors: s.errors, exams: s.exams }
     };
   }

@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  .topbar .t{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:18px;flex:1}
  .topbar button{background:none;border:0;color:inherit;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
  .topbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
- .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:12px;color:var(--muted);text-decoration:none}
  .tabbar a[aria-current=page]{color:var(--green-ink);font-weight:600}
  .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -159,7 +159,7 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numer
 
 /* ---------- Themenliste ---------- */
 .topics{display:grid;gap:8px}
-.trow{display:grid;grid-template-columns:52px minmax(0,1fr) 160px 110px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:inherit;background:var(--bg)}
+.trow{display:grid;grid-template-columns:52px minmax(0,1fr) 120px 180px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:inherit;background:var(--bg)}
 .trow:hover{border-color:var(--green)}
 .trow .ch{font-family:Archivo,system-ui,sans-serif;font-weight:800;color:var(--green-ink);font-size:15px}
 .trow .tt{font-weight:600}
@@ -275,6 +275,87 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
 .timer.warn{color:var(--red)}
 .grade{font-family:Archivo,system-ui,sans-serif;font-size:clamp(64px,9vw,104px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--green-ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Unterricht ---------- */
+.trow .ts{display:flex;justify-content:flex-end}
+.trow .ts .chip,.nextcard .chip,.legend .chip{white-space:normal;text-align:center;line-height:1.3;padding:3px 10px}
+@media (max-width:640px){.trow .ts{justify-content:flex-start}}
+.pdots{display:inline-flex;gap:5px;align-items:center}
+.pdots i,.sdots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.pdots i.d,.sdots i.d{background:var(--green);border-color:var(--green)}
+.pdots i.c,.sdots i.c{border-color:var(--blue);background:var(--blue-soft)}
+.sdots{display:inline-flex;gap:4px;flex-wrap:wrap}
+.sdots i{width:9px;height:9px}
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted)}
+.order span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--paper);color:var(--ink);font-weight:600}
+.order span b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px}
+.order i{font-style:normal}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.nextcard{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-left:5px solid var(--green)}
+.nextcard h2{margin-top:4px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font-size:14px;font-weight:600;line-height:1.2;min-height:48px}
+.ph b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper);color:var(--muted);flex:none;font-size:13px}
+.ph.done b{background:var(--green);color:#fff}
+.ph.open b{background:var(--blue-soft);color:var(--blue)}
+.ph.cur{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.ph.cur b{background:var(--blue);color:#fff}
+.ph.lock{opacity:.5;cursor:not-allowed}
+@media (max-width:760px){.phases{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ph{flex-direction:column;justify-content:center;text-align:center;padding:6px 2px;font-size:11px;gap:4px}.ph span{display:block;overflow-wrap:anywhere;hyphens:auto}}
+.teach{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.teach .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Archivo,system-ui,sans-serif;font-weight:800}
+.teach .bub{flex:1;min-width:0;background:var(--green-soft);border-radius:4px 14px 14px 14px;padding:10px 14px}
+.teach .bub p{margin:.2em 0 .5em}
+.teach .bub>:last-child{margin-bottom:0}
+.teach.ok .bub{background:var(--green-soft);box-shadow:inset 4px 0 0 var(--green)}
+.teach.warn .bub{background:var(--amber-soft);box-shadow:inset 4px 0 0 var(--amber)}
+.teach .ok{color:var(--green-ink);font-weight:700}
+.teach .bad{color:var(--red);font-weight:700}
+.btnopt{font:inherit;text-align:left;width:100%;color:inherit}
+.btnopt:hover{border-color:var(--blue)}
+/* Tafel: dunkles Grün, Kreideschrift */
+.board{--chalk:#f4f2e9;--chalk-soft:rgba(244,242,233,.72);--chalk-line:rgba(244,242,233,.28);background:#173a2e;background-image:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 60%);color:var(--chalk);border-radius:12px;padding:20px 22px;border:6px solid #6b4a2b;box-shadow:inset 0 0 40px rgba(0,0,0,.25);font-size:17px;line-height:1.6}
+.board h2{color:var(--chalk);font-size:22px;margin-bottom:10px}
+.board p{margin:.3em 0 .8em}
+.board b{color:#fff}
+.board .big{font-family:Archivo,system-ui,sans-serif;font-size:19px;font-weight:700;text-align:center;padding:8px 0;color:#fff}
+.board .cy{color:#ffd866;font-weight:700}.board .cr{color:#ff9b8c;font-weight:700}.board .cg{color:#8fe3b0;font-weight:700}
+.cy{color:var(--amber);font-weight:700}.cr{color:var(--red);font-weight:700}.cg{color:var(--green-ink);font-weight:700}
+.board .rule{background:rgba(255,255,255,.08);border-left-color:#ffd866;color:var(--chalk)}
+.board table.bt{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.board table.bt th,.board table.bt td{border:1px solid var(--chalk-line);padding:6px 9px;text-align:left;vertical-align:top}
+.board table.bt th{color:#ffd866;font-weight:700}
+.board ul,.board ol{padding-left:22px;margin:.3em 0 .8em}
+.board ul.mist li::marker{content:'✗  ';color:#ff9b8c}
+.board a{color:#9fc0ff}
+.small-board{font-size:15px;padding:14px 16px;border-width:4px}
+.tk-row{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+.tk{flex:1 1 220px;min-width:0}
+.tk-t{text-align:center;font-weight:700;border-bottom:2px solid var(--chalk);padding-bottom:4px}
+.tk-g{display:grid;grid-template-columns:1fr 1fr}
+.tk-g>div{padding:3px 8px;min-height:1.6em;font-size:15px}
+.tk-g>div:nth-child(odd){border-right:2px solid var(--chalk)}
+.tk-h{font-size:13px;color:var(--chalk-soft);text-transform:uppercase;letter-spacing:.06em}
+.mbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin:10px 0 4px;max-width:560px}
+.mbar span{text-align:center;font-size:13px;font-weight:700;padding:5px 0;border-radius:4px}
+.mbar .old{background:#2f7d5c;color:#fff}.mbar .new{background:#3654a8;color:#fff}
+.mleg{font-size:13px;color:var(--chalk-soft);margin-bottom:8px}
+.mleg span{display:inline-block;padding:0 6px;border-radius:3px;margin-right:6px;color:#fff}
+.mleg .old{background:#2f7d5c}.mleg .new{background:#3654a8}
+.flowx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flowx .fx{border:2px solid var(--chalk-line);border-radius:10px;padding:8px 12px;text-align:center;min-width:90px}
+.flowx .fx b{display:block;color:#ffd866}
+.flowx .fx small{display:block;color:var(--chalk-soft)}
+.flowx .arr{font-weight:700;color:var(--chalk-soft)}
+.board ol.flow li{margin:3px 0}
+.beats .beat.new{animation:rwfade .25s ease}
+@keyframes rwfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.beats .beat.new{animation:none}}
+.altbar .row{margin-top:8px}
+.ai-out .msg{white-space:pre-wrap;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--paper)}
+@media (max-width:640px){.board{padding:14px 14px;font-size:16px;border-width:4px}.board h2{font-size:19px}.board table.bt{font-size:14px}}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}
 
 </style>
@@ -830,7 +911,8 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     if (want.length > 1) { const hit = got.filter(function (g) { return want.indexOf(g) >= 0; }).length; const wrong = got.length - hit; score = U.clamp((hit - wrong) / want.length, 0, 1); }
     const types = [part.errType || 'begriff'];
     const rev = want.map(function (i) { return part.options[i]; }).join(' · ');
-    return { correct: false, score: score, types: types, issues: [{ types: types, hint: part.hintWrong || 'Noch nicht richtig – lies die Antworten genau.', reveal: 'Richtig: ' + rev + (part.why ? ' – ' + part.why : '') }] };
+    const ww = part.wrongWhy && got.length === 1 ? part.wrongWhy[got[0]] : '';
+    return { correct: false, score: score, types: types, issues: [{ types: types, hint: ww || part.hintWrong || 'Noch nicht richtig – lies die Antworten genau.', reveal: 'Richtig: ' + rev + (part.why ? ' – ' + part.why : '') }] };
   }
 
   /** Freitext: Schlüsselbegriffe (mit Synonymen) zählen. keywords: [[synonym1, synonym2], …] */
@@ -1092,6 +1174,52 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     const amt = r.step(5000, 200000, 500);
     return { title: 'Währung umrechnen', text: 'Rechne ' + n(amt, 0) + ' ' + cur.c + ' in Euro um. Devisenkassamittelkurs: ' + n(rate, 4) + ' ' + cur.c + ' je 1 €.',
       parts: [num('Betrag in €', amt / rate, { formula: true })], hints: ['Der Kurs sagt, wie viel Fremdwährung 1 € kostet.', 'Euro = Fremdwährung ÷ Kurs'], explain: n(amt, 0) + ' ' + cur.c + ' ÷ ' + n(rate, 4) + ' = ' + e(U.r2(amt / rate)) + '.' };
+  } });
+
+  reg({ id: 'g-begriffe', topic: 'g-begriffe', title: 'Geld oder Erfolg? Periodengerecht zuordnen', levels: [1, 2, 3], gen: function (r, lv) {
+    const b = r.step(300, 8000, 50);
+    if (lv === 1) {
+      const O = ['Aufwand und Auszahlung', 'Auszahlung, aber kein Aufwand', 'Aufwand, aber noch keine Auszahlung', 'Ertrag und Einzahlung', 'Einzahlung, aber kein Ertrag', 'Ertrag, aber noch keine Einzahlung'];
+      const c = r.pick([
+        { t: 'Ein Kunde überweist eine offene Rechnung über ' + e(b) + '.', a: 4, w: 'Der Ertrag entstand schon beim Verkauf. Jetzt wird nur die Forderung zu Bankguthaben (2800 an 2400).' },
+        { t: 'Wir verkaufen eigene Erzeugnisse für ' + e(b) + ' netto auf Ziel.', a: 5, w: 'Verdient ist das Geld mit dem Verkauf (Ertrag 5000), der Kunde zahlt aber erst später (2400 an 5000 / 4800).' },
+        { t: 'Wir tilgen ' + e(b) + ' unseres Darlehens per Banküberweisung.', a: 1, w: 'Geld fließt ab, aber das Unternehmen wird nicht ärmer – die Schuld wird um denselben Betrag kleiner (4250 an 2800).' },
+        { t: 'Wir begleichen eine Liefererrechnung über ' + e(b) + ' per Bank.', a: 1, w: 'Nur eine Schuld wird bezahlt (4400 an 2800). Der Aufwand wurde schon beim Einkauf gebucht.' },
+        { t: 'Wir überweisen die Löhne für den laufenden Monat: ' + e(b) + '.', a: 0, w: 'Lohn ist Werteverzehr (6200), gleichzeitig fließt Geld ab.' },
+        { t: 'Die Bank schreibt uns Zinsen für den laufenden Monat gut: ' + e(b) + '.', a: 3, w: 'Zinsen sind Ertrag (5710) und gehen gleichzeitig auf dem Konto ein.' },
+        { t: 'Wir nehmen ein Darlehen über ' + e(b * 10) + ' auf; die Bank schreibt den Betrag gut.', a: 4, w: 'Geld kommt herein, verdient haben wir aber nichts – wir müssen es zurückzahlen (2800 an 4250).' },
+        { t: 'Ein Handwerker repariert eine Maschine und schickt die Rechnung über ' + e(b) + ' netto; wir zahlen erst in 30 Tagen.', a: 2, w: 'Die Reparatur ist Werteverzehr (6160), bezahlt wird aber erst später (an 4400).' }]);
+      return { title: 'Geld fließt – oder Erfolg entsteht?', text: c.t + ' Was liegt vor?', parts: [ch('Einordnung', O, c.a, { why: c.w, errType: 'begriff' })],
+        hints: ['Frage 1: Ändert sich Kasse oder Bank? (Ein-/Auszahlung)', 'Frage 2: Wird das Unternehmen reicher oder ärmer – oder wird nur getauscht? (Ertrag/Aufwand)'], explain: c.w };
+    }
+    const x = r.pick([{ k: 'aw', w: 'Miete für unsere Lagerhalle', acc: '6700' }, { k: 'aw', w: 'Zinsen für unser Bankdarlehen', acc: '7510' }, { k: 'aw', w: 'Beitrag zur Kfz-Versicherung', acc: '6900' },
+      { k: 'er', w: 'Miete für eine von uns vermietete Garage', acc: '5401' }, { k: 'er', w: 'Zinsen für ein von uns gewährtes Darlehen', acc: '5710' }]);
+    const aw = x.k === 'aw';
+    const mode = r.pick(['spaet', 'spaet', 'voraus', 'voraus', 'gleich']);
+    let t, yearOld, idx, lines;
+    if (mode === 'spaet') {
+      t = aw ? 'Für Dezember fallen ' + e(b) + ' ' + x.w + ' an. Die Überweisung erfolgt erst am 10. Januar.' : 'Für Dezember stehen uns ' + e(b) + ' ' + x.w + ' zu. Das Geld geht erst am 8. Januar auf unserem Konto ein.';
+      yearOld = true; idx = aw ? 1 : 0; lines = aw ? [['S', x.acc, b], ['H', '4890', b]] : [['S', '2690', b], ['H', x.acc, b]];
+    } else if (mode === 'voraus') {
+      t = 'Am 20. Dezember ' + (aw ? 'überweisen wir ' : 'erhalten wir ') + e(b) + ' ' + x.w + ' für den Januar im Voraus. Der Betrag wurde voll als ' + (aw ? 'Aufwand' : 'Ertrag') + ' gebucht.';
+      yearOld = false; idx = aw ? 2 : 3; lines = aw ? [['S', '2900', b], ['H', x.acc, b]] : [['S', x.acc, b], ['H', '4900', b]];
+    } else {
+      t = 'Am 15. Dezember ' + (aw ? 'überweisen wir ' : 'erhalten wir ') + e(b) + ' ' + x.w + ' für den Dezember.';
+      yearOld = true; idx = 4; lines = [];
+    }
+    t = 'Das Geschäftsjahr ist das Kalenderjahr. ' + t;
+    const why = mode === 'gleich' ? 'Geld und ' + (aw ? 'Aufwand' : 'Ertrag') + ' liegen beide im alten Jahr – nichts abzugrenzen.'
+      : mode === 'spaet' ? (aw ? 'Aufwand im alten Jahr, Zahlung erst im neuen → wir schulden noch etwas: 4890 Sonstige Verbindlichkeiten.' : 'Ertrag im alten Jahr, Geld erst im neuen → uns schuldet noch jemand etwas: 2690 Sonstige Forderungen.')
+        : (aw ? 'Geld schon im alten Jahr bezahlt, Aufwand gehört ins neue Jahr → 2900 Aktive Rechnungsabgrenzung.' : 'Geld schon im alten Jahr erhalten, Ertrag gehört ins neue Jahr → 4900 Passive Rechnungsabgrenzung.');
+    const EW = aw ? 'Aufwand' : 'Ertrag';
+    if (lv === 2) {
+      return { title: 'Welches Jahr?', text: t, parts: [ch('Zu welchem Geschäftsjahr gehört der ' + EW + '?', ['altes Jahr', 'neues Jahr'], yearOld ? 0 : 1, { why: 'Entscheidend ist der Zeitraum der Leistung (' + (yearOld ? 'Dezember' : 'Januar') + '), nicht der Zahltag.', errType: 'prinzip' }),
+        ch('Ist am 31.12. eine Abgrenzungsbuchung nötig?', ['Ja', 'Nein'], mode === 'gleich' ? 1 : 0, { why: why, errType: 'prinzip' })],
+        hints: ['Für welchen Monat ist die Leistung? Das bestimmt das Jahr des ' + EW + 's.', 'In welchem Jahr fließt das Geld? Liegen beide Jahre auseinander, musst du abgrenzen.'], explain: why };
+    }
+    return { title: 'Welche Abgrenzung?', text: t, parts: [ch('Was brauchst du am 31.12.?', ['2690 Sonstige Forderungen', '4890 Sonstige Verbindlichkeiten', '2900 Aktive Rechnungsabgrenzung', '4900 Passive Rechnungsabgrenzung', 'Keine Abgrenzung nötig'], idx, { why: why, errType: 'prinzip' }),
+      bk('Buchung am 31.12.', lines)],
+      hints: ['Ist es Aufwand oder Ertrag? Und fließt das Geld später oder schon vorher?', 'Geld später → 2690/4890. Geld vorher → 2900/4900. Gleiches Jahr → nichts.'], explain: why + (lines.length ? ' Buchung: ' + bookTxt(lines) + '.' : '') };
   } });
 
   /* ======================= LG 5.2.1 SOLL-/IST-ABGLEICH ======================= */
@@ -1697,7 +1825,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   function fresh() {
     return { v: 1, created: Date.now(), updatedAt: 0,
       settings: { theme: 'auto', glnDate: '', minutesPerDay: 30, daysPerWeek: 5, gradeKey: DEFAULT_GRADES.slice(), sizeClasses: 'skript', examMinutes: 90, name: '' },
-      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, onboarded: false };
+      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, onboarded: false };
   }
   function migrate(s) {
     const f = fresh();
@@ -1746,6 +1874,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     if (meta.topic) {
       lvInfo = SRS.updateTopic(s.topics[meta.topic], meta.revealed ? Math.min(score, 0.3) : score, meta.level || 1, now);
       s.topics[meta.topic] = lvInfo.tp;
+      if (RW.Lesson) lvInfo.lesson = RW.Lesson.onResult(meta.topic, meta.revealed ? 0 : score);
     }
     // Fehler dauerhaft speichern
     (meta.results || []).forEach(function (r) {
@@ -1799,7 +1928,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   /* ---------- Geräteübergreifend (claude.ai-Artifact, db-Fähigkeit) ---------- */
   function split(s) {
     return {
-      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, onboarded: s.onboarded },
+      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, onboarded: s.onboarded },
       log: { updatedAt: s.updatedAt, errors: s.errors, exams: s.exams }
     };
   }
@@ -1854,6 +1983,239 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   RW.Store = St;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
+/* core/lesson.js */
+/* RW GLN Coach – Unterrichts-Engine: 5 Phasen je Thema, Voraussetzungs-Check, Lernstände.
+ * THEORIE VERSTEHEN → BEISPIELE SEHEN → GEMEINSAM ÜBEN → SELBSTSTÄNDIG ÜBEN → WISSENSTEST → WIEDERHOLEN → NÄCHSTES THEMA
+ * Reine Logik ohne Oberfläche – die Ansicht steht in ui/views-lesson.js. */
+(function (RW) {
+  'use strict';
+  const U = RW.U;
+  const L = {};
+  const ORDER = ['neu', 'unterricht', 'grundlagen', 'geuebt', 'sicher'];
+  L.ORDER = ORDER;
+  L.LABEL = { neu: 'Noch nicht gelernt', unterricht: 'Gerade im Unterricht', grundlagen: 'Grundlagen verstanden', geuebt: 'Übungen erfolgreich abgeschlossen', sicher: 'Sicher beherrscht' };
+  L.SHORT = { neu: 'Neu', unterricht: 'Im Unterricht', grundlagen: 'Grundlagen', geuebt: 'Geübt', sicher: 'Sicher' };
+  L.CHIP = { neu: '', unterricht: 'blue', grundlagen: 'amber', geuebt: 'amber', sicher: 'green' };
+  L.PHASES = [
+    { n: 1, k: 'theorie', t: 'Theorie verstehen' }, { n: 2, k: 'beispiele', t: 'Beispiele sehen' }, { n: 3, k: 'gemeinsam', t: 'Gemeinsam üben' },
+    { n: 4, k: 'allein', t: 'Selbstständig üben' }, { n: 5, k: 'test', t: 'Wissenstest' }];
+  /* Bestehensgrenzen */
+  L.P3_MIN = 3; L.P3_PASS = 0.67;      // gemeinsam: mind. 3 Aufgaben, die letzten 3 im Schnitt ≥ 67 %
+  L.P4_N = 3; L.P4_OK = 2; L.P4_SOLVED = 0.8; // allein: 3 Aufgaben, mind. 2 mit ≥ 80 %
+  L.TEST_SICHER = 0.8; L.TEST_GEUEBT = 0.6;
+  L.PRE_VALID_DAYS = 45;               // ein bestandener Voraussetzungs-Check gilt so lange
+
+  function St() { return RW.Store; }
+  function state() { const s = St().state; if (!s.lessons) s.lessons = {}; return s.lessons; }
+  L.rank = function (k) { const i = ORDER.indexOf(k); return i < 0 ? 0 : i; };
+  L.has = function (id) { return !!(RW.Lessons && RW.Lessons[id]); };
+  L.rec = function (id) {
+    const all = state();
+    if (!all[id]) all[id] = { status: 'neu', phase: 0, max: 0, step: 0, ex: 0, asks: {}, p3: { n: 0, scores: [] }, p4: { n: 0, ok: 0, scores: [] }, test: null, best: 0, fails: 0, ts: 0, preOk: 0, returnTo: '', tests: 0 };
+    return all[id];
+  };
+  L.peek = function (id) { return state()[id] || null; };
+  L.status = function (id) { const r = L.peek(id); return r ? r.status : 'neu'; };
+  L.label = function (id) { return L.LABEL[L.status(id)]; };
+  /** Status setzen. Ohne force nur nach oben. */
+  L.setStatus = function (id, k, force) {
+    const r = L.rec(id);
+    if (force || L.rank(k) > L.rank(r.status)) { r.status = k; r.ts = Date.now(); St().touch(); return true; }
+    return false;
+  };
+  L.save = function (id) { L.rec(id).ts = Date.now(); St().touch(); };
+
+  /** Antwortmöglichkeiten mischen (sonst stünde die richtige Antwort oft oben); Erklärungen falscher Antworten wandern mit */
+  L.shuffle = function (p, rng) {
+    if (!p || p.type !== 'choice' || Array.isArray(p.answer)) return p;
+    rng = rng || U.rng(U.seed());
+    const perm = rng.shuffle(p.options.map(function (_, i) { return i; }));
+    const ww = {};
+    Object.keys(p.wrongWhy || {}).forEach(function (k) { ww[perm.indexOf(+k)] = p.wrongWhy[k]; });
+    p.options = perm.map(function (i) { return p.options[i]; });
+    p.answer = perm.indexOf(p.answer);
+    p.wrongWhy = ww;
+    return p;
+  };
+
+  /* ---------- Voraussetzungen ---------- */
+  L.prereqs = function (id) { return (RW.Lessons[id] && RW.Lessons[id].pre) || []; };
+  /** Grundlagen, die vor diesem Thema geprüft werden müssen (noch nicht verstanden und nicht kürzlich geprüft) */
+  L.missing = function (id) {
+    const now = Date.now();
+    return L.prereqs(id).filter(function (p) {
+      if (L.rank(L.status(p)) >= 2) return false;
+      const r = L.peek(p);
+      return !(r && r.preOk && now - r.preOk < L.PRE_VALID_DAYS * 86400000);
+    });
+  };
+  /** Prüffrage für eine Voraussetzung (aus dem Wissenstest dieser Grundlage) */
+  L.prereqTask = function (pid, k) {
+    const les = RW.Lessons[pid], T = RW.Topics.byId[pid];
+    const q = les.quiz[(k || 0) % les.quiz.length];
+    const p = L.shuffle(RW.Gen.parts.ch(q.q, q.o.slice(), q.a, { why: q.why, errType: 'begriff' }));
+    return { title: 'Grundlage: ' + T.title, text: 'Kurzer Check, ob die Grundlage „' + T.title + '“ sitzt:', parts: [p], hints: [], explain: q.why, topic: pid, level: 1 };
+  };
+  L.preOk = function (pid) { L.rec(pid).preOk = Date.now(); St().touch(); };
+
+  /* ---------- Phase 1: Tafel-Schritte ---------- */
+  L.steps = function (id) {
+    const les = RW.Lessons[id], T = RW.Topics.byId[id];
+    const out = les.steps.map(function (s, i) { return { t: s.t, h: s.h, ask: s.ask || null, i: i }; });
+    const n = out.length;
+    if (les.terms && les.terms.length) out.push({ t: 'Die Fachbegriffe', auto: 'terms', h: '<table class="bt"><tbody>' + les.terms.map(function (x) { return '<tr><td><b>' + x[0] + '</b></td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>', i: n });
+    if (les.mistakes && les.mistakes.length) out.push({ t: 'Typische Fehler – darauf achtet dein Lehrer', auto: 'mistakes', h: '<ul class="mist">' + les.mistakes.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>', i: n + 1 });
+    out.push({ t: 'Merkzettel', auto: 'merk', h: '<p>' + T.simple + '</p><div class="rule">' + T.rule + '</div>' + (T.conflict ? '<p class="small"><span class="cy">Achtung, Unterschied in den Unterlagen:</span> ' + T.conflict + '</p>' : ''), i: n + 2 });
+    return out;
+  };
+  L.askTask = function (id, i) {
+    const s = RW.Lessons[id] && RW.Lessons[id].steps[i];
+    if (!s || !s.ask) return null;
+    const a = JSON.parse(JSON.stringify(s.ask));
+    a.parts.forEach(function (p) { L.shuffle(p); });
+    return { title: 'Frage an dich: ' + s.t, text: a.text, parts: a.parts, hints: a.hints || [], explain: a.explain || '', topic: id, level: 1, lesson: true };
+  };
+  L.asksTotal = function (id) { return RW.Lessons[id].steps.filter(function (s) { return s.ask; }).length; };
+  L.answerAsk = function (id, i, res) {
+    const r = L.rec(id);
+    r.asks[i] = { first: r.asks[i] ? r.asks[i].first : res.score, last: res.score, ts: Date.now() };
+    St().record({ itemId: 'l:' + id + ':' + i, topic: null, score: res.score, hints: res.hints, revealed: res.revealed, title: 'Unterricht: ' + RW.Topics.byId[id].short, results: res.results });
+  };
+
+  /* ---------- Aufgaben aus den Generatoren ---------- */
+  function gensFor(id, level) {
+    const all = RW.Gen.forTopic(id);
+    const fit = all.filter(function (g) { return RW.Gen.REG[g].levels.indexOf(level) >= 0; });
+    return fit.length ? fit : all;
+  }
+  L.task = function (id, level, k, seed) {
+    const g = gensFor(id, level);
+    const gid = g[(k || 0) % g.length];
+    return RW.Gen.make(gid, level, seed);
+  };
+  /** Phase 2: drei Musterbeispiele – sehr einfach, schwieriger, GLN-Niveau */
+  L.example = function (id, k, seed) { return L.task(id, [1, 2, 3][k] || 1, k + (seed || 0), seed); };
+  /** Phase 3: erst leicht, dann mittel */
+  L.p3Task = function (id) { const r = L.rec(id); return L.task(id, r.p3.n < 2 ? 1 : 2, r.p3.n); };
+  L.p3Passed = function (r) { const s = r.p3.scores.slice(-3); return r.p3.n >= L.P3_MIN && s.length >= 3 && U.sum(s, function (x) { return x; }) / s.length >= L.P3_PASS; };
+  L.p3Result = function (id, res) {
+    const r = L.rec(id);
+    r.p3.n++; r.p3.scores.push(res.revealed ? 0 : res.score); if (r.p3.scores.length > 10) r.p3.scores.shift();
+    const passed = L.p3Passed(r);
+    if (passed) { L.setStatus(id, 'grundlagen'); r.max = Math.max(r.max || 0, 4); }
+    L.save(id);
+    return passed;
+  };
+  /** Phase 4: ohne Hilfe, mittel und schwer */
+  L.p4Task = function (id) { const r = L.rec(id); return L.task(id, r.p4.n === 0 ? 2 : 3, r.p4.n + 1); };
+  L.p4Result = function (id, res) {
+    const r = L.rec(id);
+    r.p4.n++; r.p4.scores.push(res.score); if (res.score >= L.P4_SOLVED) r.p4.ok++;
+    let out = 'weiter';
+    if (r.p4.ok >= L.P4_OK) { L.setStatus(id, 'geuebt'); r.max = Math.max(r.max || 0, 5); out = 'bestanden'; }
+    else if (r.p4.n - r.p4.ok > L.P4_N - L.P4_OK) { out = 'zurueck'; }
+    L.save(id);
+    return out;
+  };
+  L.p4Reset = function (id) { const r = L.rec(id); r.p4 = { n: 0, ok: 0, scores: [] }; L.save(id); };
+  L.backToP3 = function (id) { const r = L.rec(id); r.phase = 3; r.p3 = { n: 0, scores: [] }; r.p4 = { n: 0, ok: 0, scores: [] }; L.save(id); };
+
+  /* ---------- Phase 5: Wissenstest ---------- */
+  L.testTasks = function (id, seed) {
+    const les = RW.Lessons[id], T = RW.Topics.byId[id];
+    const rng = U.rng(seed || U.seed());
+    const qs = rng.shuffle(les.quiz.slice()).slice(0, Math.min(3, les.quiz.length));
+    const quiz = { title: 'Verständnisfragen', text: 'Beantworte die Fragen ohne Hilfe.', topic: id, level: 1, quiz: true, hints: [], explain: qs.map(function (q) { return q.why; }).join(' '),
+      parts: qs.map(function (q) { return L.shuffle(RW.Gen.parts.ch(q.q, q.o.slice(), q.a, { why: q.why, errType: 'begriff' }), rng); }) };
+    if (T.check) quiz.parts.push(L.shuffle(RW.Gen.parts.ch(T.check.q, T.check.options.slice(), T.check.answer, { why: T.check.why, errType: 'begriff' }), rng));
+    const all = RW.Gen.forTopic(id);
+    const t2 = L.task(id, 2, 1 + rng.int(0, 5));
+    // GLN-Niveau: Original-Prüfungsaufgabe zum Thema, sonst Original, sonst schwere neue Aufgabe
+    const origs = RW.Tasks.list.filter(function (x) { return x.topic === id; });
+    const ex = origs.filter(function (x) { return x.exam; });
+    let gln;
+    const pool = ex.length ? ex : origs;
+    if (pool.length && rng.chance(0.7)) { const o = rng.pick(pool); gln = JSON.parse(JSON.stringify(o)); gln.level = 3; gln.topic = id; }
+    else gln = L.task(id, 3, all.length > 1 ? 1 + rng.int(0, all.length) : 0);
+    return [quiz, t2, gln];
+  };
+  L.grade = function (score) { return score >= L.TEST_SICHER ? 'sicher' : score >= L.TEST_GEUEBT ? 'geuebt' : 'grundlagen'; };
+  /** Ergebnis des Wissenstests: setzt den Lernstand (auch nach unten) */
+  L.testResult = function (id, scores) {
+    const r = L.rec(id);
+    const score = scores.length ? U.sum(scores, function (x) { return x; }) / scores.length : 0;
+    const g = L.grade(score);
+    const before = r.status;
+    r.tests = (r.tests || 0) + 1;
+    r.test = { score: score, ts: Date.now(), scores: scores.slice() };
+    r.best = Math.max(r.best || 0, score);
+    if (g === 'sicher') { r.status = 'sicher'; r.max = 5; r.fails = 0; }
+    else if (g === 'geuebt') {
+      // gut, aber noch nicht sicher: wer die Übungen schon geschafft hat, bleibt „geübt“; sonst weiter mit selbstständigem Üben
+      if (L.rank(before) >= 3) { r.status = 'geuebt'; r.max = 5; } else { r.status = 'grundlagen'; r.max = 4; r.phase = 4; r.skip = false; r.p4 = { n: 0, ok: 0, scores: [] }; }
+    } else {
+      // nicht ausreichend: zurück zum gemeinsamen Üben (bzw. zur Theorie, wenn noch nie unterrichtet)
+      r.status = L.rank(before) >= 2 ? 'grundlagen' : 'unterricht';
+      r.phase = L.rank(before) >= 2 ? 3 : 1; r.max = r.phase; r.skip = false; r.p3 = { n: 0, scores: [] }; r.p4 = { n: 0, ok: 0, scores: [] };
+      if (r.phase === 1) r.step = 0;
+    }
+    r.ts = Date.now();
+    St().touch();
+    return { score: score, grade: g, status: r.status, before: before };
+  };
+
+  /* ---------- Ablauf-Steuerung ---------- */
+  /** Unterricht beginnen: Phase 1 (oder Voraussetzungs-Check) */
+  L.begin = function (id) { const r = L.rec(id); if (r.phase < 1) r.phase = 1; r.max = Math.max(r.max || 0, r.phase); if (L.rank(r.status) < 1) r.status = 'unterricht'; L.save(id); };
+  L.setPhase = function (id, p) { const r = L.rec(id); r.phase = p; r.max = Math.max(r.max || 0, p); if (p === 1) r.step = Math.min(r.step, L.steps(id).length - 1); if (L.rank(r.status) < 1) r.status = 'unterricht'; L.save(id); };
+  /** Höchste freigeschaltete Phase (1–5) */
+  L.unlocked = function (id) {
+    const r = L.peek(id); if (!r) return 1;
+    return Math.max(1, r.max || 0, r.phase || 0, ({ neu: 1, unterricht: 1, grundlagen: 4, geuebt: 5, sicher: 5 })[r.status] || 1);
+  };
+
+  /** Rückmeldung aus jeder gewerteten Übung (Store.record) – sichere Themen werden bei Fehlern wieder geöffnet */
+  L.onResult = function (topic, score) {
+    const r = L.peek(topic); if (!r) return null;
+    if (score < 0.5) r.fails = (r.fails || 0) + 1; else if (score >= 0.999) r.fails = 0;
+    if (r.status === 'sicher' && r.fails >= 3) { r.status = 'geuebt'; r.fails = 0; return 'downgrade'; }
+    return null;
+  };
+
+  /** Nächstes empfohlenes Thema: begonnenes zuerst, sonst das erste noch nicht sichere in Unterrichtsreihenfolge */
+  L.next = function () {
+    const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
+    const running = list.filter(function (t) { const k = L.status(t.id); return k !== 'neu' && k !== 'sicher'; })
+      .sort(function (a, b) { return (L.peek(b.id).ts || 0) - (L.peek(a.id).ts || 0); });
+    if (running.length) return running[0].id;
+    const nxt = list.filter(function (t) { return L.status(t.id) !== 'sicher'; })[0];
+    return nxt ? nxt.id : null;
+  };
+  /** Nach einem sicher beherrschten Thema: das nächste in der Reihenfolge, das noch nicht sicher ist */
+  L.after = function (id) {
+    const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
+    const i = list.findIndex(function (t) { return t.id === id; });
+    const rest = list.slice(i + 1).concat(list.slice(0, i));
+    const n = rest.filter(function (t) { return L.status(t.id) !== 'sicher'; })[0];
+    return n ? n.id : null;
+  };
+  L.counts = function () {
+    const c = { neu: 0, unterricht: 0, grundlagen: 0, geuebt: 0, sicher: 0 };
+    RW.Topics.list.forEach(function (t) { c[L.status(t.id)]++; });
+    return c;
+  };
+  /** Themen zum Wiederholen: sicher/geübt, aber Test lange her oder Fehler */
+  L.toRepeat = function () {
+    const now = Date.now();
+    return RW.Topics.list.filter(function (t) {
+      const r = L.peek(t.id); if (!r || L.rank(r.status) < 3) return false;
+      return (r.test && now - r.test.ts > 14 * 86400000) || r.fails >= 2 || r.status === 'geuebt';
+    }).map(function (t) { return t.id; });
+  };
+
+  RW.Lesson = L;
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
 /* core/planner.js */
 /* RW GLN Coach – dynamischer Lernplan bis zur GLN.
  * Grundlagen vor schwierigen Themen, Gewichtung nach Prüfungsrelevanz, Wiederholungen zuerst,
@@ -1876,7 +2238,10 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   /** Bedarf an Lernminuten je Thema */
   P.needs = function (state) {
     return RW.Topics.list.map(function (t) {
-      const m = SRS.mastery(state.topics[t.id]);
+      let m = SRS.mastery(state.topics[t.id]);
+      // Lernstand aus dem Unterricht: „sicher beherrscht“ braucht nur noch Wiederholung
+      const ls = state.lessons && state.lessons[t.id] ? state.lessons[t.id].status : 'neu';
+      if (ls === 'sicher') m = 1; else if (ls === 'geuebt') m = Math.max(m, 0.6);
       const base = { 5: 100, 4: 80, 3: 55, 2: 35, 1: 25 }[t.weight] || 50;
       return { topic: t, mastery: m, need: Math.round(base * (1 - m)) };
     });
@@ -1920,7 +2285,10 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
         while (left >= 8 && qi < queue.length) {
           const q = queue[qi];
           const m = Math.min(left, 25, q.left);
-          blocks.push({ kind: q.mastery > 0.05 ? 'practice' : 'learn', topic: q.topic.id, minutes: m, label: (q.mastery > 0.05 ? 'Üben: ' : 'Lernen: ') + q.topic.title });
+          // Unterricht, solange die Übungen des Themas noch nicht geschafft sind; danach Übung
+          const lr = RW.Lesson && RW.Lesson.has(q.topic.id) ? RW.Lesson.rank(RW.Lesson.status(q.topic.id)) : (q.mastery > 0.05 ? 3 : 0);
+          const learn = lr < 3;
+          blocks.push({ kind: learn ? 'learn' : 'practice', topic: q.topic.id, minutes: m, label: (learn ? 'Unterricht: ' : 'Üben: ') + q.topic.title });
           q.left -= m; left -= m;
           if (q.left <= 5) qi++;
         }
@@ -2193,6 +2561,16 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       feynman: [['werteverzehr', 'verbrauch', 'kosten'], ['wertezuwachs', 'einnahme', 'erloes'], ['eigenkapital'], ['soll'], ['haben']],
       practice: ['g-erfolg'] },
 
+    { id: 'g-begriffe', area: 'grund', stage: 'A', ch: 'G3b', title: 'Geld oder Erfolg? Periodengerechte Zuordnung', weight: 4,
+      kw: ['einzahlung', 'auszahlung', 'einnahme', 'ausgabe', 'periodengerecht', 'periode', 'geld fliesst'],
+      simple: '„Geld fließt“ (Einzahlung/Auszahlung) und „Erfolg entsteht“ (Ertrag/Aufwand) sind zwei verschiedene Dinge – und sie passieren oft in verschiedenen Jahren. Aufwand und Ertrag gehören in das Jahr, in dem sie <b>wirtschaftlich entstehen</b>, egal wann bezahlt wird (§ 252 Nr. 5 HGB).',
+      rule: 'Erfolg im alten Jahr, Geld erst im neuen → <b>4890</b> (Aufwand) / <b>2690</b> (Ertrag). Geld schon im alten Jahr, Erfolg im neuen → <b>2900</b> ARAP (Aufwand) / <b>4900</b> PRAP (Ertrag). Beides im gleichen Jahr → keine Abgrenzung.',
+      ex: { text: 'Die Miete für Dezember (2.000 €) wird erst am 10. Januar überwiesen. Am 31.12. gehört der Aufwand ins alte Jahr, die Zahlung ist noch offen.', lines: [['S', '6700', 2000], ['H', '4890', 2000]] },
+      conflict: 'Im Unterricht (Lückentext 5.2.2) werden „Einnahme/Ausgabe“ im Sinne von „Geld fließt“ verwendet. In der Fachliteratur sind Einnahmen/Ausgaben weiter gefasst (sie zählen auch Forderungen und Verbindlichkeiten mit). Für die Abgrenzungsbuchungen macht das keinen Unterschied – die App folgt der Sprechweise deines Unterrichts.',
+      check: { q: 'Ein Kunde überweist eine offene Rechnung. Ist das ein Ertrag?', options: ['Nein – es ist nur eine Einzahlung', 'Ja – wir bekommen Geld'], answer: 0, why: 'Der Ertrag entstand schon beim Verkauf.' },
+      feynman: [['einzahlung', 'auszahlung', 'geld'], ['aufwand'], ['ertrag'], ['jahr', 'periode', 'geschaeftsjahr'], ['abgrenz']],
+      practice: ['g-begriffe'] },
+
     { id: 'g-ust', area: 'grund', stage: 'A', ch: 'G4', title: 'Umsatzsteuer und Vorsteuer', weight: 4,
       kw: ['umsatzsteuer', 'vorsteuer', 'ust', 'netto', 'brutto', '19'],
       simple: 'Beim Einkauf zahlen wir Umsatzsteuer an den Lieferanten – für uns ist das <b>Vorsteuer</b> (2600), eine Forderung ans Finanzamt. Beim Verkauf kassieren wir Umsatzsteuer vom Kunden – das ist <b>Umsatzsteuer</b> (4800), eine Schuld beim Finanzamt.',
@@ -2350,7 +2728,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       practice: ['guv'] }
   ];
 
-  const SHORT = { 'g-bilanz': 'Bilanz & Konten', 'g-buchungssatz': 'Buchungssatz', 'g-erfolg': 'Aufwand, Ertrag, GuV', 'g-ust': 'Umsatz- & Vorsteuer', 'g-ikr': 'IKR & Kontonummern',
+  const SHORT = { 'g-bilanz': 'Bilanz & Konten', 'g-buchungssatz': 'Buchungssatz', 'g-erfolg': 'Aufwand, Ertrag, GuV', 'g-begriffe': 'Geld oder Erfolg?', 'g-ust': 'Umsatz- & Vorsteuer', 'g-ikr': 'IKR & Kontonummern',
     'g-stoffe': 'Stoffeinkauf & Privat', 'g-afa': 'Abschreibungen', 'g-rechnen': 'Prozent & Währung', 'lg5-ja': '5.1 Jahresabschluss', 'lg5-sollist': '5.2.1 Soll-/Ist-Abgleich',
     'lg5-abgr': '5.2.2 Abgrenzung', 'lg5-rap': '5.2.2 ARAP / PRAP', 'lg5-rst': '5.2 Rückstellungen', 'lg5-grunds': '5.3 Grundsätze', 'lg5-av': '5.3.3 Anlagevermögen',
     'lg5-uv': '5.3.4 Umlaufvermögen', 'lg5-ford': '5.3.5 Forderungen', 'lg5-fw': '5.4 Fremdwährung', 'lg5-bilanz': '5.5 Bilanz & Rücklagen', 'lg5-guv': '5.6 GuV-Gliederung' };
@@ -2617,6 +2995,401 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   RW.Cards = { list: cards, byId: cards.reduce(function (m, c) { m[c.id] = c; return m; }, {}) };
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
+/* content/lessons.js */
+/* RW GLN Coach – Unterricht an der Tafel (Phase 1 jedes Themas).
+ * Jede Lektion: Einstieg, Tafel-Schritte (Was? Warum? Wie? Regeln/Konten) mit Zwischenfragen,
+ * Fachbegriffe, typische Fehler, 5 Erklärungsarten, Wissenstest-Fragen, Voraussetzungen.
+ * Inhalte nach Skript LG 5, Aufgabenblättern, Lehrer-Lösungen und FOS-Prüfungen 2014/2015. */
+(function (RW) {
+  'use strict';
+  const P = RW.Gen.parts;
+  const L = {};
+  function def(id, o) { L[id] = o; }
+  /* ---------- Fragen ---------- */
+  function Q(q, opts, ans, why, wrong, hints) { const p = P.ch('Deine Antwort', opts, ans, { why: why }); p.wrongWhy = wrong || {}; return { text: q, parts: [p], hints: hints || [], explain: why }; }
+  function B(q, lines, hints, explain) { return { text: q, parts: [P.bk('Buchungssatz', lines)], hints: hints || [], explain: explain || '' }; }
+  function N(q, label, ans, hints, explain, unit) { return { text: q, parts: [P.num(label, ans, { unit: unit })], hints: hints || [], explain: explain || '' }; }
+  /* ---------- Tafel-Bausteine ---------- */
+  function tk(title, soll, haben) {
+    const n = Math.max(soll.length, haben.length); let r = '';
+    for (let i = 0; i < n; i++) r += '<div>' + (soll[i] || '') + '</div><div>' + (haben[i] || '') + '</div>';
+    return '<div class="tk"><div class="tk-t">' + title + '</div><div class="tk-g"><div class="tk-h">Soll</div><div class="tk-h">Haben</div>' + r + '</div></div>';
+  }
+  function tbl(head, rows) { return '<div class="scroll"><table class="bt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+  function months(start, len, label) {
+    const M = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    let h = '<div class="mbar">';
+    for (let i = 0; i < len; i++) { const m = (start - 1 + i) % 12; h += '<span class="' + (start - 1 + i < 12 ? 'old' : 'new') + '">' + M[m] + '</span>'; }
+    return h + '</div><div class="mleg"><span class="old">altes Jahr</span><span class="new">neues Jahr</span>' + (label ? ' · ' + label : '') + '</div>';
+  }
+  const Y = function (t) { return '<span class="cy">' + t + '</span>'; };   // gelbe Kreide
+  const R = function (t) { return '<span class="cr">' + t + '</span>'; };   // rote Kreide
+  const MATRIX = tbl(['', 'Aufwand', 'Ertrag'], [
+    ['<b>Erfolg im alten Jahr,<br>Geld erst im neuen Jahr</b>', Y('4890') + ' Sonstige Verbindlichkeiten', Y('2690') + ' Sonstige Forderungen'],
+    ['<b>Geld schon im alten Jahr,<br>Erfolg (teilweise) im neuen</b>', Y('2900') + ' Aktive Rechnungsabgrenzung (ARAP)', Y('4900') + ' Passive Rechnungsabgrenzung (PRAP)']]);
+
+  /* =================================================================== GRUNDLAGEN */
+  def('g-bilanz', { pre: [],
+    intro: 'Heute lernen wir Aktiv- und Passivkonten. Damit du verstehst, woher die Namen kommen, schauen wir uns zuerst eine Bilanz an.',
+    steps: [
+      { t: 'Was ist eine Bilanz?', h: '<p>Stell dir vor, du machst am 31.12. ein Foto von einem Unternehmen. Dieses Foto ist die <b>Bilanz</b>. Sie hat zwei Seiten:</p>' +
+        tbl(['Aktiva (links)', '€', 'Passiva (rechts)', '€'], [['Maschinen', '50.000', 'Eigenkapital', '60.000'], ['Rohstoffe', '10.000', 'Darlehen (Bank)', '25.000'], ['Forderungen a. LL', '15.000', 'Verbindlichkeiten a. LL', '15.000'], ['Bank', '20.000', '', ''], ['Kasse', '5.000', '', ''], ['<b>Summe</b>', '<b>100.000</b>', '<b>Summe</b>', '<b>100.000</b>']]) +
+        '<p><b>Links</b> steht, <b>was</b> das Unternehmen hat (Vermögen). <b>Rechts</b> steht, <b>woher</b> das Geld dafür kommt (eigenes Geld = Eigenkapital, geliehenes Geld = Schulden). Jeder Euro Vermögen kommt irgendwoher – deshalb sind beide Seiten ' + Y('immer gleich groß') + '.</p>',
+        ask: Q('Auf welcher Seite der Bilanz steht das Darlehen, das wir von der Bank bekommen haben?', ['Passiva – es zeigt, woher Geld kommt (Schulden)', 'Aktiva – es ist Geld, das wir haben'], 0, 'Das Darlehen ist kein Besitz, sondern Geld, das wir zurückzahlen müssen. Es zeigt die Herkunft des Geldes → Passiva.', { 1: 'Das Geld liegt zwar auf dem Bankkonto (das steht links bei „Bank“). Das Darlehen selbst ist aber die SCHULD – also die Herkunft des Geldes. Herkunft steht rechts.' }) },
+      { t: 'Warum brauche ich das?', h: '<p>Jeder Geschäftsfall verändert Posten der Bilanz. Wenn du weißt, ob ein Konto <b>links (aktiv)</b> oder <b>rechts (passiv)</b> steht, weißt du automatisch, ob eine Zunahme ins Soll oder ins Haben gehört. Ohne diese Unterscheidung rätst du bei jedem Buchungssatz – mit ihr ' + Y('rechnest du es aus') + '.</p><p>Am Jahresende (Lerngebiet 5) baust du aus den Konten wieder eine Bilanz zusammen – der Kreis schließt sich.</p>' },
+      { t: 'Von der Bilanz zum Konto', h: '<p>Jeder Bilanzposten bekommt ein eigenes Konto. Ein Konto hat die Form eines „T“: links <b>Soll</b>, rechts <b>Haben</b>.</p><p>Der Trick: Der <b>Anfangsbestand</b> steht im Konto auf derselben Seite wie in der Bilanz. <b>Zugänge</b> kommen auf die Seite des Anfangsbestands, <b>Abgänge</b> auf die andere Seite.</p>' +
+        '<div class="tk-row">' + tk('2800 Bank – Aktivkonto', ['AB 20.000', Y('+ Zugänge')], [R('− Abgänge'), 'Schlussbestand']) + tk('4400 Verbindlichkeiten – Passivkonto', [R('− Abgänge (wir zahlen)'), 'Schlussbestand'], ['AB 15.000', Y('+ Zugänge (neue Schulden)')]) + '</div>',
+        ask: Q('Wir bezahlen eine Liefererrechnung per Bank. Was passiert mit dem Konto 4400 Verbindlichkeiten?', ['Es nimmt ab → Soll', 'Es nimmt zu → Haben', 'Es nimmt ab → Haben'], 0, 'Die Schuld wird kleiner (Abgang). Bei Passivkonten stehen Abgänge im Soll – gegenüber vom Anfangsbestand.', { 1: 'Wir BEZAHLEN die Schuld – dadurch wird sie kleiner, nicht größer.', 2: 'Richtig, sie nimmt ab. Aber bei Passivkonten steht der Anfangsbestand im Haben – Abgänge kommen auf die ANDERE Seite, also ins Soll.' }) },
+      { t: 'Aktiv oder passiv? Die Kontenklasse verrät es', h: tbl(['Kontenklasse', 'Seite', 'Beispiele'], [['0, 1, 2', 'Aktiv (Vermögen)', '0700 Maschinen, 2000 Rohstoffe, 2400 Forderungen, 2600 Vorsteuer, 2800 Bank, 2880 Kasse'], ['3, 4', 'Passiv (Kapital/Schulden)', '3000 Eigenkapital, 3900 Rückstellungen, 4250 Darlehen, 4400 Verbindlichkeiten, 4800 Umsatzsteuer']]) +
+        '<p>Merke: <b>Forderung</b> = jemand schuldet UNS Geld (aktiv). <b>Verbindlichkeit</b> = WIR schulden Geld (passiv).</p>',
+        ask: Q('Welches dieser Konten ist ein Passivkonto?', ['4250 Langfristige Bankverbindlichkeiten', '2400 Forderungen a. LL', '2880 Kasse', '0840 Fuhrpark'], 0, 'Kontenklasse 4 = Verbindlichkeiten = Passiva.', { 1: '2400: Der Kunde schuldet uns Geld – das ist Vermögen (aktiv).', 2: 'Kasse ist Bargeld, also Vermögen (aktiv).', 3: 'Fahrzeuge sind Vermögen (Klasse 0, aktiv).' }) }],
+    terms: [['Bilanz', 'Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva) an einem Stichtag'], ['Aktiva', 'Vermögen: Wofür wurde das Geld verwendet?'], ['Passiva', 'Kapital: Woher kommt das Geld? (Eigen- und Fremdkapital)'], ['Bestandskonto', 'Konto für einen Bilanzposten (aktiv oder passiv)'], ['Anfangsbestand (AB)', 'Wert zu Beginn des Jahres – steht auf der Bilanzseite'], ['Schlussbestand (SB)', 'Wert am Ende – Saldo des Kontos, geht in die Schlussbilanz']],
+    mistakes: ['Forderungen (2400, aktiv) und Verbindlichkeiten (4400, passiv) verwechseln.', 'Bei Passivkonten eine Abnahme ins Haben buchen – Abnahme ist bei Passivkonten im SOLL.', 'Vorsteuer (2600) für passiv halten – sie ist eine Forderung ans Finanzamt, also aktiv.'],
+    alt: { einfach: 'Links: Was hast du? Rechts: Wer hat es bezahlt – du selbst oder jemand, dem du es zurückzahlen musst? Weil alles, was du hast, von irgendwem bezahlt wurde, sind beide Seiten gleich groß.',
+      alltag: 'Du kaufst ein Fahrrad für 300 €: 200 € sind dein Erspartes, 100 € leiht dir dein Bruder. Deine „Bilanz“: links Fahrrad 300 €. Rechts: eigenes Geld 200 €, Schulden beim Bruder 100 €. Zahlst du den Bruder zurück, wird rechts die Schuld kleiner (Passivkonto nimmt ab → Soll) und links dein Geld weniger.',
+      tabelle: tbl(['', 'Aktivkonto', 'Passivkonto'], [['Steht in der Bilanz', 'links', 'rechts'], ['Anfangsbestand im', 'Soll', 'Haben'], ['Zugang (+) im', 'Soll', 'Haben'], ['Abgang (−) im', 'Haben', 'Soll'], ['Klassen (IKR)', '0, 1, 2', '3, 4']]),
+      visuell: '<div class="tk-row">' + tk('Aktivkonto', ['AB', '+'], ['−', 'SB']) + tk('Passivkonto', ['−', 'SB'], ['AB', '+']) + '</div><p>Das Plus steht immer da, wo der Anfangsbestand steht.</p>',
+      schritte: ['Finde heraus, ob das Konto in der Bilanz links (aktiv) oder rechts (passiv) steht – Kontenklasse 0–2 oder 3–4.', 'Frag: Wird es mehr oder weniger?', 'Aktiv + mehr → Soll · Aktiv + weniger → Haben.', 'Passiv + mehr → Haben · Passiv + weniger → Soll.'] },
+    quiz: [{ q: 'Wie heißt die rechte Seite der Bilanz?', o: ['Passiva', 'Aktiva', 'Soll'], a: 0, why: 'Rechts: Passiva (Mittelherkunft).' }, { q: 'Wo steht der Anfangsbestand eines Aktivkontos?', o: ['Im Soll', 'Im Haben'], a: 0, why: 'Aktivkonten: AB und Zugänge im Soll.' }, { q: 'Die Kasse nimmt ab. Auf welche Seite des Kontos 2880?', o: ['Haben', 'Soll'], a: 0, why: 'Aktivkonto, Abnahme → Haben.' }] });
+
+  def('g-buchungssatz', { pre: ['g-bilanz'],
+    intro: 'Heute lernen wir den Buchungssatz – die „Sprache“, in der du in der GLN jede Lösung aufschreibst.',
+    steps: [
+      { t: 'Was ist ein Buchungssatz?', h: '<p>Jeder Geschäftsfall verändert <b>mindestens zwei Konten</b> (doppelte Buchführung). Der Buchungssatz sagt kurz, was passiert:</p><p class="big">' + Y('Soll-Konto') + ' an ' + Y('Haben-Konto') + '</p><p>Beispiel: Wir heben 500 € von der Bank ab. Kasse wird mehr, Bank wird weniger:</p><p class="big">2880 Kasse 500 an 2800 Bank 500</p><p>Das Wort „an“ trennt Soll (links) und Haben (rechts).</p>' },
+      { t: 'Die 5 Fragen – so findest du jeden Buchungssatz', h: tbl(['Frage', 'Beispiel: Ein Kunde überweist 1.190 €'], [['1. Welche Konten sind betroffen?', '2800 Bank und 2400 Forderungen'], ['2. Welche Kontenart?', 'beide Aktivkonten'], ['3. Zunahme oder Abnahme?', 'Bank +, Forderungen −'], ['4. Soll oder Haben?', 'Bank + → Soll; Forderungen − → Haben'], ['5. Kontrolle: Soll = Haben?', '1.190 = 1.190 ✓']]) + '<p class="big">2800 Bank 1.190 an 2400 Forderungen 1.190</p>',
+        ask: B('Jetzt du: Wir zahlen 2.000 € aus der Kasse auf unser Bankkonto ein.', [['S', '2800', 2000], ['H', '2880', 2000]], ['Welche zwei Konten? Bank und Kasse.', 'Bank nimmt zu (Aktiv → Soll), Kasse nimmt ab (Aktiv → Haben).'], 'Bank wird mehr (Soll), Kasse wird weniger (Haben): 2800 an 2880 2.000.') },
+      { t: 'Zusammengesetzter Buchungssatz', h: '<p>Oft sind mehr als zwei Konten betroffen. Dann stehen mehrere Konten im Soll oder Haben – aber die <b>Summen</b> müssen gleich sein.</p><p>Kauf eines Lkw: 40.000 € netto + 7.600 € USt; 10.000 € bar, Rest per Bank:</p>' +
+        tbl(['Soll-Konto', 'Soll €', 'Haben-Konto', 'Haben €'], [['0840 Fuhrpark', '40.000', '2880 Kasse', '10.000'], ['2600 Vorsteuer', '7.600', '2800 Bank', '37.600'], ['<b>Summe</b>', '<b>47.600</b>', '<b>Summe</b>', '<b>47.600</b>']]),
+        ask: Q('Wir kaufen eine Maschine für 10.000 € netto + 1.900 € USt und zahlen per Bank. Wie viele Konten braucht der Buchungssatz?', ['3 (0700, 2600, 2800)', '2 (0700, 2800)', '4'], 0, 'Maschine (0700) und Vorsteuer (2600) im Soll, Bank (2800) im Haben.', { 1: 'Du hast die Umsatzsteuer vergessen – beim Einkauf wird sie als Vorsteuer 2600 gebucht.', 2: 'Es gibt nur drei betroffene Posten: Maschine, Vorsteuer, Bank.' }) },
+      { t: 'So schreibst du es in der GLN', h: '<p>In der Prüfung trägst du den Buchungssatz in eine Tabelle ein: <b>Soll-Konto | Soll-Betrag | Haben-Konto | Haben-Betrag</b>. Immer mit der <b>vierstelligen IKR-Nummer</b> (am besten mit Namen). Am Ende kurz prüfen: Soll-Summe = Haben-Summe.</p>' }],
+    terms: [['Geschäftsfall', 'Ein Vorgang, der Vermögen oder Kapital verändert (z. B. Einkauf, Zahlung)'], ['Beleg', 'Nachweis für den Geschäftsfall (Rechnung, Kontoauszug). Keine Buchung ohne Beleg!'], ['Doppelte Buchführung', 'Jeder Betrag wird einmal im Soll und einmal im Haben gebucht'], ['Buchungssatz', '„Soll an Haben“ – Anweisung, welche Konten wie gebucht werden'], ['Zusammengesetzter Buchungssatz', 'Mehr als ein Soll- oder Haben-Konto']],
+    mistakes: ['Soll und Haben vertauschen – immer die 5 Fragen durchgehen.', 'Soll-Summe ≠ Haben-Summe (z. B. Steuer vergessen).', 'Kontonummer verschreiben (eine Ziffer falsch = falsches Konto).'],
+    alt: { einfach: 'Ein Buchungssatz sagt: Dieser Wert geht HIER hinein (Soll) und kommt von DORT (Haben). Es sind immer zwei Seiten, und sie sind gleich groß.',
+      alltag: 'Du nimmst 20 € aus deinem Sparschwein und steckst sie ins Portemonnaie. Portemonnaie bekommt etwas (Soll), Sparschwein gibt etwas ab (Haben): „Portemonnaie an Sparschwein 20 €“.',
+      tabelle: tbl(['Kontenart', 'nimmt zu', 'nimmt ab'], [['Aktivkonto', 'Soll', 'Haben'], ['Passivkonto', 'Haben', 'Soll'], ['Aufwandskonto', 'Soll', '(Haben)'], ['Ertragskonto', 'Haben', '(Soll)']]),
+      visuell: '<div class="flowx"><div class="fx">2800 Bank<br><small>bekommt Geld</small><b>SOLL</b></div><div class="arr">←</div><div class="fx">2880 Kasse<br><small>gibt Geld ab</small><b>HABEN</b></div></div><p>Der Wert fließt vom Haben-Konto ins Soll-Konto.</p>',
+      schritte: ['Lies den Geschäftsfall und sag in eigenen Worten, was passiert.', 'Schreib die betroffenen Konten mit Nummer auf.', 'Bestimme für jedes: aktiv, passiv, Aufwand oder Ertrag?', 'Bestimme: nimmt zu oder ab?', 'Setze Soll/Haben nach der Tabelle und trag die Beträge ein.', 'Prüfe: Soll-Summe = Haben-Summe.'] },
+    quiz: [{ q: 'Was trennt das Wort „an“ im Buchungssatz?', o: ['Soll-Seite und Haben-Seite', 'Aktiva und Passiva', 'Netto und Brutto'], a: 0, why: 'Links vom „an“: Soll, rechts: Haben.' }, { q: 'Wir tilgen ein Darlehen per Bank. Buchungssatz?', o: ['4250 an 2800', '2800 an 4250', '4250 an 2880'], a: 0, why: 'Darlehen (passiv) nimmt ab → Soll; Bank nimmt ab → Haben.' }] });
+
+  def('g-erfolg', { pre: ['g-buchungssatz'],
+    intro: 'Bisher haben wir nur Werte hin- und hergeschoben. Heute lernen wir Aufwand und Ertrag – also wie Gewinn und Verlust entstehen.',
+    steps: [
+      { t: 'Aufwand und Ertrag', h: tbl(['', 'Bedeutung', 'Beispiele', 'Konten'], [['<b>Aufwand</b>', 'Werteverzehr – das Unternehmen wird „ärmer“', 'Miete, Löhne, Material, Zinsen, Versicherung', 'Klasse 6 und 7'], ['<b>Ertrag</b>', 'Wertezuwachs – das Unternehmen wird „reicher“', 'Umsatzerlöse, Zinserträge, Mieterträge', 'Klasse 5']]) + '<p>Ertrag − Aufwand = ' + Y('Gewinn') + ' (oder Verlust).</p>' },
+      { t: 'Warum steht Aufwand im Soll?', h: '<p>Aufwand und Ertrag sind <b>Unterkonten des Eigenkapitals</b>. Das Eigenkapital ist ein Passivkonto:</p>' + tk('3000 Eigenkapital (passiv)', [R('− Aufwand (macht ärmer)')], ['AB', Y('+ Ertrag (macht reicher)')]) + '<p>Eine Minderung beim Passivkonto steht im Soll → <b>Aufwand im Soll</b>. Eine Mehrung steht im Haben → <b>Ertrag im Haben</b>.</p>',
+        ask: Q('Die Bank schreibt uns 300 € Zinsen gut. Auf welcher Seite steht das Konto 5710 Zinserträge?', ['Haben', 'Soll'], 0, 'Zinsen, die wir bekommen, sind Ertrag – Ertrag erhöht das Eigenkapital → Haben. (Buchung: 2800 an 5710.)', { 1: 'Die Bank (2800) steht im Soll, weil sie mehr wird. Das Ertragskonto 5710 steht aber im Haben – Ertrag erhöht das Eigenkapital.' }) },
+      { t: 'Ein Aufwand im Buchungssatz', h: '<p>Wir überweisen die Miete: Aufwand entsteht (Soll), Bank nimmt ab (Haben).</p><p class="big">6700 Mietaufwendungen 1.200 an 2800 Bank 1.200</p><p>Am Jahresende werden alle Aufwands- und Ertragskonten im <b>GuV-Konto</b> gesammelt. Der Saldo ist der Gewinn/Verlust und geht ins Eigenkapital.</p>',
+        ask: B('Jetzt du: Wir überweisen die Kfz-Steuer für unseren Lieferwagen, 450 €.', [['S', '7030', 450], ['H', '2800', 450]], ['Ist das Aufwand oder Ertrag?', 'Steuer = Aufwand (Soll), Bank nimmt ab (Haben). Kfz-Steuer hat das Konto 7030.'], '7030 Kraftfahrzeugsteuer an 2800 Bank 450.') }],
+    terms: [['Aufwand', 'Werteverzehr in einer Periode (mindert das Eigenkapital)'], ['Ertrag', 'Wertezuwachs in einer Periode (erhöht das Eigenkapital)'], ['Erfolgskonto', 'Aufwands- oder Ertragskonto'], ['GuV', 'Gewinn- und Verlustrechnung: Aufwendungen und Erträge gegenübergestellt'], ['Privatentnahme', 'Der Inhaber nimmt Geld für sich – KEIN Aufwand (Konto 3001)']],
+    mistakes: ['Einen Zahlungseingang für Ertrag halten: Zahlt ein Kunde eine offene Rechnung, ist das KEIN Ertrag (der entstand schon beim Verkauf).', 'Aufwand ins Haben buchen.', 'Privatentnahmen als Aufwand buchen – richtig ist 3001.'],
+    alt: { einfach: 'Aufwand = Geld oder Werte sind „weg“ (verbraucht). Ertrag = etwas Neues ist „reingekommen“ (verdient). Aufwand links (Soll), Ertrag rechts (Haben).',
+      alltag: 'Du jobbst und bekommst 100 € Lohn – das ist für dich ein Ertrag. Du gehst ins Kino für 12 € – das ist ein Aufwand, das Geld ist verbraucht. Am Monatsende: Ertrag 100 − Aufwand 12 = 88 € „Gewinn“.',
+      tabelle: tbl(['Geschäftsfall', 'Aufwand oder Ertrag?', 'Konto'], [['Miete bezahlt', 'Aufwand', '6700'], ['Löhne bezahlt', 'Aufwand', '6200'], ['Erzeugnisse verkauft', 'Ertrag', '5000'], ['Zinsen erhalten', 'Ertrag', '5710'], ['Kunde zahlt Rechnung', 'keins von beiden', '2800 an 2400']]),
+      visuell: tk('GuV-Konto', ['Aufwendungen', '(Klasse 6/7)', Y('Gewinn (Saldo)')], ['Erträge', '(Klasse 5)']),
+      schritte: ['Frag: Wird das Unternehmen durch den Fall ärmer oder reicher – oder wird nur getauscht?', 'Ärmer → Aufwandskonto im Soll.', 'Reicher → Ertragskonto im Haben.', 'Nur getauscht (z. B. Kunde zahlt) → nur Bestandskonten.'] },
+    quiz: [{ q: 'Ein Kunde überweist eine offene Rechnung. Ist das ein Ertrag?', o: ['Nein – nur Forderung wird zu Bankguthaben', 'Ja, Umsatzerlös'], a: 0, why: 'Der Ertrag entstand schon beim Verkauf (2400 an 5000).' }, { q: 'Welche Kontenklasse enthält Erträge?', o: ['5', '6', '4'], a: 0, why: 'Klasse 5 = Erträge.' }] });
+
+  def('g-begriffe', { pre: ['g-erfolg'],
+    intro: 'Dieses Thema ist die wichtigste Grundlage für die zeitliche Abgrenzung (5.2.2). Wir lernen, dass „Geld fließt“ und „Gewinn/Verlust entsteht“ zwei verschiedene Dinge sind – und oft in verschiedenen Jahren passieren.',
+    steps: [
+      { t: 'Zwei verschiedene Fragen', h: '<p>Bei jedem Geschäftsfall kannst du zwei Fragen stellen:</p>' + tbl(['Frage', 'Fachwort', 'Woran erkennst du es?'], [['<b>Fließt Geld?</b>', 'Einzahlung / Auszahlung', 'Kasse oder Bank ändern sich'], ['<b>Wird das Unternehmen reicher oder ärmer?</b>', 'Ertrag / Aufwand', 'Werte entstehen oder werden verbraucht']]) +
+        '<p>Dazwischen gibt es noch <b>Einnahme/Ausgabe</b>: Das ist etwas weiter gefasst – auch Forderungen und Verbindlichkeiten zählen mit (z. B. Kauf auf Ziel = Ausgabe, aber noch keine Auszahlung). In deinem Unterricht (5.2.2) werden Einnahme/Ausgabe einfach im Sinn von „Geld fließt“ verwendet – für die Abgrenzung reicht das.</p>',
+        ask: Q('Ein Kunde überweist eine offene Rechnung über 1.190 €. Ist das ein Ertrag?', ['Nein – es ist eine Einzahlung, verdient haben wir das Geld schon beim Verkauf', 'Ja – wir bekommen Geld, also Ertrag'], 0, 'Ertrag entstand beim Verkauf (2400 an 5000). Jetzt wird nur die Forderung gegen Bankguthaben getauscht: 2800 an 2400.', { 1: 'Geld bekommen heißt nicht automatisch Ertrag. Verdient hast du es beim Verkauf – jetzt tauschst du nur „Kunde schuldet mir“ gegen „Geld auf der Bank“.' }) },
+      { t: 'Periodengerechte Zuordnung', h: '<p>Das HGB sagt (§ 252 Nr. 5): Aufwendungen und Erträge gehören in das Jahr, in dem sie <b>wirtschaftlich entstehen</b> – ' + Y('egal, wann bezahlt wird') + '.</p>' + months(10, 6, 'Zinsen Oktober–März') +
+        '<p>Beispiel: Die Miete für <b>Dezember</b> wird erst am 5. Januar bezahlt. Der Aufwand gehört trotzdem ins <b>alte Jahr</b> – denn die Halle wurde im Dezember genutzt.</p><p>Warum so streng? Sonst wäre der Gewinn falsch: ein Jahr zu hoch, das nächste zu niedrig – und damit auch Steuern und das Bild für Banken und Eigentümer.</p>',
+        ask: Q('Die Miete für Dezember 2026 wird am 5. Januar 2027 überwiesen. Zu welchem Jahr gehört der Aufwand?', ['2026 – da wurde die Halle genutzt', '2027 – da wird bezahlt'], 0, 'Entscheidend ist der Zeitraum der Leistung (Dezember), nicht der Zahltag.', { 1: 'Das Zahlungsdatum ist egal. Wichtig ist, WOFÜR gezahlt wird: für den Dezember → altes Jahr.' }) },
+      { t: 'Die Abgrenzungs-Tabelle (sehr wichtig!)', h: '<p>Wenn Erfolg und Geld in verschiedenen Jahren liegen, brauchst du am 31.12. eine Abgrenzung. Es gibt genau vier Fälle:</p>' + MATRIX +
+        '<p>Merksatz: <b>Geld kommt später</b> → sonstige Forderung/Verbindlichkeit. <b>Geld kam vorher</b> → Rechnungsabgrenzung (ARAP/PRAP).</p>',
+        ask: Q('Wir haben am 1.12. die Versicherung für 12 Monate im Voraus bezahlt. Was ist am 31.12. nötig?', ['Aktive Rechnungsabgrenzung (2900)', 'Sonstige Verbindlichkeit (4890)', 'Passive Rechnungsabgrenzung (4900)', 'Gar nichts'], 0, 'Geld floss schon im alten Jahr, der Aufwand gehört größtenteils (11 Monate) ins neue Jahr → ARAP 2900.', { 1: '4890 nimmst du, wenn das Geld ERST SPÄTER fließt. Hier wurde schon bezahlt.', 2: 'PRAP ist für ERTRÄGE, die wir im Voraus bekommen. Hier zahlen wir (Aufwand).', 3: 'Doch: 11 Monate Versicherung gehören ins neue Jahr – das muss abgegrenzt werden.' }) }],
+    terms: [['Einzahlung / Auszahlung', 'Bargeld oder Bankguthaben nehmen zu / ab'], ['Einnahme / Ausgabe', 'Geldvermögen nimmt zu / ab (inkl. Forderungen und Verbindlichkeiten); im Unterricht ≈ „Geld fließt“'], ['Ertrag / Aufwand', 'Wertezuwachs / Werteverzehr einer Periode'], ['Periode', 'Geschäftsjahr (meist 1.1.–31.12.)'], ['Periodengerecht', 'Erfolg im Jahr der wirtschaftlichen Entstehung erfassen'], ['Abgrenzung', 'Buchung am 31.12., die Erfolg dem richtigen Jahr zuordnet']],
+    mistakes: ['Zahlung und Aufwand gleichsetzen („bezahlt = Aufwand“).', 'Das Zahlungsdatum statt des Leistungszeitraums nehmen.', '2690/4890 (Geld später) mit 2900/4900 (Geld vorher) verwechseln.'],
+    alt: { einfach: 'Frag immer zwei Dinge: 1. Wann wurde das Geld bezahlt? 2. Für welche Zeit war die Leistung? Wenn beides in verschiedenen Jahren liegt, musst du am 31.12. etwas buchen.',
+      alltag: 'Du bezahlst im Dezember dein Handy-Abo für Januar. Das Geld ist im Dezember weg (Auszahlung), aber „genutzt“ wird es im Januar (Aufwand Januar). Umgekehrt: Du arbeitest im Dezember, bekommst den Lohn aber erst im Januar – verdient (Ertrag) hast du ihn im Dezember.',
+      tabelle: MATRIX, visuell: months(11, 4, 'Leistung Nov–Feb, Zahlung im Februar') + '<p>Grün = gehört ins alte Jahr (wird am 31.12. abgegrenzt), Blau = neues Jahr.</p>',
+      schritte: ['Ist es Aufwand oder Ertrag?', 'In welchem Jahr ist der Aufwand/Ertrag entstanden (Leistungszeitraum)?', 'In welchem Jahr fließt das Geld?', 'Gleiches Jahr → keine Abgrenzung. Verschieden → Abgrenzungs-Tabelle: Geld später → 2690/4890, Geld vorher → 2900/4900.'] },
+    quiz: [{ q: 'Erträge des alten Jahres, die erst im neuen Jahr zu Einnahmen führen, kommen auf …', o: ['2690 Sonstige Forderungen', '4900 PRAP', '4890 Sonstige Verbindlichkeiten'], a: 0, why: 'Lückentext 5.2.2: Ertrag alt, Geld neu → 2690.' }, { q: 'Wir erhalten im Dezember Miete für Januar im Voraus. Welche Abgrenzung?', o: ['4900 PRAP', '2690', '2900'], a: 0, why: 'Geld vorher, Ertrag später → PRAP.' }] });
+
+  def('g-ust', { pre: ['g-buchungssatz'],
+    intro: 'Heute lernen wir die Umsatzsteuer. Sie steckt in fast jeder Rechnung – und in vielen GLN-Aufgaben versteckt sich hier ein Punkt.',
+    steps: [
+      { t: 'Was ist die Umsatzsteuer?', h: '<p>Der Staat bekommt auf (fast) jeden Verkauf 19 % Steuer. Das Unternehmen <b>sammelt sie nur ein</b> und gibt sie ans Finanzamt weiter. Für das Unternehmen ist sie deshalb <b>weder Aufwand noch Ertrag</b> („durchlaufender Posten“).</p>' + tbl(['', 'Wann?', 'Konto', 'Art'], [['<b>Vorsteuer</b>', 'Wir KAUFEN (Rechnung an uns)', Y('2600'), 'Forderung ans Finanzamt → aktiv'], ['<b>Umsatzsteuer</b>', 'Wir VERKAUFEN (Rechnung von uns)', Y('4800'), 'Schuld beim Finanzamt → passiv']]),
+        ask: Q('Wir kaufen Büromaterial; auf der Rechnung stehen 19 % USt. Wie heißt diese Steuer aus unserer Sicht?', ['Vorsteuer (2600)', 'Umsatzsteuer (4800)'], 0, 'Beim Einkauf ist die gezahlte Steuer Vorsteuer – wir holen sie uns vom Finanzamt zurück.', { 1: '4800 nimmst du beim VERKAUF. Beim Einkauf zahlen wir Steuer und bekommen sie vom Finanzamt zurück → Vorsteuer 2600.' }) },
+      { t: 'Rechnen mit 19 %', h: tbl(['Gegeben', 'Rechnung', 'Beispiel'], [['Netto', 'USt = Netto × 0,19; Brutto = Netto × 1,19', '10.000 → 1.900 → 11.900'], ['Brutto', 'Netto = Brutto ÷ 1,19', '5.950 ÷ 1,19 = 5.000']]) + '<p>' + R('Achtung:') + ' 19 % vom Bruttobetrag ist FALSCH. Brutto sind 119 %.</p>',
+        ask: N('Ein Bruttobetrag lautet 5.950 €. Wie hoch ist der Nettobetrag?', 'Netto', 5000, ['Brutto = 119 %', '5.950 ÷ 1,19'], '5.950 ÷ 1,19 = 5.000 €.') },
+      { t: 'Buchen', h: '<p>Einkauf auf Ziel: <b>Aufwand/Anlage + 2600 an 4400</b> (brutto). Verkauf auf Ziel: <b>2400 an 5000 + 4800</b>.</p>' + tbl(['Soll', '€', 'Haben', '€'], [['2400 Forderungen', '11.900', '5000 Umsatzerlöse', '10.000'], ['', '', '4800 Umsatzsteuer', '1.900']]),
+        ask: B('Jetzt du: Wir verkaufen eigene Erzeugnisse für 2.000 € netto + 19 % USt auf Ziel.', [['S', '2400', 2380], ['H', '5000', 2000], ['H', '4800', 380]], ['Verkauf → Umsatzsteuer 4800 im Haben.', 'USt = 380, Forderung brutto = 2.380.'], '2400 2.380 an 5000 2.000 / 4800 380.') },
+      { t: 'Warum das für Lerngebiet 5 wichtig ist', h: '<ul><li><b>Forderungsausfall:</b> Die enthaltene USt bekommen wir zurück → 4800 im <b>Soll</b>; abgeschrieben wird nur der <b>Nettobetrag</b>.</li><li><b>Zeitliche Abgrenzung:</b> „Rechnung da → Steuer ja // Rechnung nein → Steuer nein“.</li><li><b>Rückstellung mit Rechnung:</b> Vorsteuer aus der Rechnung mitbuchen (FOS 2014).</li></ul>' }],
+    terms: [['Umsatzsteuer (4800)', 'Steuer auf unsere Verkäufe – Schuld beim Finanzamt'], ['Vorsteuer (2600)', 'Steuer auf unsere Einkäufe – Forderung ans Finanzamt'], ['Netto', 'Betrag ohne Steuer'], ['Brutto', 'Betrag mit Steuer (119 %)'], ['Zahllast', 'Umsatzsteuer − Vorsteuer = an das Finanzamt zu zahlen']],
+    mistakes: ['2600 und 4800 verwechseln.', '19 % vom Brutto rechnen.', 'Abschreibung auf Forderungen mit dem Bruttobetrag.'],
+    alt: { einfach: 'Kaufst du ein, zahlst du Steuer → die holst du dir zurück (Vorsteuer, 2600). Verkaufst du, kassierst du Steuer → die musst du abgeben (Umsatzsteuer, 4800).',
+      alltag: 'Wie ein Pfandautomat: Du sammelst Pfand ein (Umsatzsteuer beim Verkauf) und gibst Pfand aus (Vorsteuer beim Einkauf). Am Ende rechnest du mit dem Finanzamt ab – dein Gewinn ändert sich dadurch nicht.',
+      tabelle: tbl(['Netto', '+ 19 % USt', '= Brutto'], [['100', '19', '119'], ['1.000', '190', '1.190'], ['5.000', '950', '5.950']]),
+      visuell: '<div class="flowx"><div class="fx">Lieferant<br><small>Rechnung mit USt</small><b>2600 Vorsteuer</b></div><div class="arr">→ uns →</div><div class="fx">Kunde<br><small>unsere Rechnung mit USt</small><b>4800 Umsatzsteuer</b></div></div>',
+      schritte: ['Kaufen wir oder verkaufen wir?', 'Kaufen → 2600 im Soll; verkaufen → 4800 im Haben.', 'Nettobetrag × 0,19 = Steuer.', 'Gegenkonto (Bank, 4400, 2400) bekommt den Bruttobetrag.'] },
+    quiz: [{ q: '19 % USt auf 2.500 € netto sind …', o: ['475 €', '399,16 €', '2.975 €'], a: 0, why: '2.500 × 0,19 = 475.' }, { q: 'Welches Konto ist eine Schuld beim Finanzamt?', o: ['4800 Umsatzsteuer', '2600 Vorsteuer'], a: 0, why: 'Umsatzsteuer aus Verkäufen schulden wir dem Finanzamt.' }] });
+
+  def('g-ikr', { pre: ['g-bilanz'],
+    intro: 'Heute lernen wir den Industriekontenrahmen (IKR). Mit ein paar Tricks kannst du dir die wichtigsten Nummern sicher merken.',
+    steps: [
+      { t: 'Der Aufbau', h: tbl(['Klasse', 'Inhalt', 'Seite'], [['0', 'Sachanlagen (Maschinen, Fuhrpark, EDV)', 'Aktiv'], ['1', 'Finanzanlagen (z. B. Aktien 1500)', 'Aktiv'], ['2', 'Umlaufvermögen + ARAP (Stoffe, Forderungen, Bank, Kasse, 2900)', 'Aktiv'], ['3', 'Eigenkapital, Rückstellungen', 'Passiv'], ['4', 'Verbindlichkeiten + PRAP (4400, 4800, 4890, 4900)', 'Passiv'], ['5', 'Erträge', 'Ertrag'], ['6', 'Betriebliche Aufwendungen', 'Aufwand'], ['7', 'Weitere Aufwendungen (Steuern, Zinsen)', 'Aufwand'], ['8', 'Abschluss (8010 SBK)', '–']]),
+        ask: Q('Zu welcher Kontenklasse gehört 4900 Passive Jahresabgrenzung?', ['Klasse 4 – Passiva', 'Klasse 3 – Rückstellungen', 'Klasse 2 – Aktiva'], 0, 'Erste Ziffer 4.', { 1: '3900 wäre eine Rückstellung. 4900 ist die passive Rechnungsabgrenzung (Klasse 4).', 2: 'Aktive Abgrenzung ist 2900. 4900 ist passiv.' }) },
+      { t: 'Merktricks: Paare', h: tbl(['Bestandskonto', '↔', 'Aufwand/Gegenstück'], [['2000 Rohstoffe', '↔', '6000 Aufwendungen für Rohstoffe'], ['2010 Fremdbauteile', '↔', '6010'], ['2020 Hilfsstoffe', '↔', '6020'], ['2030 Betriebsstoffe', '↔', '6030'], ['2400 Forderungen', '↔', '4400 Verbindlichkeiten'], ['2600 Vorsteuer', '↔', '4800 Umsatzsteuer'], ['2690 Sonst. Forderungen', '↔', '4890 Sonst. Verbindlichkeiten'], ['2900 ARAP', '↔', '4900 PRAP'], ['5430 Sonst. Erträge', '↔', '6940 Sonst. Aufwendungen']]),
+        ask: Q('Welches Konto ist das Gegenstück zu 2690 Sonstige Forderungen?', ['4890 Sonstige Verbindlichkeiten', '4850', '2650'], 0, 'Gleiche Endziffern: 2690 ↔ 4890.', { 1: '4850 sind Verbindlichkeiten gegenüber Mitarbeitern – Verwechslungsgefahr!', 2: '2650 sind Forderungen an Mitarbeiter.' }) },
+      { t: 'Verwechslungsgefahr', h: tbl(['Richtig', 'nicht verwechseln mit'], [[Y('6940') + ' Sonstige Aufwendungen', '6540 Abschreibungen auf GWG'], [Y('4890') + ' Sonstige Verbindlichkeiten', '4850 Verb. gegenüber Mitarbeitern'], [Y('2690') + ' Sonstige Forderungen', '2650 Forderungen an Mitarbeiter'], [Y('4900') + ' PRAP', '3900 Sonstige Rückstellungen'], [Y('3001') + ' Privatkonto', '„7001“ gibt es nicht']]) + '<p>Schreib die Ziffer 9 deutlich – in deinen Blättern sah sie oft wie eine 5 aus.</p>' }],
+    terms: [['IKR', 'Industriekontenrahmen – einheitliche Kontonummern für Industriebetriebe'], ['Kontenklasse', 'Erste Ziffer der Kontonummer'], ['Kontengruppe', 'Erste zwei Ziffern (z. B. 60 = Materialaufwand)']],
+    mistakes: ['Ähnliche Nummern verwechseln (6540/6940, 4850/4890).', 'Ziffern undeutlich schreiben.'],
+    alt: { einfach: 'Erste Ziffer 0–2: was wir haben. 3–4: woher das Geld kommt. 5: was wir verdienen. 6–7: was wir verbrauchen.', alltag: 'Wie Postleitzahlen: Die erste Ziffer sagt dir die Region (Kontenart), die weiteren das genaue Konto.',
+      tabelle: tbl(['Ziffer', 'Merkwort'], [['0–2', 'HABEN WIR (Aktiva)'], ['3–4', 'SCHULDEN/KAPITAL (Passiva)'], ['5', 'VERDIENT (Ertrag)'], ['6–7', 'VERBRAUCHT (Aufwand)'], ['8', 'ABSCHLUSS']]),
+      visuell: '<div class="flowx"><div class="fx"><b>0 1 2</b><small>Aktiva</small></div><div class="fx"><b>3 4</b><small>Passiva</small></div><div class="fx"><b>5</b><small>Erträge</small></div><div class="fx"><b>6 7</b><small>Aufwand</small></div><div class="fx"><b>8</b><small>Abschluss</small></div></div>',
+      schritte: ['Schau auf die erste Ziffer → Kontenart.', 'Suche das Paar-Konto (gleiche Endziffern).', 'Prüfe den Namen im Kontenrahmen.'] },
+    quiz: [{ q: 'Welche Nummer hat das Konto „Zweifelhafte Forderungen“?', o: ['2470', '2400', '4470'], a: 0, why: '2470.' }, { q: 'Kassenfehlbetrag ohne Beleg → welches Aufwandskonto?', o: ['6940', '6540', '6990'], a: 0, why: '6940 Sonstige Aufwendungen.' }] });
+
+  def('g-stoffe', { pre: ['g-erfolg', 'g-ust'],
+    intro: 'Heute lernen wir, wie in deinem Unterricht Stoffe eingekauft werden – und was ein Privatkonto ist. Beides brauchst du für den Soll-/Ist-Abgleich.',
+    steps: [
+      { t: 'Aufwandsorientierter Einkauf', h: '<p>Im Unterricht werden Stoffe beim Einkauf <b>direkt als Aufwand</b> gebucht (Kontengruppe 60). Die Bestandskonten (2000–2030) werden erst am Jahresende über die Inventur angepasst.</p><p class="big">6020 Aufw. für Hilfsstoffe 4.500 / 2600 Vorsteuer 855 an 4400 5.355</p>' + tbl(['Stoff', 'Aufwand', 'Bestand'], [['Rohstoffe', '6000', '2000'], ['Fremdbauteile', '6010', '2010'], ['Hilfsstoffe', '6020', '2020'], ['Betriebsstoffe', '6030', '2030']]),
+        ask: B('Jetzt du: Einkauf von Betriebsstoffen auf Ziel, 1.000 € netto + 19 % USt.', [['S', '6030', 1000], ['S', '2600', 190], ['H', '4400', 1190]], ['Betriebsstoffe → Aufwandskonto 6030.', 'Vorsteuer 190; Verbindlichkeit brutto 1.190.'], '6030 1.000 / 2600 190 an 4400 1.190.') },
+      { t: 'Privatkonto', h: '<p>Nimmt sich der Inhaber Geld für private Zwecke, ist das <b>kein Aufwand</b> (das Unternehmen hat nichts verbraucht). Es mindert das Eigenkapital über das <b>Privatkonto 3001</b>:</p><p class="big">3001 Privatkonto an 2880 Kasse</p>',
+        ask: Q('Der Inhaber nimmt 300 € aus der Kasse für einen privaten Einkauf. Was wird im Soll gebucht?', ['3001 Privatkonto', '6940 Sonstige Aufwendungen', '2880 Kasse'], 0, 'Privatentnahme → 3001 an 2880.', { 1: 'Das ist kein betrieblicher Aufwand – privat ist privat → 3001.', 2: 'Die Kasse nimmt ab – sie steht im Haben.' }) }],
+    terms: [['Aufwandsorientiert', 'Einkauf direkt auf Aufwandskonto (60x0), Bestand später per Inventur'], ['Materialentnahmeschein', 'Beleg für Materialverbrauch aus dem Lager'], ['Privatentnahme', 'Entnahme durch den Inhaber (3001) – kein Aufwand']],
+    mistakes: ['Einkauf auf das Bestandskonto 2000 buchen (im Unterricht wird aufwandsorientiert gebucht).', 'Privatentnahme als Aufwand buchen.', 'Konten verwechseln: Nr. 10 auf deinem Blatt – Nummern richtig, Namen „Hilfsstoffe“ falsch.'],
+    alt: { einfach: 'Was eingekauft wird, gilt sofort als verbraucht (Aufwand). Am Jahresende zählt man nach und korrigiert.', alltag: 'Du kaufst Lebensmittel und schreibst sie gleich als „verbraucht“ auf. Am Monatsende schaust du in den Kühlschrank: Was noch da ist, korrigierst du.',
+      tabelle: tbl(['Fall', 'Buchung'], [['Einkauf Rohstoffe auf Ziel', '6000 + 2600 an 4400'], ['Privatentnahme bar', '3001 an 2880'], ['Inventur: Verbrauch nicht gebucht', '6000 an 2000']]),
+      visuell: '<div class="flowx"><div class="fx">Einkauf<b>6000</b><small>Aufwand</small></div><div class="arr">→</div><div class="fx">31.12. Inventur<b>2000</b><small>Bestand anpassen</small></div></div>', schritte: ['Welcher Stoff?', 'Passendes 60x0-Konto ins Soll, Vorsteuer dazu.', 'Gegenkonto 4400 (Ziel) oder 2800 (Bank) mit Brutto.'] },
+    quiz: [{ q: 'Welches Aufwandskonto gehört zu Hilfsstoffen?', o: ['6020', '6030', '2020'], a: 0, why: '6020.' }] });
+
+  def('g-afa', { pre: ['g-erfolg'],
+    intro: 'Heute lernen wir Abschreibungen. Du brauchst sie für die Bewertung des Anlagevermögens (5.3.3, Nr. 339).',
+    steps: [
+      { t: 'Warum abschreiben?', h: '<p>Eine Maschine wird jedes Jahr älter und weniger wert. Dieser <b>Werteverzehr</b> ist Aufwand. Statt den Kaufpreis auf einmal als Aufwand zu buchen, verteilt man ihn auf die <b>Nutzungsdauer</b>.</p>' },
+      { t: 'Linear rechnen', h: '<p class="big">AfA pro Jahr = Anschaffungskosten ÷ Nutzungsdauer</p>' + tbl(['Jahr', 'AfA', 'Buchwert Ende'], [['1', '40.000', '160.000'], ['2', '40.000', '120.000'], ['3', '40.000', '80.000'], ['…', '…', '…']]) + '<p>EDV-Anlage 200.000 €, 5 Jahre (Nr. 339).</p>',
+        ask: N('Maschine: Anschaffungskosten 60.000 €, Nutzungsdauer 8 Jahre, linear. Wie hoch ist der Buchwert nach 2 Jahren?', 'Buchwert', 45000, ['AfA = 60.000 ÷ 8 = 7.500', '60.000 − 2 × 7.500'], '60.000 − 15.000 = 45.000 €.') },
+      { t: 'Buchen', h: '<p class="big">6520 Abschreibungen auf Sachanlagen an Anlagekonto</p><p>Das Anlagekonto (z. B. 0860) wird direkt weniger (Aktivkonto → Haben). Bei dauerhafter Wertminderung zusätzlich <b>6550</b> außerplanmäßig (5.3.3).</p>',
+        ask: B('Buche die Abschreibung der EDV-Anlage (0860) über 40.000 €.', [['S', '6520', 40000], ['H', '0860', 40000]], ['Abschreibung = Aufwand → Soll.', 'Anlage wird weniger → Haben.'], '6520 an 0860 40.000.') }],
+    terms: [['AfA', 'Absetzung für Abnutzung = Abschreibung'], ['Nutzungsdauer', 'Wie viele Jahre die Anlage genutzt wird'], ['Buchwert', 'Anschaffungskosten − bisherige Abschreibungen'], ['Außerplanmäßig', 'Zusätzliche Abschreibung bei dauerhafter Wertminderung (6550)']],
+    mistakes: ['6520 ins Haben buchen.', 'Buchwert vom falschen Jahr nehmen.', '6520 und 6550 verwechseln.'],
+    alt: { einfach: 'Teure Dinge werden nicht auf einmal „verbraucht“, sondern Stück für Stück jedes Jahr.', alltag: 'Dein Handy kostet 800 € und hält 4 Jahre. Jedes Jahr „verbrauchst“ du 200 € davon.', tabelle: tbl(['AK', 'ND', 'AfA/Jahr'], [['200.000', '5', '40.000'], ['60.000', '8', '7.500'], ['48.000', '4', '12.000']]), visuell: '<div class="mbar"><span class="old">40</span><span class="old">40</span><span class="old">40</span><span class="new">40</span><span class="new">40</span></div><p>200.000 € auf 5 Jahre verteilt (je 40.000 €).</p>', schritte: ['AK durch Nutzungsdauer teilen.', 'Buchwert = AK − Jahre × AfA.', 'Buchung 6520 an Anlagekonto.'] },
+    quiz: [{ q: 'AK 30.000 €, 5 Jahre linear. AfA pro Jahr?', o: ['6.000 €', '5.000 €', '15.000 €'], a: 0, why: '30.000 ÷ 5.' }] });
+
+  def('g-rechnen', { pre: [],
+    intro: 'Heute trainieren wir die drei Rechenwerkzeuge für den Jahresabschluss: Zeitanteile, Prozent und Währung.',
+    steps: [
+      { t: 'Zeitanteile (Monate zählen)', h: '<p>Zähle die Monate <b>einschließlich</b> Anfangs- und Endmonat. 1.10.–31.12. = Oktober, November, Dezember = <b>3 Monate</b>.</p><p class="big">Anteil = Gesamtbetrag ÷ Monate gesamt × Monate des Jahres</p>' + months(10, 12, 'Versicherung 1.10. für 12 Monate: 3 alt, 9 neu'),
+        ask: N('Eine Versicherung über 1.200 € wird am 1.10. für 12 Monate im Voraus bezahlt. Wie viel entfällt auf das NEUE Jahr?', 'Anteil neues Jahr', 900, ['Altes Jahr: Okt, Nov, Dez = 3 Monate.', 'Neues Jahr: 9 Monate × 100 €.'], '1.200 ÷ 12 = 100 € pro Monat; 9 Monate = 900 €.') },
+      { t: 'Währung umrechnen', h: '<p>Kurse stehen als „Fremdwährung je 1 €“, z. B. 1 € = 1,3580 USD. Wie viele Euro sind 15.000 USD? Du musst <b>teilen</b>:</p><p class="big">Euro = Fremdwährung ÷ Kurs</p><p>15.000 ÷ 1,3580 = <b>11.045,66 €</b> (Nr. 359). Kontrolle: Weil 1 € mehr als 1 USD wert ist, muss der Euro-Betrag <b>kleiner</b> sein.</p>',
+        ask: N('Rechne 25.000 CHF bei einem Kurs von 1,6250 CHF/€ in Euro um.', 'Betrag in €', 15384.62, ['Teilen, nicht malnehmen.', '25.000 ÷ 1,6250'], '25.000 ÷ 1,6250 = 15.384,62 € (Nr. 360).') },
+      { t: 'Runden', h: '<p>Kaufmännisch auf 2 Nachkommastellen: ab der dritten Stelle 5 aufrunden. Runde erst am <b>Ende</b> – Zwischenergebnisse nicht zu früh runden.</p>' }],
+    terms: [['Kurs (Mengennotierung)', 'Wie viel Fremdwährung man für 1 € bekommt'], ['DKMK', 'Devisenkassamittelkurs – Mittelwert aus Geld- und Briefkurs'], ['Kaufmännisch runden', 'Ab 5 aufrunden, 2 Nachkommastellen']],
+    mistakes: ['Kurs malnehmen statt teilen.', 'Monate falsch zählen (Anfangsmonat vergessen).', 'Zu früh runden.'],
+    alt: { einfach: 'Währung: immer durch den Kurs teilen. Monate: mit den Fingern abzählen.', alltag: 'Im Urlaub: 1 € = 1,10 USD. Ein T-Shirt kostet 22 USD. 22 ÷ 1,10 = 20 € – du teilst.', tabelle: tbl(['Fremdwährung', 'Kurs', '€'], [['15.000 USD', '1,3580', '11.045,66'], ['25.000 CHF', '1,6250', '15.384,62'], ['683.550 CZK', '27,8142', '24.575,58']]), visuell: '<div class="flowx"><div class="fx">15.000 USD</div><div class="arr">÷ 1,3580</div><div class="fx">11.045,66 €</div></div>', schritte: ['Kurs ablesen (Fremdwährung je 1 €).', 'Fremdwährungsbetrag ÷ Kurs.', 'Auf 2 Stellen runden.', 'Kontrolle: Ist das Ergebnis plausibel?'] },
+    quiz: [{ q: '1.11. bis 31.01. – wie viele Monate liegen im alten Jahr?', o: ['2', '3', '1'], a: 0, why: 'November und Dezember.' }] });
+
+  /* =================================================================== LERNGEBIET 5 */
+  def('lg5-ja', { pre: ['g-bilanz'],
+    intro: 'Wir starten Lerngebiet 5: Was ist der Jahresabschluss, wer macht ihn und was gehört dazu?',
+    steps: [
+      { t: 'Was ist der Jahresabschluss?', h: '<p>Am Ende jedes Geschäftsjahres muss jeder Kaufmann Bilanz ziehen (§ 242 HGB):</p>' + tbl(['Unternehmen', 'Jahresabschluss besteht aus'], [['Einzelunternehmen, Personengesellschaften', 'Bilanz + GuV'], ['Kapitalgesellschaften (AG, GmbH)', 'Bilanz + GuV + <b>Anhang</b>']]) + '<p>Der <b>Lagebericht</b> ergänzt den Abschluss, ist aber ' + R('kein Bestandteil') + '. Aufgaben: Information (Eigentümer, Gläubiger), Grundlage der Gewinnverteilung, Grundlage der Besteuerung.</p>',
+        ask: Q('Gehört der Lagebericht zum Jahresabschluss einer Kapitalgesellschaft?', ['Nein – er ergänzt ihn nur', 'Ja – er ist der Anhang'], 0, 'Skript S. 2: Der Lagebericht ist kein Bestandteil des Jahresabschlusses.', { 1: 'Anhang und Lagebericht sind zwei verschiedene Dinge. Bestandteile: Bilanz, GuV, Anhang.' }) },
+      { t: 'Wer macht was? (Beispiel AG)', h: '<ol class="flow"><li><b>Vorstand</b> stellt auf (erste 3 Monate; kleine KapG 6 Monate)</li><li><b>Abschlussprüfer</b> prüft und berichtet</li><li><b>Aufsichtsrat</b> prüft (Feststellung)</li><li><b>Hauptversammlung</b> beschließt die Gewinnverwendung</li><li><b>Vorstand</b> veröffentlicht</li></ol>',
+        ask: Q('Wer beschließt bei der AG über die Verwendung des Bilanzgewinns?', ['Hauptversammlung', 'Vorstand', 'Abschlussprüfer'], 0, 'Die Eigentümer (Aktionäre) entscheiden in der Hauptversammlung.', { 1: 'Der Vorstand macht nur einen Vorschlag.', 2: 'Der Prüfer prüft nur.' }) },
+      { t: 'Größenklassen und Offenlegung', h: '<p>Wie viel geprüft und veröffentlicht werden muss, hängt von der Größe ab: <b>2 von 3 Merkmalen</b> (Bilanzsumme, Umsatz, Arbeitnehmer) an zwei aufeinanderfolgenden Stichtagen. Kleine KapG sind nicht prüfungspflichtig. Offenlegung bis 31.12. des Folgejahres.</p><p>' + R('Achtung:') + ' Die Schwellenwerte sind in deinen Unterlagen verschieden (Skript, IKR-Blatt, aktuelles HGB) – frag deinen Lehrer, welche gelten.</p>' }],
+    terms: [['Jahresabschluss', 'Bilanz + GuV (+ Anhang bei KapG)'], ['Anhang', 'Erläutert Bilanz und GuV (z. B. Anlagenspiegel)'], ['Lagebericht', 'Zusatzinfo über Lage und Entwicklung – kein Bestandteil'], ['Feststellung', 'Billigung des Jahresabschlusses'], ['Publizität', 'Pflicht zur Veröffentlichung']],
+    mistakes: ['Lagebericht als Bestandteil zählen.', 'Vorstand und Hauptversammlung verwechseln.'],
+    alt: { einfach: 'Am Jahresende schreibt das Unternehmen sein „Zeugnis“: Bilanz und GuV (bei AG/GmbH noch Erklärungen im Anhang).', alltag: 'Wie ein Jahreszeugnis: Der Lehrer (Vorstand) schreibt es, die Schulleitung (Prüfer, Aufsichtsrat) kontrolliert, die Eltern (Hauptversammlung) entscheiden, was mit dem Taschengeld (Gewinn) passiert.', tabelle: tbl(['Organ', 'Aufgabe'], [['Vorstand', 'stellt auf, veröffentlicht'], ['Abschlussprüfer', 'prüft'], ['Aufsichtsrat', 'prüft, stellt fest'], ['Hauptversammlung', 'beschließt Gewinnverwendung']]), visuell: '<ol class="flow"><li>Vorstand</li><li>Prüfer</li><li>Aufsichtsrat</li><li>Hauptversammlung</li><li>Veröffentlichung</li></ol>', schritte: ['Welche Rechtsform? → Bestandteile.', 'Wer stellt auf, wer prüft, wer beschließt?', 'Größe → Prüfung und Offenlegung.'] },
+    quiz: [{ q: 'Bestandteile des Jahresabschlusses einer GmbH?', o: ['Bilanz, GuV, Anhang', 'Bilanz und GuV', 'Bilanz, GuV, Lagebericht'], a: 0, why: '§ 264 HGB.' }] });
+
+  def('lg5-sollist', { pre: ['g-stoffe', 'g-buchungssatz'],
+    intro: 'Heute lernen wir den ersten Schritt des Jahresabschlusses: die Konten an die Inventur anpassen.',
+    steps: [
+      { t: 'Soll gegen Ist', h: '<p>Im Konto steht der <b>Sollbestand</b> – was laut Buchführung da sein müsste. Die Inventur zählt den <b>Istbestand</b> – was wirklich da ist. Die Inventur ist ' + Y('die Wahrheit') + ', also wird das Konto durch eine <b>Nachbuchung</b> angepasst.</p><p>Ursachen: Buchungsfehler (falsches Konto, doppelt, vergessen, falscher Betrag/Seite) oder nicht erfasste Wertänderungen (Schwund, Diebstahl, nicht gebuchte Belege, Niederstwertprinzip).</p>',
+        ask: Q('Sollbestand Kasse 2.000 €, Istbestand 1.700 €. Was muss mit dem Konto 2880 passieren?', ['Es muss um 300 € sinken → 2880 im Haben', 'Es muss um 300 € steigen → 2880 im Soll'], 0, 'In der Kasse ist weniger Geld als gebucht – das Konto wird an die Wahrheit (1.700) angepasst.', { 1: 'Die Inventur hat WENIGER Geld gefunden. Das Konto muss also kleiner werden.' }) },
+      { t: 'Kassendifferenzen', h: tbl(['Fall', 'Buchung'], [['Kasse zu niedrig, kein Beleg', Y('6940') + ' Sonstige Aufwendungen an 2880'], ['Kasse zu hoch, kein Beleg', '2880 an ' + Y('5430') + ' Andere sonst. betr. Erträge'], ['Privatentnahme nicht gebucht', '3001 Privat an 2880']]) + '<p>' + R('Wichtig (dein Blatt Nr. 7):') + ' Zwei Differenzen (+800 und −2.000) sind <b>zwei getrennte Buchungen</b> mit vollen Beträgen – nicht verrechnen!</p>',
+        ask: B('Jetzt du: Inventurdifferenz bei der Kasse −500 €, ein Nachweis durch Belege ist nicht möglich.', [['S', '6940', 500], ['H', '2880', 500]], ['Kasse zu niedrig → Kasse ins Haben.', 'Der Fehlbetrag ist ein sonstiger Aufwand: 6940 (nicht 6540!).'], '6940 an 2880 500.') },
+      { t: 'Stoffe: Verbrauch und Niederstwertprinzip', h: '<p>Ist der Bestand an Stoffen laut Inventur niedriger, wurde Verbrauch nicht gebucht (Materialentnahmeschein) oder der Wert ist gesunken (NWP). Beides ist <b>Aufwand</b>:</p><p class="big">60x0 Aufwand an 20x0 Bestand</p><p>Beispiel: Sollbestand Hilfsstoffe 4.000 €, NWP-Wert 3.800 € → 6020 an 2020 200 €.</p>',
+        ask: B('Istbestand Betriebsstoffe 11.000 €, Inventurdifferenz 1.800 € (nicht gebuchter Materialentnahmeschein).', [['S', '6030', 1800], ['H', '2030', 1800]], ['Verbrauch = Aufwand für Betriebsstoffe.', '6030 an 2030.'], '6030 an 2030 1.800 (Aufgabenblatt Nr. 5).') },
+      { t: 'Falsches Konto berichtigen', h: '<p>Beispiel 4: Rohstoffeinkauf 8.000 € wurde auf 6020 (Hilfsstoffe) gebucht.</p>' + tbl(['Weg', 'Buchung'], [['Falsche Buchung war', '6020 an 4400'], ['1a) Storno (umgedreht)', '4400 an 6020'], ['1b) Neubuchung', '6000 an 4400'], ['2) Korrekturbuchung', Y('6000 an 6020') + ' (richtig an falsch)']]),
+        ask: B('Betriebsstoffeinkauf (2.900 €) wurde auf Aufwendungen für Rohstoffe gebucht. Buche die Korrekturbuchung.', [['S', '6030', 2900], ['H', '6000', 2900]], ['Welches Konto ist richtig, welches falsch?', 'Korrektur: richtiges Konto (6030) an falsches Konto (6000).'], '6030 an 6000 2.900 (Aufgabenblatt Nr. 9).') }],
+    terms: [['Sollbestand', 'Bestand laut Buchführung'], ['Istbestand', 'Bestand laut Inventur (Zählen)'], ['Inventurdifferenz', 'Unterschied zwischen Soll und Ist'], ['Nachbuchung', 'Buchung, die das Konto an die Inventur anpasst'], ['Storno', 'Rückbuchung: falsche Buchung umgedreht'], ['Korrekturbuchung', 'Richtiges Konto an falsches Konto']],
+    mistakes: ['Zwei Kassendifferenzen verrechnen (Blatt Nr. 7: 1.200 statt 2.000).', '6540 statt 6940.', 'Korrekturbuchung umgedreht (falsch an richtig).', 'Konten-Namen verwechseln (Blatt Nr. 10).'],
+    alt: { einfach: 'Was du zählst, stimmt. Das Konto wird so lange angepasst, bis es mit dem Gezählten übereinstimmt.', alltag: 'Dein Kassenbuch sagt 50 € im Portemonnaie, du zählst aber 45 €. Du schreibst dir 5 € „Schwund“ auf, damit das Buch wieder stimmt.',
+      tabelle: tbl(['Inventur zeigt', 'Grund', 'Buchung'], [['Kasse −', 'unklar', '6940 an 2880'], ['Kasse +', 'unklar', '2880 an 5430'], ['Kasse −', 'Privatentnahme', '3001 an 2880'], ['Stoffe −', 'Verbrauch/NWP', '60x0 an 20x0'], ['falsches Konto', 'Fehler', 'richtig an falsch']]),
+      visuell: '<div class="flowx"><div class="fx">Konto (Soll)<b>2.000</b></div><div class="arr">− 300 →</div><div class="fx">Inventur (Ist)<b>1.700</b></div></div>', schritte: ['Soll und Ist vergleichen: Differenz berechnen.', 'Welches Konto muss sich ändern und in welche Richtung?', 'Grund bestimmen (Hinweis im Text!).', 'Gegenkonto wählen: 6940/5430/3001/60x0.', 'Buchungssatz mit der Differenz.'] },
+    quiz: [{ q: 'Kasse +400 €, kein Beleg. Buchung?', o: ['2880 an 5430', '5430 an 2880', '2880 an 6940'], a: 0, why: 'Kasse steigt (Soll), sonstiger Ertrag (Haben).' }, { q: 'Was ist eine Korrekturbuchung?', o: ['Richtiges Konto an falsches Konto', 'Falsches Konto an richtiges Konto', 'Die falsche Buchung noch einmal'], a: 0, why: 'Sie ersetzt Storno + Neubuchung.' }] });
+
+  def('lg5-abgr', { pre: ['g-begriffe', 'g-ust'],
+    intro: 'Heute lernen wir die zeitliche Abgrenzung mit sonstigen Forderungen und Verbindlichkeiten – ein Lieblingsthema der GLN.',
+    steps: [
+      { t: 'Worum geht es?', h: '<p>Manchmal gehört ein Aufwand oder Ertrag ins <b>alte</b> Jahr, das Geld fließt aber erst im <b>neuen</b> Jahr. Damit der Gewinn stimmt, buchst du am 31.12. trotzdem schon den Aufwand/Ertrag – und merkst dir die offene Zahlung:</p>' +
+        tbl(['Fall', '31.12.', 'Bei Zahlung (neues Jahr)'], [['Aufwand alt, Zahlung neu', 'Aufwand an ' + Y('4890'), '4890 an 2800'], ['Ertrag alt, Zahlung neu', Y('2690') + ' an Ertrag', '2800 an 2690']]),
+        ask: Q('Die Darlehenszinsen für Dezember werden erst im Januar abgebucht. Welches Konto brauchst du am 31.12.?', ['4890 Sonstige Verbindlichkeiten', '2690 Sonstige Forderungen', '2900 ARAP'], 0, 'Aufwand des alten Jahres, Zahlung im neuen → wir schulden noch etwas → 4890.', { 1: '2690 ist für ERTRÄGE, auf deren Geld wir warten. Zinsaufwand ist ein Aufwand.', 2: 'ARAP brauchst du, wenn schon im Voraus bezahlt wurde. Hier wird später bezahlt.' }) },
+      { t: 'Der Aufwand-Fall Schritt für Schritt', h: '<p>Miete für Dezember 2.000 €, bezahlt am 10. Januar:</p>' + tbl(['Wann', 'Buchung', 'Warum'], [['31.12.', '6700 an 4890 2.000', 'Aufwand gehört ins alte Jahr; wir schulden die Miete noch'], ['10.01.', '4890 an 2800 2.000', 'Schuld wird bezahlt – kein neuer Aufwand!']]),
+        ask: B('Jetzt du: Die Provision unseres Handelsvertreters für Dezember (600 € netto) wird im Januar bezahlt. Am 31.12. liegt noch KEINE Rechnung vor. Buchung am 31.12.?', [['S', '6150', 600], ['H', '4890', 600]], ['Aufwand alt → Aufwandskonto 6150 im Soll.', 'Keine Rechnung → keine Vorsteuer (nur netto).'], '6150 an 4890 600. Die Vorsteuer (114 €) wird erst bei Zahlung gebucht.') },
+      { t: 'Der Ertrag-Fall', h: '<p>Zinsen für ein von uns gewährtes Darlehen für das 4. Quartal (300 €) kommen erst am 8. Januar:</p>' + tbl(['Wann', 'Buchung'], [['31.12.', '2690 an 5710 300'], ['08.01.', '2800 an 2690 300']]),
+        ask: B('Die Dezembermiete einer von uns vermieteten Lagerhalle (1.500 €) geht erst im Januar ein. Buchung am 31.12.?', [['S', '2690', 1500], ['H', '5401', 1500]], ['Ertrag alt, Geld neu → 2690.', 'Mieterträge = 5401.'], '2690 an 5401 1.500.') },
+      { t: 'Über den Jahreswechsel: nur den Anteil!', h: '<p>Zinsen für November bis Februar (4 Monate, insgesamt 1.200 €), gezahlt Ende Februar:</p>' + months(11, 4) + tbl(['Wann', 'Buchung'], [['31.12.', '7510 an 4890 ' + Y('600') + ' (Nov + Dez)'], ['Ende Februar', '4890 600 / 7510 600 an 2800 1.200']]),
+        ask: N('Zinsen für Oktober bis März (6 Monate) über insgesamt 2.400 € werden Ende März bezahlt. Wie viel grenzt du am 31.12. ab?', 'Betrag', 1200, ['Altes Jahr: Okt, Nov, Dez = 3 Monate.', '2.400 ÷ 6 × 3'], '3 von 6 Monaten: 1.200 € → 7510 an 4890 1.200.') },
+      { t: 'Die Vorsteuer-Regel deines Lehrers', h: '<p class="big">Rechnung da → Steuer ja // Rechnung nein → Steuer nein</p>' + tbl(['', '31.12.', 'Zahlung'], [['Rechnung liegt vor', '6150 + 2600 an 4890 (brutto)', '4890 an 2800'], ['Keine Rechnung', '6150 an 4890 (netto)', '4890 + 2600 an 2800']]),
+        ask: Q('Die Stromrechnung für Dezember liegt am 31.12. schon vor (800 € + 152 € USt). Wie hoch ist der Betrag auf 4890?', ['952 € (brutto)', '800 € (netto)'], 0, 'Rechnung da → Vorsteuer wird schon gebucht → 4890 nimmt den Bruttobetrag auf.', { 1: 'Netto wäre richtig, wenn KEINE Rechnung vorläge. Hier liegt sie vor → Steuer ja.' }) }],
+    terms: [['Sonstige Verbindlichkeiten (4890)', 'Aufwand altes Jahr, Ausgabe neues Jahr'], ['Sonstige Forderungen (2690)', 'Ertrag altes Jahr, Einnahme neues Jahr'], ['Zeitliche Abgrenzung', 'Erfolg dem richtigen Geschäftsjahr zuordnen'], ['Antizipative Posten', 'Fachwort für 2690/4890: Geld kommt erst später']],
+    mistakes: ['4890 mit 4850 verwechseln (Handschrift: 9 wie 5).', 'Den ganzen Betrag statt nur den Anteil des alten Jahres abgrenzen.', 'Vorsteuer ohne Rechnung buchen.', '2690 mit 2900 verwechseln (2900 = Geld schon gezahlt).', 'Bei der Zahlung noch einmal Aufwand buchen.'],
+    alt: { einfach: 'Was im alten Jahr passiert ist, gehört ins alte Jahr – auch wenn das Geld erst im Januar kommt. Am 31.12. schreibst du auf: „Wir schulden noch etwas“ (4890) oder „Uns schuldet noch jemand etwas“ (2690).',
+      alltag: 'Du hast im Dezember für deinen Nachbarn Rasen gemäht, er zahlt dir aber erst im Januar 30 €. Verdient hast du das Geld im Dezember – du notierst dir „Nachbar schuldet mir 30 €“ (sonstige Forderung).',
+      tabelle: tbl(['Fall', '31.12.', 'neues Jahr'], [['Aufwand alt, Zahlung neu', 'Aufwand an 4890', '4890 an 2800'], ['Ertrag alt, Zahlung neu', '2690 an Ertrag', '2800 an 2690'], ['Teil alt/neu (Aufwand)', 'Aufwand an 4890 (nur Anteil alt)', '4890 + Aufwand (Rest) an 2800']]),
+      visuell: months(10, 6, 'Zinsen Okt–März, gezahlt im März') + '<p>Nur die grünen Monate (Okt–Dez) werden am 31.12. als Aufwand an 4890 gebucht.</p>',
+      schritte: ['Aufwand oder Ertrag?', 'Welcher Teil gehört ins alte Jahr? (Monate zählen)', 'Geld fließt erst im neuen Jahr → 4890 (Aufwand) oder 2690 (Ertrag).', 'Rechnung schon da? → dann Vorsteuer mitbuchen.', 'Bei Zahlung: Konto 4890/2690 auflösen, Rest ist Aufwand/Ertrag des neuen Jahres.'] },
+    quiz: [{ q: 'Zinserträge für das 4. Quartal gehen im Januar ein. Buchung am 31.12.?', o: ['2690 an 5710', '5710 an 2690', '4890 an 5710'], a: 0, why: 'Ertrag alt, Geld neu → 2690 an 5710.' }, { q: 'Bei der Zahlung im neuen Jahr einer abgegrenzten Dezember-Miete bucht man …', o: ['4890 an 2800', '6700 an 2800', '6700 an 4890'], a: 0, why: 'Der Aufwand ist schon im alten Jahr gebucht.' }] });
+
+  def('lg5-rap', { pre: ['lg5-abgr', 'g-begriffe'],
+    intro: 'Heute lernen wir die Rechnungsabgrenzung (ARAP und PRAP) – das Gegenstück zu 2690/4890. Kam in der FOS-Prüfung 2015 dran.',
+    steps: [
+      { t: 'Geld vorher, Erfolg später', h: '<p>Jetzt ist es umgekehrt: Das Geld fließt <b>schon im alten Jahr</b>, der Aufwand oder Ertrag gehört aber (teilweise) ins <b>neue Jahr</b>.</p>' + MATRIX +
+        '<p><b>ARAP (2900)</b>: Wir haben im Voraus bezahlt – wir haben noch einen Anspruch auf Leistung (wie eine Forderung → aktiv). <b>PRAP (4900)</b>: Wir haben im Voraus Geld bekommen – wir schulden noch eine Leistung (wie eine Verbindlichkeit → passiv).</p>',
+        ask: Q('Ein Mieter überweist uns am 15.12. schon die Januarmiete. Welche Abgrenzung?', ['4900 Passive Rechnungsabgrenzung', '2900 Aktive Rechnungsabgrenzung', '2690 Sonstige Forderungen'], 0, 'Wir haben Geld im Voraus BEKOMMEN, der Ertrag gehört ins neue Jahr → PRAP.', { 1: 'ARAP ist für Vorauszahlungen, die WIR leisten (Aufwand).', 2: '2690 brauchst du, wenn das Geld erst später kommt – hier kam es schon.' }) },
+      { t: 'ARAP Schritt für Schritt', h: '<p>Am 1.10. überweisen wir die Kfz-Versicherung für 12 Monate: 1.200 €.</p>' + months(10, 12, '3 Monate alt, 9 Monate neu') +
+        tbl(['Wann', 'Buchung', 'Warum'], [['1.10.', '6900 an 2800 1.200', 'Zahlung, zunächst voll als Aufwand'], ['31.12.', Y('2900 an 6900 900'), '9 Monate gehören ins neue Jahr → Aufwand kürzen'], ['1.1.', '6900 an 2900 900', 'Im neuen Jahr wird es Aufwand']]),
+        ask: B('Jetzt du: Am 1.11. haben wir die Miete für eine Lagerhalle für 6 Monate im Voraus bezahlt (3.000 €), voll als Aufwand gebucht. Buche die Abgrenzung am 31.12.', [['S', '2900', 2000], ['H', '6700', 2000]], ['Altes Jahr: Nov + Dez = 2 Monate; neues Jahr: 4 Monate.', '3.000 ÷ 6 × 4 = 2.000 → 2900 an 6700.'], '2900 an 6700 2.000 (4 von 6 Monaten gehören ins neue Jahr).') },
+      { t: 'PRAP Schritt für Schritt', h: '<p>Am 1.12. erhalten wir die Miete für vermietete Räume für Dezember–Februar: 4.500 € (FOS 2015, 3.2).</p>' + months(12, 3) +
+        tbl(['Weg', 'Buchung'], [['A) Zahlung voll als Ertrag', '2800 an 5401 4.500'], ['A) 31.12. abgrenzen', Y('5401 an 4900 3.000')], ['A) 1.1. auflösen', '4900 an 5401 3.000'], ['B) sofort abgrenzen (FOS 2015)', '2800 4.500 an 5401 1.500 / 4900 3.000']]) + '<p>Beide Wege sind richtig.</p>',
+        ask: B('Am 1.10. erhalten wir Zinsen für ein von uns gewährtes Darlehen für 6 Monate im Voraus: 1.800 €. Der Betrag wurde voll als Ertrag (5710) gebucht. Buche die Abgrenzung am 31.12.', [['S', '5710', 900], ['H', '4900', 900]], ['Altes Jahr: Okt–Dez = 3 Monate, neues Jahr 3 Monate.', '1.800 ÷ 6 × 3 = 900; Ertrag kürzen → 5710 im Soll.'], '5710 an 4900 900.') },
+      { t: 'Prüfungsfalle: 4900, nicht 3900!', h: '<p>In deiner Aufgabe 312 stand <b>3900</b> (Sonstige Rückstellungen) statt <b>4900</b>. Eine Vorauszahlung ist keine Rückstellung: Bei einer Rückstellung ist die Höhe <b>ungewiss</b>, bei der PRAP ist alles bekannt – wir haben das Geld ja schon.</p>',
+        ask: Q('Welches Konto nimmt die im Voraus erhaltene Januarmiete am 31.12. auf?', ['4900', '3900', '4890'], 0, '4900 Passive Jahresabgrenzung.', { 1: '3900 = Rückstellungen (ungewisse Verbindlichkeiten). Das ist hier nicht der Fall.', 2: '4890 ist für Aufwand, den wir erst später bezahlen.' }) }],
+    terms: [['ARAP (2900)', 'Aktive Rechnungsabgrenzung: Ausgabe vor dem 31.12., Aufwand danach'], ['PRAP (4900)', 'Passive Rechnungsabgrenzung: Einnahme vor dem 31.12., Ertrag danach'], ['Transitorische Posten', 'Fachwort für ARAP/PRAP: Geld schon geflossen'], ['Auflösung', 'Rückbuchung am 1.1., damit der Erfolg im neuen Jahr erscheint']],
+    mistakes: ['3900 statt 4900 (Aufgabe 312!).', 'Den Anteil des ALTEN Jahres statt des neuen abgrenzen.', 'Auflösung am 1.1. vergessen.', 'ARAP mit 2690 verwechseln.'],
+    alt: { einfach: 'Schon bezahlt, aber noch nicht „verbraucht“? → 2900. Schon Geld bekommen, aber noch nicht „verdient“? → 4900.',
+      alltag: 'Du zahlst im Dezember dein Fitnessstudio für Januar–März im Voraus. Im Dezember hast du das Geld ausgegeben, trainiert (genutzt) wird aber erst im neuen Jahr → das ist wie eine ARAP.',
+      tabelle: tbl(['', 'ARAP 2900', 'PRAP 4900'], [['Wer zahlt voraus?', 'wir', 'der andere (an uns)'], ['Betrifft', 'Aufwand', 'Ertrag'], ['31.12.', '2900 an Aufwand', 'Ertrag an 4900'], ['1.1.', 'Aufwand an 2900', '4900 an Ertrag'], ['Bilanz', 'Aktiva C', 'Passiva D']]),
+      visuell: months(10, 12, 'Versicherung 1.10., 12 Monate') + '<p>Die blauen Monate (neues Jahr) kommen am 31.12. auf 2900.</p>',
+      schritte: ['Wurde im alten Jahr schon gezahlt? (sonst → 2690/4890)', 'Zahlen wir (Aufwand → 2900) oder erhalten wir (Ertrag → 4900)?', 'Monate im neuen Jahr zählen und Betrag berechnen.', '31.12.: 2900 an Aufwand bzw. Ertrag an 4900.', '1.1.: umgekehrt auflösen.'] },
+    quiz: [{ q: 'Wir zahlen am 1.12. Werbung für Dez–Mai (6 Monate, 1.200 € netto). Wie viel kommt am 31.12. auf 2900?', o: ['1.000 €', '200 €', '1.200 €'], a: 0, why: '5 von 6 Monaten gehören ins neue Jahr.' }, { q: 'Buchungssatz 2800 4.500 an 5401 1.500 / 4900 3.000 bedeutet …', o: ['Miete Dez–Feb im Voraus erhalten', 'Miete Dez–Feb im Voraus bezahlt', 'Miete nachträglich erhalten'], a: 0, why: 'FOS 2015, 3.2.' }] });
+
+  def('lg5-rst', { pre: ['lg5-abgr'],
+    intro: 'Heute lernen wir Rückstellungen: Was tun, wenn ein Aufwand ins alte Jahr gehört, man aber noch nicht genau weiß, wie hoch er ist?',
+    steps: [
+      { t: 'Was ist eine Rückstellung?', h: '<p>Rückstellungen bildet man am 31.12. für Aufwand des alten Jahres, dessen <b>Höhe und/oder Fälligkeit ungewiss</b> ist – man muss ' + Y('schätzen') + '.</p>' + tbl(['', 'Höhe', 'Fälligkeit', 'Konto'], [['Sonstige Verbindlichkeit', 'bekannt', 'bekannt', '4890'], ['Rückstellung', 'geschätzt', 'ungewiss', '3700 / 3800 / 3900']]) + '<p>§ 249 HGB: z. B. Steuernachzahlungen, Prozesskosten, Garantie, Pensionen, unterlassene Instandhaltung, drohende Verluste aus schwebenden Geschäften.</p>',
+        ask: Q('Für einen laufenden Prozess rechnen wir mit Kosten, das Urteil steht aber noch aus. Wie wird das am 31.12. erfasst?', ['Rückstellung', 'Sonstige Verbindlichkeit', 'Gar nicht'], 0, 'Höhe und Zeitpunkt sind ungewiss → Rückstellung (Vorsichtsprinzip).', { 1: 'Bei einer sonstigen Verbindlichkeit wäre der Betrag genau bekannt. Hier wird geschätzt.', 2: 'Das Vorsichtsprinzip verlangt, erkennbare Risiken zu berücksichtigen.' }) },
+      { t: 'Bildung am 31.12.', h: '<p class="big">Aufwandskonto an Rückstellungskonto</p>' + tbl(['Anlass', 'Buchung'], [['Gewerbesteuernachzahlung', '7700 an 3800'], ['Prozesskosten', '6770 an 3900'], ['Garantieverpflichtungen', '6980 an 3900'], ['Unterlassene Instandhaltung', '6160 an 3900']]),
+        ask: B('Jetzt du: Für eine zu erwartende Gewerbesteuernachzahlung bilden wir am 31.12. eine Rückstellung über 8.000 €.', [['S', '7700', 8000], ['H', '3800', 8000]], ['Aufwand: Gewerbesteuer 7700.', 'Rückstellung für Steuern: 3800.'], '7700 an 3800 8.000.') },
+      { t: 'Auflösung bei Zahlung – die 3 Fälle', h: tbl(['Fall', 'Buchung'], [['1: Rückstellung > Zahlung (zu hoch geschätzt)', '3x00 an 2800 + an ' + Y('5490') + ' Periodenfremde Erträge'], ['2: Rückstellung = Zahlung', '3x00 an 2800'], ['3: Rückstellung < Zahlung (zu niedrig)', '3x00 + ' + Y('6990') + ' Periodenfremde Aufwendungen an 2800']]) + '<p>„Periodenfremd“, weil die Differenz eigentlich zum alten Jahr gehört hätte.</p>',
+        ask: B('Rückstellung 5.000 € (3900). Im neuen Jahr zahlen wir per Bank 4.200 €.', [['S', '3900', 5000], ['H', '2800', 4200], ['H', '5490', 800]], ['Rückstellung wird ganz aufgelöst (Soll).', 'Zu hoch geschätzt → 800 € periodenfremder Ertrag 5490.'], '3900 5.000 an 2800 4.200 / 5490 800.') },
+      { t: 'Mit Rechnung und Vorsteuer (FOS 2014)', h: '<p>Rückstellung 15.000 €; die Anwaltsrechnung kommt: 20.000 € netto + 3.800 € USt, auf Ziel:</p>' + tbl(['Soll', '€', 'Haben', '€'], [['3900 Rückstellung', '15.000', '44003 / 4400', '23.800'], ['6990 Periodenfremde Aufw.', '5.000', '', ''], ['2600 Vorsteuer', '3.800', '', '']]) }],
+    terms: [['Rückstellung', 'Passivposten für ungewisse Verbindlichkeiten (Höhe/Fälligkeit geschätzt)'], ['Bildung', 'Aufwand an Rückstellung (31.12.)'], ['Auflösung', 'Rückstellung bei Zahlung ausbuchen'], ['Periodenfremd', 'Betrifft eigentlich ein anderes Geschäftsjahr (5490 / 6990)']],
+    mistakes: ['5490 und 6990 vertauschen.', 'Rückstellung mit 4890 verwechseln.', 'Bei der Auflösung nochmal das ursprüngliche Aufwandskonto statt 6990 nehmen.', 'Bei Rechnungseingang die Vorsteuer vergessen.'],
+    alt: { einfach: 'Rückstellung = „Ich lege schon mal Geld zur Seite, weil eine Rechnung kommt – ich weiß nur noch nicht genau, wie hoch.“', alltag: 'Du hast im Dezember das Handy deiner Schwester kaputt gemacht. Die Reparatur kostet „so ungefähr 100 €“ – Rechnung kommt im Januar. Du legst 100 € zur Seite. Kostet es 80 €, bleiben dir 20 € (Ertrag). Kostet es 130 €, fehlen 30 € (Aufwand).',
+      tabelle: tbl(['Rückstellung', 'Zahlung', 'Differenz', 'Konto'], [['5.000', '4.200', '+800', '5490'], ['5.000', '5.000', '0', '–'], ['15.000', '20.000', '−5.000', '6990']]),
+      visuell: '<div class="flowx"><div class="fx">31.12.<b>Aufwand an 3900</b><small>geschätzt</small></div><div class="arr">→</div><div class="fx">Zahlung<b>3900 an 2800</b><small>± 5490 / 6990</small></div></div>',
+      schritte: ['Ist die Höhe/Fälligkeit ungewiss? → Rückstellung.', 'Welche Rückstellung? Pension 3700, Steuer 3800, sonst 3900.', '31.12.: Aufwand an 3x00.', 'Bei Zahlung: Rückstellung und Zahlung vergleichen.', 'Mehr gezahlt → 6990; weniger → 5490.'] },
+    quiz: [{ q: 'Rückstellung 10.000, Zahlung 12.000. Welches Konto nimmt die Differenz?', o: ['6990', '5490', '6940'], a: 0, why: 'Zu niedrig geschätzt → periodenfremder Aufwand.' }, { q: 'Nenne ein Beispiel für eine Rückstellung nach § 249 HGB.', o: ['Garantieverpflichtungen', 'Im Voraus erhaltene Miete', 'Zinsen für Dezember (Betrag bekannt)'], a: 0, why: 'Garantie: Höhe ungewiss.' }] });
+
+  def('lg5-grunds', { pre: ['g-bilanz'],
+    intro: 'Bevor wir Vermögen und Schulden bewerten, lernen wir die Spielregeln des HGB – sie sind die Begründungen, die du in der GLN aufschreiben musst.',
+    steps: [
+      { t: 'Warum Bewertungsregeln?', h: '<p>Wie viel ist eine Maschine wert? Der Kaufpreis? Der heutige Marktwert? Damit niemand die Bilanz schönrechnen kann, schreibt das HGB die Bewertung vor. Oberstes Ziel: <b>Gläubigerschutz</b> durch <b>Vorsicht</b> – Vermögen eher zu niedrig, Schulden eher zu hoch (stille Reserven).</p><p>Die Handelsbilanz ist (mit Ausnahmen) auch für die Steuerbilanz maßgeblich (<b>Maßgeblichkeitsgrundsatz</b>).</p>' },
+      { t: 'Die allgemeinen Grundsätze (§ 252)', h: tbl(['Grundsatz', 'Bedeutet einfach'], [['Bilanzidentität', 'Eröffnungsbilanz = Schlussbilanz des Vorjahres'], ['Going Concern', 'Wir gehen davon aus, dass das Unternehmen weiterläuft'], ['Einzelbewertung', 'Jeder Gegenstand wird für sich bewertet'], ['Stichtagsprinzip', 'Verhältnisse am 31.12. zählen – auch wenn man es erst später erfährt (wertaufhellend)'], ['Vorsicht', 'Risiken berücksichtigen'], ['Periodenabgrenzung', 'Erfolg ins richtige Jahr (5.2.2!)'], ['Stetigkeit', 'Bewertungsmethoden beibehalten']]),
+        ask: Q('Am 15. Januar erfahren wir, dass ein Kunde schon im Dezember zahlungsunfähig war. Wird das im Abschluss noch berücksichtigt?', ['Ja – wertaufhellende Tatsache (Stichtagsprinzip)', 'Nein – es ist schon Januar'], 0, 'Die Ursache lag schon am 31.12. vor; man erfährt es nur später.', { 1: 'Entscheidend ist, wann der Zustand bestand (Dezember), nicht, wann man es erfährt.' }) },
+      { t: 'Die besonderen Prinzipien', h: tbl(['Prinzip', 'Regel'], [['Anschaffungswert / Realisation', 'Höchstens Anschaffungskosten; Gewinne erst ausweisen, wenn realisiert (verkauft)'], ['Niederstwertprinzip (NWP)', 'Vermögen: von zwei Werten der niedrigere'], ['Höchstwertprinzip (HWP)', 'Schulden: von zwei Werten der höhere'], ['<b>Imparitätsprinzip</b>', Y('Nicht realisierte Verluste MÜSSEN, nicht realisierte Gewinne DÜRFEN NICHT ausgewiesen werden')]]) + '<p>Imparität = „Ungleichbehandlung“: Verluste und Gewinne werden ungleich behandelt. Handnotiz deines Lehrers: <b>sehr wichtig für die GLN!</b></p>',
+        ask: Q('Ein Grundstück ist im Wert gestiegen, wurde aber nicht verkauft. Darf der Wertzuwachs ausgewiesen werden?', ['Nein – nicht realisierte Gewinne dürfen nicht ausgewiesen werden', 'Ja – der Marktwert ist gestiegen'], 0, 'Realisations- bzw. Imparitätsprinzip: Gewinn erst beim Verkauf.', { 1: 'Vorsicht! Solange nicht verkauft ist, ist der Gewinn nicht realisiert – die AK sind die Obergrenze.' }) }],
+    terms: [['Imparitätsprinzip', 'Unrealisierte Verluste müssen, unrealisierte Gewinne dürfen nicht ausgewiesen werden'], ['Realisationsprinzip', 'Gewinne erst bei Realisierung (Verkauf)'], ['NWP', 'Niederstwertprinzip (Vermögen)'], ['HWP', 'Höchstwertprinzip (Schulden)'], ['Stille Reserven', 'Durch Unterbewertung von Vermögen/Überbewertung von Schulden'], ['Maßgeblichkeit', 'Handelsbilanzwerte gelten für die Steuerbilanz']],
+    mistakes: ['NWP auf Schulden anwenden (für Schulden gilt HWP).', 'Imparitäts- und Realisationsprinzip verwechseln.', 'Wertaufhellende Tatsachen ignorieren.'],
+    alt: { einfach: 'Sei pessimistisch: Sachen eher billiger, Schulden eher teurer ansetzen. Verluste sofort zeigen, Gewinne erst, wenn das Geld wirklich da ist.', alltag: 'Du schätzt dein Taschengeld vorsichtig: Ein versprochenes Geschenkgeld zählst du erst, wenn du es hast. Eine drohende Handyrechnung rechnest du schon jetzt ein.',
+      tabelle: tbl(['', 'Verlust (nicht realisiert)', 'Gewinn (nicht realisiert)'], [['Imparitätsprinzip', 'MUSS ausgewiesen werden', 'DARF NICHT ausgewiesen werden']]), visuell: '<div class="flowx"><div class="fx">Vermögen<b>niedriger Wert</b><small>NWP</small></div><div class="fx">Schulden<b>höherer Wert</b><small>HWP</small></div></div>', schritte: ['Geht es um Vermögen oder Schulden?', 'Vermögen → NWP; Schulden → HWP.', 'Würde ein Gewinn entstehen, der nicht realisiert ist? → nicht ausweisen.', 'Droht ein Verlust? → ausweisen.'] },
+    quiz: [{ q: 'Welches Prinzip gilt für Schulden?', o: ['Höchstwertprinzip', 'Niederstwertprinzip', 'Realisationsprinzip'], a: 0, why: 'Schulden: der höhere Wert.' }, { q: 'Was besagt das Imparitätsprinzip?', o: ['Unrealisierte Verluste müssen, unrealisierte Gewinne dürfen nicht ausgewiesen werden', 'Gewinne und Verluste werden gleich behandelt', 'Nur realisierte Verluste zählen'], a: 0, why: 'Handnotiz: sehr wichtig.' }] });
+
+  def('lg5-av', { pre: ['lg5-grunds', 'g-afa'],
+    intro: 'Heute lernen wir, wie Anlagevermögen am Jahresende bewertet wird (5.3.3, Nr. 337 und 339).',
+    steps: [
+      { t: 'Gemildertes Niederstwertprinzip', h: '<p>Anlagen bleiben lange im Unternehmen. Kurze Wertschwankungen sind deshalb egal: Abgeschrieben wird nur bei <b>dauerhafter</b> Wertminderung (Totalschaden, Wasserschaden, technischer Fortschritt).</p><p><b>Ausnahme Finanzanlagen</b> (z. B. Aktien): Abschreibung auch bei vorübergehender Wertminderung möglich.</p>',
+        ask: Q('Der Marktwert eines Grundstücks sinkt wegen einer kurzen Marktschwankung. Muss abgeschrieben werden?', ['Nein – nur vorübergehend, gemildertes NWP', 'Ja – im Anlagevermögen gilt immer der niedrigere Wert'], 0, 'Bei Sachanlagen nur bei dauerhafter Wertminderung.', { 1: '„Immer der niedrigere Wert“ ist das STRENGE NWP – das gilt für das Umlaufvermögen.' }) },
+      { t: 'Planmäßig + außerplanmäßig (Nr. 339)', h: '<p>EDV-Anlage 200.000 €, 5 Jahre → 40.000 € pro Jahr. Ende Jahr 3 ist sie wegen eines Nachfolgemodells nur noch 20.000 € wert:</p>' + tbl(['Schritt', 'Rechnung'], [['Buchwert Ende Jahr 2', '120.000'], ['− planmäßig Jahr 3', '40.000 → 80.000'], ['− außerplanmäßig', Y('60.000') + ' → 20.000']]) + '<p class="big">6520 40.000 / 6550 60.000 an 0860 100.000</p>',
+        ask: B('Maschine (0700): Buchwert nach planmäßiger AfA 50.000 €; wegen dauerhafter Wertminderung nur noch 30.000 € wert. Buche die außerplanmäßige Abschreibung.', [['S', '6550', 20000], ['H', '0700', 20000]], ['Differenz 50.000 − 30.000.', 'Außerplanmäßig = 6550.'], '6550 an 0700 20.000.') },
+      { t: 'Wertaufholung – aber höchstens bis zu den AK', h: '<p>Fällt der Grund für die Wertminderung weg, muss wieder zugeschrieben werden (§ 253 Abs. 5) – aber nie über die Anschaffungskosten (Realisationsprinzip).</p>' + tbl(['Nr. 337 Aktien, AK 150.000', 'Kurs', 'Wertansatz'], [['Ende Jahr 1', '120.000', '120.000'], ['Ende Jahr 2', '140.000', '140.000 (Wertaufholung)'], ['Ende Jahr 3', '200.000', Y('150.000') + ' (AK = Obergrenze)']]),
+        ask: N('Lagergebäude: AK 300.000 €, nach Wasserschaden dauerhaft 200.000 €. Nach der Reparatur liegt der Marktwert bei 350.000 €. Neuer Wertansatz?', 'Wertansatz', 300000, ['Zuschreibung ist Pflicht …', '… aber höchstens bis zu den Anschaffungskosten.'], 'Maximal 300.000 € (AK), auch wenn der Marktwert 350.000 € beträgt.') }],
+    terms: [['Gemildertes NWP', 'AV: Abschreibung nur bei dauerhafter Wertminderung'], ['Außerplanmäßige Abschreibung', '6550 – zusätzlich zur planmäßigen'], ['Wertaufholung/Zuschreibung', 'Wert steigt wieder – max. bis AK'], ['Finanzanlagen', 'Langfristige Beteiligungen/Wertpapiere (Klasse 1)']],
+    mistakes: ['Bei kurzer Schwankung Sachanlagen abschreiben.', 'Über die AK zuschreiben.', '6520 und 6550 verwechseln.'],
+    alt: { einfach: 'Anlagen: Nur abschreiben, wenn der Wert wirklich dauerhaft weg ist. Und nie mehr als den Kaufpreis ansetzen.', alltag: 'Dein Fahrrad hat einen Kratzer (vorübergehend, egal). Ist der Rahmen gebrochen (dauerhaft), ist es weniger wert. Repariert ist es wieder gut – aber nie mehr wert als beim Kauf.',
+      tabelle: tbl(['', 'Anlagevermögen', 'Umlaufvermögen'], [['Prinzip', 'gemildertes NWP', 'strenges NWP'], ['Abschreiben bei', 'dauerhafter Wertminderung', 'jeder Wertminderung'], ['Ausnahme', 'Finanzanlagen: auch vorübergehend', '–'], ['Zuschreibung', 'Pflicht, max. AK', 'Pflicht, max. AK']]),
+      visuell: '<div class="mbar"><span class="old">150</span><span class="new">120</span><span class="new">140</span><span class="old">150</span></div><p>Nr. 337: Wertansatz in Tsd. € – nie über die AK von 150.</p>', schritte: ['Gehört es zum Anlagevermögen?', 'Ist die Wertminderung dauerhaft? (Finanzanlagen: auch vorübergehend möglich)', 'Planmäßige AfA zuerst, dann außerplanmäßig bis zum neuen Wert.', 'Steigt der Wert wieder: zuschreiben, max. bis AK.'] },
+    quiz: [{ q: 'Welches Konto für außerplanmäßige Abschreibungen auf Sachanlagen?', o: ['6550', '6520', '6940'], a: 0, why: '6550.' }, { q: 'Aktien AK 80.000, Kurs am Ende 95.000. Wertansatz?', o: ['80.000', '95.000', '87.500'], a: 0, why: 'AK sind die Obergrenze.' }] });
+
+  def('lg5-uv', { pre: ['lg5-grunds', 'g-rechnen'],
+    intro: 'Heute lernen wir, wie Vorräte bewertet werden – mit dem Durchschnittspreis und dem strengen Niederstwertprinzip (S. 19/20, FOS 2015).',
+    steps: [
+      { t: 'Strenges Niederstwertprinzip', h: '<p>Im Umlaufvermögen gilt: <b>immer</b> der niedrigere Wert aus Anschaffungskosten und Tageswert – egal, ob kurz oder lang. Steigt der Preis später wieder, wird zugeschrieben, aber nie über die AK (Heizöl: 0,55 → 0,52 → wieder 0,55, nicht 0,60).</p>',
+        ask: Q('Ø-Anschaffungskosten 2,05 €, Tageswert am 31.12. 2,30 €. Mit welchem Preis wird bewertet?', ['2,05 €', '2,30 €'], 0, 'Strenges NWP: der niedrigere Wert.', { 1: 'Der Tageswert ist höher – ein nicht realisierter Gewinn darf nicht ausgewiesen werden.' }) },
+      { t: 'Einfacher gewogener Durchschnitt (S. 19)', h: tbl(['', 'Menge', 'Preis', 'Wert'], [['AB', '1.500', '2,00', '3.000'], ['Zugang', '4.500', '1,80', '8.100'], ['Zugang', '2.000', '2,10', '4.200'], ['Zugang', '3.000', '2,35', '7.050'], ['Zugang', '2.000', '2,15', '4.300'], ['<b>Summe</b>', '<b>13.000</b>', '', '<b>26.650</b>']]) + '<p class="big">Ø = 26.650 ÷ 13.000 = 2,05 €</p><p>Bilanzansatz: 5.000 Stück × min(2,05; 2,30) = <b>10.250 €</b>.</p>',
+        ask: N('AB 1.000 Stück à 4,00 €, Zugang 3.000 Stück à 5,00 €. Wie hoch ist der einfache gewogene Durchschnitt?', 'Ø je Stück', 4.75, ['Gesamtwert: 4.000 + 15.000.', '19.000 ÷ 4.000 Stück'], '19.000 ÷ 4.000 = 4,75 €.') },
+      { t: 'Permanenter Durchschnitt (S. 20, FOS 2015)', h: '<p>Nach <b>jedem Zugang</b> wird ein neuer Durchschnitt gerechnet; jeder <b>Abgang</b> wird zum aktuellen Durchschnitt bewertet.</p>' + tbl(['', 'Menge', 'Ø', 'Wert'], [['AB', '800', '4,20', '3.360'], ['− Abgang', '200', '4,20', '840'], ['= Bestand', '600', '4,20', '2.520'], ['+ Zugang', '400', '4,00', '1.600'], ['= Bestand', '1.000', Y('4,12'), '4.120']]) + '<p>4.120 ÷ 1.000 = 4,12 € – der neue Durchschnitt.</p>',
+        ask: N('Bestand 600 Stück, Wert 2.472 €. Zugang 600 Stück à 4,08 € (= 2.448 €). Wie hoch ist der neue Durchschnitt?', 'Ø je Stück', 4.10, ['Neuer Wert: 2.472 + 2.448.', '4.920 ÷ 1.200 Stück'], '4.920 ÷ 1.200 = 4,10 € (FOS 2015).') }],
+    terms: [['Strenges NWP', 'UV: immer der niedrigere Wert'], ['Gewogener Durchschnitt', 'Gesamtwert ÷ Gesamtmenge'], ['Permanenter Durchschnitt', 'Neuer Ø nach jedem Zugang'], ['Tageswert', 'Markt-/Börsenpreis am 31.12.'], ['Fifo/Lifo', 'Verbrauchsfolgeverfahren (§ 256)']],
+    mistakes: ['Anfangsbestand im Durchschnitt vergessen.', 'Abgang mit dem Zugangspreis statt mit dem Ø bewerten.', 'Den höheren Tageswert nehmen.', 'Zu früh runden (Nr. 345!).'],
+    alt: { einfach: 'Alle Einkäufe zusammenwerfen und den mittleren Preis nehmen. Dann vergleichen: Ist der Tagespreis niedriger? Dann der.', alltag: 'Du kaufst Gummibärchen: 2 Tüten à 1 € und 2 Tüten à 2 €. Im Schnitt kostet eine Tüte 1,50 €. Wenn sie heute im Laden 1,20 € kosten, ist jede Tüte vorsichtig nur 1,20 € wert.',
+      tabelle: tbl(['Verfahren', 'Wann neuer Ø?', 'Abgänge'], [['einfacher Ø', 'einmal am Jahresende', 'nicht einzeln bewertet'], ['permanenter Ø', 'nach jedem Zugang', 'zum aktuellen Ø']]),
+      visuell: '<div class="flowx"><div class="fx">Ø 2,05</div><div class="arr">vs.</div><div class="fx">Tageswert 2,30</div><div class="arr">→</div><div class="fx"><b>2,05</b><small>niedriger</small></div></div>', schritte: ['Alle Mengen und Werte aufschreiben (inkl. AB).', 'Ø = Summe Werte ÷ Summe Mengen.', 'Mit Tageswert vergleichen → der niedrigere.', 'Bilanzansatz = Inventurmenge × dieser Preis.'] },
+    quiz: [{ q: 'Welches Prinzip gilt für Vorräte?', o: ['strenges NWP', 'gemildertes NWP', 'HWP'], a: 0, why: 'Umlaufvermögen.' }, { q: 'Ein Abgang wird beim permanenten Ø bewertet mit …', o: ['dem aktuellen Durchschnitt', 'dem letzten Zugangspreis', 'dem Tageswert'], a: 0, why: 'S. 20.' }] });
+
+  def('lg5-ford', { pre: ['g-ust', 'lg5-grunds'],
+    intro: 'Heute lernen wir, was passiert, wenn ein Kunde nicht zahlt (5.3.5, Nr. 349–352).',
+    steps: [
+      { t: 'Drei Gruppen – wie eine Ampel', h: tbl(['', 'Bedeutung', 'Bewertung'], [['<span class="cg">einwandfrei</span>', 'Zahlung sicher', 'Nennbetrag'], ['<span class="cy">zweifelhaft</span>', 'Zahlung unsicher (Insolvenzantrag, Mahnungen erfolglos)', 'wahrscheinlicher Wert; Umbuchung auf 2470'], ['<span class="cr">uneinbringlich</span>', 'Ausfall steht fest (Insolvenz mangels Masse abgewiesen, fruchtlos gepfändet, verjährt)', 'voll abschreiben']]),
+        ask: Q('Über das Vermögen eines Kunden wurde ein Insolvenzverfahren beantragt. Wie ist die Forderung einzustufen?', ['zweifelhaft', 'uneinbringlich', 'einwandfrei'], 0, 'Unsicher, aber noch nicht endgültig ausgefallen.', { 1: 'Uneinbringlich ist sie erst, wenn der Ausfall feststeht (z. B. Verfahren mangels Masse abgewiesen).', 2: 'Bei einem Insolvenzantrag ist die Zahlung nicht mehr sicher.' }) },
+      { t: 'Zweifelhaft: umbuchen', h: '<p>Zur Klarheit wird die Forderung umgebucht – mit dem <b>Bruttobetrag</b>. Die Umsatzsteuer bleibt noch unverändert:</p><p class="big">2470 Zweifelhafte Forderungen an 2400 Forderungen a. LL (brutto)</p>',
+        ask: B('Eine Forderung über 5.950 € (brutto) wird zweifelhaft. Buche die Umbuchung.', [['S', '2470', 5950], ['H', '2400', 5950]], ['Umbuchung mit dem Bruttobetrag.', '2470 an 2400.'], '2470 an 2400 5.950 (Nr. 349).') },
+      { t: 'Uneinbringlich: abschreiben', h: '<p>Steht der Ausfall fest, wird der <b>Nettobetrag</b> abgeschrieben. Die enthaltene Umsatzsteuer holen wir vom Finanzamt zurück (4800 im <b>Soll</b>):</p><p class="big">6951 (netto) + 4800 (USt) an 2470 (brutto)</p>',
+        ask: B('Die zweifelhafte Forderung über 5.950 € (brutto, 19 % USt) wird endgültig uneinbringlich.', [['S', '6951', 5000], ['S', '4800', 950], ['H', '2470', 5950]], ['Netto = 5.950 ÷ 1,19 = 5.000.', 'USt 950 zurück → 4800 im Soll.'], '6951 5.000 / 4800 950 an 2470 5.950.') },
+      { t: 'Quote und spätere Zahlung', h: tbl(['Fall', 'Buchung (S. 22)'], [['Quote 40 % von 11.900', '2800 4.760 / 6951 6.000 / 4800 1.140 an 2470 11.900'], ['Zahlung auf abgeschriebene Ford. (5.950)', '2800 5.950 an ' + Y('5455') + ' 5.000 / 4800 950']]) + '<p>Bei der späteren Zahlung lebt die Umsatzsteuer wieder auf (vereinnahmtes Entgelt).</p>' }],
+    terms: [['Zweifelhafte Forderung (2470)', 'Zahlung unsicher'], ['Uneinbringlich', 'Ausfall steht endgültig fest'], ['Insolvenzquote', 'Anteil, den der Gläubiger noch bekommt (brutto)'], ['6951', 'Abschreibungen auf Forderungen wegen Uneinbringlichkeit'], ['5455', 'Erträge aus abgeschriebenen Forderungen']],
+    mistakes: ['Brutto statt netto abschreiben.', 'Die USt schon bei der Umbuchung korrigieren.', 'Quote vom Nettobetrag rechnen (sie ist brutto).', 'Bei späterer Zahlung 2470 statt 5455 buchen.'],
+    alt: { einfach: 'Zahlt ein Kunde vielleicht nicht → auf 2470 umbuchen. Zahlt er sicher nicht → Nettobetrag als Verlust (6951), Steuer zurück (4800).', alltag: 'Du hast einem Freund 119 € geliehen (davon wären 19 € „Steuer“). Er ist pleite. Dein echter Verlust sind 100 €, die 19 € bekommst du vom „Finanzamt“ zurück.',
+      tabelle: tbl(['Situation', 'Buchung'], [['zweifelhaft', '2470 an 2400 (brutto)'], ['uneinbringlich', '6951 + 4800 an 2470'], ['Quote', '2800 + 6951 + 4800 an 2470'], ['späte Zahlung', '2800 an 5455 + 4800']]),
+      visuell: '<div class="flowx"><div class="fx">2400<small>einwandfrei</small></div><div class="arr">→</div><div class="fx">2470<small>zweifelhaft</small></div><div class="arr">→</div><div class="fx">6951 + 4800<small>Ausfall</small></div></div>', schritte: ['Status bestimmen: zweifelhaft oder uneinbringlich?', 'Zweifelhaft: brutto umbuchen.', 'Uneinbringlich: Ausfall brutto → netto (÷ 1,19) und USt berechnen.', 'Quote? Zahlung brutto auf 2800, Rest als Ausfall.'] },
+    quiz: [{ q: 'Wann wird die Umsatzsteuer einer Forderung berichtigt?', o: ['Wenn der Ausfall endgültig feststeht', 'Bei der Umbuchung auf 2470', 'Nie'], a: 0, why: 'S. 21.' }, { q: 'Ausfall 2.380 € brutto. Wie viel wird auf 6951 gebucht?', o: ['2.000 €', '2.380 €', '380 €'], a: 0, why: '2.380 ÷ 1,19.' }] });
+
+  def('lg5-fw', { pre: ['lg5-grunds', 'g-rechnen'],
+    intro: 'Heute lernen wir Fremdwährungsverbindlichkeiten. Dein Lehrer hat dazu geschrieben: „Für GLN und Prüfung – sehr wichtig!!“',
+    steps: [
+      { t: 'Was ist das Problem?', h: '<p>Wir kaufen in den USA ein und schulden 15.000 USD. Wie viel das in Euro ist, hängt vom <b>Kurs</b> ab – und der ändert sich jeden Tag. Bewertet wird zum <b>DKMK</b> (Devisenkassamittelkurs):</p><p class="big">Euro = Fremdwährung ÷ Kurs</p><p>Zugang (Nr. 359): 15.000 ÷ 1,3580 = <b>11.045,66 €</b> → 6010 an 4400 11.045,66.</p>',
+        ask: N('Wir schulden 20.000 USD. DKMK 1,3550 USD/€. Wie viel Euro sind das?', 'Betrag in €', 14760.15, ['Teilen!', '20.000 ÷ 1,3550'], '20.000 ÷ 1,3550 = 14.760,15 € (Nr. 378).') },
+      { t: 'Gestiegen = schlecht, gesunken = gut', h: '<p>Es geht um eine <b>Schuld</b>. Steigt ihr Euro-Wert, müssen wir mehr zahlen → <span class="cr">Verlust</span>. Sinkt er, müssen wir weniger zahlen → <span class="cg">Gewinn</span>. Beide sind noch <b>nicht realisiert</b> (wir haben ja noch nicht bezahlt).</p>' + tbl(['Nr. 359', 'Kurs', 'Euro-Wert', 'Ergebnis'], [['Zugang', '1,3580', '11.045,66', ''], ['31.12. (b)', '1,3450', '11.152,42', R('Verlust 106,76')], ['31.12. (c)', '1,3760', '10.901,16', '<span class="cg">Gewinn 144,50</span>']]),
+        ask: Q('Der Euro-Wert unserer Fremdwährungsschuld ist am 31.12. GESTIEGEN. Was ist das für uns?', ['Ein nicht realisierter Verlust', 'Ein nicht realisierter Gewinn'], 0, 'Höhere Schuld = wir müssen mehr zahlen = Verlust.', { 1: 'Bei Vermögen wäre „gestiegen“ gut. Hier geht es aber um eine SCHULD – mehr Schulden sind schlecht.' }) },
+      { t: 'Restlaufzeit > 1 Jahr (Darlehen): Höchstwertprinzip', h: '<p>Langfristig gilt das HWP: Es wird der <b>höhere</b> Wert aus Zugang und Stichtag angesetzt.</p>' + tbl(['Am 31.12. ist der Wert …', 'Ansatz', 'Buchung'], [['gestiegen', 'neuer, höherer Wert', '6940 an 4250 (Differenz)'], ['gesunken', 'alter, höherer Wert', Y('keine Buchung')]]),
+        ask: { text: 'Darlehen über 100.000 CHF (Laufzeit 5 Jahre), Zugang 61.538,46 €. Am 31.12. ist der Euro-Wert auf 58.823,53 € gesunken. Buche gegebenenfalls (sonst „Keine Buchung nötig“ ankreuzen).', parts: [P.bk('Buchung am 31.12.', [])], hints: ['Restlaufzeit > 1 Jahr → Höchstwertprinzip.', 'Der höhere Wert (Zugang) ist schon gebucht.'], explain: 'Keine Buchung – ein nicht realisierter Gewinn darf nicht ausgewiesen werden; der höhere Wert ist schon gebucht.' } },
+      { t: 'Restlaufzeit ≤ 1 Jahr: immer der Stichtagswert', h: '<p>Bei kurzen Laufzeiten (z. B. Einkauf auf Ziel) wird <b>immer der Wert am Abschlussstichtag</b> angesetzt – egal ob höher oder niedriger (S. 25).</p>' + tbl(['Am 31.12.', 'Buchung', 'Imparitätsprinzip'], [['Wert gesunken (Gewinn)', Y('4400 an 5430'), R('durchbrochen')], ['Wert gestiegen (Verlust)', Y('6940 an 4400'), 'gewahrt']]),
+        ask: B('Nr. 359 c): Zugang 11.045,66 €, am 31.12. beträgt der Wert 10.901,16 € (Restlaufzeit ≤ 1 Jahr). Buche.', [['S', '4400', 144.5], ['H', '5430', 144.5]], ['Wert gesunken → nicht realisierter Gewinn 144,50 €.', '≤ 1 Jahr → wird gebucht: 4400 an 5430.'], '4400 an 5430 144,50 – das Imparitätsprinzip wird durchbrochen.') },
+      { t: 'So begründest du in der GLN (FOS 2014/2015)', h: '<p>Musterformulierung aus der Lehrer-Lösung:</p><p class="big">„Bei Restlaufzeiten bis zu einem Jahr ist die Fremdwährungsverbindlichkeit zum Devisenkassamittelkurs am Abschlussstichtag zu bewerten. Dadurch entsteht ein nicht realisierter Gewinn – das Imparitätsprinzip wurde durchbrochen.“</p>',
+        ask: Q('FOS 2014, 4.4: Ein nicht realisierter Kursgewinn wurde gebucht (≤ 1 Jahr). Wie beurteilst du das?', ['Das Imparitätsprinzip wurde durchbrochen – nicht realisierte Gewinne dürfen grundsätzlich nicht ausgewiesen werden', 'Das Imparitätsprinzip wurde gewahrt', 'Das Höchstwertprinzip wurde eingehalten'], 0, 'Lehrer-Lösung FOS 2014, 4.4.', { 1: 'Gewahrt wäre es nur, wenn ein VERLUST gebucht würde.', 2: 'Nach dem HWP wäre der höhere Wert geblieben – hier wurde aber der niedrigere angesetzt.' }) }],
+    terms: [['Fremdwährungsverbindlichkeit', 'Schuld in ausländischer Währung'], ['DKMK', 'Devisenkassamittelkurs = Mittelwert aus Geld- und Briefkurs'], ['Restlaufzeit', 'Zeit bis zur Zahlung (≤ 1 Jahr oder > 1 Jahr)'], ['Nicht realisiert', 'Noch nicht durch Zahlung bestätigt']],
+    mistakes: ['Kurs malnehmen statt teilen.', 'Gewinn und Verlust verwechseln (bei Schulden ist „gestiegen“ = Verlust).', 'Bei > 1 Jahr einen Gewinn buchen.', '4400 (kurz) und 4250 (Darlehen) verwechseln.', '„gewahrt“ und „durchbrochen“ vertauschen.'],
+    alt: { einfach: 'Schuld in Dollar: Kostet sie am 31.12. mehr Euro → Verlust buchen (6940). Kostet sie weniger → bei kurzer Laufzeit Gewinn buchen (5430), bei langer Laufzeit nichts tun.',
+      alltag: 'Du schuldest deinem Freund in den USA 100 $. Gestern waren das 90 €, heute 95 € – du musst mehr zahlen (Verlust). Wären es nur 85 €, hättest du Glück (Gewinn) – aber das zählt erst, wenn du wirklich bezahlt hast.',
+      tabelle: tbl(['Restlaufzeit', 'Wert gestiegen', 'Wert gesunken'], [['> 1 Jahr', '6940 an 4250', 'keine Buchung'], ['≤ 1 Jahr', '6940 an 4400 (gewahrt)', '4400 an 5430 (durchbrochen)']]),
+      visuell: '<div class="flowx"><div class="fx">Zugang<b>11.045,66</b></div><div class="arr">→</div><div class="fx">31.12.<b>11.152,42</b><small class="cr">+106,76 Verlust</small></div></div>', schritte: ['Euro-Wert beim Zugang: FW ÷ Kurs.', 'Euro-Wert am 31.12.: FW ÷ Stichtagskurs.', 'Differenz: gestiegen = Verlust, gesunken = Gewinn.', 'Restlaufzeit? > 1 Jahr → höherer Wert (Gewinn nicht buchen). ≤ 1 Jahr → Stichtagswert, immer buchen.', 'Imparitätsprinzip: bei Verlust gewahrt, bei Gewinn durchbrochen.'] },
+    quiz: [{ q: 'Restlaufzeit ≤ 1 Jahr, Wert gestiegen. Buchung?', o: ['6940 an 4400', '4400 an 5430', 'keine'], a: 0, why: 'Verlust wird immer gebucht.' }, { q: '683.550 CZK bei 27,8142 CZK/€ sind …', o: ['24.575,58 €', '19.012.705 €', '24.723,75 €'], a: 0, why: 'FOS 2015, 4.2.2.' }] });
+
+  def('lg5-bilanz', { pre: ['g-bilanz'],
+    intro: 'Heute lernen wir, wie eine Kapitalgesellschaft ihre Bilanz gliedert und was Rücklagen sind.',
+    steps: [
+      { t: 'Gliederung (§ 266, kleine KapG)', h: tbl(['Aktiva', 'Passiva'], [['A Anlagevermögen: I Immaterielle, II Sachanlagen, III Finanzanlagen', 'A Eigenkapital: I Gezeichnetes Kapital, II Kapitalrücklage, III Gewinnrücklagen, IV Gewinn-/Verlustvortrag, V Jahresüberschuss'], ['B Umlaufvermögen: I Vorräte, II Forderungen und sonstige VG, III Wertpapiere, IV Flüssige Mittel', 'B Rückstellungen'], ['C Rechnungsabgrenzung (2900)', 'C Verbindlichkeiten · D Rechnungsabgrenzung (4900)']]),
+        ask: Q('Wo steht der Saldo von 2690 Sonstige Forderungen?', ['B II Forderungen und sonstige Vermögensgegenstände', 'C Rechnungsabgrenzungsposten', 'B IV Flüssige Mittel'], 0, 'Sonstige Forderungen sind sonstige Vermögensgegenstände.', { 1: 'In C steht nur die ARAP (2900).', 2: 'Flüssige Mittel sind Kasse und Bank.' }) },
+      { t: 'Rücklagen', h: '<p>Rücklagen sind ein „Polster“ im Eigenkapital (Verlustdeckung, Investitionen). <b>Offene</b> Rücklagen stehen in der Bilanz (Kapital-, Gewinnrücklagen). <b>Stille</b> Rücklagen sieht man nicht – sie entstehen durch Unterbewertung von Vermögen bzw. Überbewertung von Schulden.</p><p>AG: gesetzliche Rücklage bis 10 % des Grundkapitals, jährlich mind. 5 % des Jahresüberschusses.</p>',
+        ask: N('AG: Grundkapital 1.000.000 €, gesetzliche Rücklage bisher 80.000 €, Jahresüberschuss 200.000 €. Wie viel muss mindestens eingestellt werden?', 'Einstellung', 10000, ['5 % von 200.000 = 10.000.', 'Grenze: 10 % von 1.000.000 = 100.000; es fehlen noch 20.000.'], '5 % des JÜ = 10.000 € (die Grenze von 100.000 € ist noch nicht erreicht).') }],
+    terms: [['Gezeichnetes Kapital', 'Grund-/Stammkapital der KapG'], ['Offene Rücklagen', 'In der Bilanz ausgewiesen'], ['Stille Rücklagen', 'Nicht sichtbar, durch Unter-/Überbewertung']],
+    mistakes: ['RAP-Posten bei den Forderungen einordnen.', 'Stille und offene Rücklagen verwechseln.'],
+    alt: { einfach: 'Links: erst langfristiges (A), dann kurzfristiges Vermögen (B), dann Abgrenzung (C). Rechts: Eigenkapital, Rückstellungen, Schulden, Abgrenzung.', alltag: 'Wie ein ordentlicher Schrank: Jedes Konto hat sein Fach.', tabelle: tbl(['Konto', 'Bilanzposten'], [['2800', 'Aktiva B IV'], ['2900', 'Aktiva C'], ['3900', 'Passiva B'], ['4890', 'Passiva C'], ['4900', 'Passiva D']]), visuell: '<div class="tk-row">' + tk('Bilanz', ['A Anlagevermögen', 'B Umlaufvermögen', 'C RAP'], ['A Eigenkapital', 'B Rückstellungen', 'C Verbindlichkeiten', 'D RAP']) + '</div>', schritte: ['Aktiv oder passiv?', 'Lang- oder kurzfristig?', 'Passenden Buchstaben und römische Zahl suchen.'] },
+    quiz: [{ q: 'Wo stehen Rückstellungen in der Bilanz?', o: ['Passiva B', 'Passiva C', 'Aktiva C'], a: 0, why: '§ 266.' }] });
+
+  def('lg5-guv', { pre: ['g-erfolg'],
+    intro: 'Heute lernen wir, wie die GuV einer Kapitalgesellschaft aufgebaut ist (Gesamtkostenverfahren, S. 27).',
+    steps: [
+      { t: 'Die Staffel (GKV)', h: '<ol class="flow"><li>Umsatzerlöse ± Bestandsveränderungen + aktivierte Eigenleistungen + sonstige betriebliche Erträge = <b>Gesamtleistung</b></li><li>− Materialaufwand = <b>Rohergebnis</b></li><li>− Personal − Abschreibungen − sonstige betriebliche Aufwendungen = <b>Betriebsergebnis</b></li><li>+ Finanzerträge − Finanzaufwendungen = Ergebnis der gewöhnlichen Geschäftstätigkeit</li><li>± Steuern vom Einkommen und Ertrag = Ergebnis nach Steuern</li><li>± sonstige Steuern = <b>Jahresüberschuss/-fehlbetrag</b></li></ol>',
+        ask: Q('Gesamtleistung − Materialaufwand = ?', ['Rohergebnis', 'Betriebsergebnis', 'Jahresüberschuss'], 0, 'S. 27.', { 1: 'Zum Betriebsergebnis kommst du erst nach Personal, Abschreibungen und sonstigen Aufwendungen.', 2: 'Der JÜ steht ganz unten.' }) },
+      { t: 'Konten zuordnen', h: tbl(['Konto', 'GuV-Posten'], [['5000', 'Umsatzerlöse'], ['6000–6080', 'Materialaufwand'], ['6200/6300/6400', 'Personalaufwand'], ['6520/6550', 'Abschreibungen'], ['5710 / 7510', 'Zinserträge / Zinsaufwendungen'], ['7700', 'Steuern vom Einkommen und Ertrag'], ['7020 / 7030', 'sonstige Steuern']]) + '<p>' + R('Achtung:') + ' Skript S. 28 enthält noch „außerordentliches Ergebnis“, das es seit 2016 nicht mehr gibt.</p>',
+        ask: Q('Unter welchem Posten steht die Kfz-Steuer (7030)?', ['Sonstige Steuern', 'Steuern vom Einkommen und Ertrag', 'Materialaufwand'], 0, 'Kfz- und Grundsteuer sind sonstige Steuern.', { 1: 'Dazu gehören Gewerbe- und Körperschaftsteuer (gewinnabhängig).', 2: 'Steuern sind kein Material.' }) }],
+    terms: [['Staffelform', 'Untereinander, Schritt für Schritt'], ['Gesamtleistung', 'Alle betrieblichen Erträge der Produktion'], ['Rohergebnis', 'Gesamtleistung − Materialaufwand'], ['Betriebsergebnis', 'Ergebnis der betrieblichen Tätigkeit']],
+    mistakes: ['Zinserträge zur Gesamtleistung zählen.', 'Kfz-Steuer als Steuer vom Ertrag einordnen.'],
+    alt: { einfach: 'Oben die Einnahmen aus dem Verkauf, dann Schritt für Schritt alle Kosten abziehen – unten steht der Gewinn.', alltag: 'Wie dein Monatsbudget: Lohn − Essen − Handy − Sonstiges = was übrig bleibt.', tabelle: tbl(['Stufe', 'Rechnung'], [['Gesamtleistung', 'UE ± BV + akt. EL + sonst. betr. Erträge'], ['Rohergebnis', 'GL − Material'], ['Betriebsergebnis', 'RE − Personal − AfA − sonst. Aufw.'], ['JÜ', '… ± Finanzen ± Steuern']]), visuell: '<ol class="flow"><li>Gesamtleistung</li><li>Rohergebnis</li><li>Betriebsergebnis</li><li>Ergebnis nach Steuern</li><li>Jahresüberschuss</li></ol>', schritte: ['Erträge oben sammeln.', 'Material abziehen.', 'Personal, AfA, Sonstiges abziehen.', 'Finanzbereich, dann Steuern.'] },
+    quiz: [{ q: 'Wohin gehört die Gewerbesteuer (7700)?', o: ['Steuern vom Einkommen und Ertrag', 'sonstige Steuern'], a: 0, why: 'Gewinnabhängige Steuer.' }] });
+
+  RW.Lessons = L;
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
 /* ui/dom.js */
 /* RW GLN Coach – kleine DOM-Hilfen, Icons, Toast, Dialog */
 (function (RW) {
@@ -2641,7 +3414,8 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    folder: '<path d="M3 6h7l2 2h9v11H3z"/>'
+    folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+    teach: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/>'
   };
   D.icon = function (name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; };
 
@@ -2768,11 +3542,11 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     const isOrig = !!task.orig;
     host.innerHTML = '<article class="task" id="' + id + '">' +
       '<div class="task-head"><h3>' + (task.examNo ? 'Aufgabe ' + task.examNo + ': ' : '') + U.esc(task.title) + '</h3><div class="row">' +
-      (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span></div></div>' +
+      (opt.chips === false ? '' : (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span>') + '</div></div>' +
       '<div class="task-text">' + task.text + '</div>' + (task.source && !exam ? '<div class="task-text src">' + U.esc(task.source) + '</div>' : '') +
       task.parts.map(function (p, i) { return partHTML(p, i, id, exam); }).join('') +
       (exam ? '' : '<div class="hintbox" hidden></div><div class="explain" hidden></div><div class="task-foot">' +
-        '<button type="button" class="btn" data-act="hint">Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button><span class="grow"></span>' +
+        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + '<span class="grow"></span>' +
         '<button type="button" class="btn ghost" data-act="reveal" hidden>Lösung zeigen</button><button type="button" class="btn primary" data-act="check">Prüfen</button><button type="button" class="btn green" data-act="next" hidden>' + U.esc(opt.nextLabel || 'Weiter') + '</button></div>') + '</article>';
     const root = D.$('#' + id, host);
     D.datalist();
@@ -2842,7 +3616,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       task.parts.forEach(function (_, i) { lock(i); });
       const ex = D.$('.explain', root);
       if (task.explain) { ex.innerHTML = '<b>' + (st.revealed ? 'So geht’s' : 'Erklärung') + ':</b> ' + task.explain; ex.hidden = false; }
-      D.$('[data-act=check]', root).hidden = true; D.$('[data-act=reveal]', root).hidden = true; D.$('[data-act=hint]', root).hidden = true;
+      D.$('[data-act=check]', root).hidden = true; D.$('[data-act=reveal]', root).hidden = true; const hb = D.$('[data-act=hint]', root); if (hb) hb.hidden = true;
       const nx = D.$('[data-act=next]', root); nx.hidden = false; nx.focus();
       if (opt.onDone) opt.onDone({ score: st.first.score, hints: st.hints, revealed: st.revealed, attempts: st.attempts, results: st.first.results });
     }
@@ -2857,10 +3631,13 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       st.attempts++;
       if (!st.first) st.first = snapshot(results);
       results.forEach(function (r, i) { if (r.correct && !st.ok[i]) { st.ok[i] = true; lock(i); } });
+      const allOk = results.every(function (r) { return r.correct; });
+      if (opt.oneShot && !allOk) { showFeedback(results, true); finish(results); if (opt.onCheck) opt.onCheck(results, false, st); return; }
       showFeedback(results, false);
-      if (results.every(function (r) { return r.correct; })) { finish(results); return; }
-      D.$('[data-act=reveal]', root).hidden = false;
-      if (st.attempts >= 2) D.toast('Tipp: Hol dir einen Hinweis oder frag den Tutor, warum.');
+      if (opt.onCheck) opt.onCheck(results, allOk, st);
+      if (allOk) { finish(results); return; }
+      if (!opt.oneShot) D.$('[data-act=reveal]', root).hidden = false;
+      if (st.attempts >= 2 && !opt.hideHelp) D.toast('Tipp: Hol dir einen Hinweis oder frag den Tutor, warum.');
     }
     function reveal() {
       if (st.done) return;
@@ -2918,13 +3695,14 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   const S = { current: null };
 
   S.levelFor = function (topic) { const t = St.state.topics[topic]; return t ? t.level : 1; };
-  function itemKey(it) { return it.t === 'gen' ? 'g:' + it.gid : it.t === 'orig' ? 't:' + it.id : it.t === 'card' ? 'c:' + it.id : it.t === 'custom' ? 'u:' + it.id : ''; }
+  function itemKey(it) { return it.t === 'gen' ? 'g:' + it.gid : it.t === 'orig' ? 't:' + it.id : it.t === 'card' ? 'c:' + it.id : it.t === 'custom' ? 'u:' + it.id : it.t === 'lask' ? 'l:' + it.topic + ':' + it.i : ''; }
 
   function resolve(it) {
     if (it.t === 'gen') { const def = RW.Gen.REG[it.gid]; const lv = it.level === 'auto' || !it.level ? S.levelFor(def.topic) : +it.level; return RW.Gen.make(it.gid, lv); }
     if (it.t === 'orig') return JSON.parse(JSON.stringify(RW.Tasks.byId[it.id]));
     if (it.t === 'custom') { const c = St.state.custom.tasks.filter(function (x) { return x.id === it.id; })[0]; return c ? JSON.parse(JSON.stringify(c)) : null; }
     if (it.t === 'task') return it.task;
+    if (it.t === 'lask') return RW.Lesson.askTask(it.topic, it.i);
     return null;
   }
 
@@ -2948,6 +3726,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       if (kind === 't' && RW.Tasks.byId[rest]) return { t: 'orig', id: rest };
       if (kind === 'c' && RW.Cards.byId[rest]) return { t: 'card', id: rest };
       if (kind === 'u') return { t: 'custom', id: rest };
+      if (kind === 'l') { const q = rest.split(':'); if (RW.Lessons[q[0]] && RW.Lesson.askTask(q[0], +q[1])) return { t: 'lask', topic: q[0], i: +q[1] }; }
       return null;
     }).filter(Boolean);
   };
@@ -2997,7 +3776,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     if (!task) { s.i++; return S.render(host); }
     RW.TaskView.mount(box, task, { nextLabel: s.i + 1 < s.items.length ? 'Weiter' : 'Abschließen',
       onDone: function (res) {
-        const out = St.record({ itemId: itemKey(it), topic: task.topic, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
+        const out = St.record({ itemId: itemKey(it), topic: task.lesson ? null : task.topic, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
         s.done.push({ title: task.title, score: res.score, revealed: res.revealed, topic: task.topic });
         if (out.level && out.level.changed) { const T = RW.Topics.byId[task.topic]; D.toast((out.level.up ? 'Stark! Nächste Stufe' : 'Wir gehen eine Stufe zurück') + ' bei „' + (T ? T.title : '') + '“.'); }
         const key = itemKey(it);
@@ -3096,8 +3875,13 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     const started = RW.Topics.list.filter(function (t) { return s.topics[t.id]; });
     const weak = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) < 0.5; }).sort(function (a, b) { return b.weight - a.weight; })[0];
     if (weak) out.push({ text: 'Schwach: „' + weak.title + '“ – 5 Aufgaben üben.', href: '#thema/' + weak.id });
-    const next = RW.Topics.list.filter(function (t) { return !s.topics[t.id]; })[0];
-    if (next) out.push({ text: 'Als Nächstes lernen: „' + next.title + '“ (Kapitel ' + next.ch + ').', href: '#thema/' + next.id });
+    const LS = RW.Lesson, nx = LS.next();
+    if (nx) {
+      const NT = RW.Topics.byId[nx], k = LS.status(nx);
+      out.splice(due ? 1 : 0, 0, { text: k === 'neu' ? 'Als Nächstes im Unterricht: „' + NT.title + '“ (Kapitel ' + NT.ch + ').' : 'Unterricht fortsetzen: „' + NT.title + '“ – ' + V.lessonPhaseName(nx) + '.', href: '#lernen/' + nx });
+    }
+    const rep = LS.toRepeat()[0];
+    if (rep) out.push({ text: 'Wiederholen: „' + RW.Topics.byId[rep].title + '“ – Wissenstest erneut machen.', href: '#lernen/' + rep });
     const lastEx = s.exams[s.exams.length - 1];
     if (started.length >= 8 && (!lastEx || Date.now() - lastEx.ts > 7 * 86400000)) out.push({ text: 'Zeit für eine GLN-Simulation unter echten Bedingungen.', href: '#gln' });
     const fey = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) >= 0.6 && !s.feynman[t.id]; })[0];
@@ -3113,18 +3897,20 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     const rows = RW.Topics.list.map(function (t) { return { t: t, m: SRS.mastery(s.topics[t.id]), st: SRS.status(s.topics[t.id]) }; });
     const can = rows.filter(function (r) { return r.m >= 0.5; }).sort(function (a, b) { return b.m - a.m; });
     const open = rows.filter(function (r) { return r.m < 0.5; }).sort(function (a, b) { return (b.t.weight - a.t.weight) || (b.m - a.m); });
-    const lrow = function (r) { return '<a class="lrow" href="#thema/' + r.t.id + '"><span class="ln" title="' + esc(r.t.title) + '">' + esc(r.t.short) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
+    const lrow = function (r) { return '<a class="lrow" href="#lernen/' + r.t.id + '" title="' + esc(RW.Lesson.label(r.t.id)) + '"><span class="ln" title="' + esc(r.t.title) + '">' + esc(r.t.short) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
     const daysLeft = s.settings.glnDate ? U.daysBetween(new Date(), U.parseDay(s.settings.glnDate)) : null;
     const due = SRS.dueList(s.items).length;
     const dueTomorrow = SRS.dueCount(s.items, U.addDays(new Date(new Date().setHours(23, 59, 59)), 1).getTime()) - due;
     const plan = RW.Planner.build(s);
     const todayPlan = plan.days[0];
     const recs = V.recommendations();
+    const LS = RW.Lesson, lnx = LS.next(), lc = LS.counts();
+    const lessonCard = lnx ? '<div class="card nextcard" style="margin-bottom:18px"><div><div class="small muted">' + (LS.status(lnx) === 'neu' ? 'Als Nächstes im Unterricht' : 'Dein Unterricht') + ' · Kapitel ' + esc(RW.Topics.byId[lnx].ch) + '</div><h3 style="margin-top:2px">' + esc(RW.Topics.byId[lnx].title) + '</h3><div class="row small" style="margin-top:6px">' + V.lessonChip(lnx) + (LS.status(lnx) !== 'neu' ? '<span class="muted">' + esc(V.lessonPhaseName(lnx)) + '</span>' : '') + '<span class="muted">Sicher beherrscht: ' + lc.sicher + ' von ' + RW.Topics.list.length + ' Themen</span></div></div><a class="btn primary" href="#lernen/' + lnx + '">' + (LS.status(lnx) === 'neu' ? 'Unterricht starten' : 'Weiter lernen') + '</a></div>' : '';
     // Lernserie: letzte 16 Wochen
     let heat = ''; const start = U.addDays(new Date(), -7 * 16 + 1 - ((new Date().getDay() + 6) % 7));
     for (let i = 0; i < 16 * 7; i++) { const d = U.addDays(start, i); if (d > new Date()) { heat += '<i style="visibility:hidden"></i>'; continue; } const x = s.days[U.dayKey(d)]; const m = x ? x.sec / 60 + x.tasks * 2 : 0; heat += '<i class="' + (m >= 30 ? 'l3' : m >= 12 ? 'l2' : m > 0 ? 'l1' : '') + '" title="' + U.fmtDate(d) + (x ? ': ' + x.tasks + ' Aufgaben, ' + U.fmtMin(x.sec) : '') + '"></i>'; }
     host.innerHTML =
-      '<div class="page-head"><div><h1>Deine Wissensbilanz</h1><p>' + (daysLeft !== null ? (daysLeft > 0 ? 'Noch <b>' + daysLeft + ' Tage</b> bis zur GLN.' : daysLeft === 0 ? '<b>Heute ist GLN</b> – viel Erfolg!' : 'GLN-Datum liegt in der Vergangenheit – neues Datum im Lernplan eintragen.') : 'Ziel: Note 2 oder besser.') + ' Links steht, was du schon kannst – rechts, was noch offen ist.</p><p class="small"><span class="chip" id="dash-sync" style="white-space:normal;line-height:1.35;padding:4px 10px"></span></p></div><a class="btn primary" href="#heute">Heute lernen</a></div>' +
+      '<div class="page-head"><div><h1>Deine Wissensbilanz</h1><p>' + (daysLeft !== null ? (daysLeft > 0 ? 'Noch <b>' + daysLeft + ' Tage</b> bis zur GLN.' : daysLeft === 0 ? '<b>Heute ist GLN</b> – viel Erfolg!' : 'GLN-Datum liegt in der Vergangenheit – neues Datum im Lernplan eintragen.') : 'Ziel: Note 2 oder besser.') + ' Links steht, was du schon kannst – rechts, was noch offen ist.</p><p class="small"><span class="chip" id="dash-sync" style="white-space:normal;line-height:1.35;padding:4px 10px"></span></p></div><a class="btn' + (lnx ? '' : ' primary') + '" href="#heute">Heute lernen</a></div>' + lessonCard +
       '<div class="two-side" id="dash-top">' +
       '<div class="ledger" role="table" aria-label="Wissensbilanz"><div class="ledger-head"><div><span>Aktiva · Das kannst du</span><span class="tnum">' + can.length + '</span></div><div><span>Passiva · Das fehlt noch</span><span class="tnum">' + open.length + '</span></div></div>' +
       '<div class="ledger-body"><div class="ledger-col"><div class="lcol-h"><span>Aktiva · Das kannst du</span><span>' + can.length + '</span></div>' + (can.length ? can.map(lrow).join('') : '<p class="muted small" style="margin-top:8px">Noch leer. Jedes Thema, das du zu mindestens 50 % beherrschst, wandert hierher.</p>') + '</div><div class="ledger-col"><div class="lcol-h"><span>Passiva · Das fehlt noch</span><span>' + open.length + '</span></div>' + open.map(lrow).join('') + '</div></div>' +
@@ -3149,9 +3935,9 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       '<div class="stack">' + day.blocks.map(function (b, i) {
         const T = b.topic ? RW.Topics.byId[b.topic] : null;
         return '<div class="card spread"><div><div class="small muted">Einheit ' + (i + 1) + ' · ' + b.minutes + ' min</div><h3>' + esc(b.label) + '</h3>' + (T ? '<div class="small muted">Kapitel ' + esc(T.ch) + ' · Prüfungsrelevanz ' + '●'.repeat(T.weight) + '○'.repeat(5 - T.weight) + '</div>' : '') + '</div>' +
-          '<div class="row">' + (b.kind === 'learn' ? '<a class="btn" href="#thema/' + b.topic + '">Thema lesen</a>' : '') + '<button class="btn ' + (i === 0 ? 'primary' : '') + '" data-b="' + i + '">Starten</button></div></div>';
+          '<div class="row">' + (b.kind === 'learn' ? '<span class="small muted">' + esc(V.lessonPhaseName(b.topic)) + '</span><a class="btn ' + (i === 0 ? 'primary' : '') + '" href="#lernen/' + b.topic + '">Unterricht</a>' : '<button class="btn ' + (i === 0 ? 'primary' : '') + '" data-b="' + i + '">Starten</button>') + '</div></div>';
       }).join('') + '</div>' +
-      '<p class="small muted section">Der Plan passt sich an: Je besser du ein Thema kannst, desto weniger Zeit bekommt es. Einstellungen im <a href="#plan">Lernplan</a>.</p>';
+      '<p class="small muted section">Der Plan passt sich an: Je besser du ein Thema kannst, desto weniger Zeit bekommt es. „Unterricht“-Einheiten öffnen die Unterrichtsstunde (Theorie, Beispiele, Üben, Test); „Alles am Stück“ enthält nur Wiederholungen und Übungen. Einstellungen im <a href="#plan">Lernplan</a>.</p>';
     function itemsFor(b) {
       const n = Math.max(3, Math.round(b.minutes / 4));
       if (b.kind === 'review') { const r = RW.Session.review(Math.max(5, n)); return r.length ? r : RW.Session.mixed(Math.min(5, n)); }
@@ -3163,7 +3949,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       const bb = e.target.closest('[data-b]');
       if (bb) { const b = day.blocks[+bb.getAttribute('data-b')]; if (b.kind === 'exam') { location.hash = '#gln'; return; } RW.Session.start({ title: b.label, items: itemsFor(b), back: '#heute' }); }
       if (e.target.closest('[data-all]')) {
-        let items = []; day.blocks.forEach(function (b) { if (b.kind !== 'exam') items = items.concat(itemsFor(b)); });
+        let items = []; day.blocks.forEach(function (b) { if (b.kind !== 'exam' && b.kind !== 'learn') items = items.concat(itemsFor(b)); });
         RW.Session.start({ title: 'Heute – alle Einheiten', items: items.slice(0, 40), back: '#heute' });
       }
     });
@@ -3176,13 +3962,13 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     let stage = '';
     ts.forEach(function (t) {
       if (t.stage !== stage) { stage = t.stage; html += '<div class="stage-h">' + esc(RW.Topics.STAGES[stage]) + '</div>'; }
-      const tp = St.state.topics[t.id], m = SRS.mastery(tp), stt = SRS.status(tp);
-      html += '<a class="trow" href="#thema/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">Prüfungsrelevanz ' + '●'.repeat(t.weight) + '○'.repeat(5 - t.weight) + (tp ? ' · Stufe ' + ['', 'leicht', 'mittel', 'schwer'][tp.level] : '') + '</span></span><span class="tb">' + D.bar(m) + '</span><span class="ts"><span class="chip ' + STATUS_CHIP[stt.key] + '">' + esc(stt.label) + '</span></span></a>';
+      const tp = St.state.topics[t.id], m = SRS.mastery(tp);
+      html += '<a class="trow" href="#lernen/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">Prüfungsrelevanz ' + '●'.repeat(t.weight) + '○'.repeat(5 - t.weight) + (tp ? ' · Übungsstufe ' + ['', 'leicht', 'mittel', 'schwer'][tp.level] + ' · ' + Math.round(m * 100) + ' %' : '') + '</span></span><span class="tb">' + V.lessonDots(t.id) + '</span><span class="ts">' + V.lessonChip(t.id) + '</span></a>';
     });
     host.innerHTML = html + '</div>';
   }
-  V.grundlagen = function (host) { topicList(host, 'grund', 'Grundlagen-Trainer', 'Alles, was du als Voraussetzung für den Jahresabschluss sicher können musst. Jedes Thema: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage.'); };
-  V.lg5 = function (host) { topicList(host, 'lg5', 'Lerngebiet 5 – Jahresabschluss', 'Das komplette Kapitel aus deinem Skript (5.1 bis 5.6), in Unterthemen zerlegt – mit deinen Originalaufgaben und neuen Aufgaben in drei Schwierigkeitsstufen.'); };
+  V.grundlagen = function (host) { topicList(host, 'grund', 'Grundlagen-Trainer', 'Alles, was du als Voraussetzung für den Jahresabschluss sicher können musst. Jedes Thema lernst du im Unterricht in 5 Phasen: Theorie verstehen → Beispiele sehen → gemeinsam üben → selbstständig üben → Wissenstest. Die Punkte zeigen, wie weit du bist.'); };
+  V.lg5 = function (host) { topicList(host, 'lg5', 'Lerngebiet 5 – Jahresabschluss', 'Das komplette Kapitel aus deinem Skript (5.1 bis 5.6), in Unterthemen zerlegt. Jedes Thema wird dir Schritt für Schritt beigebracht – mit deinen Originalaufgaben und neuen Aufgaben in drei Schwierigkeitsstufen.'); };
 
   /* ================= THEMA ================= */
   V.thema = function (host, id, anchor) {
@@ -3198,6 +3984,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     let conflict = t.conflict || '';
     if (id === 'lg5-ja') { const v = St.state.settings.sizeClasses; conflict += ' <br><b>Deine Einstellung:</b> ' + ({ skript: 'Werte aus dem Skript', ikr: 'Werte aus dem IKR-Blatt 2025', hgb: 'aktuelles HGB (seit 2024)' }[v] || v) + ' (ändern unter Optionen).'; }
     host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#' + (t.area === 'grund' ? 'grundlagen' : 'lg5') + '">' + (t.area === 'grund' ? 'Grundlagen' : 'Lerngebiet 5') + '</a> · Kapitel ' + esc(t.ch) + '</div><h1>' + esc(t.title) + '</h1></div></div>' +
+      '<div class="notice blue" style="margin-bottom:18px"><div class="spread"><span><b>Spickzettel & schnelle Übung.</b> Richtig gelernt wird im Unterricht – Lernstand: ' + V.lessonChip(id) + '</span><a class="btn primary small" href="#lernen/' + id + '">' + (RW.Lesson.status(id) === 'neu' ? 'Unterricht starten' : 'Zum Unterricht') + '</a></div></div>' +
       '<div class="lesson"><div>' +
       '<div class="step"><h3><span class="num">1</span>Einfach erklärt</h3><p>' + t.simple + '</p></div>' +
       '<div class="step"><h3><span class="num">2</span>Die Regel</h3><div class="rule">' + t.rule + '</div></div>' +
@@ -3221,7 +4008,8 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     }
     newTask();
     // Verständnisfrage (aktives Erinnern: erst antworten, dann Erklärung)
-    const q = t.check, qb = D.$('#th-q', host);
+    const qp = RW.Lesson.shuffle({ type: 'choice', options: t.check.options.slice(), answer: t.check.answer });
+    const q = { q: t.check.q, options: qp.options, answer: qp.answer, why: t.check.why }, qb = D.$('#th-q', host);
     qb.innerHTML = '<p><b>' + esc(q.q) + '</b></p><div class="opts">' + q.options.map(function (o, i) { return '<label class="opt"><input type="radio" name="thq" value="' + i + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</div><div class="row" style="margin-top:10px"><button class="btn" data-q>Antwort prüfen</button></div><div class="fb"></div>';
     D.$('[data-q]', qb).addEventListener('click', function () {
       const c = D.$('input:checked', qb); if (!c) { D.toast('Wähle zuerst eine Antwort.'); return; }
@@ -3271,6 +4059,392 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
       s.glnDate = D.$('#pl-date', host).value; s.minutesPerDay = U.clamp(+D.$('#pl-min', host).value || 30, 10, 240); s.daysPerWeek = +D.$('#pl-days', host).value;
       St.touch(); D.toast('Plan aktualisiert.'); V.plan(host);
     });
+  };
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
+/* ui/views-lesson.js */
+/* RW GLN Coach – Unterricht: Lernpfad (#unterricht) und Unterrichtsstunde je Thema (#lernen/<id>)
+ * Phase 1 Theorie an der Tafel (mit Zwischenfragen) → 2 Beispiele gemeinsam → 3 gemeinsam üben →
+ * 4 selbstständig üben → 5 Wissenstest. Vorher: Check der Grundlagen. */
+(function (RW) {
+  'use strict';
+  const U = RW.U, D = RW.DOM, St = RW.Store, A = RW.Accounts, C = RW.Checker, esc = U.esc;
+  const V = RW.Views = RW.Views || {};
+  const LS = RW.Lesson;
+  const LVNAME = ['sehr einfach', 'schwieriger', 'GLN-Niveau'];
+  const ALT = [['einfach', 'Einfacher erklären'], ['alltag', 'Alltagsbeispiel'], ['tabelle', 'Als Tabelle'], ['visuell', 'Visuell'], ['schritte', 'Schritt für Schritt'], ['beispiel', 'Anderes Beispiel']];
+
+  function strip(h) { return String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function teach(html, cls) { return '<div class="teach' + (cls ? ' ' + cls : '') + '"><span class="av" aria-hidden="true">L</span><div class="bub">' + html + '</div></div>'; }
+  function chip(id) { const k = LS.status(id); return '<span class="chip ' + LS.CHIP[k] + '">' + esc(LS.LABEL[k]) + '</span>'; }
+  V.lessonChip = chip;
+  /** Phase gilt als geschafft, wenn der Lernstand es belegt (nicht nur, weil sie freigeschaltet ist) */
+  function phaseDone(id, n) { const rk = LS.rank(LS.status(id)); return n <= 3 ? rk >= 2 : n === 4 ? rk >= 3 : rk >= 4; }
+  function dots(id) {
+    const r = LS.peek(id);
+    return '<span class="pdots" aria-label="Phase">' + LS.PHASES.map(function (p) {
+      const done = phaseDone(id, p.n);
+      const cur = r && r.phase === p.n && !done;
+      return '<i class="' + (done ? 'd' : cur ? 'c' : '') + '" title="' + esc(p.t) + '"></i>';
+    }).join('') + '</span>';
+  }
+  V.lessonDots = dots;
+  function phaseName(id) { const r = LS.peek(id); const p = LS.PHASES[(r && r.phase ? r.phase : 1) - 1]; return 'Phase ' + p.n + ' von 5: ' + p.t; }
+  V.lessonPhaseName = phaseName;
+  function top() { try { window.scrollTo(0, 0); } catch (e) { /* ignorieren */ } }
+
+  /* ================= LERNPFAD ================= */
+  V.unterricht = function (host) {
+    const nx = LS.next(), c = LS.counts(), rep = LS.toRepeat();
+    const NT = nx ? RW.Topics.byId[nx] : null;
+    let html = '<div class="page-head"><div><h1>Unterricht</h1><p>Ich bringe dir jedes Thema bei wie ein Lehrer an der Tafel – Schritt für Schritt, mit Fragen an dich. Erst wenn der Wissenstest sitzt, empfehle ich dir das nächste Thema.</p></div>' + (nx ? '<a class="btn primary" href="#lernen/' + nx + '">Weiter lernen</a>' : '') + '</div>' +
+      '<div class="order">' + ['Theorie verstehen', 'Beispiele sehen', 'Gemeinsam üben', 'Selbstständig üben', 'Wissenstest', 'Wiederholen', 'Nächstes Thema'].map(function (t, i) { return '<span>' + (i + 1 <= 5 ? '<b>' + (i + 1) + '</b>' : '') + esc(t) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '</div>';
+    if (NT) {
+      const k = LS.status(nx);
+      html += '<div class="card nextcard section"><div><div class="small muted">' + (k === 'neu' ? 'Als Nächstes im Unterricht' : 'Hier machst du weiter') + ' · Kapitel ' + esc(NT.ch) + '</div><h2>' + esc(NT.title) + '</h2><div class="row" style="margin-top:6px">' + chip(nx) + (k !== 'neu' ? '<span class="small muted">' + esc(phaseName(nx)) + '</span>' : '') + '</div></div><a class="btn primary" href="#lernen/' + nx + '">' + (k === 'neu' ? 'Unterricht starten' : 'Weiter lernen') + '</a></div>';
+    } else html += '<div class="notice green section"><b>Alle Themen sicher beherrscht.</b> Halte dein Wissen mit den Wiederholungen und GLN-Simulationen frisch.</div>';
+    if (rep.length) html += '<div class="card section"><h3>Wiederholen</h3><p class="small muted">Diese Themen konntest du schon – ein kurzer Wissenstest frischt sie auf (Spaced Repetition).</p><div class="row">' + rep.slice(0, 6).map(function (id) { return '<a class="btn small" href="#lernen/' + id + '">' + esc(RW.Topics.byId[id].short) + '</a>'; }).join('') + '</div></div>';
+    html += '<div class="legend section">' + LS.ORDER.map(function (k) { return '<span class="chip ' + LS.CHIP[k] + '">' + esc(LS.LABEL[k]) + ' · ' + c[k] + '</span>'; }).join('') + '</div><div class="topics">';
+    let stage = '';
+    RW.Topics.list.forEach(function (t) {
+      if (!LS.has(t.id)) return;
+      if (t.stage !== stage) { stage = t.stage; html += '<div class="stage-h">' + esc(RW.Topics.STAGES[stage]) + '</div>'; }
+      const pre = LS.prereqs(t.id).map(function (p) { return RW.Topics.byId[p].short; });
+      html += '<a class="trow" href="#lernen/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">' + (pre.length ? 'baut auf: ' + esc(pre.join(', ')) : 'keine Voraussetzungen') + '</span></span><span class="tb">' + dots(t.id) + '</span><span class="ts">' + chip(t.id) + '</span></a>';
+    });
+    host.innerHTML = html + '</div>';
+  };
+
+  /* ================= UNTERRICHTSSTUNDE ================= */
+  V.lernen = function (host, id) {
+    if (!id) return V.unterricht(host);
+    const T = RW.Topics.byId[id], les = RW.Lessons && RW.Lessons[id];
+    if (!T || !les) { host.innerHTML = '<div class="empty">Dieses Thema gibt es nicht. <a href="#unterricht">Zum Lernpfad</a></div>'; return; }
+    const view = { pre: null, test: null, cur: null };
+    V.lessonDebug = function () { return view; }; // für die Browser-Tests
+
+    function draw() {
+      const r = LS.peek(id);
+      const phase = r ? r.phase : 0;
+      const un = LS.unlocked(id);
+      const back = r && r.returnTo && RW.Topics.byId[r.returnTo] ? r.returnTo : '';
+      host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#unterricht">Unterricht</a> · Kapitel ' + esc(T.ch) + '</div><h1>' + esc(T.title) + '</h1><div class="row" style="margin-top:8px">' + chip(id) + '<a class="small" href="#thema/' + id + '">Spickzettel</a><button class="btn ghost small" data-tut>Tutor fragen</button></div></div></div>' +
+        (back ? '<div class="notice blue">Du lernst gerade eine Grundlage für „' + esc(RW.Topics.byId[back].title) + '“. Sobald du die Grundlagen verstanden hast, geht es dort weiter. <a href="#lernen/' + back + '">Jetzt zurück</a></div>' : '') +
+        (phase >= 1 ? '<nav class="phases" aria-label="Phasen">' + LS.PHASES.map(function (p) {
+          const st = p.n === phase ? 'cur' : p.n > un ? 'lock' : phaseDone(id, p.n) ? 'done' : 'open';
+          return '<button type="button" class="ph ' + st + '" data-ph="' + p.n + '"' + (st === 'lock' ? ' disabled' : '') + (st === 'cur' ? ' aria-current="step"' : '') + '><b>' + (st === 'done' ? '✓' : p.n) + '</b><span>' + esc(p.t) + '</span></button>';
+        }).join('') + '</nav>' : '') +
+        '<div id="ls-body"></div>' +
+        (phase >= 1 && phase <= 3 ? '<div class="altbar card flat section"><div class="small"><b>Nicht verstanden?</b> Ich erkläre es dir anders:</div><div class="row">' + ALT.map(function (a) { return '<button type="button" class="btn small" data-alt="' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div><div id="alt-out"></div></div>' : '');
+      const body = D.$('#ls-body', host);
+      D.$$('[data-ph]', host).forEach(function (b) { b.addEventListener('click', function () { LS.setPhase(id, +b.getAttribute('data-ph')); view.test = null; draw(); top(); }); });
+      D.$$('[data-alt]', host).forEach(function (b) { b.addEventListener('click', function () { alt(b.getAttribute('data-alt')); }); });
+      D.$('[data-tut]', host).addEventListener('click', function () { RW.App.openTutor({ topic: T }); });
+      if (phase === 0) return view.pre ? preCheck(body) : intro(body);
+      [null, theory, examples, together, alone, test][phase](body);
+    }
+
+    /* ---------- Einstieg ---------- */
+    function intro(body) {
+      const pre = LS.prereqs(id);
+      const steps = LS.steps(id);
+      body.innerHTML = teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
+        '<div class="grid g2 section"><div class="card"><h3>Das lernst du</h3><ol class="flow small">' + steps.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="card"><h3>Das brauchst du dafür</h3>' + (pre.length ? '<ul class="plain">' + pre.map(function (p) { return '<li class="spread"><a href="#lernen/' + p + '">' + esc(RW.Topics.byId[p].title) + '</a>' + chip(p) + '</li>'; }).join('') + '</ul><p class="small muted">Fehlt dir etwas davon, prüfe ich es kurz zu Beginn und bringe es dir notfalls zuerst bei.</p>' : '<p class="small muted">Keine Voraussetzungen – du kannst sofort anfangen.</p>') + '</div></div>' +
+        '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>';
+      D.$('[data-go]', body).addEventListener('click', function () {
+        const miss = LS.missing(id);
+        if (miss.length) { view.pre = { list: miss, i: 0, failed: [] }; draw(); }
+        else { LS.begin(id); draw(); }
+        top();
+      });
+      D.$('[data-skip]', body).addEventListener('click', function () { LS.setPhase(id, 5); LS.rec(id).skip = true; LS.save(id); draw(); top(); });
+    }
+
+    /* ---------- Voraussetzungs-Check ---------- */
+    function preCheck(body) {
+      const pc = view.pre;
+      if (pc.i >= pc.list.length) { view.pre = null; LS.begin(id); draw(); return; }
+      const pid = pc.list[pc.i], PT = RW.Topics.byId[pid];
+      body.innerHTML = teach('<p>Bevor wir mit „' + esc(T.title) + '“ anfangen, schaue ich kurz, ob die Grundlagen sitzen. Grundlage ' + (pc.i + 1) + ' von ' + pc.list.length + ': <b>' + esc(PT.title) + '</b>.</p>') + '<div id="pre-q" class="section"></div><div id="pre-fb"></div>';
+      view.cur = LS.prereqTask(pid, LS.peek(pid) ? (LS.peek(pid).tests || 0) : 0);
+      RW.TaskView.mount(D.$('#pre-q', body), view.cur, { chips: false, hideHelp: true, oneShot: true, nextLabel: 'Weiter',
+        onDone: function (res) {
+          St.record({ itemId: null, topic: null, score: res.score, hints: 0, revealed: false, title: 'Grundlagen-Check: ' + PT.title, results: res.results });
+          const fb = D.$('#pre-fb', body);
+          if (res.score >= 0.999) { LS.preOk(pid); fb.innerHTML = teach('<p><b>Sitzt.</b> Die Grundlage „' + esc(PT.short) + '“ hast du drauf.</p>', 'ok'); return; }
+          fb.innerHTML = teach('<p>Hier hakt es noch bei der Grundlage <b>„' + esc(PT.title) + '“</b>. Ohne sie wird „' + esc(T.short) + '“ unnötig schwer. Mein Vorschlag: Wir lernen zuerst diese Grundlage (ca. 15–20 Minuten). Danach machen wir genau hier weiter.</p><div class="row"><button class="btn primary" data-learnpre>Erst „' + esc(PT.short) + '“ lernen</button><button class="btn ghost" data-ignore>Trotzdem weitermachen</button></div>', 'warn');
+          D.$('[data-learnpre]', fb).addEventListener('click', function () { const pr = LS.rec(pid); pr.returnTo = id; LS.begin(pid); location.hash = '#lernen/' + pid; });
+          D.$('[data-ignore]', fb).addEventListener('click', function () { pc.i++; draw(); top(); });
+        },
+        onNext: function () { pc.i++; draw(); top(); } });
+    }
+
+    /* ---------- Phase 1: Theorie an der Tafel ---------- */
+    function theory(body) {
+      const r = LS.rec(id), steps = LS.steps(id);
+      r.step = U.clamp(r.step || 0, 0, steps.length - 1);
+      const s = steps[r.step];
+      const answered = s.ask && r.asks[s.i];
+      body.innerHTML = (r.step === 0 ? teach('<p>' + esc(les.intro) + '</p>') : '') +
+        '<div class="spread section"><span class="small muted">Tafel ' + (r.step + 1) + ' von ' + steps.length + '</span><span class="sdots">' + steps.map(function (_, i) { return '<i class="' + (i < r.step ? 'd' : i === r.step ? 'c' : '') + '"></i>'; }).join('') + '</span></div>' +
+        '<section class="board" aria-label="Tafel"><h2>' + esc(s.t) + '</h2>' + s.h + '</section>' +
+        (s.ask ? '<div class="section">' + teach('<p><b>Jetzt du.</b> Beantworte die Frage – ich warte auf deine Antwort, bevor wir weitermachen.</p>') + '<div id="ask"></div><div id="ask-fb"></div></div>' : '') +
+        '<div class="row section"><button class="btn" data-prev' + (r.step === 0 ? ' disabled' : '') + '>Zurück</button><span class="grow"></span><button class="btn primary" data-next' + (s.ask && !answered ? ' disabled title="Erst die Frage beantworten"' : '') + '>' + (r.step === steps.length - 1 ? 'Weiter zu den Beispielen' : 'Weiter') + '</button></div>';
+      const nextBtn = D.$('[data-next]', body);
+      if (s.ask) {
+        const task = LS.askTask(id, s.i); view.cur = task;
+        RW.TaskView.mount(D.$('#ask', body), task, { chips: false, nextLabel: r.step === steps.length - 1 ? 'Weiter zu den Beispielen' : 'Weiter an der Tafel',
+          onCheck: function (results, ok, st) {
+            const fb = D.$('#ask-fb', body);
+            if (ok) fb.innerHTML = teach('<p><b>' + (st.attempts === 1 ? 'Richtig!' : 'Jetzt stimmt’s.') + '</b> ' + task.explain + '</p>', 'ok');
+            else if (st.attempts === 1) fb.innerHTML = teach('<p>Nicht schlimm – genau hier hängen viele. Lies meinen Hinweis direkt unter deiner Antwort und versuch es noch einmal. Wenn du willst, erkläre ich es dir unten auch anders (z. B. mit einem Alltagsbeispiel).</p>', 'warn');
+            else fb.innerHTML = teach('<p>Noch nicht. Nimm dir einen <b>Hinweis</b> – oder lass dir die Lösung zeigen, dann erkläre ich sie dir.</p>', 'warn');
+          },
+          onDone: function (res) {
+            LS.answerAsk(id, s.i, res);
+            nextBtn.disabled = false; nextBtn.removeAttribute('title');
+            if (res.revealed || res.score < 0.999) D.$('#ask-fb', body).innerHTML = teach('<p>Schau dir die Erklärung oben genau an. Diese Frage stelle ich dir später noch einmal – in deinen Wiederholungen.</p>', 'warn');
+          },
+          onNext: function () { nextBtn.click(); } });
+      }
+      D.$('[data-prev]', body).addEventListener('click', function () { r.step--; LS.save(id); draw(); top(); });
+      nextBtn.addEventListener('click', function () {
+        if (r.step < steps.length - 1) { r.step++; LS.save(id); draw(); top(); return; }
+        LS.setPhase(id, 2); r.ex = 0; LS.save(id); draw(); top();
+      });
+    }
+
+    /* ---------- Phase 2: Beispiele gemeinsam ---------- */
+    function examples(body) {
+      const r = LS.rec(id);
+      r.ex = U.clamp(r.ex || 0, 0, 2);
+      if (!r.exSeeds) r.exSeeds = [U.seed(), U.seed(), U.seed()];
+      const task = LS.example(id, r.ex, r.exSeeds[r.ex]);
+      const beats = buildBeats(task);
+      let pos = 0;
+      body.innerHTML = teach(r.ex === 0 ? '<p>Jetzt löse ich Aufgaben vor – erst eine ganz einfache, dann eine schwierigere, dann eine auf GLN-Niveau. Bei jedem Schritt sage ich dir, <b>warum</b>. Wo ich dich frage, überlegst du mit.</p>' : '<p>Beispiel ' + (r.ex + 1) + ' – ' + LVNAME[r.ex] + '. Achte darauf, was sich gegenüber dem letzten Beispiel ändert.</p>') +
+        '<div class="card section"><div class="spread"><b>Beispiel ' + (r.ex + 1) + ' von 3</b><span class="chip">' + LVNAME[r.ex] + '</span></div><div class="task-text" style="padding:8px 0 0">' + task.text + '</div></div>' +
+        '<div class="beats" id="beats"></div><div class="row section" id="ex-nav"></div>';
+      const box = D.$('#beats', body), nav = D.$('#ex-nav', body);
+      function show() {
+        box.innerHTML = '';
+        for (let i = 0; i <= pos; i++) { const el = document.createElement('div'); el.className = 'beat' + (i === pos && pos > 0 ? ' new' : ''); box.appendChild(el); beats[i].render(el, i === pos ? onAnswered : null); }
+        navDraw();
+      }
+      let waiting = false;
+      function onAnswered() { waiting = false; navDraw(); }
+      function navDraw() {
+        waiting = beats[pos].interactive && !beats[pos].done;
+        const last = pos >= beats.length - 1;
+        nav.innerHTML = (last ? (r.ex < 2 ? '<button class="btn" data-other>Anderes Beispiel dieser Art</button><span class="grow"></span><button class="btn primary" data-nextex>Nächstes Beispiel (' + LVNAME[r.ex + 1] + ')</button>' : '<button class="btn" data-other>Anderes Beispiel dieser Art</button><span class="grow"></span><button class="btn primary" data-p3>Weiter: Gemeinsam üben</button>')
+          : '<span class="grow"></span><button class="btn primary" data-step' + (waiting ? ' disabled title="Erst deine Antwort"' : '') + '>Nächster Schritt</button>');
+        const st = D.$('[data-step]', nav); if (st) st.addEventListener('click', function () { pos++; show(); const b = box.lastChild; if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' }); });
+        const ot = D.$('[data-other]', nav); if (ot) ot.addEventListener('click', function () { r.exSeeds[r.ex] = U.seed(); LS.save(id); draw(); });
+        const ne = D.$('[data-nextex]', nav); if (ne) ne.addEventListener('click', function () { r.ex++; LS.save(id); draw(); top(); });
+        const p3 = D.$('[data-p3]', nav); if (p3) p3.addEventListener('click', function () { LS.setPhase(id, 3); draw(); top(); });
+      }
+      show();
+    }
+    /** Lösungsweg in kleine Schritte zerlegen; bei Buchungen fragt der Lehrer für jede Zeile „Soll oder Haben?“ */
+    function buildBeats(task) {
+      const beats = [];
+      const say = function (html) { return { render: function (el) { el.innerHTML = teach(html); } }; };
+      beats.push(say('<p><b>Schritt 1 – Verstehen, was passiert.</b> Lies die Aufgabe in Ruhe. Frag dich: Welche Werte verändern sich? Fließt Geld? Entsteht Aufwand oder Ertrag?</p>'));
+      (task.hints || []).forEach(function (h, i) { beats.push(say('<p><b>Gedanke ' + (i + 1) + ':</b> ' + esc(h) + '</p>')); });
+      task.parts.forEach(function (p) {
+        if (p.type === 'booking') {
+          const sol = p.sol[0];
+          if (!sol.length) { beats.push(say('<p><b>' + esc(p.label) + ':</b> Hier ist <b>keine Buchung</b> nötig. Genau das ist der Trick dieser Aufgabe.</p>')); return; }
+          sol.forEach(function (l) { beats.push(sideBeat(l)); });
+          beats.push(say('<p><b>Zusammen ergibt das den Buchungssatz:</b></p>' + D.bookingTable(sol) + '<p class="small">Kontrolle: Soll-Summe = Haben-Summe = ' + U.eur(U.sum(sol.filter(function (l) { return l[0] === 'S'; }), function (l) { return l[2]; })) + ' ✓</p>'));
+        } else if (p.type === 'choice') beats.push(choiceBeat(p));
+        else if (p.type === 'number') beats.push(revealBeat('<b>' + esc(p.label) + '</b> – überleg kurz selbst, dann deck auf.', '<b>' + U.num(p.answer, p.dec === undefined ? 2 : p.dec) + (p.unit ? ' ' + esc(p.unit) : '') + '</b>' + (p.explain ? ' – ' + p.explain : '')));
+        else if (p.type === 'grid') beats.push(revealBeat('<b>' + esc(p.label) + '</b> – rechne die Zeilen im Kopf mit.', p.rows.map(function (row) { return esc(row.label) + ': ' + row.cells.filter(function (c) { return c.answer !== undefined; }).map(function (c) { return U.num(c.answer, c.dec === undefined ? 2 : c.dec); }).join(' / '); }).join('<br>')));
+        else if (p.type === 'text') beats.push(revealBeat('<b>' + esc(p.label) + '</b> – wie würdest du es formulieren?', esc(C.solutionText(p))));
+      });
+      if (task.explain) beats.push(say('<p><b>Zusammengefasst:</b> ' + task.explain + '</p>'));
+      return beats;
+    }
+    function sideBeat(l) {
+      const b = { interactive: true, done: false };
+      b.render = function (el, cb) {
+        const q = '<p>Nächste Zeile: <b>' + l[1] + ' ' + esc(A.name(l[1])) + '</b> mit ' + U.eur(l[2]) + '. Kommt das Konto ins <b>Soll</b> oder ins <b>Haben</b>?</p>';
+        const ans = function (ok) { return '<p class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Genau.' : '✗ Andersherum: ' + (l[0] === 'S' ? 'Soll' : 'Haben') + '.') + '</p><p class="small">' + esc(A.sideReason(l[1], l[0])) + '</p>'; };
+        if (b.done) { el.innerHTML = teach(q + ans(b.ok)); return; }
+        el.innerHTML = teach(q + '<div class="row"><button class="btn small" data-s="S">Soll</button><button class="btn small" data-s="H">Haben</button></div>');
+        if (!cb) return;
+        D.$$('[data-s]', el).forEach(function (x) { x.addEventListener('click', function () { b.ok = x.getAttribute('data-s') === l[0]; b.done = true; el.innerHTML = teach(q + ans(b.ok)); cb(); }); });
+      };
+      return b;
+    }
+    function choiceBeat(p) {
+      const b = { interactive: true, done: false };
+      b.render = function (el, cb) {
+        const q = '<p><b>' + esc(p.label) + '</b> – was meinst du?</p>';
+        const res = function () { const ok = b.pick === p.answer; const ww = !ok && p.wrongWhy ? p.wrongWhy[b.pick] : ''; return '<p class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Richtig: ' : '✗ Richtig ist: ') + esc(p.options[p.answer]) + '</p>' + (ww ? '<p class="small">' + esc(ww) + '</p>' : '') + (p.why ? '<p class="small">' + esc(strip(p.why)) + '</p>' : ''); };
+        if (b.done) { el.innerHTML = teach(q + res()); return; }
+        el.innerHTML = teach(q + '<div class="opts">' + p.options.map(function (o, i) { return '<button type="button" class="opt btnopt" data-o="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>');
+        if (!cb) return;
+        D.$$('[data-o]', el).forEach(function (x) { x.addEventListener('click', function () { b.pick = +x.getAttribute('data-o'); b.done = true; el.innerHTML = teach(q + res()); cb(); }); });
+      };
+      return b;
+    }
+    function revealBeat(q, a) {
+      const b = { interactive: true, done: false };
+      b.render = function (el, cb) {
+        if (b.done) { el.innerHTML = teach('<p>' + q + '</p><p>' + a + '</p>'); return; }
+        el.innerHTML = teach('<p>' + q + '</p><button class="btn small" data-rv>Aufdecken</button>');
+        if (!cb) return;
+        D.$('[data-rv]', el).addEventListener('click', function () { b.done = true; el.innerHTML = teach('<p>' + q + '</p><p>' + a + '</p>'); cb(); });
+      };
+      return b;
+    }
+
+    /* ---------- Phase 3: gemeinsam üben ---------- */
+    function together(body) {
+      const r = LS.rec(id);
+      const passed = LS.p3Passed(r) || LS.rank(r.status) >= 2;
+      const last = r.p3.scores.slice(-3);
+      const avg = last.length ? U.sum(last, function (x) { return x; }) / last.length : 0;
+      body.innerHTML = teach('<p>Jetzt übst du – und ich helfe dir. Wenn du hängst, klick auf <b>Hinweis</b>: Ich gebe dir erst einen kleinen Schubs, dann den nächsten Schritt, und erst ganz am Ende die Lösung. Die Aufgaben werden langsam schwerer.</p>') +
+        '<div class="spread section"><span class="small muted">Aufgabe ' + (r.p3.n + 1) + ' · Ziel: mindestens 3 Aufgaben, die letzten 3 im Schnitt ≥ 67 %</span><span class="row small">' + last.map(function (x) { return '<span class="chip ' + (x >= 0.999 ? 'green' : x >= 0.5 ? 'amber' : 'red') + '">' + Math.round(x * 100) + ' %</span>'; }).join('') + '</span></div>' +
+        (passed ? passBox() : '') + '<div id="p3-task"></div><div id="p3-fb"></div>';
+      bindPass(body);
+      const task = LS.p3Task(id); view.cur = task;
+      RW.TaskView.mount(D.$('#p3-task', body), task, { nextLabel: 'Nächste Aufgabe',
+        onCheck: function (results, ok, st) { if (!ok && st.attempts === 1 && st.hints === 0) D.$('#p3-fb', body).innerHTML = teach('<p>Fast – lies meinen Hinweis unter deiner Antwort. Kommst du nicht weiter, hol dir mit <b>Hinweis</b> den nächsten Denkschritt.</p>', 'warn'); },
+        onDone: function (res) {
+          St.record({ itemId: 'g:' + task.gid, topic: id, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
+          const was = LS.rank(LS.status(id)) >= 2;
+          const ok = LS.p3Result(id, res);
+          const fb = D.$('#p3-fb', body);
+          if (ok && !was) { fb.innerHTML = passBox(true); bindPass(fb); }
+          else if (!ok && r.p3.n >= 6 && avg < 0.5) fb.innerHTML = teach('<p>Das ist gerade zäh. Lass uns die Theorie noch einmal anders anschauen – nutze unten „Ich erkläre es dir anders“ oder geh zurück zur Tafel (Phase 1).</p>', 'warn');
+          else fb.innerHTML = res.score >= 0.999 && !res.revealed ? teach('<p>Sehr gut! Weiter so.</p>', 'ok') : '';
+        },
+        onNext: function () { draw(); top(); } });
+    }
+    function passBox(fresh) {
+      const r = LS.rec(id); const back = r.returnTo && RW.Topics.byId[r.returnTo] ? r.returnTo : '';
+      return teach('<p><b>' + (fresh ? 'Geschafft – du hast die Grundlagen verstanden!' : 'Die Grundlagen hast du verstanden.') + '</b> Jetzt kommt der wichtigste Teil: Du löst Aufgaben <b>ohne Hilfe</b>. Erst dann weißt du, ob du es wirklich kannst.</p><div class="row">' +
+        (back ? '<button class="btn primary" data-back>Zurück zu „' + esc(RW.Topics.byId[back].short) + '“</button>' : '') + '<button class="btn ' + (back ? '' : 'primary') + '" data-p4>Weiter: Selbstständig üben</button><span class="small muted">oder hier weiter üben</span></div>', 'ok');
+    }
+    function bindPass(el) {
+      const b4 = D.$('[data-p4]', el); if (b4) b4.addEventListener('click', function () { LS.p4Reset(id); LS.setPhase(id, 4); draw(); top(); });
+      const bb = D.$('[data-back]', el); if (bb) bb.addEventListener('click', function () { const r = LS.rec(id); const to = r.returnTo; r.returnTo = ''; LS.save(id); location.hash = '#lernen/' + to; });
+    }
+
+    /* ---------- Phase 4: selbstständig ---------- */
+    function alone(body) {
+      const r = LS.rec(id);
+      if (LS.rank(r.status) >= 3 && r.p4.n >= L4()) { body.innerHTML = teach('<p>Die selbstständigen Übungen hast du schon geschafft.</p><div class="row"><button class="btn primary" data-p5>Weiter: Wissenstest</button><button class="btn" data-again>Noch einmal selbstständig üben</button></div>', 'ok'); D.$('[data-p5]', body).addEventListener('click', function () { LS.setPhase(id, 5); draw(); top(); }); D.$('[data-again]', body).addEventListener('click', function () { LS.p4Reset(id); draw(); }); return; }
+      body.innerHTML = teach('<p>Jetzt bist du allein – <b>keine Hinweise, kein Tutor</b>, ein Versuch pro Aufgabe. So prüfen wir, ob du es wirklich kannst. ' + LS.P4_N + ' Aufgaben (mittel und schwer), mindestens ' + LS.P4_OK + ' musst du lösen. Nach jeder Aufgabe zeige ich dir die Lösung.</p>') +
+        '<div class="spread section"><span class="small muted">Aufgabe ' + (r.p4.n + 1) + ' von ' + LS.P4_N + '</span><span class="row small">' + r.p4.scores.map(function (x) { return '<span class="chip ' + (x >= LS.P4_SOLVED ? 'green' : 'red') + '">' + (x >= LS.P4_SOLVED ? '✓' : '✗') + ' ' + Math.round(x * 100) + ' %</span>'; }).join('') + '</span></div><div id="p4-task"></div><div id="p4-fb"></div>';
+      const task = LS.p4Task(id); view.cur = task;
+      let outcome = 'weiter';
+      RW.TaskView.mount(D.$('#p4-task', body), task, { hideHelp: true, oneShot: true, nextLabel: 'Weiter',
+        onDone: function (res) {
+          St.record({ itemId: 'g:' + task.gid, topic: id, level: task.level, score: res.score, hints: 0, revealed: false, title: task.title, results: res.results });
+          outcome = LS.p4Result(id, res);
+          const fb = D.$('#p4-fb', body);
+          if (outcome === 'bestanden') fb.innerHTML = teach('<p><b>Stark – das kannst du selbstständig!</b> Lernstand: „' + esc(LS.LABEL.geuebt) + '“. Zum Abschluss kommt der Wissenstest.</p><div class="row"><button class="btn primary" data-p5>Weiter: Wissenstest</button></div>', 'ok');
+          else if (outcome === 'zurueck') fb.innerHTML = teach('<p>Das sitzt noch nicht ganz. Kein Problem – genau dafür üben wir. Wir gehen noch einmal zum <b>gemeinsamen Üben</b>, mit Hinweisen. Wenn dir etwas ganz unklar ist, schau dir vorher die Tafel noch einmal an.</p><div class="row"><button class="btn primary" data-p3>Gemeinsam üben</button><button class="btn" data-p1>Zur Tafel (Theorie)</button></div>', 'warn');
+          else fb.innerHTML = res.score >= LS.P4_SOLVED ? teach('<p>Gelöst ✓</p>', 'ok') : teach('<p>Diese war noch nicht richtig – schau dir die Lösung oben genau an. Die nächste schaffst du.</p>', 'warn');
+          const b5 = D.$('[data-p5]', fb); if (b5) b5.addEventListener('click', function () { LS.setPhase(id, 5); draw(); top(); });
+          const b3 = D.$('[data-p3]', fb); if (b3) b3.addEventListener('click', function () { LS.backToP3(id); draw(); top(); });
+          const b1 = D.$('[data-p1]', fb); if (b1) b1.addEventListener('click', function () { LS.backToP3(id); LS.setPhase(id, 1); draw(); top(); });
+        },
+        onNext: function () { if (outcome === 'bestanden') { LS.setPhase(id, 5); draw(); } else if (outcome === 'zurueck') { LS.backToP3(id); draw(); } else draw(); top(); } });
+    }
+    function L4() { return Math.min(LS.P4_N, LS.P4_OK); }
+
+    /* ---------- Phase 5: Wissenstest ---------- */
+    function test(body) {
+      const r = LS.rec(id);
+      if (!view.test) {
+        const prev = r.test;
+        body.innerHTML = teach('<p><b>Wissenstest.</b> Drei Teile, ohne Hilfe: Verständnisfragen, eine Rechen- oder Buchungsaufgabe und eine typische GLN-Aufgabe. Ab <b>80 %</b> gilt „' + esc(T.short) + '“ als <b>sicher beherrscht</b> – dann empfehle ich dir das nächste Thema.</p>' +
+          (r.skip && LS.rank(r.status) < 2 ? '<p class="small">Du hast den Unterricht übersprungen. Schaffst du den Test nicht, starten wir ganz normal mit der Theorie.</p>' : '')) +
+          (prev ? '<div class="notice ' + (prev.score >= LS.TEST_SICHER ? 'green' : 'amber') + ' section">Letzter Test: <b>' + Math.round(prev.score * 100) + ' %</b> am ' + U.fmtDate(new Date(prev.ts)) + '</div>' : '') +
+          '<div class="row section"><button class="btn primary" data-start>Test starten</button></div>';
+        D.$('[data-start]', body).addEventListener('click', function () { view.test = { tasks: LS.testTasks(id), i: 0, scores: [], results: [] }; draw(); top(); });
+        return;
+      }
+      const vt = view.test;
+      if (vt.i >= vt.tasks.length) return testResult(body);
+      body.innerHTML = '<div class="spread"><span class="small muted">Wissenstest · Teil ' + (vt.i + 1) + ' von ' + vt.tasks.length + '</span><span class="chip blue">ohne Hilfe</span></div><div id="t-task" class="section"></div>';
+      const task = vt.tasks[vt.i]; view.cur = task;
+      RW.TaskView.mount(D.$('#t-task', body), task, { hideHelp: true, oneShot: true, chips: !task.quiz, nextLabel: vt.i + 1 < vt.tasks.length ? 'Nächster Teil' : 'Auswertung',
+        onDone: function (res) {
+          const key = task.quiz ? null : task.orig ? 't:' + task.id : task.gid ? 'g:' + task.gid : null;
+          St.record({ itemId: key, topic: id, level: task.level || 2, score: res.score, hints: 0, revealed: false, title: task.title, results: res.results });
+          vt.scores.push(res.score); vt.results = vt.results.concat(res.results.map(function (x) { return { task: task.title, r: x }; }));
+        },
+        onNext: function () { vt.i++; if (vt.i >= vt.tasks.length && !vt.out) vt.out = LS.testResult(id, vt.scores); draw(); top(); } });
+    }
+    function testResult(body) {
+      const vt = view.test;
+      if (!vt.out) vt.out = LS.testResult(id, vt.scores);
+      const o = vt.out, r = LS.rec(id);
+      const errs = {};
+      vt.results.forEach(function (x) { if (x.r.res && !x.r.res.correct) (x.r.res.types || []).forEach(function (t) { if (t !== 'leer') errs[t] = (errs[t] || 0) + 1; }); });
+      const tips = Object.keys(errs).sort(function (a, b) { return errs[b] - errs[a]; }).slice(0, 3).map(function (t) { return '<li><b>' + esc(C.ERROR_TYPES[t] || t) + ':</b> ' + esc(RW.Exam.TIPS[t] || '') + '</li>'; });
+      const nxt = LS.after(id), NT = nxt ? RW.Topics.byId[nxt] : null;
+      const back = r.returnTo && RW.Topics.byId[r.returnTo] ? r.returnTo : '';
+      const pct = Math.round(o.score * 100);
+      let msg, btns;
+      if (o.grade === 'sicher') {
+        msg = '<p><b>Stark! Du beherrschst „' + esc(T.title) + '“ sicher.</b> Damit es so bleibt, kommt das Thema in deinen Wiederholungen wieder – in immer größeren Abständen.</p>';
+        btns = (back ? '<button class="btn primary" data-back>Zurück zu „' + esc(RW.Topics.byId[back].short) + '“</button>' : '') + (NT ? '<a class="btn ' + (back ? '' : 'primary') + '" href="#lernen/' + nxt + '">Nächstes Thema: ' + esc(NT.short) + '</a>' : '<a class="btn primary" href="#gln">GLN-Simulation</a>');
+      } else if (o.grade === 'geuebt') {
+        msg = '<p><b>Gut – aber noch nicht sicher.</b> Für „sicher beherrscht“ brauchst du 80 %. ' + (o.status === 'geuebt' ? 'Wiederhole die Punkte unten und mach den Test dann noch einmal.' : 'Übe jetzt selbstständig weiter, danach machst du den Test noch einmal.') + ' Ein neues Thema empfehle ich dir erst danach.</p>';
+        btns = o.status === 'geuebt' ? '<button class="btn primary" data-retest>Test wiederholen</button><button class="btn" data-p3go>Gemeinsam üben</button>' : '<button class="btn primary" data-p4go>Selbstständig üben</button>';
+      } else {
+        msg = '<p><b>Das reicht noch nicht – und das ist okay.</b> Wir ' + (o.status === 'unterricht' ? 'fangen mit der Theorie an der Tafel an.' : 'gehen zurück zum gemeinsamen Üben – mit Hinweisen.') + ' Das Thema ist noch nicht abgeschlossen.</p>';
+        btns = o.status === 'unterricht' ? '<button class="btn primary" data-p1go>Zur Tafel</button>' : '<button class="btn primary" data-p3go>Gemeinsam üben</button><button class="btn" data-p1go>Theorie noch einmal</button>';
+      }
+      body.innerHTML = '<div class="res-top section"><div class="card" style="text-align:center"><div class="small muted">Bewertung deines Wissens</div><div class="display" style="font-size:52px;font-weight:800;color:' + (o.grade === 'sicher' ? 'var(--green-ink)' : o.grade === 'geuebt' ? 'var(--amber)' : 'var(--red)') + '">' + pct + ' %</div><div>' + chip(id) + '</div></div>' +
+        '<div class="card"><h3>Deine Teile</h3><table class="t"><tbody>' + vt.tasks.map(function (t, i) { const s = vt.scores[i] || 0; return '<tr><td>' + esc(t.title) + '</td><td class="n"><span class="chip ' + (s >= 0.999 ? 'green' : s >= 0.5 ? 'amber' : 'red') + '">' + Math.round(s * 100) + ' %</span></td></tr>'; }).join('') + '</tbody></table>' +
+        (tips.length ? '<h3 style="margin-top:12px">Das solltest du wiederholen</h3><ul class="small">' + tips.join('') + '</ul>' : '') + '</div></div>' +
+        teach(msg + '<div class="row">' + btns + '</div>', o.grade === 'sicher' ? 'ok' : 'warn');
+      const on = function (sel, fn) { const b = D.$(sel, body); if (b) b.addEventListener('click', fn); };
+      on('[data-back]', function () { const to = r.returnTo; r.returnTo = ''; LS.save(id); location.hash = '#lernen/' + to; });
+      on('[data-retest]', function () { view.test = null; draw(); top(); });
+      on('[data-p3go]', function () { LS.backToP3(id); view.test = null; draw(); top(); });
+      on('[data-p4go]', function () { LS.p4Reset(id); LS.setPhase(id, 4); view.test = null; draw(); top(); });
+      on('[data-p1go]', function () { LS.setPhase(id, 1); LS.rec(id).step = 0; LS.save(id); view.test = null; draw(); top(); });
+    }
+
+    /* ---------- Andere Erklärung ---------- */
+    function alt(kind) {
+      const out = D.$('#alt-out', host); if (!out) return;
+      const r = LS.rec(id);
+      const step = r.phase === 1 ? LS.steps(id)[U.clamp(r.step || 0, 0, LS.steps(id).length - 1)] : null;
+      let h = '';
+      if (kind === 'beispiel') {
+        const t = LS.task(id, 1, Math.floor(Math.random() * 5));
+        h = '<p><b>Noch ein Beispiel:</b> ' + t.text + '</p>' + t.parts.map(function (p) { return p.type === 'booking' ? D.bookingTable(p.sol[0]) : '<p><b>' + esc(p.label) + ':</b> ' + esc(C.solutionText(p)) + '</p>'; }).join('') + (t.explain ? '<p class="small">' + t.explain + '</p>' : '');
+      } else if (kind === 'schritte') h = '<p><b>Schritt für Schritt:</b></p><ol class="flow">' + les.alt.schritte.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+      else if (kind === 'einfach') h = '<p><b>Ganz einfach gesagt:</b> ' + les.alt.einfach + '</p>';
+      else if (kind === 'alltag') h = '<p><b>Wie im Alltag:</b> ' + les.alt.alltag + '</p>';
+      else if (kind === 'tabelle') h = '<p><b>Als Tabelle:</b></p>' + les.alt.tabelle;
+      else if (kind === 'visuell') h = '<p><b>Als Bild:</b></p>' + les.alt.visuell;
+      out.innerHTML = '<div class="board small-board section">' + h + '</div>' + (RW.Tutor.available() ? '<div class="row" style="margin-top:8px"><button class="btn small" data-ai>' + (step ? 'KI: genau diese Tafel anders erklären' : 'KI: noch anders erklären') + '</button></div><div class="ai-out"></div>' : '');
+      const ai = D.$('[data-ai]', out);
+      if (ai) ai.addEventListener('click', function () {
+        ai.disabled = true;
+        const box = D.$('.ai-out', out);
+        const style = { einfach: 'ganz einfach, wie für jemanden ohne Vorwissen', alltag: 'mit einem Beispiel aus dem Alltag eines Schülers', tabelle: 'mit einer kleinen Tabelle (Text)', visuell: 'mit einem einfachen Bild in Worten (z. B. T-Konto oder Zeitstrahl)', schritte: 'in nummerierten kleinen Schritten', beispiel: 'mit einem anderen Zahlenbeispiel und Buchungssatz' }[kind];
+        const what = step ? step.t + ': ' + strip(step.h) : T.title + ': ' + strip(T.simple) + ' ' + strip(T.rule);
+        box.innerHTML = '<div class="msg ai">Denke nach …</div>';
+        RW.Tutor.ask([{ role: 'user', content: 'Ich habe diesen Teil aus dem Unterricht noch nicht verstanden. Erkläre ihn mir bitte noch einmal ' + style + '. Bleib genau bei den Regeln aus meinem Unterricht, erfinde keine neuen Regeln. Teil: "' + what.slice(0, 1800) + '"' }], { topic: T },
+          function (u) { D.$('.msg', box).textContent = u.text || 'Denke nach …'; })
+          .then(function (txt) { D.$('.msg', box).textContent = txt || 'Keine Antwort.'; ai.disabled = false; });
+      });
+    }
+
+    draw();
   };
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
@@ -3630,10 +4804,10 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
   'use strict';
   const U = RW.U, D = RW.DOM, St = RW.Store, V = RW.Views;
   const NAV = [
-    ['start', 'Start', 'home'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
+    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
     ['buchung', 'Buchungssätze', 'ledger'], ['aufgaben', 'Aufgaben-Trainer', 'tasks'], ['karten', 'Karteikarten', 'cards'], ['fehler', 'Fehleranalyse', 'error'],
     ['gln', 'GLN-Simulation', 'exam'], ['tutor', 'KI-Tutor', 'tutor'], ['plan', 'Lernplan', 'plan'], ['optionen', 'Optionen', 'gear']];
-  const TABS = [['start', 'Start', 'home'], ['heute', 'Heute', 'today'], ['buchung', 'Buchen', 'ledger'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
+  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['heute', 'Heute', 'today'], ['buchung', 'Buchen', 'ledger'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
   const App = {};
   let lastInteract = Date.now();
 
@@ -3641,7 +4815,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     let root = document.getElementById('root');
     if (!root) { root = document.createElement('div'); root.id = 'root'; document.body.appendChild(root); }
     root.innerHTML = '<div class="app"><nav class="spine" id="spine" aria-label="Hauptnavigation"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 6v22M6 12h22" stroke="currentColor" stroke-width="2"/><path d="M9 17h5M9 21h4M20 17h5M20 21h3" stroke="currentColor" stroke-width="1.6" opacity=".8"/></svg><span>RW GLN Coach<small>Lerngebiet 5 · Jahresabschluss</small></span></div>' +
-      '<div class="nav">' + NAV.map(function (n, i) { return (i === 4 || i === 9 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
+      '<div class="nav">' + NAV.map(function (n, i) { return (i === 5 || i === 10 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
       '<div class="main"><header class="topbar"><button id="menu-btn" aria-label="Menü öffnen">' + D.icon('menu') + '</button><span class="t" id="top-t">RW GLN Coach</span></header><main class="content" id="content" tabindex="-1"></main></div>' +
       '<nav class="tabbar" aria-label="Schnellnavigation">' + TABS.map(function (n) { return '<a href="' + (n[0] === 'menu' ? '#' : '#' + n[0]) + '" data-tab="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</nav></div>';
     D.$('#menu-btn').addEventListener('click', function () { D.$('#spine').classList.toggle('open'); });
@@ -3657,6 +4831,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     const parts = raw.split('/');
     let route = parts[0] || 'start';
     if (!V[route] && route !== 'thema' && route !== 'ueben') route = 'start';
+    if (route === 'lernen' && !parts[1]) route = 'unterricht';
     if (V.examRunning && V.examRunning() && route !== 'gln') { location.hash = '#gln'; D.toast('Die Prüfung läuft noch – erst abgeben oder abbrechen.'); return; }
     const content = D.$('#content');
     content.innerHTML = '';
@@ -3664,17 +4839,18 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     content.appendChild(host);
     try {
       if (route === 'thema') V.thema(host, parts[1], anchor);
+      else if (route === 'lernen') V.lernen(host, parts[1]);
       else if (route === 'ueben') RW.Session.render(host);
       else V[route](host);
     } catch (err) {
       host.innerHTML = '<div class="notice red"><b>Hier ist etwas schiefgelaufen.</b> Bitte lade die Seite neu. (' + U.esc(err && err.message) + ')</div>';
       if (typeof console !== 'undefined') console.error(err);
     }
-    const navKey = route === 'thema' ? (RW.Topics.byId[parts[1]] && RW.Topics.byId[parts[1]].area === 'grund' ? 'grundlagen' : 'lg5') : route;
+    const navKey = route === 'thema' ? (RW.Topics.byId[parts[1]] && RW.Topics.byId[parts[1]].area === 'grund' ? 'grundlagen' : 'lg5') : route === 'lernen' ? 'unterricht' : route;
     D.$$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     D.$$('[data-tab]').forEach(function (a) { if (a.getAttribute('data-tab') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const n = NAV.filter(function (x) { return x[0] === navKey; })[0];
-    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : n ? n[1] : 'RW GLN Coach';
+    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : route === 'lernen' && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : n ? n[1] : 'RW GLN Coach';
     document.title = 'RW GLN Coach';
   };
 
@@ -3727,7 +4903,7 @@ details.why summary{cursor:pointer;color:var(--blue);font-weight:600}
     RW.Tutor.init();
     RW.Tutor.onReady(function () { if ((location.hash || '').indexOf('#tutor') === 0) App.render(); });
     St.on(function (what) { if (what === 'remote') syncLabel(); });
-    St.connectRemote().then(function (ok) { syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen)?$/)) App.render(); } });
+    St.connectRemote().then(function (ok) { syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
     // Lernzeit: zählt nur, wenn die Seite sichtbar ist und du in den letzten 2 Minuten aktiv warst
     ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (ev) { document.addEventListener(ev, function () { lastInteract = Date.now(); }, { passive: true }); });
     setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - lastInteract < 120000) St.addTime(30); }, 30000);

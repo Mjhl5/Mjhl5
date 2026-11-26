@@ -6,13 +6,14 @@
   const S = { current: null };
 
   S.levelFor = function (topic) { const t = St.state.topics[topic]; return t ? t.level : 1; };
-  function itemKey(it) { return it.t === 'gen' ? 'g:' + it.gid : it.t === 'orig' ? 't:' + it.id : it.t === 'card' ? 'c:' + it.id : it.t === 'custom' ? 'u:' + it.id : ''; }
+  function itemKey(it) { return it.t === 'gen' ? 'g:' + it.gid : it.t === 'orig' ? 't:' + it.id : it.t === 'card' ? 'c:' + it.id : it.t === 'custom' ? 'u:' + it.id : it.t === 'lask' ? 'l:' + it.topic + ':' + it.i : ''; }
 
   function resolve(it) {
     if (it.t === 'gen') { const def = RW.Gen.REG[it.gid]; const lv = it.level === 'auto' || !it.level ? S.levelFor(def.topic) : +it.level; return RW.Gen.make(it.gid, lv); }
     if (it.t === 'orig') return JSON.parse(JSON.stringify(RW.Tasks.byId[it.id]));
     if (it.t === 'custom') { const c = St.state.custom.tasks.filter(function (x) { return x.id === it.id; })[0]; return c ? JSON.parse(JSON.stringify(c)) : null; }
     if (it.t === 'task') return it.task;
+    if (it.t === 'lask') return RW.Lesson.askTask(it.topic, it.i);
     return null;
   }
 
@@ -36,6 +37,7 @@
       if (kind === 't' && RW.Tasks.byId[rest]) return { t: 'orig', id: rest };
       if (kind === 'c' && RW.Cards.byId[rest]) return { t: 'card', id: rest };
       if (kind === 'u') return { t: 'custom', id: rest };
+      if (kind === 'l') { const q = rest.split(':'); if (RW.Lessons[q[0]] && RW.Lesson.askTask(q[0], +q[1])) return { t: 'lask', topic: q[0], i: +q[1] }; }
       return null;
     }).filter(Boolean);
   };
@@ -85,7 +87,7 @@
     if (!task) { s.i++; return S.render(host); }
     RW.TaskView.mount(box, task, { nextLabel: s.i + 1 < s.items.length ? 'Weiter' : 'Abschließen',
       onDone: function (res) {
-        const out = St.record({ itemId: itemKey(it), topic: task.topic, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
+        const out = St.record({ itemId: itemKey(it), topic: task.lesson ? null : task.topic, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
         s.done.push({ title: task.title, score: res.score, revealed: res.revealed, topic: task.topic });
         if (out.level && out.level.changed) { const T = RW.Topics.byId[task.topic]; D.toast((out.level.up ? 'Stark! Nächste Stufe' : 'Wir gehen eine Stufe zurück') + ' bei „' + (T ? T.title : '') + '“.'); }
         const key = itemKey(it);

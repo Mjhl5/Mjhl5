@@ -83,3 +83,20 @@ Ein Thema gilt als **beherrscht**, wenn die Trefferquote der letzten Versuche (g
 - Seitenleiste (Desktop) bzw. untere Navigationsleiste (Handy), hell/dunkel.
 - Buchungssatz-Tabelle wie im Unterricht: Soll-Konto | Soll-Betrag | Haben-Konto | Haben-Betrag. Kontonummer mit Namensvorschlag.
 - Jede Aufgabe hat eine Hinweis-Treppe: Hinweis 1 (Denkfrage) → Hinweis 2 (Konten) → Hinweis 3 (Rechenweg) → Lösung mit Erklärung. Danach wird die Aufgabe automatisch zur Wiederholung eingeplant.
+
+## Update: Unterrichtsmodus (aktives Unterrichten)
+Wunsch: Die App soll jedes Thema **beibringen**, nicht nur abfragen. Reihenfolge je Thema:
+THEORIE VERSTEHEN → BEISPIELE SEHEN → GEMEINSAM ÜBEN → SELBSTSTÄNDIG ÜBEN → WISSENSTEST → WIEDERHOLEN → NÄCHSTES THEMA.
+
+| Baustein | Datei | Aufgabe |
+|---|---|---|
+| Tafel-Lektionen | `src/js/content/lessons.js` | je Thema: Einstieg, Tafel-Schritte mit Zwischenfragen, Fachbegriffe, typische Fehler (auch aus deinen eigenen Blättern), 5 Erklärungsarten, Wissenstest-Fragen, Voraussetzungen |
+| Unterrichts-Engine | `src/js/core/lesson.js` | Lernstände, Phasen, Bestehensgrenzen, Voraussetzungs-Check, nächstes Thema, Wiederholung |
+| Ansicht | `src/js/ui/views-lesson.js` | Lernpfad `#unterricht`, Unterrichtsstunde `#lernen/<thema>` |
+| Neues Grundlagenthema | `topics.js`, `generators.js` | „Geld oder Erfolg? Periodengerechte Zuordnung“ (Einzahlung/Auszahlung ↔ Ertrag/Aufwand, Abgrenzungs-Tabelle) als Voraussetzung für 5.2.2 |
+
+**Lernstände:** Noch nicht gelernt → Gerade im Unterricht (Phase 1 begonnen) → Grundlagen verstanden (Phase 3: letzte 3 Aufgaben ≥ 67 %) → Übungen erfolgreich abgeschlossen (Phase 4: 2 von 3 ohne Hilfe) → Sicher beherrscht (Wissenstest ≥ 80 %). Test 60–79 % → bleibt „geübt“, kein neues Thema; < 60 % → zurück zum gemeinsamen Üben (bzw. zur Theorie). Drei Fehlschläge in späteren Übungen öffnen ein sicheres Thema wieder.
+
+**Voraussetzungen:** g-bilanz → g-buchungssatz → g-erfolg → g-begriffe; g-ust ← g-buchungssatz; lg5-abgr ← g-begriffe, g-ust; lg5-rap ← lg5-abgr; lg5-rst ← lg5-abgr; lg5-av ← lg5-grunds, g-afa; lg5-uv/lg5-fw ← lg5-grunds, g-rechnen; lg5-ford ← g-ust, lg5-grunds (vollständig in `lessons.js`). Ein bestandener Grundlagen-Check gilt 45 Tage.
+
+**Speicherung:** `state.lessons[<thema>]` wird lokal und (gehostet) im claude.ai-Konto mitgespeichert; Zwischenfragen laufen als `l:<thema>:<schritt>` in der Spaced Repetition.

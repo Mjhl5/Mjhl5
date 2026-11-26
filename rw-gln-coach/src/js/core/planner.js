@@ -19,7 +19,10 @@
   /** Bedarf an Lernminuten je Thema */
   P.needs = function (state) {
     return RW.Topics.list.map(function (t) {
-      const m = SRS.mastery(state.topics[t.id]);
+      let m = SRS.mastery(state.topics[t.id]);
+      // Lernstand aus dem Unterricht: „sicher beherrscht“ braucht nur noch Wiederholung
+      const ls = state.lessons && state.lessons[t.id] ? state.lessons[t.id].status : 'neu';
+      if (ls === 'sicher') m = 1; else if (ls === 'geuebt') m = Math.max(m, 0.6);
       const base = { 5: 100, 4: 80, 3: 55, 2: 35, 1: 25 }[t.weight] || 50;
       return { topic: t, mastery: m, need: Math.round(base * (1 - m)) };
     });
@@ -63,7 +66,10 @@
         while (left >= 8 && qi < queue.length) {
           const q = queue[qi];
           const m = Math.min(left, 25, q.left);
-          blocks.push({ kind: q.mastery > 0.05 ? 'practice' : 'learn', topic: q.topic.id, minutes: m, label: (q.mastery > 0.05 ? 'Üben: ' : 'Lernen: ') + q.topic.title });
+          // Unterricht, solange die Übungen des Themas noch nicht geschafft sind; danach Übung
+          const lr = RW.Lesson && RW.Lesson.has(q.topic.id) ? RW.Lesson.rank(RW.Lesson.status(q.topic.id)) : (q.mastery > 0.05 ? 3 : 0);
+          const learn = lr < 3;
+          blocks.push({ kind: learn ? 'learn' : 'practice', topic: q.topic.id, minutes: m, label: (learn ? 'Unterricht: ' : 'Üben: ') + q.topic.title });
           q.left -= m; left -= m;
           if (q.left <= 5) qi++;
         }

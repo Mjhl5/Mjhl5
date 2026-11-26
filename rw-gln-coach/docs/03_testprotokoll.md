@@ -1,6 +1,6 @@
 # Phase 6 – Testprotokoll (26.11.2026)
 
-## Fachlogik (`node --test tests/unit.test.js`): 23 von 23 bestanden
+## Fachlogik (`node --test tests/unit.test.js`): 31 von 31 bestanden
 - **Zahleneingaben:**
   - Gelesen werden 1.234,56 · 1234,56 · 1234.56 · 4.500 · 11.045,66 € · −106,76 · 1,234.50.
   - Ungültige Eingaben (Text, leer, 1,2,3) werden abgelehnt.
@@ -25,7 +25,7 @@
   - Bei Freitext werden Schlüsselbegriffe mit Synonymen und Umlauten erkannt.
 - **Lehrer-Lösungen:** werden exakt reproduziert (Nr. 359, FOS 2015 4.2.2, Forderungen S. 21/22).
 - **Generatoren:**
-  - Alle 29 Generatoren × 3 Stufen × 100 Aufgaben (über 10.000 Teilaufgaben) wurden getestet.
+  - Alle 30 Generatoren × 3 Stufen × 100 Aufgaben (über 10.000 Teilaufgaben) wurden getestet.
   - Jede Buchung ist ausgeglichen, jedes Konto existiert im IKR, jeder Betrag ist positiv, jede Musterlösung besteht die eigene Prüfung.
 - **Fachregeln in Stichproben (200 je Regel):**
   - Fremdwährung ≤ 1 Jahr: Gewinn wird mit 4400 an 5430 gebucht, Verlust mit 6940 an 4400.
@@ -44,6 +44,15 @@
   - Fehler werden mit Fehlerart dauerhaft gespeichert.
   - Export und Import funktionieren; ungültige Sicherungsdateien werden abgelehnt.
 - **Offline-Tutor:** erklärt Kontoseiten und findet das passende Thema.
+- **Unterrichtsmodus (Update):**
+  - Alle 21 Themen haben eine vollständige Lektion (Tafel-Schritte, Fragen an den Schüler, Fachbegriffe, typische Fehler, 5 Erklärungsarten, Wissenstest-Fragen).
+  - Jede Zwischenfrage ist mit der Musterlösung lösbar, alle Konten existieren; Erklärungen zu falschen Antworten hängen nie an der richtigen Antwort.
+  - Antwortmöglichkeiten werden gemischt – die richtige steht nicht immer an derselben Stelle.
+  - Voraussetzungen: alle gültig, ohne Kreis, und immer vor dem Thema in der Unterrichtsreihenfolge.
+  - Lernstände: schlechte Übungen reichen nicht für „Grundlagen verstanden“; 2 Fehlversuche beim selbstständigen Üben → zurück zum gemeinsamen Üben; 70 % im Test → bleibt „geübt“ und das Thema bleibt die Empfehlung; ≥ 80 % → „sicher“; später 3 Fehler → wieder geöffnet; Test nicht bestanden nach Überspringen → Theorie.
+  - Für jedes Thema entstehen 3 Musterbeispiele und Testaufgaben, deren Musterlösungen die eigene Prüfung bestehen (5 Durchläufe je Thema).
+  - Lernplan: offene Themen werden als „Unterricht“ eingeplant, sicher beherrschte nur noch wiederholt.
+  - Neues Grundlagenthema „Geld oder Erfolg?“: 300 Stichproben – Geld später → 2690/4890, Geld vorher → 2900/4900, gleiches Jahr → keine Buchung.
 
 ## Browser (`node tests/e2e.js`, Chromium): alle Prüfungen bestanden
 - **Alle 15 Bereiche** laden ohne Fehler, ohne JavaScript-Fehler in der Konsole.
@@ -62,6 +71,13 @@
 - **Notenschlüssel** lässt sich ändern und wird für Noten verwendet.
 - **Bildschirmgrößen 390, 720, 1280 und 1440 px:** In keinem Bereich läuft die Seite seitlich über.
 - **Hell und dunkel:** beide geprüft.
+- **Unterricht wie ein Schüler durchgeklickt:**
+  - Lernpfad zeigt alle 21 Themen und empfiehlt das erste Grundlagenthema.
+  - Abgrenzung starten → 2 fehlende Grundlagen werden geprüft → falsche Antwort → Lehrer schlägt vor, „Geld oder Erfolg?“ zuerst zu lernen.
+  - Dort: „Weiter“ gesperrt, bis die Tafel-Frage beantwortet ist; falsche Antwort wird erklärt, ohne Lösung; Alltagsbeispiel und Tabelle als andere Erklärung.
+  - Alle Tafeln, 3 Musterbeispiele mit „Soll oder Haben?“-Fragen, 3 Aufgaben gemeinsam gelöst → „Grundlagen verstanden“ → zurück zur Abgrenzung, dort wird nur noch die Umsatzsteuer geprüft.
+  - Selbstständig: keine Hinweise, kein Tutor, ein Versuch; 2 von 3 → „geübt“. Wissenstest ohne Hilfe, 100 % → „sicher“, erst dann „Nächstes Thema“.
+  - Lernstände bleiben nach Neuladen erhalten; „Heute lernen“ plant Unterrichtsstunden ein.
 
 ## Nicht automatisch testbar
 - **KI-Tutor mit echter KI:** funktioniert nur in der gehosteten Version. Beim ersten Aufruf fragt claude.ai nach deiner Zustimmung.

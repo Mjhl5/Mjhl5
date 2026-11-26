@@ -20,8 +20,9 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 | Bereich | Was du dort machst |
 |---|---|
 | **Start (Wissensbilanz)** | Links steht, was du kannst, rechts, was fehlt. Außerdem: Gesamtfortschritt, geschätzte Note, richtig/falsch, Lernzeit, Lernserie, fällige Wiederholungen, Empfehlungen. |
-| **Heute lernen** | Kurze Einheiten aus deinem Lernplan: erst Wiederholungen, dann Neues. |
-| **Grundlagen / Lerngebiet 5** | 20 Themen, jedes mit: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage → Feynman-Erklärung. |
+| **Unterricht** | Die App bringt dir jedes der 21 Themen bei wie ein Lehrer an der Tafel – in 5 Phasen (siehe unten). Der Lernpfad zeigt deinen Lernstand je Thema und empfiehlt das nächste erst, wenn das aktuelle sicher sitzt. |
+| **Heute lernen** | Kurze Einheiten aus deinem Lernplan: erst Wiederholungen, dann Unterricht bzw. Übung. |
+| **Grundlagen / Lerngebiet 5** | Themenlisten mit Lernstand. Zu jedem Thema gibt es zusätzlich einen Spickzettel: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage → Feynman-Erklärung. |
 | **Buchungssätze** | Geschäftsfall → Buchungssatz. Die App prüft Konten, Nummern, Soll/Haben, Vollständigkeit und Beträge. |
 | **Aufgaben-Trainer** | Leicht, mittel, schwer, gemischt oder GLN-ähnlich. Dazu deine Originalaufgaben mit geprüften Lösungen und eigene Aufgaben. |
 | **Karteikarten** | Begriffe, Regeln und alle Kontonummern aus dem Unterricht, mit Spaced Repetition. |
@@ -30,6 +31,22 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 | **KI-Tutor** | Erklärt in einfacher Sprache, gibt Hinweise statt Lösungen und fragt nach, warum du einen Fehler gemacht hast. |
 | **Lernplan** | Plant von heute bis zum GLN-Datum, mit deinen Minuten pro Tag. |
 | **Optionen** | Notenschlüssel deiner Schule, hell/dunkel, Datensicherung, eigene Aufgaben, Übersicht über die Unterlagen. |
+
+## Der Unterricht: 5 Phasen je Thema
+**THEORIE VERSTEHEN → BEISPIELE SEHEN → GEMEINSAM ÜBEN → SELBSTSTÄNDIG ÜBEN → WISSENSTEST → WIEDERHOLEN → NÄCHSTES THEMA**
+
+0. **Grundlagen-Check:** Vor einem Thema prüft die App kurz die Voraussetzungen (z. B. vor der Abgrenzung: „Geld oder Erfolg?“ und Umsatzsteuer). Fehlt eine, wird sie zuerst unterrichtet; danach geht es genau dort weiter.
+1. **Theorie verstehen:** Tafelbilder Schritt für Schritt (Was? Warum? Wie? Regeln, Konten). Zwischendurch stellt der Lehrer eine Frage und **wartet auf deine Antwort**. Bei falschen Antworten erklärt er, warum sie falsch ist, ohne die Lösung zu verraten. Danach: Fachbegriffe, typische Fehler, Merkzettel.
+2. **Beispiele sehen:** drei Musterbeispiele – sehr einfach, schwieriger, GLN-Niveau. Bei jeder Buchungszeile fragt der Lehrer: „Soll oder Haben?“ und begründet es.
+3. **Gemeinsam üben:** Aufgaben von leicht nach mittel, mit Hinweis-Treppe. Geschafft, wenn die letzten 3 Aufgaben im Schnitt mindestens 67 % haben.
+4. **Selbstständig üben:** 3 Aufgaben ohne Hinweise und ohne Tutor, ein Versuch. Mindestens 2 müssen sitzen, sonst geht es zurück zum gemeinsamen Üben.
+5. **Wissenstest:** Verständnisfragen, eine Rechen- oder Buchungsaufgabe und eine typische GLN-Aufgabe. Ab 80 % ist das Thema „sicher beherrscht“.
+
+**Andere Erklärung:** In Phase 1–3 kannst du jederzeit wählen: einfacher, Alltagsbeispiel, als Tabelle, visuell, Schritt für Schritt oder ein anderes Beispiel (in der gehosteten Version auch von der KI für genau den Tafel-Schritt).
+
+**Lernstände:** Noch nicht gelernt → Gerade im Unterricht → Grundlagen verstanden → Übungen erfolgreich abgeschlossen → Sicher beherrscht. Machst du bei einem sicheren Thema später wiederholt Fehler, wird es wieder geöffnet und zur Wiederholung vorgeschlagen.
+
+**Schon gekonnt?** Mit „Ich kann das schon – direkt zum Wissenstest“ überspringst du den Unterricht. Bestehst du den Test nicht, beginnt der Unterricht ganz normal.
 
 ## Wie gelernt wird
 - **Active Recall:** Du antwortest immer zuerst selbst. Bei Karteikarten deckst du erst danach auf.

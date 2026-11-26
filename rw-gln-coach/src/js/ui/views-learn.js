@@ -29,8 +29,13 @@
     const started = RW.Topics.list.filter(function (t) { return s.topics[t.id]; });
     const weak = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) < 0.5; }).sort(function (a, b) { return b.weight - a.weight; })[0];
     if (weak) out.push({ text: 'Schwach: „' + weak.title + '“ – 5 Aufgaben üben.', href: '#thema/' + weak.id });
-    const next = RW.Topics.list.filter(function (t) { return !s.topics[t.id]; })[0];
-    if (next) out.push({ text: 'Als Nächstes lernen: „' + next.title + '“ (Kapitel ' + next.ch + ').', href: '#thema/' + next.id });
+    const LS = RW.Lesson, nx = LS.next();
+    if (nx) {
+      const NT = RW.Topics.byId[nx], k = LS.status(nx);
+      out.splice(due ? 1 : 0, 0, { text: k === 'neu' ? 'Als Nächstes im Unterricht: „' + NT.title + '“ (Kapitel ' + NT.ch + ').' : 'Unterricht fortsetzen: „' + NT.title + '“ – ' + V.lessonPhaseName(nx) + '.', href: '#lernen/' + nx });
+    }
+    const rep = LS.toRepeat()[0];
+    if (rep) out.push({ text: 'Wiederholen: „' + RW.Topics.byId[rep].title + '“ – Wissenstest erneut machen.', href: '#lernen/' + rep });
     const lastEx = s.exams[s.exams.length - 1];
     if (started.length >= 8 && (!lastEx || Date.now() - lastEx.ts > 7 * 86400000)) out.push({ text: 'Zeit für eine GLN-Simulation unter echten Bedingungen.', href: '#gln' });
     const fey = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) >= 0.6 && !s.feynman[t.id]; })[0];
@@ -46,18 +51,20 @@
     const rows = RW.Topics.list.map(function (t) { return { t: t, m: SRS.mastery(s.topics[t.id]), st: SRS.status(s.topics[t.id]) }; });
     const can = rows.filter(function (r) { return r.m >= 0.5; }).sort(function (a, b) { return b.m - a.m; });
     const open = rows.filter(function (r) { return r.m < 0.5; }).sort(function (a, b) { return (b.t.weight - a.t.weight) || (b.m - a.m); });
-    const lrow = function (r) { return '<a class="lrow" href="#thema/' + r.t.id + '"><span class="ln" title="' + esc(r.t.title) + '">' + esc(r.t.short) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
+    const lrow = function (r) { return '<a class="lrow" href="#lernen/' + r.t.id + '" title="' + esc(RW.Lesson.label(r.t.id)) + '"><span class="ln" title="' + esc(r.t.title) + '">' + esc(r.t.short) + '</span>' + D.bar(r.m) + '<span class="lv">' + Math.round(r.m * 100) + '%</span></a>'; };
     const daysLeft = s.settings.glnDate ? U.daysBetween(new Date(), U.parseDay(s.settings.glnDate)) : null;
     const due = SRS.dueList(s.items).length;
     const dueTomorrow = SRS.dueCount(s.items, U.addDays(new Date(new Date().setHours(23, 59, 59)), 1).getTime()) - due;
     const plan = RW.Planner.build(s);
     const todayPlan = plan.days[0];
     const recs = V.recommendations();
+    const LS = RW.Lesson, lnx = LS.next(), lc = LS.counts();
+    const lessonCard = lnx ? '<div class="card nextcard" style="margin-bottom:18px"><div><div class="small muted">' + (LS.status(lnx) === 'neu' ? 'Als Nächstes im Unterricht' : 'Dein Unterricht') + ' · Kapitel ' + esc(RW.Topics.byId[lnx].ch) + '</div><h3 style="margin-top:2px">' + esc(RW.Topics.byId[lnx].title) + '</h3><div class="row small" style="margin-top:6px">' + V.lessonChip(lnx) + (LS.status(lnx) !== 'neu' ? '<span class="muted">' + esc(V.lessonPhaseName(lnx)) + '</span>' : '') + '<span class="muted">Sicher beherrscht: ' + lc.sicher + ' von ' + RW.Topics.list.length + ' Themen</span></div></div><a class="btn primary" href="#lernen/' + lnx + '">' + (LS.status(lnx) === 'neu' ? 'Unterricht starten' : 'Weiter lernen') + '</a></div>' : '';
     // Lernserie: letzte 16 Wochen
     let heat = ''; const start = U.addDays(new Date(), -7 * 16 + 1 - ((new Date().getDay() + 6) % 7));
     for (let i = 0; i < 16 * 7; i++) { const d = U.addDays(start, i); if (d > new Date()) { heat += '<i style="visibility:hidden"></i>'; continue; } const x = s.days[U.dayKey(d)]; const m = x ? x.sec / 60 + x.tasks * 2 : 0; heat += '<i class="' + (m >= 30 ? 'l3' : m >= 12 ? 'l2' : m > 0 ? 'l1' : '') + '" title="' + U.fmtDate(d) + (x ? ': ' + x.tasks + ' Aufgaben, ' + U.fmtMin(x.sec) : '') + '"></i>'; }
     host.innerHTML =
-      '<div class="page-head"><div><h1>Deine Wissensbilanz</h1><p>' + (daysLeft !== null ? (daysLeft > 0 ? 'Noch <b>' + daysLeft + ' Tage</b> bis zur GLN.' : daysLeft === 0 ? '<b>Heute ist GLN</b> – viel Erfolg!' : 'GLN-Datum liegt in der Vergangenheit – neues Datum im Lernplan eintragen.') : 'Ziel: Note 2 oder besser.') + ' Links steht, was du schon kannst – rechts, was noch offen ist.</p><p class="small"><span class="chip" id="dash-sync" style="white-space:normal;line-height:1.35;padding:4px 10px"></span></p></div><a class="btn primary" href="#heute">Heute lernen</a></div>' +
+      '<div class="page-head"><div><h1>Deine Wissensbilanz</h1><p>' + (daysLeft !== null ? (daysLeft > 0 ? 'Noch <b>' + daysLeft + ' Tage</b> bis zur GLN.' : daysLeft === 0 ? '<b>Heute ist GLN</b> – viel Erfolg!' : 'GLN-Datum liegt in der Vergangenheit – neues Datum im Lernplan eintragen.') : 'Ziel: Note 2 oder besser.') + ' Links steht, was du schon kannst – rechts, was noch offen ist.</p><p class="small"><span class="chip" id="dash-sync" style="white-space:normal;line-height:1.35;padding:4px 10px"></span></p></div><a class="btn' + (lnx ? '' : ' primary') + '" href="#heute">Heute lernen</a></div>' + lessonCard +
       '<div class="two-side" id="dash-top">' +
       '<div class="ledger" role="table" aria-label="Wissensbilanz"><div class="ledger-head"><div><span>Aktiva · Das kannst du</span><span class="tnum">' + can.length + '</span></div><div><span>Passiva · Das fehlt noch</span><span class="tnum">' + open.length + '</span></div></div>' +
       '<div class="ledger-body"><div class="ledger-col"><div class="lcol-h"><span>Aktiva · Das kannst du</span><span>' + can.length + '</span></div>' + (can.length ? can.map(lrow).join('') : '<p class="muted small" style="margin-top:8px">Noch leer. Jedes Thema, das du zu mindestens 50 % beherrschst, wandert hierher.</p>') + '</div><div class="ledger-col"><div class="lcol-h"><span>Passiva · Das fehlt noch</span><span>' + open.length + '</span></div>' + open.map(lrow).join('') + '</div></div>' +
@@ -82,9 +89,9 @@
       '<div class="stack">' + day.blocks.map(function (b, i) {
         const T = b.topic ? RW.Topics.byId[b.topic] : null;
         return '<div class="card spread"><div><div class="small muted">Einheit ' + (i + 1) + ' · ' + b.minutes + ' min</div><h3>' + esc(b.label) + '</h3>' + (T ? '<div class="small muted">Kapitel ' + esc(T.ch) + ' · Prüfungsrelevanz ' + '●'.repeat(T.weight) + '○'.repeat(5 - T.weight) + '</div>' : '') + '</div>' +
-          '<div class="row">' + (b.kind === 'learn' ? '<a class="btn" href="#thema/' + b.topic + '">Thema lesen</a>' : '') + '<button class="btn ' + (i === 0 ? 'primary' : '') + '" data-b="' + i + '">Starten</button></div></div>';
+          '<div class="row">' + (b.kind === 'learn' ? '<span class="small muted">' + esc(V.lessonPhaseName(b.topic)) + '</span><a class="btn ' + (i === 0 ? 'primary' : '') + '" href="#lernen/' + b.topic + '">Unterricht</a>' : '<button class="btn ' + (i === 0 ? 'primary' : '') + '" data-b="' + i + '">Starten</button>') + '</div></div>';
       }).join('') + '</div>' +
-      '<p class="small muted section">Der Plan passt sich an: Je besser du ein Thema kannst, desto weniger Zeit bekommt es. Einstellungen im <a href="#plan">Lernplan</a>.</p>';
+      '<p class="small muted section">Der Plan passt sich an: Je besser du ein Thema kannst, desto weniger Zeit bekommt es. „Unterricht“-Einheiten öffnen die Unterrichtsstunde (Theorie, Beispiele, Üben, Test); „Alles am Stück“ enthält nur Wiederholungen und Übungen. Einstellungen im <a href="#plan">Lernplan</a>.</p>';
     function itemsFor(b) {
       const n = Math.max(3, Math.round(b.minutes / 4));
       if (b.kind === 'review') { const r = RW.Session.review(Math.max(5, n)); return r.length ? r : RW.Session.mixed(Math.min(5, n)); }
@@ -96,7 +103,7 @@
       const bb = e.target.closest('[data-b]');
       if (bb) { const b = day.blocks[+bb.getAttribute('data-b')]; if (b.kind === 'exam') { location.hash = '#gln'; return; } RW.Session.start({ title: b.label, items: itemsFor(b), back: '#heute' }); }
       if (e.target.closest('[data-all]')) {
-        let items = []; day.blocks.forEach(function (b) { if (b.kind !== 'exam') items = items.concat(itemsFor(b)); });
+        let items = []; day.blocks.forEach(function (b) { if (b.kind !== 'exam' && b.kind !== 'learn') items = items.concat(itemsFor(b)); });
         RW.Session.start({ title: 'Heute – alle Einheiten', items: items.slice(0, 40), back: '#heute' });
       }
     });
@@ -109,13 +116,13 @@
     let stage = '';
     ts.forEach(function (t) {
       if (t.stage !== stage) { stage = t.stage; html += '<div class="stage-h">' + esc(RW.Topics.STAGES[stage]) + '</div>'; }
-      const tp = St.state.topics[t.id], m = SRS.mastery(tp), stt = SRS.status(tp);
-      html += '<a class="trow" href="#thema/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">Prüfungsrelevanz ' + '●'.repeat(t.weight) + '○'.repeat(5 - t.weight) + (tp ? ' · Stufe ' + ['', 'leicht', 'mittel', 'schwer'][tp.level] : '') + '</span></span><span class="tb">' + D.bar(m) + '</span><span class="ts"><span class="chip ' + STATUS_CHIP[stt.key] + '">' + esc(stt.label) + '</span></span></a>';
+      const tp = St.state.topics[t.id], m = SRS.mastery(tp);
+      html += '<a class="trow" href="#lernen/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">Prüfungsrelevanz ' + '●'.repeat(t.weight) + '○'.repeat(5 - t.weight) + (tp ? ' · Übungsstufe ' + ['', 'leicht', 'mittel', 'schwer'][tp.level] + ' · ' + Math.round(m * 100) + ' %' : '') + '</span></span><span class="tb">' + V.lessonDots(t.id) + '</span><span class="ts">' + V.lessonChip(t.id) + '</span></a>';
     });
     host.innerHTML = html + '</div>';
   }
-  V.grundlagen = function (host) { topicList(host, 'grund', 'Grundlagen-Trainer', 'Alles, was du als Voraussetzung für den Jahresabschluss sicher können musst. Jedes Thema: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage.'); };
-  V.lg5 = function (host) { topicList(host, 'lg5', 'Lerngebiet 5 – Jahresabschluss', 'Das komplette Kapitel aus deinem Skript (5.1 bis 5.6), in Unterthemen zerlegt – mit deinen Originalaufgaben und neuen Aufgaben in drei Schwierigkeitsstufen.'); };
+  V.grundlagen = function (host) { topicList(host, 'grund', 'Grundlagen-Trainer', 'Alles, was du als Voraussetzung für den Jahresabschluss sicher können musst. Jedes Thema lernst du im Unterricht in 5 Phasen: Theorie verstehen → Beispiele sehen → gemeinsam üben → selbstständig üben → Wissenstest. Die Punkte zeigen, wie weit du bist.'); };
+  V.lg5 = function (host) { topicList(host, 'lg5', 'Lerngebiet 5 – Jahresabschluss', 'Das komplette Kapitel aus deinem Skript (5.1 bis 5.6), in Unterthemen zerlegt. Jedes Thema wird dir Schritt für Schritt beigebracht – mit deinen Originalaufgaben und neuen Aufgaben in drei Schwierigkeitsstufen.'); };
 
   /* ================= THEMA ================= */
   V.thema = function (host, id, anchor) {
@@ -131,6 +138,7 @@
     let conflict = t.conflict || '';
     if (id === 'lg5-ja') { const v = St.state.settings.sizeClasses; conflict += ' <br><b>Deine Einstellung:</b> ' + ({ skript: 'Werte aus dem Skript', ikr: 'Werte aus dem IKR-Blatt 2025', hgb: 'aktuelles HGB (seit 2024)' }[v] || v) + ' (ändern unter Optionen).'; }
     host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#' + (t.area === 'grund' ? 'grundlagen' : 'lg5') + '">' + (t.area === 'grund' ? 'Grundlagen' : 'Lerngebiet 5') + '</a> · Kapitel ' + esc(t.ch) + '</div><h1>' + esc(t.title) + '</h1></div></div>' +
+      '<div class="notice blue" style="margin-bottom:18px"><div class="spread"><span><b>Spickzettel & schnelle Übung.</b> Richtig gelernt wird im Unterricht – Lernstand: ' + V.lessonChip(id) + '</span><a class="btn primary small" href="#lernen/' + id + '">' + (RW.Lesson.status(id) === 'neu' ? 'Unterricht starten' : 'Zum Unterricht') + '</a></div></div>' +
       '<div class="lesson"><div>' +
       '<div class="step"><h3><span class="num">1</span>Einfach erklärt</h3><p>' + t.simple + '</p></div>' +
       '<div class="step"><h3><span class="num">2</span>Die Regel</h3><div class="rule">' + t.rule + '</div></div>' +
@@ -154,7 +162,8 @@
     }
     newTask();
     // Verständnisfrage (aktives Erinnern: erst antworten, dann Erklärung)
-    const q = t.check, qb = D.$('#th-q', host);
+    const qp = RW.Lesson.shuffle({ type: 'choice', options: t.check.options.slice(), answer: t.check.answer });
+    const q = { q: t.check.q, options: qp.options, answer: qp.answer, why: t.check.why }, qb = D.$('#th-q', host);
     qb.innerHTML = '<p><b>' + esc(q.q) + '</b></p><div class="opts">' + q.options.map(function (o, i) { return '<label class="opt"><input type="radio" name="thq" value="' + i + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</div><div class="row" style="margin-top:10px"><button class="btn" data-q>Antwort prüfen</button></div><div class="fb"></div>';
     D.$('[data-q]', qb).addEventListener('click', function () {
       const c = D.$('input:checked', qb); if (!c) { D.toast('Wähle zuerst eine Antwort.'); return; }

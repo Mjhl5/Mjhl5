@@ -233,3 +233,161 @@ test('Tutor offline: erklärt Kontoseiten und findet Themen', () => {
   const b = RW.Tutor.offline('Was ist das Imparitätsprinzip bei Fremdwährung?', null);
   assert.match(b, /Fremdwährung|Schulden/);
 });
+
+/* ---------------- Unterrichtsmodus ---------------- */
+const right = (p) => {
+  if (p.type === 'booking') return p.sol[0].length ? { lines: p.sol[0].map(l => ({ s: l[0], k: l[1], b: U.num(l[2]) })) } : { none: true };
+  if (p.type === 'number') return U.num(p.answer);
+  if (p.type === 'choice') return p.answer;
+  if (p.type === 'text') return p.model;
+  if (p.type === 'grid') { const o = {}; p.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if (c.answer !== undefined) o[ri + ':' + ci] = U.num(c.answer, c.dec === undefined ? 2 : c.dec); })); return o; }
+};
+
+test('Unterricht: jedes Thema hat eine vollständige Lektion, alle Zwischenfragen sind lösbar', () => {
+  const L = RW.Lesson;
+  for (const t of RW.Topics.list) {
+    const les = RW.Lessons[t.id];
+    assert.ok(les, 'Lektion fehlt: ' + t.id);
+    assert.ok(les.intro && les.steps.length >= 2, t.id + ' zu kurz');
+    assert.ok(les.terms.length >= 2 && les.mistakes.length >= 2, t.id + ' Begriffe/Fehler');
+    for (const k of ['einfach', 'alltag', 'tabelle', 'visuell', 'schritte']) assert.ok(les.alt[k] && les.alt[k].length, t.id + ' alt.' + k);
+    assert.ok(les.quiz.length >= 1, t.id + ' Quiz');
+    les.quiz.forEach(q => assert.ok(q.a >= 0 && q.a < q.o.length, t.id + ' Quiz-Antwort'));
+    assert.ok(RW.Gen.forTopic(t.id).length >= 1, t.id + ' braucht Übungsaufgaben');
+    assert.ok(L.asksTotal(t.id) >= 1, t.id + ' braucht mindestens eine Frage an den Schüler');
+    les.steps.forEach((s, i) => {
+      if (!s.ask) return;
+      const task = L.askTask(t.id, i);
+      task.parts.forEach(p => {
+        assert.ok(C.check(p, right(p)).correct, t.id + ' Frage ' + i + ' ' + p.label);
+        if (p.type === 'booking') p.sol[0].forEach(l => assert.ok(RW.Accounts.get(l[1]), t.id + ' Konto ' + l[1]));
+        if (p.type === 'choice') { Object.keys(p.wrongWhy || {}).forEach(k => { assert.notEqual(+k, p.answer, t.id + ' wrongWhy an richtiger Antwort'); assert.ok(+k < p.options.length); }); }
+      });
+    });
+    assert.ok(L.steps(t.id).length === les.steps.length + 3, t.id + ' Auto-Schritte');
+  }
+});
+
+test('Unterricht: Voraussetzungen gültig und ohne Kreis, Reihenfolge passt', () => {
+  const ids = RW.Topics.list.map(t => t.id);
+  const pos = Object.fromEntries(ids.map((id, i) => [id, i]));
+  for (const id of ids) for (const p of RW.Lesson.prereqs(id)) {
+    assert.ok(RW.Topics.byId[p], id + ' → unbekannte Voraussetzung ' + p);
+    assert.ok(pos[p] < pos[id], id + ': Voraussetzung ' + p + ' kommt in der Reihenfolge später');
+    const task = RW.Lesson.prereqTask(p, 0);
+    assert.ok(C.check(task.parts[0], task.parts[0].answer).correct);
+  }
+});
+
+test('Unterricht: falsche Auswahl wird erklärt, ohne die Lösung zu verraten', () => {
+  const task = RW.Lesson.askTask('lg5-rap', 3);
+  const p = task.parts[0];
+  const res = C.check(p, p.options.findIndex(o => o.startsWith('3900'))); // 3900 statt 4900
+  assert.equal(res.correct, false);
+  assert.match(res.issues[0].hint, /Rückstellung/);
+  assert.doesNotMatch(res.issues[0].hint, /^Richtig/);
+});
+
+test('Unterricht: Antworten werden gemischt, Erklärungen bleiben bei der richtigen Option', () => {
+  const firsts = new Set();
+  for (let i = 0; i < 40; i++) {
+    const p = RW.Lesson.askTask('lg5-fw', 1).parts[0];
+    firsts.add(p.answer);
+    assert.match(p.options[p.answer], /Verlust/);
+    Object.keys(p.wrongWhy).forEach(k => assert.match(p.options[k], /Gewinn/));
+  }
+  assert.ok(firsts.size > 1, 'richtige Antwort steht nicht immer an derselben Stelle');
+});
+
+test('Unterricht: Lernstände – erst Grundlagen, dann geübt, Test entscheidet über „sicher“', () => {
+  const S = RW.Store, L = RW.Lesson; S.state = S.fresh();
+  const id = 'lg5-abgr';
+  assert.equal(L.status(id), 'neu');
+  // Voraussetzungen g-begriffe, g-ust sind offen
+  assert.deepEqual(L.missing(id).sort(), ['g-begriffe', 'g-ust']);
+  L.preOk('g-ust');
+  assert.deepEqual(L.missing(id), ['g-begriffe']);
+  L.begin(id);
+  assert.equal(L.status(id), 'unterricht');
+  // Gemeinsam üben: schlechte Ergebnisse reichen nicht
+  for (let i = 0; i < 4; i++) assert.equal(L.p3Result(id, { score: 0.3, revealed: false }), false);
+  assert.equal(L.status(id), 'unterricht');
+  for (let i = 0; i < 3; i++) L.p3Result(id, { score: 1, revealed: false });
+  assert.equal(L.status(id), 'grundlagen');
+  assert.ok(L.unlocked(id) >= 4);
+  // Selbstständig: zwei Fehlschläge → zurück
+  assert.equal(L.p4Result(id, { score: 0.2 }), 'weiter');
+  assert.equal(L.p4Result(id, { score: 0.4 }), 'zurueck');
+  assert.equal(L.status(id), 'grundlagen');
+  L.backToP3(id);
+  assert.equal(L.rec(id).phase, 3);
+  L.p4Reset(id);
+  assert.equal(L.p4Result(id, { score: 1 }), 'weiter');
+  assert.equal(L.p4Result(id, { score: 0.9 }), 'bestanden');
+  assert.equal(L.status(id), 'geuebt');
+  // Test: 70 % → bleibt geübt, kein neues Thema
+  let r = L.testResult(id, [1, 0.6, 0.5]);
+  assert.equal(r.grade, 'geuebt'); assert.equal(L.status(id), 'geuebt');
+  assert.equal(L.next(), id, 'nicht sicheres Thema bleibt die Empfehlung');
+  r = L.testResult(id, [1, 1, 0.7]);
+  assert.equal(L.status(id), 'sicher');
+  assert.notEqual(L.next(), id);
+  // Fehler später: sicheres Thema wird wieder geöffnet
+  for (let i = 0; i < 3; i++) S.record({ itemId: 'g:abgr-aufwand', topic: id, level: 2, score: 0, hints: 0, revealed: false, title: 'x', results: [] });
+  assert.equal(L.status(id), 'geuebt');
+  assert.ok(L.toRepeat().includes(id));
+  // Test nicht bestanden → zurück zum gemeinsamen Üben
+  r = L.testResult(id, [0.2, 0.3, 0.4]);
+  assert.equal(L.status(id), 'grundlagen'); assert.equal(L.rec(id).phase, 3);
+  // Übersprungen und nicht bestanden → Theorie
+  L.setPhase('g-afa', 5);
+  r = L.testResult('g-afa', [0.1, 0, 0.3]);
+  assert.equal(L.status('g-afa'), 'unterricht'); assert.equal(L.rec('g-afa').phase, 1);
+  // Lernstände werden mit gespeichert und synchronisiert
+  const json = S.exportJSON(); S.state = S.fresh(); S.importJSON(json);
+  assert.equal(L.status(id), 'grundlagen');
+});
+
+test('Unterricht: Beispiele, Übungs- und Testaufgaben für jedes Thema', () => {
+  const S = RW.Store, L = RW.Lesson; S.state = S.fresh();
+  for (const t of RW.Topics.list) {
+    for (let k = 0; k < 3; k++) { const e = L.example(t.id, k, 1000 + k); assert.ok(e && e.parts.length, t.id + ' Beispiel ' + k); }
+    for (let s = 1; s <= 5; s++) {
+      const tasks = L.testTasks(t.id, s * 7919);
+      assert.equal(tasks.length, 3);
+      tasks.forEach(task => task.parts.forEach(p => assert.ok(C.check(p, right(p)).correct, t.id + ' Test ' + task.title + ' ' + p.label)));
+    }
+    assert.ok(L.p3Task(t.id).parts.length); assert.ok(L.p4Task(t.id).parts.length);
+  }
+  // Wiederholung von Unterrichtsfragen über Spaced Repetition
+  L.answerAsk('g-bilanz', 0, { score: 0, hints: 0, revealed: true, results: [] });
+  const due = Object.keys(S.state.items).filter(k => k.startsWith('l:'));
+  assert.ok(due.includes('l:g-bilanz:0'));
+});
+
+test('Lernplan: Themen im Unterricht werden als Unterricht eingeplant, sichere nur noch wiederholt', () => {
+  const S = RW.Store; S.state = S.fresh();
+  S.state.settings.glnDate = U.dayKey(U.addDays(new Date(), 30));
+  let plan = RW.Planner.build(S.state);
+  const first = plan.days[0].blocks.find(b => b.topic);
+  assert.equal(first.kind, 'learn'); assert.match(first.label, /^Unterricht:/);
+  RW.Topics.list.slice(0, 3).forEach(t => { RW.Lesson.rec(t.id).status = 'sicher'; });
+  plan = RW.Planner.build(S.state);
+  const firstTopic = plan.days[0].blocks.find(b => b.topic);
+  assert.notEqual(firstTopic.topic, RW.Topics.list[0].id);
+});
+
+test('Neues Grundlagenthema „Geld oder Erfolg?“: Abgrenzungs-Logik', () => {
+  for (let s = 1; s <= 300; s++) {
+    const t = Gen.make('g-begriffe', 3, s);
+    const choice = t.parts[0], b = t.parts[1];
+    const acc = choice.options[choice.answer];
+    if (/Keine/.test(acc)) assert.equal(b.sol[0].length, 0);
+    else {
+      const nr = acc.slice(0, 4);
+      assert.ok(b.sol[0].some(l => l[1] === nr), t.text + ' → ' + nr);
+      if (/Januar im Voraus/.test(t.text)) assert.ok(nr === '2900' || nr === '4900');
+      if (/erst am/.test(t.text)) assert.ok(nr === '4890' || nr === '2690');
+    }
+  }
+});
