@@ -1,0 +1,13 @@
+// Lädt die App-Module (klassische Skripte) in Node für Tests.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+globalThis.window = globalThis;
+const ROOT = path.join(__dirname, '..', 'src', 'js');
+const FILES = ['core/util.js', 'core/accounts.js', 'core/checker.js', 'core/generators.js', 'core/srs.js', 'core/store.js', 'core/planner.js', 'core/exam.js', 'core/tutor.js', 'content/topics.js', 'content/tasks.js', 'content/cards.js'];
+function load(extra) {
+  for (const f of FILES.concat(extra || [])) {
+    const p = path.join(ROOT, f);
+    if (fs.existsSync(p)) vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: p });
+  }
+  return globalThis.RW;
+}
+module.exports = { load, FILES };
