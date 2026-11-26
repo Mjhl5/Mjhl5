@@ -77,9 +77,16 @@
   };
 
   function syncLabel() {
-    const el = D.$('#sync-st'); if (!el) return;
-    el.textContent = St.remote ? 'Gespeichert: privat in deinem Konto (' + St.remoteStatus + ')' : 'Gespeichert: in diesem Browser';
+    const el = D.$('#sync-st');
+    if (el) el.textContent = St.remote ? 'Gespeichert: privat in deinem Konto (' + St.remoteStatus + ')' : 'Gespeichert: in diesem Browser';
+    const chip = D.$('#dash-sync');
+    if (chip) {
+      const ok = St.remote && St.remoteStatus === 'synchron';
+      chip.className = 'chip ' + (ok ? 'green' : St.remote ? 'amber' : '');
+      chip.textContent = ok ? '✓ Gespeichert in deinem claude.ai-Konto – auch auf Handy & iPad' : St.remote ? 'Konto-Speicher: ' + St.remoteStatus : 'Nur in diesem Browser gespeichert – für andere Geräte: Optionen → Sicherung';
+    }
   }
+  App.syncLabel = syncLabel;
 
   App.init = function () {
     St.load();
