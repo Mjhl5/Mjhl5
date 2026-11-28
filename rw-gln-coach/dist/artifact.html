@@ -363,6 +363,12 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .crash-b.done{border-left-color:var(--green);background:var(--paper);box-shadow:none}
 .crash-b.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .crash-b.carried{border-left-color:var(--amber)}
+.kr .kr-q{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.kr .kr-list{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.kr .kr-h{position:sticky;top:0;background:var(--bg);font-size:13px;font-weight:700;color:var(--green-ink);padding:10px 0 4px;border-bottom:1px solid var(--line)}
+.kr .kr-r{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kr .kr-r b{font-variant-numeric:tabular-nums}
+.kr .kr-s{color:var(--amber)}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}
 
 </style>
@@ -2315,27 +2321,28 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   /* ================= CRASHKURS (höchstens 3 Tage bis zur GLN) =================
    * Feste Reihenfolge nach Punkten in deinen FOS-Prüfungen 2014/2015 und Aufgabenblättern:
    * Tag 1 Grundlagen-Check + Abgrenzung, Tag 2 Rückstellungen/Fremdwährung/Forderungen,
-   * Tag 3 Bewertung + GLN-Simulation + Schwächen, Prüfungstag nur Kurzwiederholung. */
+   * Tag 3 Bewertung + GLN-Simulation + Schwächen, Prüfungstag nur Kurzwiederholung.
+   * Kontonummern werden nicht auswendig gelernt: In der GLN gibt es den Kontenrahmen. */
   const CRASH = [
     { title: 'Grundlagen-Check + Abgrenzung', blocks: [
       { kind: 'check', topics: ['g-bilanz', 'g-buchungssatz', 'g-erfolg', 'g-ust', 'g-ikr'], minutes: 60, label: 'Grundlagen-Check: je Thema direkt zum Wissenstest' },
       { kind: 'learn', topic: 'g-begriffe', minutes: 40 }, { kind: 'learn', topic: 'lg5-sollist', minutes: 60 },
       { kind: 'learn', topic: 'lg5-abgr', minutes: 90 }, { kind: 'learn', topic: 'lg5-rap', minutes: 90 },
-      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+      { kind: 'review', minutes: 20, label: 'Abends: deine Fehler von heute wiederholen', evening: true }] },
     { title: 'Rückstellungen, Fremdwährung, Forderungen', blocks: [
       { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
       { kind: 'learn', topic: 'lg5-rst', minutes: 75 }, { kind: 'learn', topic: 'lg5-grunds', minutes: 45, note: 'vor allem das Imparitätsprinzip' },
       { kind: 'learn', topic: 'lg5-fw', minutes: 90 }, { kind: 'learn', topic: 'lg5-ford', minutes: 75 },
-      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+      { kind: 'review', minutes: 20, label: 'Abends: deine Fehler von heute wiederholen', evening: true }] },
     { title: 'Bewertung + Generalprobe', blocks: [
       { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
       { kind: 'learn', topic: 'lg5-uv', minutes: 60 }, { kind: 'learn', topic: 'lg5-av', minutes: 45 },
       { kind: 'exam', minutes: 90, label: 'GLN-Simulation unter echten Bedingungen (90 min)' },
       { kind: 'weak', minutes: 60, label: 'Fehleranalyse → Schwächen trainieren' },
       { kind: 'skim', topics: ['lg5-ja', 'lg5-bilanz', 'lg5-guv'], minutes: 30, label: 'Nur Spickzettel: 5.1 Jahresabschluss, 5.5 Bilanz, 5.6 GuV' },
-      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern – dann früh schlafen' }] },
+      { kind: 'review', minutes: 20, label: 'Abends: letzte Wiederholung – dann früh schlafen', evening: true }] },
     { title: 'Prüfungstag', blocks: [
-      { kind: 'cards', minutes: 15, label: '15 min Kontonummern – nichts Neues mehr' },
+      { kind: 'skim', topics: ['g-ikr'], minutes: 10, label: 'Kontenrahmen: Aufbau und „Nicht verwechseln“ (Spickzettel) – nichts Neues mehr' },
       { kind: 'skim', topics: ['g-begriffe', 'lg5-fw'], minutes: 10, label: 'Merkzettel: Abgrenzungs-Tabelle und Fremdwährung' }] }];
   P.CRASH = CRASH;
   const ORDER = ['neu', 'unterricht', 'grundlagen', 'geuebt', 'sicher'];
@@ -2353,6 +2360,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   function done(state, b, today) {
     if (b.kind === 'learn') return rank(state, b.topic) >= 4;
     if (b.kind === 'check') return b.topics.every(function (t) { return rank(state, t) >= 2; });
+    if (b.kind === 'review' && b.evening) return undefined; // abends immer üben, auch wenn gerade nichts fällig ist
     if (b.kind === 'review') return SRS.dueList(state.items || {}, today.getTime()).length === 0;
     if (b.kind === 'exam') { const k = U.dayKey(today); return (state.exams || []).some(function (e) { return U.dayKey(new Date(e.ts)) === k; }); }
     return undefined;
@@ -3221,7 +3229,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     quiz: [{ q: '19 % USt auf 2.500 € netto sind …', o: ['475 €', '399,16 €', '2.975 €'], a: 0, why: '2.500 × 0,19 = 475.' }, { q: 'Welches Konto ist eine Schuld beim Finanzamt?', o: ['4800 Umsatzsteuer', '2600 Vorsteuer'], a: 0, why: 'Umsatzsteuer aus Verkäufen schulden wir dem Finanzamt.' }] });
 
   def('g-ikr', { pre: ['g-bilanz'],
-    intro: 'Heute lernen wir den Industriekontenrahmen (IKR). Mit ein paar Tricks kannst du dir die wichtigsten Nummern sicher merken.',
+    intro: 'Heute lernen wir den Industriekontenrahmen (IKR). In der GLN bekommst du den Kontenrahmen – auswendig lernen musst du die Nummern also nicht. Wichtig ist: Du musst wissen, in welcher Klasse du suchst, welches Konto zum Geschäftsfall passt, und ähnliche Nummern beim Abschreiben nicht verwechseln.',
     steps: [
       { t: 'Der Aufbau', h: tbl(['Klasse', 'Inhalt', 'Seite'], [['0', 'Sachanlagen (Maschinen, Fuhrpark, EDV)', 'Aktiv'], ['1', 'Finanzanlagen (z. B. Aktien 1500)', 'Aktiv'], ['2', 'Umlaufvermögen + ARAP (Stoffe, Forderungen, Bank, Kasse, 2900)', 'Aktiv'], ['3', 'Eigenkapital, Rückstellungen', 'Passiv'], ['4', 'Verbindlichkeiten + PRAP (4400, 4800, 4890, 4900)', 'Passiv'], ['5', 'Erträge', 'Ertrag'], ['6', 'Betriebliche Aufwendungen', 'Aufwand'], ['7', 'Weitere Aufwendungen (Steuern, Zinsen)', 'Aufwand'], ['8', 'Abschluss (8010 SBK)', '–']]),
         ask: Q('Zu welcher Kontenklasse gehört 4900 Passive Jahresabgrenzung?', ['Klasse 4 – Passiva', 'Klasse 3 – Rückstellungen', 'Klasse 2 – Aktiva'], 0, 'Erste Ziffer 4.', { 1: '3900 wäre eine Rückstellung. 4900 ist die passive Rechnungsabgrenzung (Klasse 4).', 2: 'Aktive Abgrenzung ist 2900. 4900 ist passiv.' }) },
@@ -3586,6 +3594,33 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     document.body.appendChild(dl);
   };
 
+  /** Kontenrahmen zum Nachschlagen – in der GLN bekommst du ihn auch. Suche nach Nummer oder Name. */
+  D.kontenrahmen = function () {
+    let dr = D.$('.drawer'); if (dr) dr.remove();
+    const A = RW.Accounts;
+    dr = document.createElement('div'); dr.className = 'drawer kr'; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-label', 'Kontenrahmen');
+    dr.innerHTML = '<div class="spread" style="margin-bottom:8px"><b>Kontenrahmen (IKR)</b><button class="btn small" data-close>Schließen</button></div>' +
+      '<input type="search" class="kr-q" placeholder="Nummer oder Name, z. B. 4890 oder Rückstellung" aria-label="Konto suchen" autocomplete="off">' +
+      '<p class="small muted" style="margin:6px 0">Wie in der GLN: Nachschlagen ist erlaubt. ★ = in deinem Unterricht verwendet.</p><div class="kr-list"></div>';
+    document.body.appendChild(dr);
+    const box = D.$('.kr-list', dr), q = D.$('.kr-q', dr);
+    function paint() {
+      const t = U.norm(q.value || '');
+      let cls = -1, h = '';
+      A.list.forEach(function (a) {
+        if (t && a.nr.indexOf(t) !== 0 && U.norm(a.name).indexOf(t) < 0) return;
+        if (a.cls !== cls) { cls = a.cls; h += '<div class="kr-h">' + U.esc(A.CLASS_NAMES[cls] || ('Klasse ' + cls)) + '</div>'; }
+        h += '<div class="kr-r"><b>' + a.nr + '</b><span>' + U.esc(a.name) + (a.core ? ' <span class="kr-s" title="im Unterricht verwendet">★</span>' : '') + '</span></div>';
+      });
+      box.innerHTML = h || '<p class="muted">Kein Konto gefunden.</p>';
+    }
+    q.addEventListener('input', paint);
+    dr.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) dr.remove(); });
+    dr.addEventListener('keydown', function (e) { if (e.key === 'Escape') dr.remove(); });
+    paint();
+    if (window.matchMedia('(min-width:901px)').matches) q.focus();
+  };
+
   RW.DOM = D;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
@@ -3633,13 +3668,14 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     const id = 'tv' + U.uid();
     const st = { attempts: 0, hints: 0, revealed: false, done: false, first: null, ok: task.parts.map(function () { return false; }) };
     const isOrig = !!task.orig;
+    const hasBooking = task.parts.some(function (p) { return p.type === 'booking'; });
     host.innerHTML = '<article class="task" id="' + id + '">' +
       '<div class="task-head"><h3>' + (task.examNo ? 'Aufgabe ' + task.examNo + ': ' : '') + U.esc(task.title) + '</h3><div class="row">' +
       (opt.chips === false ? '' : (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span>') + '</div></div>' +
       '<div class="task-text">' + task.text + '</div>' + (task.source && !exam ? '<div class="task-text src">' + U.esc(task.source) + '</div>' : '') +
       task.parts.map(function (p, i) { return partHTML(p, i, id, exam); }).join('') +
       (exam ? '' : '<div class="hintbox" hidden></div><div class="explain" hidden></div><div class="task-foot">' +
-        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + '<span class="grow"></span>' +
+        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + (hasBooking ? '<button type="button" class="btn ghost" data-act="kr">Kontenrahmen</button>' : '') + '<span class="grow"></span>' +
         '<button type="button" class="btn ghost" data-act="reveal" hidden>Lösung zeigen</button><button type="button" class="btn primary" data-act="check">Prüfen</button><button type="button" class="btn green" data-act="next" hidden>' + U.esc(opt.nextLabel || 'Weiter') + '</button></div>') + '</article>';
     const root = D.$('#' + id, host);
     D.datalist();
@@ -3757,6 +3793,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       else if (act === 'check') check();
       else if (act === 'reveal') reveal();
       else if (act === 'hint') hint();
+      else if (act === 'kr') D.kontenrahmen();
       else if (act === 'next') { if (opt.onNext) opt.onNext(); }
       else if (act === 'tutor') {
         const i = st.ok.indexOf(false) >= 0 ? st.ok.indexOf(false) : 0;
@@ -4777,7 +4814,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 
   function running(host) {
     const ex = G.exam;
-    host.innerHTML = '<div class="exam-bar"><div><b>GLN-Simulation</b> <span class="muted small">' + ex.tasks.length + ' Aufgaben · ' + U.num(ex.max, 2).replace(/,00$/, '') + ' Punkte</span></div><span class="timer" id="ex-timer">--:--</span><button class="btn primary" data-submit>Abgeben</button></div>' +
+    host.innerHTML = '<div class="exam-bar"><div><b>GLN-Simulation</b> <span class="muted small">' + ex.tasks.length + ' Aufgaben · ' + U.num(ex.max, 2).replace(/,00$/, '') + ' Punkte</span></div><span class="timer" id="ex-timer">--:--</span><button class="btn" data-kr>Kontenrahmen</button><button class="btn primary" data-submit>Abgeben</button></div>' +
       '<div class="notice blue">Keine Hinweise und keine Lösungen bis zur Abgabe. Buchungssätze in die Tabelle, Zahlen mit Komma (z. B. 1.234,56). „Keine Buchung nötig“ ankreuzen, wenn nichts zu buchen ist.</div><div class="stack section" id="ex-tasks"></div>' +
       '<div class="row section"><button class="btn primary" data-submit>Prüfung abgeben</button><button class="btn" data-cancel>Abbrechen</button></div>';
     const box = D.$('#ex-tasks', host);
@@ -4808,6 +4845,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       RW.App.render(); window.scrollTo(0, 0);
     }
     host.addEventListener('click', function (e) {
+      if (e.target.closest('[data-kr]')) D.kontenrahmen();
       if (e.target.closest('[data-submit]')) D.confirm('Prüfung abgeben?', 'Danach kannst du nichts mehr ändern.', 'Abgeben').then(function (ok) { if (ok) submit(); });
       if (e.target.closest('[data-cancel]')) D.confirm('Prüfung abbrechen?', 'Deine Antworten werden nicht gewertet.', 'Abbrechen').then(function (ok) { if (ok) { clearInterval(G.timer); G.exam = null; RW.App.render(); } });
     });

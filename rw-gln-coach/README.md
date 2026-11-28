@@ -50,10 +50,12 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 
 ## Crashkurs (höchstens 3 Tage bis zur GLN)
 Liegt das GLN-Datum höchstens 3 Tage entfernt, zeigt „Heute lernen“ einen festen Crashkurs mit ca. 5–6 Stunden pro Tag. Die Reihenfolge richtet sich nach den Themen, die in deinen FOS-Prüfungen und auf deinen Aufgabenblättern die meisten Punkte bringen:
-- **Tag 1:** Grundlagen-Check (direkt zum Wissenstest), Geld oder Erfolg?, Soll-/Ist-Abgleich, Abgrenzung, ARAP/PRAP, abends Kontonummern
-- **Tag 2:** Wiederholungen, Rückstellungen, Bewertungsgrundsätze (Imparitätsprinzip), Fremdwährung, Forderungen, abends Kontonummern
+- **Tag 1:** Grundlagen-Check (direkt zum Wissenstest), Geld oder Erfolg?, Soll-/Ist-Abgleich, Abgrenzung, ARAP/PRAP, abends die Fehler des Tages wiederholen
+- **Tag 2:** Wiederholungen, Rückstellungen, Bewertungsgrundsätze (Imparitätsprinzip), Fremdwährung, Forderungen, abends die Fehler des Tages wiederholen
 - **Tag 3:** Wiederholungen, Durchschnittsbewertung, Anlagevermögen, GLN-Simulation, Schwächen-Training, Spickzettel 5.1/5.5/5.6
-- **Prüfungstag:** nur 15 Minuten Kontonummern und Merkzettel
+- **Prüfungstag:** nur Merkzettel (Abgrenzungs-Tabelle, Fremdwährung, Aufbau des Kontenrahmens)
+
+Kontonummern werden nicht auswendig gelernt – in der GLN gibt es den Kontenrahmen. In jeder Buchungsaufgabe und in der GLN-Simulation kannst du ihn deshalb über den Knopf „Kontenrahmen“ nachschlagen (Suche nach Nummer oder Name).
 
 Erledigte Blöcke werden abgehakt, Liegengebliebenes kommt am nächsten Tag zuerst. Das GLN-Datum ist auf **Dienstag, 1.12.2026** voreingestellt und lässt sich im Lernplan ändern.
 

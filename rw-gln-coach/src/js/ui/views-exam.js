@@ -31,7 +31,7 @@
 
   function running(host) {
     const ex = G.exam;
-    host.innerHTML = '<div class="exam-bar"><div><b>GLN-Simulation</b> <span class="muted small">' + ex.tasks.length + ' Aufgaben · ' + U.num(ex.max, 2).replace(/,00$/, '') + ' Punkte</span></div><span class="timer" id="ex-timer">--:--</span><button class="btn primary" data-submit>Abgeben</button></div>' +
+    host.innerHTML = '<div class="exam-bar"><div><b>GLN-Simulation</b> <span class="muted small">' + ex.tasks.length + ' Aufgaben · ' + U.num(ex.max, 2).replace(/,00$/, '') + ' Punkte</span></div><span class="timer" id="ex-timer">--:--</span><button class="btn" data-kr>Kontenrahmen</button><button class="btn primary" data-submit>Abgeben</button></div>' +
       '<div class="notice blue">Keine Hinweise und keine Lösungen bis zur Abgabe. Buchungssätze in die Tabelle, Zahlen mit Komma (z. B. 1.234,56). „Keine Buchung nötig“ ankreuzen, wenn nichts zu buchen ist.</div><div class="stack section" id="ex-tasks"></div>' +
       '<div class="row section"><button class="btn primary" data-submit>Prüfung abgeben</button><button class="btn" data-cancel>Abbrechen</button></div>';
     const box = D.$('#ex-tasks', host);
@@ -62,6 +62,7 @@
       RW.App.render(); window.scrollTo(0, 0);
     }
     host.addEventListener('click', function (e) {
+      if (e.target.closest('[data-kr]')) D.kontenrahmen();
       if (e.target.closest('[data-submit]')) D.confirm('Prüfung abgeben?', 'Danach kannst du nichts mehr ändern.', 'Abgeben').then(function (ok) { if (ok) submit(); });
       if (e.target.closest('[data-cancel]')) D.confirm('Prüfung abbrechen?', 'Deine Antworten werden nicht gewertet.', 'Abbrechen').then(function (ok) { if (ok) { clearInterval(G.timer); G.exam = null; RW.App.render(); } });
     });

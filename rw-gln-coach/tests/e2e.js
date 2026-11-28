@@ -127,6 +127,8 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.waitForSelector('#ex-timer');
   check(/\d+:\d\d/.test(await page.textContent('#ex-timer')), 'Timer läuft');
   check(await page.$('[data-act=hint]') === null, 'Keine Hinweise in der Prüfung');
+  check(await page.$('.exam-bar [data-kr]') !== null, 'Kontenrahmen in der Prüfung nachschlagbar (wie in der GLN)');
+  await page.click('.exam-bar [data-kr]'); await page.waitForSelector('.drawer.kr'); await page.click('.drawer.kr [data-close]');
   await page.evaluate(() => { location.hash = '#start'; });
   await page.waitForTimeout(200);
   check(await page.$('#ex-timer') !== null, 'Navigation während der Prüfung wird verhindert');
@@ -248,7 +250,7 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.waitForSelector('.crash-b');
   check(/Tag 1 von 3/.test(await page.textContent('#content h1')), '„Heute lernen“ zeigt Tag 1 von 3 des Crashkurses');
   const blocks = await page.$$eval('.crash-b h3', els => els.map(e => e.textContent));
-  check(/Grundlagen-Check/.test(blocks[0]) && blocks.some(b => /Abgrenzung/.test(b)) && blocks.some(b => /Kontonummern/.test(b)), 'Blöcke: Grundlagen-Check, Abgrenzung …, abends Kontonummern (' + blocks.length + ')');
+  check(/Grundlagen-Check/.test(blocks[0]) && blocks.some(b => /Abgrenzung/.test(b)) && blocks.some(b => /Fehler von heute/.test(b)) && !blocks.some(b => /Kontonummern/.test(b)), 'Blöcke: Grundlagen-Check, Abgrenzung …, abends Fehler wiederholen – keine Kontonummern pauken (' + blocks.length + ')');
   check(/Rückstellungen/.test(await page.textContent('#content')) && /Prüfungstag/.test(await page.textContent('#content')), 'Die nächsten Tage sind sichtbar');
   await page.click('.crash-b a[href="#lernen/g-bilanz"]');
   await page.waitForSelector('[data-skip]');
@@ -259,8 +261,17 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { location.hash = '#heute'; }); await page.waitForSelector('.crash-b');
   check(/1 von/.test(await page.textContent('#content .page-head p')) || /erledigt/.test(await page.textContent('#content')), 'Fortschritt im Crashkurs wird gezählt');
   await page.click('.crash-b [data-cb]');
-  await page.waitForSelector('.flash');
-  check(/Kontonummer|Wie heißt das Konto/.test(await page.textContent('.flash')), 'Block „Kontonummern“ startet Karteikarten');
+  await page.waitForSelector('.sess-top');
+  check(await hash(page) === '#ueben', 'Abend-Block startet die Wiederholung');
+  await page.evaluate(() => RW.Session.start({ title: 'KR', items: [{ t: 'orig', id: 'o-ab7' }], back: '#heute' }));
+  await page.waitForSelector('[data-act=kr]');
+  await page.click('[data-act=kr]');
+  await page.waitForSelector('.drawer.kr');
+  await page.fill('.kr-q', '4890');
+  check(/sonstige Verbindlichkeiten/i.test(await page.textContent('.kr-list')), 'Kontenrahmen zum Nachschlagen in der Aufgabe (Suche 4890)');
+  await page.fill('.kr-q', 'rückstell');
+  check((await page.$$('.kr-r')).length >= 3, 'Kontenrahmen: Suche nach Namen (Rückstellungen)');
+  await page.click('.drawer.kr [data-close]');
   await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(150);
   check(/Crashkurs/.test(await page.textContent('#content')), 'Startseite zeigt den Crashkurs-Tag');
   await page.setViewportSize({ width: 390, height: 844 });

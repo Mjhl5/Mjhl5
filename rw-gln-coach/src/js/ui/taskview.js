@@ -41,13 +41,14 @@
     const id = 'tv' + U.uid();
     const st = { attempts: 0, hints: 0, revealed: false, done: false, first: null, ok: task.parts.map(function () { return false; }) };
     const isOrig = !!task.orig;
+    const hasBooking = task.parts.some(function (p) { return p.type === 'booking'; });
     host.innerHTML = '<article class="task" id="' + id + '">' +
       '<div class="task-head"><h3>' + (task.examNo ? 'Aufgabe ' + task.examNo + ': ' : '') + U.esc(task.title) + '</h3><div class="row">' +
       (opt.chips === false ? '' : (exam ? '' : '<span class="chip">' + LV[task.level || 1] + '</span>') + '<span class="chip ' + (isOrig ? 'green' : 'blue') + '">' + (isOrig ? (task.exam ? 'Prüfung' : 'Original') : 'Neu erzeugt') + '</span>') + '</div></div>' +
       '<div class="task-text">' + task.text + '</div>' + (task.source && !exam ? '<div class="task-text src">' + U.esc(task.source) + '</div>' : '') +
       task.parts.map(function (p, i) { return partHTML(p, i, id, exam); }).join('') +
       (exam ? '' : '<div class="hintbox" hidden></div><div class="explain" hidden></div><div class="task-foot">' +
-        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + '<span class="grow"></span>' +
+        (opt.hideHelp ? '' : '<button type="button" class="btn" data-act="hint"' + (task.hints && task.hints.length ? '' : ' hidden') + '>Hinweis</button><button type="button" class="btn ghost" data-act="tutor">Tutor fragen</button>') + (hasBooking ? '<button type="button" class="btn ghost" data-act="kr">Kontenrahmen</button>' : '') + '<span class="grow"></span>' +
         '<button type="button" class="btn ghost" data-act="reveal" hidden>Lösung zeigen</button><button type="button" class="btn primary" data-act="check">Prüfen</button><button type="button" class="btn green" data-act="next" hidden>' + U.esc(opt.nextLabel || 'Weiter') + '</button></div>') + '</article>';
     const root = D.$('#' + id, host);
     D.datalist();
@@ -165,6 +166,7 @@
       else if (act === 'check') check();
       else if (act === 'reveal') reveal();
       else if (act === 'hint') hint();
+      else if (act === 'kr') D.kontenrahmen();
       else if (act === 'next') { if (opt.onNext) opt.onNext(); }
       else if (act === 'tutor') {
         const i = st.ok.indexOf(false) >= 0 ? st.ok.indexOf(false) : 0;

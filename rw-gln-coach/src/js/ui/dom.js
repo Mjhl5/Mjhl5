@@ -100,5 +100,32 @@
     document.body.appendChild(dl);
   };
 
+  /** Kontenrahmen zum Nachschlagen – in der GLN bekommst du ihn auch. Suche nach Nummer oder Name. */
+  D.kontenrahmen = function () {
+    let dr = D.$('.drawer'); if (dr) dr.remove();
+    const A = RW.Accounts;
+    dr = document.createElement('div'); dr.className = 'drawer kr'; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-label', 'Kontenrahmen');
+    dr.innerHTML = '<div class="spread" style="margin-bottom:8px"><b>Kontenrahmen (IKR)</b><button class="btn small" data-close>Schließen</button></div>' +
+      '<input type="search" class="kr-q" placeholder="Nummer oder Name, z. B. 4890 oder Rückstellung" aria-label="Konto suchen" autocomplete="off">' +
+      '<p class="small muted" style="margin:6px 0">Wie in der GLN: Nachschlagen ist erlaubt. ★ = in deinem Unterricht verwendet.</p><div class="kr-list"></div>';
+    document.body.appendChild(dr);
+    const box = D.$('.kr-list', dr), q = D.$('.kr-q', dr);
+    function paint() {
+      const t = U.norm(q.value || '');
+      let cls = -1, h = '';
+      A.list.forEach(function (a) {
+        if (t && a.nr.indexOf(t) !== 0 && U.norm(a.name).indexOf(t) < 0) return;
+        if (a.cls !== cls) { cls = a.cls; h += '<div class="kr-h">' + U.esc(A.CLASS_NAMES[cls] || ('Klasse ' + cls)) + '</div>'; }
+        h += '<div class="kr-r"><b>' + a.nr + '</b><span>' + U.esc(a.name) + (a.core ? ' <span class="kr-s" title="im Unterricht verwendet">★</span>' : '') + '</span></div>';
+      });
+      box.innerHTML = h || '<p class="muted">Kein Konto gefunden.</p>';
+    }
+    q.addEventListener('input', paint);
+    dr.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) dr.remove(); });
+    dr.addEventListener('keydown', function (e) { if (e.key === 'Escape') dr.remove(); });
+    paint();
+    if (window.matchMedia('(min-width:901px)').matches) q.focus();
+  };
+
   RW.DOM = D;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));

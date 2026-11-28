@@ -359,4 +359,10 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .crash-b.done{border-left-color:var(--green);background:var(--paper);box-shadow:none}
 .crash-b.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .crash-b.carried{border-left-color:var(--amber)}
+.kr .kr-q{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.kr .kr-list{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.kr .kr-h{position:sticky;top:0;background:var(--bg);font-size:13px;font-weight:700;color:var(--green-ink);padding:10px 0 4px;border-bottom:1px solid var(--line)}
+.kr .kr-r{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kr .kr-r b{font-variant-numeric:tabular-nums}
+.kr .kr-s{color:var(--amber)}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}

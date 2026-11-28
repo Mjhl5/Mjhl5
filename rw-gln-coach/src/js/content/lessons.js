@@ -130,7 +130,7 @@
     quiz: [{ q: '19 % USt auf 2.500 € netto sind …', o: ['475 €', '399,16 €', '2.975 €'], a: 0, why: '2.500 × 0,19 = 475.' }, { q: 'Welches Konto ist eine Schuld beim Finanzamt?', o: ['4800 Umsatzsteuer', '2600 Vorsteuer'], a: 0, why: 'Umsatzsteuer aus Verkäufen schulden wir dem Finanzamt.' }] });
 
   def('g-ikr', { pre: ['g-bilanz'],
-    intro: 'Heute lernen wir den Industriekontenrahmen (IKR). Mit ein paar Tricks kannst du dir die wichtigsten Nummern sicher merken.',
+    intro: 'Heute lernen wir den Industriekontenrahmen (IKR). In der GLN bekommst du den Kontenrahmen – auswendig lernen musst du die Nummern also nicht. Wichtig ist: Du musst wissen, in welcher Klasse du suchst, welches Konto zum Geschäftsfall passt, und ähnliche Nummern beim Abschreiben nicht verwechseln.',
     steps: [
       { t: 'Der Aufbau', h: tbl(['Klasse', 'Inhalt', 'Seite'], [['0', 'Sachanlagen (Maschinen, Fuhrpark, EDV)', 'Aktiv'], ['1', 'Finanzanlagen (z. B. Aktien 1500)', 'Aktiv'], ['2', 'Umlaufvermögen + ARAP (Stoffe, Forderungen, Bank, Kasse, 2900)', 'Aktiv'], ['3', 'Eigenkapital, Rückstellungen', 'Passiv'], ['4', 'Verbindlichkeiten + PRAP (4400, 4800, 4890, 4900)', 'Passiv'], ['5', 'Erträge', 'Ertrag'], ['6', 'Betriebliche Aufwendungen', 'Aufwand'], ['7', 'Weitere Aufwendungen (Steuern, Zinsen)', 'Aufwand'], ['8', 'Abschluss (8010 SBK)', '–']]),
         ask: Q('Zu welcher Kontenklasse gehört 4900 Passive Jahresabgrenzung?', ['Klasse 4 – Passiva', 'Klasse 3 – Rückstellungen', 'Klasse 2 – Aktiva'], 0, 'Erste Ziffer 4.', { 1: '3900 wäre eine Rückstellung. 4900 ist die passive Rechnungsabgrenzung (Klasse 4).', 2: 'Aktive Abgrenzung ist 2900. 4900 ist passiv.' }) },
