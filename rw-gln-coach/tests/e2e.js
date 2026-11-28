@@ -49,6 +49,8 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.goto(FILE + '#start');
   await page.waitForSelector('.ledger');
 
+  console.log('0) GLN-Datum voreingestellt');
+  check(await page.evaluate(() => RW.Store.state.settings.glnDate === '2026-12-01' && RW.Store.state.settings.glnPreset === '2026-12-01'), 'GLN am Dienstag, 1.12.2026 ist eingestellt');
   console.log('1) Alle Bereiche öffnen (Desktop)');
   for (const r of ROUTES) {
     await page.evaluate(h => { location.hash = '#' + h; }, r);
@@ -240,6 +242,32 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(400);
   await page.reload(); await page.waitForSelector('.ledger');
   check(await page.evaluate(() => RW.Lesson.status('g-afa') === 'sicher' && RW.Lesson.status('g-begriffe') === 'grundlagen'), 'Lernstände bleiben nach Neuladen erhalten');
+
+  console.log('8b) Crashkurs: 3 Tage bis zur GLN');
+  await page.evaluate(() => { RW.Store.state.settings.glnDate = RW.U.dayKey(RW.U.addDays(new Date(), 3)); RW.Store.state.lessons = {}; RW.Store.touch(); location.hash = '#heute'; RW.App.render(); });
+  await page.waitForSelector('.crash-b');
+  check(/Tag 1 von 3/.test(await page.textContent('#content h1')), '„Heute lernen“ zeigt Tag 1 von 3 des Crashkurses');
+  const blocks = await page.$$eval('.crash-b h3', els => els.map(e => e.textContent));
+  check(/Grundlagen-Check/.test(blocks[0]) && blocks.some(b => /Abgrenzung/.test(b)) && blocks.some(b => /Kontonummern/.test(b)), 'Blöcke: Grundlagen-Check, Abgrenzung …, abends Kontonummern (' + blocks.length + ')');
+  check(/Rückstellungen/.test(await page.textContent('#content')) && /Prüfungstag/.test(await page.textContent('#content')), 'Die nächsten Tage sind sichtbar');
+  await page.click('.crash-b a[href="#lernen/g-bilanz"]');
+  await page.waitForSelector('[data-skip]');
+  check(/Crashkurs/.test(await page.textContent('#ls-body .notice')) && await page.$('[data-skip].primary') !== null, 'Grundlagenthema: „Direkt zum Wissenstest“ ist der Hauptknopf');
+  await page.click('[data-skip]'); await page.click('[data-start]');
+  for (let g = 0; g < 3; g++) { await page.waitForSelector('#t-task .task'); await solve(page, '#t-task'); await page.click('#t-task [data-act=next]'); }
+  await page.waitForSelector('.res-top');
+  await page.evaluate(() => { location.hash = '#heute'; }); await page.waitForSelector('.crash-b');
+  check(/1 von/.test(await page.textContent('#content .page-head p')) || /erledigt/.test(await page.textContent('#content')), 'Fortschritt im Crashkurs wird gezählt');
+  await page.click('.crash-b [data-cb]');
+  await page.waitForSelector('.flash');
+  check(/Kontonummer|Wie heißt das Konto/.test(await page.textContent('.flash')), 'Block „Kontonummern“ startet Karteikarten');
+  await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(150);
+  check(/Crashkurs/.test(await page.textContent('#content')), 'Startseite zeigt den Crashkurs-Tag');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { location.hash = '#heute'; }); await page.waitForTimeout(200);
+  check(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1, 'Crashkurs auf dem Handy ohne seitliches Scrollen');
+  await page.screenshot({ path: path.join(SHOTS, 'phone-crash.png'), fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 860 });
   await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(SHOTS, 'desktop-start.png') });
   await page.evaluate(() => { location.hash = '#thema/lg5-fw'; }); await page.waitForTimeout(200);

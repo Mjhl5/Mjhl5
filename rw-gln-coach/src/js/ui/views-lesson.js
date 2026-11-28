@@ -28,6 +28,56 @@
   V.lessonPhaseName = phaseName;
   function top() { try { window.scrollTo(0, 0); } catch (e) { /* ignorieren */ } }
 
+  /* ================= CRASHKURS: „Heute lernen“ ================= */
+  function kontoCards(n) {
+    const items = St.state.items;
+    const cs = RW.Cards.list.filter(function (c) { return c.kind === 'konto'; });
+    const rng = U.rng(U.seed());
+    const weak = cs.filter(function (c) { const it = items['c:' + c.id]; return it && it.q < 3; });
+    const fresh = rng.shuffle(cs.filter(function (c) { return !items['c:' + c.id]; }));
+    const rest = rng.shuffle(cs.filter(function (c) { const it = items['c:' + c.id]; return it && it.q >= 3; }));
+    return weak.concat(fresh, rest).slice(0, n).map(function (c) { return { t: 'card', id: c.id }; });
+  }
+  V.crashHeute = function (host, plan) {
+    const day = plan.days[0], cr = plan.crash;
+    const track = day.blocks.filter(function (b) { return b.done !== undefined; });
+    const nDone = track.filter(function (b) { return b.done; }).length;
+    const today = U.dayKey(new Date());
+    const exToday = St.state.exams.filter(function (e) { return U.dayKey(new Date(e.ts)) === today; }).pop();
+    const glnTxt = U.fmtDate(plan.gln);
+    let html = '<div class="page-head"><div><div class="small muted">Crashkurs bis zur GLN am ' + glnTxt + '</div><h1>' + esc(day.title) + '</h1><p>' +
+      (cr.idx === 3 ? 'Heute ist GLN. Nur noch kurz auffrischen – nichts Neues mehr. Viel Erfolg!' : 'ca. ' + U.fmtMin(day.minutes * 60) + ' · ' + nDone + ' von ' + track.length + ' Blöcken erledigt. Lern in 50-Minuten-Blöcken mit 10 Minuten Pause – und schlaf genug, im Schlaf festigt sich das Gelernte.') + '</p></div></div>' +
+      (cr.idx < 3 ? '<div class="bar" style="margin-bottom:18px"><i style="width:' + (track.length ? nDone / track.length * 100 : 0).toFixed(1) + '%"></i></div>' : '');
+    if (exToday && cr.idx === 2) html += '<div class="notice ' + (exToday.percent >= 81 ? 'green' : 'red') + '" style="margin-bottom:16px"><b>GLN-Simulation heute: ' + Math.round(exToday.percent) + ' %.</b> ' + (exToday.percent >= 81 ? 'Du bist auf Kurs für die 2. Jetzt Schwächen glätten und früh schlafen.' : 'Lern jetzt <b>kein neues Thema</b> mehr – trainiere nur deine Fehler aus der Auswertung. Das bringt die meisten Punkte.') + '</div>';
+    html += '<div class="stack">' + day.blocks.map(function (b, i) {
+      const T = b.topic ? RW.Topics.byId[b.topic] : null;
+      const st = b.done === true ? '<span class="chip green">✓ erledigt</span>' : '';
+      let body = '', act = '';
+      if (b.kind === 'learn') {
+        body = '<div class="row small" style="margin-top:4px">' + chip(b.topic) + (LS.status(b.topic) !== 'neu' && !b.done ? '<span class="muted">' + esc(phaseName(b.topic)) + '</span>' : '') + (b.note ? '<span class="muted">' + esc(b.note) + '</span>' : '') + '</div>';
+        act = '<a class="btn' + (b.done ? '' : ' primary') + '" href="#lernen/' + b.topic + '">' + (b.done ? 'Ansehen' : LS.status(b.topic) === 'neu' ? 'Unterricht starten' : 'Weiter') + '</a>';
+      } else if (b.kind === 'check') {
+        body = '<p class="small muted" style="margin:4px 0 8px">Öffne jedes Thema und klick auf „Ich kann das schon – direkt zum Wissenstest“. Nur wenn du unter 80 % bleibst: Tafel + gemeinsam üben.</p><ul class="plain">' + b.topics.map(function (t) { return '<li class="spread"><a href="#lernen/' + t + '">' + esc(RW.Topics.byId[t].title) + '</a>' + chip(t) + '</li>'; }).join('') + '</ul>';
+      } else if (b.kind === 'skim') {
+        body = '<div class="row small" style="margin-top:6px">' + b.topics.map(function (t) { return '<a class="btn small" href="#thema/' + t + '">' + esc(RW.Topics.byId[t].short) + '</a>'; }).join('') + '</div>';
+      } else if (b.kind === 'exam') act = b.done ? '<a class="btn" href="#gln">Ergebnis</a>' : '<a class="btn primary" href="#gln">Simulation starten</a>';
+      else act = '<button class="btn' + (b.done ? '' : ' primary') + '" data-cb="' + i + '">' + (b.done ? 'Trotzdem üben' : 'Starten') + '</button>';
+      if (b.kind === 'review' && b.done) body = '<p class="small muted" style="margin:4px 0 0">Gerade ist nichts fällig.</p>';
+      return '<div class="card crash-b' + (b.done ? ' done' : '') + (b.carried ? ' carried' : '') + '"><div class="spread"><div style="min-width:0"><div class="small muted">Block ' + (i + 1) + ' · ' + b.minutes + ' min</div><h3>' + esc(b.label) + '</h3>' + (T && b.kind !== 'learn' ? '' : '') + body + '</div><div class="row">' + st + act + '</div></div></div>';
+    }).join('') + '</div>';
+    if (plan.days.length > 1) html += '<div class="section"><h2>Die nächsten Tage</h2></div><div class="stack">' + plan.days.slice(1).map(function (d) { return '<div class="card flat"><div class="spread"><b>' + U.fmtDate(d.date) + ' · ' + esc(d.title) + '</b><span class="chip">' + U.fmtMin(d.minutes * 60) + '</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">' + d.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+    html += '<p class="small muted section">Die Reihenfolge richtet sich nach den Themen, die in deinen FOS-Prüfungen 2014/2015 und auf deinen Aufgabenblättern die meisten Punkte bringen. Was liegen bleibt, rutscht automatisch an den Anfang des nächsten Tages. GLN-Datum ändern: <a href="#plan">Lernplan</a>.</p>';
+    host.innerHTML = html;
+    D.$$('[data-cb]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const b = day.blocks[+btn.getAttribute('data-cb')];
+        if (b.kind === 'cards') RW.Session.start({ title: 'Kontonummern', items: kontoCards(b.minutes >= 20 ? 25 : 15), back: '#heute' });
+        else if (b.kind === 'review') { const r = RW.Session.review(20); RW.Session.start({ title: 'Wiederholungen', items: r.length ? r : RW.Session.mixed(6), back: '#heute' }); }
+        else if (b.kind === 'weak') RW.Session.start({ title: 'Schwächen trainieren', items: RW.Session.weakness(10).items, back: '#heute' });
+      });
+    });
+  };
+
   /* ================= LERNPFAD ================= */
   V.unterricht = function (host) {
     const nx = LS.next(), c = LS.counts(), rep = LS.toRepeat();
@@ -83,10 +133,13 @@
     function intro(body) {
       const pre = LS.prereqs(id);
       const steps = LS.steps(id);
-      body.innerHTML = teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
+      const role = RW.Planner.crashRole(St.state, id);
+      const crashTip = role === 'check' ? '<div class="notice blue section"><b>Crashkurs:</b> Mach hier zuerst direkt den Wissenstest. Nur wenn du unter 80 % bleibst, lernen wir das Thema richtig – mit Tafel und gemeinsamem Üben.</div>' : role === 'skim' ? '<div class="notice blue section"><b>Crashkurs:</b> Für dieses Thema reicht dir bis Dienstag der <a href="#thema/' + id + '">Spickzettel</a>. Den Unterricht kannst du nach der GLN nachholen.</div>' : '';
+      body.innerHTML = crashTip + teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
         '<div class="grid g2 section"><div class="card"><h3>Das lernst du</h3><ol class="flow small">' + steps.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ol></div>' +
         '<div class="card"><h3>Das brauchst du dafür</h3>' + (pre.length ? '<ul class="plain">' + pre.map(function (p) { return '<li class="spread"><a href="#lernen/' + p + '">' + esc(RW.Topics.byId[p].title) + '</a>' + chip(p) + '</li>'; }).join('') + '</ul><p class="small muted">Fehlt dir etwas davon, prüfe ich es kurz zu Beginn und bringe es dir notfalls zuerst bei.</p>' : '<p class="small muted">Keine Voraussetzungen – du kannst sofort anfangen.</p>') + '</div></div>' +
-        '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>';
+        (role === 'check' ? '<div class="row section"><button class="btn primary" data-skip>Direkt zum Wissenstest</button><button class="btn" data-go>Unterricht starten</button></div>'
+          : '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>');
       D.$('[data-go]', body).addEventListener('click', function () {
         const miss = LS.missing(id);
         if (miss.length) { view.pre = { list: miss, i: 0, failed: [] }; draw(); }

@@ -90,8 +90,18 @@
   }
   App.syncLabel = syncLabel;
 
+  /** Einmalig: GLN am Dienstag, 1.12.2026 (vom Schüler genannt). Danach gilt, was im Lernplan steht. */
+  const GLN_PRESET = '2026-12-01';
+  App.presetGln = function () {
+    const st = St.state.settings;
+    if (st.glnPreset) return false;
+    st.glnPreset = GLN_PRESET; st.glnDate = GLN_PRESET;
+    return true;
+  };
+
   App.init = function () {
     St.load();
+    const presetPending = App.presetGln(); // erst nur im Speicher – gespeichert wird nach dem Abgleich mit dem Konto
     App.registerCustom();
     App._hostTheme = document.documentElement.getAttribute('data-theme');
     layout();
@@ -102,7 +112,7 @@
     RW.Tutor.init();
     RW.Tutor.onReady(function () { if ((location.hash || '').indexOf('#tutor') === 0) App.render(); });
     St.on(function (what) { if (what === 'remote') syncLabel(); });
-    St.connectRemote().then(function (ok) { syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
+    St.connectRemote().then(function (ok) { if (App.presetGln() || presetPending) St.touch(); syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
     // Lernzeit: zählt nur, wenn die Seite sichtbar ist und du in den letzten 2 Minuten aktiv warst
     ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (ev) { document.addEventListener(ev, function () { lastInteract = Date.now(); }, { passive: true }); });
     setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - lastInteract < 120000) St.addTime(30); }, 30000);

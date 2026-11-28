@@ -30,6 +30,8 @@
 
   P.build = function (state, today) {
     today = today || new Date();
+    const cr = P.crash(state, today);
+    if (cr) return buildCrash(state, today, cr);
     const st = state.settings;
     let gln = st.glnDate ? U.parseDay(st.glnDate) : U.addDays(today, 28);
     if (U.daysBetween(today, gln) < 0) gln = today;
@@ -78,6 +80,86 @@
       plan.push({ date: d, key: U.dayKey(d), exam: isExam, blocks: blocks, minutes: U.sum(blocks, function (b) { return b.minutes; }) });
     });
     return { days: plan, gln: gln, daysLeft: U.daysBetween(today, gln), tight: tight, totalNeed: totalNeed, capacity: Math.round(capacity), uncovered: qi < queue.length ? queue.slice(qi).map(function (q) { return q.topic.title; }) : [] };
+  };
+
+  /* ================= CRASHKURS (höchstens 3 Tage bis zur GLN) =================
+   * Feste Reihenfolge nach Punkten in deinen FOS-Prüfungen 2014/2015 und Aufgabenblättern:
+   * Tag 1 Grundlagen-Check + Abgrenzung, Tag 2 Rückstellungen/Fremdwährung/Forderungen,
+   * Tag 3 Bewertung + GLN-Simulation + Schwächen, Prüfungstag nur Kurzwiederholung. */
+  const CRASH = [
+    { title: 'Grundlagen-Check + Abgrenzung', blocks: [
+      { kind: 'check', topics: ['g-bilanz', 'g-buchungssatz', 'g-erfolg', 'g-ust', 'g-ikr'], minutes: 60, label: 'Grundlagen-Check: je Thema direkt zum Wissenstest' },
+      { kind: 'learn', topic: 'g-begriffe', minutes: 40 }, { kind: 'learn', topic: 'lg5-sollist', minutes: 60 },
+      { kind: 'learn', topic: 'lg5-abgr', minutes: 90 }, { kind: 'learn', topic: 'lg5-rap', minutes: 90 },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+    { title: 'Rückstellungen, Fremdwährung, Forderungen', blocks: [
+      { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
+      { kind: 'learn', topic: 'lg5-rst', minutes: 75 }, { kind: 'learn', topic: 'lg5-grunds', minutes: 45, note: 'vor allem das Imparitätsprinzip' },
+      { kind: 'learn', topic: 'lg5-fw', minutes: 90 }, { kind: 'learn', topic: 'lg5-ford', minutes: 75 },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+    { title: 'Bewertung + Generalprobe', blocks: [
+      { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
+      { kind: 'learn', topic: 'lg5-uv', minutes: 60 }, { kind: 'learn', topic: 'lg5-av', minutes: 45 },
+      { kind: 'exam', minutes: 90, label: 'GLN-Simulation unter echten Bedingungen (90 min)' },
+      { kind: 'weak', minutes: 60, label: 'Fehleranalyse → Schwächen trainieren' },
+      { kind: 'skim', topics: ['lg5-ja', 'lg5-bilanz', 'lg5-guv'], minutes: 30, label: 'Nur Spickzettel: 5.1 Jahresabschluss, 5.5 Bilanz, 5.6 GuV' },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern – dann früh schlafen' }] },
+    { title: 'Prüfungstag', blocks: [
+      { kind: 'cards', minutes: 15, label: '15 min Kontonummern – nichts Neues mehr' },
+      { kind: 'skim', topics: ['g-begriffe', 'lg5-fw'], minutes: 10, label: 'Merkzettel: Abgrenzungs-Tabelle und Fremdwährung' }] }];
+  P.CRASH = CRASH;
+  const ORDER = ['neu', 'unterricht', 'grundlagen', 'geuebt', 'sicher'];
+  function rank(state, id) { const r = state.lessons && state.lessons[id]; return r ? Math.max(0, ORDER.indexOf(r.status)) : 0; }
+  /** Crashkurs aktiv? → { idx: Tag 0–2 bzw. 3 = Prüfungstag, daysLeft, gln } */
+  P.crash = function (state, today) {
+    const st = state.settings;
+    if (!st || !st.glnDate) return null;
+    today = today || new Date();
+    const gln = U.parseDay(st.glnDate), left = U.daysBetween(today, gln);
+    if (left < 0 || left > 3) return null;
+    return { idx: 3 - left, daysLeft: left, gln: gln };
+  };
+  /** Ist ein Block erledigt? (nur für Unterricht, Check, Wiederholung, Simulation feststellbar) */
+  function done(state, b, today) {
+    if (b.kind === 'learn') return rank(state, b.topic) >= 4;
+    if (b.kind === 'check') return b.topics.every(function (t) { return rank(state, t) >= 2; });
+    if (b.kind === 'review') return SRS.dueList(state.items || {}, today.getTime()).length === 0;
+    if (b.kind === 'exam') { const k = U.dayKey(today); return (state.exams || []).some(function (e) { return U.dayKey(new Date(e.ts)) === k; }); }
+    return undefined;
+  }
+  function open(state, b) { return b.kind === 'learn' ? rank(state, b.topic) < 3 : b.kind === 'check' ? !b.topics.every(function (t) { return rank(state, t) >= 2; }) : false; }
+  function label(b) { return b.label || ('Unterricht: ' + (RW.Topics && RW.Topics.byId[b.topic] ? RW.Topics.byId[b.topic].title : b.topic)); }
+  function buildCrash(state, today, cr) {
+    const days = [];
+    for (let k = cr.idx; k <= 3; k++) {
+      const date = U.addDays(today, k - cr.idx);
+      let blocks = CRASH[k].blocks.map(function (b) { return Object.assign({}, b, { label: label(b) }); });
+      if (k === cr.idx && k > 0 && k < 3) {
+        // Was an früheren Crashkurs-Tagen liegen geblieben ist, kommt heute zuerst
+        let left = [];
+        for (let j = 0; j < Math.min(k, 3); j++) CRASH[j].blocks.forEach(function (b) { if (open(state, b)) left.push(Object.assign({}, b, { label: 'Offen von vorher – ' + label(b), carried: true })); });
+        blocks = blocks.slice(0, blocks[0].kind === 'review' ? 1 : 0).concat(left, blocks.slice(blocks[0].kind === 'review' ? 1 : 0));
+      }
+      if (k === cr.idx) blocks.forEach(function (b) { b.done = done(state, b, today); });
+      days.push({ date: date, key: U.dayKey(date), exam: k === 3, crash: true, idx: k, title: k === 3 ? 'Prüfungstag' : 'Tag ' + (k + 1) + ' von 3 – ' + CRASH[k].title, blocks: blocks, minutes: U.sum(blocks, function (b) { return b.minutes; }) });
+    }
+    return { days: days, gln: cr.gln, daysLeft: cr.daysLeft, crash: cr, tight: false, totalNeed: 0, capacity: 0, uncovered: [] };
+  }
+  /** Nächstes offenes Thema im Crashkurs (undefined = kein Crashkurs, null = alles erledigt) */
+  P.crashNext = function (state, exclude, today) {
+    const cr = P.crash(state, today);
+    if (!cr) return undefined;
+    const order = [];
+    for (let k = 0; k < 3; k++) CRASH[k].blocks.forEach(function (b) { if (b.kind === 'check') b.topics.forEach(function (t) { order.push({ t: t, need: 2 }); }); else if (b.kind === 'learn') order.push({ t: b.topic, need: 4 }); });
+    const hit = order.filter(function (o) { return o.t !== exclude && rank(state, o.t) < o.need; })[0];
+    return hit ? hit.t : null;
+  };
+  /** Rolle eines Themas im Crashkurs: 'check' (nur Wissenstest), 'learn', 'skim' oder null */
+  P.crashRole = function (state, id, today) {
+    if (!P.crash(state, today)) return null;
+    let role = null;
+    CRASH.forEach(function (d) { d.blocks.forEach(function (b) { if (b.topic === id) role = role || 'learn'; if (b.topics && b.topics.indexOf(id) >= 0) role = role || (b.kind === 'check' ? 'check' : 'skim'); }); });
+    return role;
   };
 
   RW.Planner = P;

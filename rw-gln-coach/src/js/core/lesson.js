@@ -198,6 +198,8 @@
 
   /** Nächstes empfohlenes Thema: begonnenes zuerst, sonst das erste noch nicht sichere in Unterrichtsreihenfolge */
   L.next = function () {
+    const cn = RW.Planner && RW.Planner.crashNext ? RW.Planner.crashNext(St().state) : undefined;
+    if (cn) return cn;
     const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
     const running = list.filter(function (t) { const k = L.status(t.id); return k !== 'neu' && k !== 'sicher'; })
       .sort(function (a, b) { return (L.peek(b.id).ts || 0) - (L.peek(a.id).ts || 0); });
@@ -207,6 +209,8 @@
   };
   /** Nach einem sicher beherrschten Thema: das nächste in der Reihenfolge, das noch nicht sicher ist */
   L.after = function (id) {
+    const cn = RW.Planner && RW.Planner.crashNext ? RW.Planner.crashNext(St().state, id) : undefined;
+    if (cn) return cn;
     const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
     const i = list.findIndex(function (t) { return t.id === id; });
     const rest = list.slice(i + 1).concat(list.slice(0, i));

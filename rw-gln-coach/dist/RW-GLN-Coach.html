@@ -360,6 +360,13 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .altbar .row{margin-top:8px}
 .ai-out .msg{white-space:pre-wrap;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--paper)}
 @media (max-width:640px){.board{padding:14px 14px;font-size:16px;border-width:4px}.board h2{font-size:19px}.board table.bt{font-size:14px}}
+.crash-b{border-left:5px solid var(--blue)}
+.crash-b .spread>div:first-child{flex:1 1 280px}
+.crash-b h3{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:560px){.crash-b .spread>div:first-child{flex-basis:100%}}
+.crash-b.done{border-left-color:var(--green);background:var(--paper);box-shadow:none}
+.crash-b.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.crash-b.carried{border-left-color:var(--amber)}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}
 
 </style>
@@ -2190,6 +2197,8 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 
   /** Nächstes empfohlenes Thema: begonnenes zuerst, sonst das erste noch nicht sichere in Unterrichtsreihenfolge */
   L.next = function () {
+    const cn = RW.Planner && RW.Planner.crashNext ? RW.Planner.crashNext(St().state) : undefined;
+    if (cn) return cn;
     const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
     const running = list.filter(function (t) { const k = L.status(t.id); return k !== 'neu' && k !== 'sicher'; })
       .sort(function (a, b) { return (L.peek(b.id).ts || 0) - (L.peek(a.id).ts || 0); });
@@ -2199,6 +2208,8 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   };
   /** Nach einem sicher beherrschten Thema: das nächste in der Reihenfolge, das noch nicht sicher ist */
   L.after = function (id) {
+    const cn = RW.Planner && RW.Planner.crashNext ? RW.Planner.crashNext(St().state, id) : undefined;
+    if (cn) return cn;
     const list = RW.Topics.list.filter(function (t) { return L.has(t.id); });
     const i = list.findIndex(function (t) { return t.id === id; });
     const rest = list.slice(i + 1).concat(list.slice(0, i));
@@ -2255,6 +2266,8 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 
   P.build = function (state, today) {
     today = today || new Date();
+    const cr = P.crash(state, today);
+    if (cr) return buildCrash(state, today, cr);
     const st = state.settings;
     let gln = st.glnDate ? U.parseDay(st.glnDate) : U.addDays(today, 28);
     if (U.daysBetween(today, gln) < 0) gln = today;
@@ -2303,6 +2316,86 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       plan.push({ date: d, key: U.dayKey(d), exam: isExam, blocks: blocks, minutes: U.sum(blocks, function (b) { return b.minutes; }) });
     });
     return { days: plan, gln: gln, daysLeft: U.daysBetween(today, gln), tight: tight, totalNeed: totalNeed, capacity: Math.round(capacity), uncovered: qi < queue.length ? queue.slice(qi).map(function (q) { return q.topic.title; }) : [] };
+  };
+
+  /* ================= CRASHKURS (höchstens 3 Tage bis zur GLN) =================
+   * Feste Reihenfolge nach Punkten in deinen FOS-Prüfungen 2014/2015 und Aufgabenblättern:
+   * Tag 1 Grundlagen-Check + Abgrenzung, Tag 2 Rückstellungen/Fremdwährung/Forderungen,
+   * Tag 3 Bewertung + GLN-Simulation + Schwächen, Prüfungstag nur Kurzwiederholung. */
+  const CRASH = [
+    { title: 'Grundlagen-Check + Abgrenzung', blocks: [
+      { kind: 'check', topics: ['g-bilanz', 'g-buchungssatz', 'g-erfolg', 'g-ust', 'g-ikr'], minutes: 60, label: 'Grundlagen-Check: je Thema direkt zum Wissenstest' },
+      { kind: 'learn', topic: 'g-begriffe', minutes: 40 }, { kind: 'learn', topic: 'lg5-sollist', minutes: 60 },
+      { kind: 'learn', topic: 'lg5-abgr', minutes: 90 }, { kind: 'learn', topic: 'lg5-rap', minutes: 90 },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+    { title: 'Rückstellungen, Fremdwährung, Forderungen', blocks: [
+      { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
+      { kind: 'learn', topic: 'lg5-rst', minutes: 75 }, { kind: 'learn', topic: 'lg5-grunds', minutes: 45, note: 'vor allem das Imparitätsprinzip' },
+      { kind: 'learn', topic: 'lg5-fw', minutes: 90 }, { kind: 'learn', topic: 'lg5-ford', minutes: 75 },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern (Karteikarten)' }] },
+    { title: 'Bewertung + Generalprobe', blocks: [
+      { kind: 'review', minutes: 20, label: 'Zuerst: fällige Wiederholungen' },
+      { kind: 'learn', topic: 'lg5-uv', minutes: 60 }, { kind: 'learn', topic: 'lg5-av', minutes: 45 },
+      { kind: 'exam', minutes: 90, label: 'GLN-Simulation unter echten Bedingungen (90 min)' },
+      { kind: 'weak', minutes: 60, label: 'Fehleranalyse → Schwächen trainieren' },
+      { kind: 'skim', topics: ['lg5-ja', 'lg5-bilanz', 'lg5-guv'], minutes: 30, label: 'Nur Spickzettel: 5.1 Jahresabschluss, 5.5 Bilanz, 5.6 GuV' },
+      { kind: 'cards', minutes: 20, label: 'Abends: Kontonummern – dann früh schlafen' }] },
+    { title: 'Prüfungstag', blocks: [
+      { kind: 'cards', minutes: 15, label: '15 min Kontonummern – nichts Neues mehr' },
+      { kind: 'skim', topics: ['g-begriffe', 'lg5-fw'], minutes: 10, label: 'Merkzettel: Abgrenzungs-Tabelle und Fremdwährung' }] }];
+  P.CRASH = CRASH;
+  const ORDER = ['neu', 'unterricht', 'grundlagen', 'geuebt', 'sicher'];
+  function rank(state, id) { const r = state.lessons && state.lessons[id]; return r ? Math.max(0, ORDER.indexOf(r.status)) : 0; }
+  /** Crashkurs aktiv? → { idx: Tag 0–2 bzw. 3 = Prüfungstag, daysLeft, gln } */
+  P.crash = function (state, today) {
+    const st = state.settings;
+    if (!st || !st.glnDate) return null;
+    today = today || new Date();
+    const gln = U.parseDay(st.glnDate), left = U.daysBetween(today, gln);
+    if (left < 0 || left > 3) return null;
+    return { idx: 3 - left, daysLeft: left, gln: gln };
+  };
+  /** Ist ein Block erledigt? (nur für Unterricht, Check, Wiederholung, Simulation feststellbar) */
+  function done(state, b, today) {
+    if (b.kind === 'learn') return rank(state, b.topic) >= 4;
+    if (b.kind === 'check') return b.topics.every(function (t) { return rank(state, t) >= 2; });
+    if (b.kind === 'review') return SRS.dueList(state.items || {}, today.getTime()).length === 0;
+    if (b.kind === 'exam') { const k = U.dayKey(today); return (state.exams || []).some(function (e) { return U.dayKey(new Date(e.ts)) === k; }); }
+    return undefined;
+  }
+  function open(state, b) { return b.kind === 'learn' ? rank(state, b.topic) < 3 : b.kind === 'check' ? !b.topics.every(function (t) { return rank(state, t) >= 2; }) : false; }
+  function label(b) { return b.label || ('Unterricht: ' + (RW.Topics && RW.Topics.byId[b.topic] ? RW.Topics.byId[b.topic].title : b.topic)); }
+  function buildCrash(state, today, cr) {
+    const days = [];
+    for (let k = cr.idx; k <= 3; k++) {
+      const date = U.addDays(today, k - cr.idx);
+      let blocks = CRASH[k].blocks.map(function (b) { return Object.assign({}, b, { label: label(b) }); });
+      if (k === cr.idx && k > 0 && k < 3) {
+        // Was an früheren Crashkurs-Tagen liegen geblieben ist, kommt heute zuerst
+        let left = [];
+        for (let j = 0; j < Math.min(k, 3); j++) CRASH[j].blocks.forEach(function (b) { if (open(state, b)) left.push(Object.assign({}, b, { label: 'Offen von vorher – ' + label(b), carried: true })); });
+        blocks = blocks.slice(0, blocks[0].kind === 'review' ? 1 : 0).concat(left, blocks.slice(blocks[0].kind === 'review' ? 1 : 0));
+      }
+      if (k === cr.idx) blocks.forEach(function (b) { b.done = done(state, b, today); });
+      days.push({ date: date, key: U.dayKey(date), exam: k === 3, crash: true, idx: k, title: k === 3 ? 'Prüfungstag' : 'Tag ' + (k + 1) + ' von 3 – ' + CRASH[k].title, blocks: blocks, minutes: U.sum(blocks, function (b) { return b.minutes; }) });
+    }
+    return { days: days, gln: cr.gln, daysLeft: cr.daysLeft, crash: cr, tight: false, totalNeed: 0, capacity: 0, uncovered: [] };
+  }
+  /** Nächstes offenes Thema im Crashkurs (undefined = kein Crashkurs, null = alles erledigt) */
+  P.crashNext = function (state, exclude, today) {
+    const cr = P.crash(state, today);
+    if (!cr) return undefined;
+    const order = [];
+    for (let k = 0; k < 3; k++) CRASH[k].blocks.forEach(function (b) { if (b.kind === 'check') b.topics.forEach(function (t) { order.push({ t: t, need: 2 }); }); else if (b.kind === 'learn') order.push({ t: b.topic, need: 4 }); });
+    const hit = order.filter(function (o) { return o.t !== exclude && rank(state, o.t) < o.need; })[0];
+    return hit ? hit.t : null;
+  };
+  /** Rolle eines Themas im Crashkurs: 'check' (nur Wissenstest), 'learn', 'skim' oder null */
+  P.crashRole = function (state, id, today) {
+    if (!P.crash(state, today)) return null;
+    let role = null;
+    CRASH.forEach(function (d) { d.blocks.forEach(function (b) { if (b.topic === id) role = role || 'learn'; if (b.topics && b.topics.indexOf(id) >= 0) role = role || (b.kind === 'check' ? 'check' : 'skim'); }); });
+    return role;
   };
 
   RW.Planner = P;
@@ -3926,7 +4019,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       '<div class="kpis section"><div class="kpi"><b>' + Math.round(o.pct * 100) + ' %</b><span>Gesamtfortschritt</span></div><div class="kpi"><b>' + o.mastered + '</b><span>beherrschte Themen</span></div>' +
       '<div class="kpi"><b>' + tot.right + ' / ' + tot.wrong + '</b><span>richtig / falsch (' + (tot.right + tot.wrong ? Math.round(tot.right / (tot.right + tot.wrong) * 100) : 0) + ' %)</span></div>' +
       '<div class="kpi"><b>' + U.fmtMin(today.sec) + '</b><span>Lernzeit heute (gesamt ' + U.fmtMin(tot.sec) + ')</span></div><div class="kpi"><b>' + streak + ' ' + (streak === 1 ? 'Tag' : 'Tage') + '</b><span>Lernserie</span></div></div>' +
-      '<div class="grid g2 section"><div class="card"><div class="spread"><h3>Heute dran</h3><span class="chip">' + todayPlan.minutes + ' min</span></div><ul class="small" style="padding-left:18px;margin:6px 0 12px">' + todayPlan.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul><a class="btn primary" href="#heute">Starten</a></div>' +
+      '<div class="grid g2 section"><div class="card"><div class="spread"><h3>' + (plan.crash ? 'Crashkurs: ' + esc(todayPlan.title) : 'Heute dran') + '</h3><span class="chip">' + (plan.crash ? U.fmtMin(todayPlan.minutes * 60) : todayPlan.minutes + ' min') + '</span></div><ul class="small" style="padding-left:18px;margin:6px 0 12px">' + todayPlan.blocks.map(function (b) { return '<li>' + (b.done ? '✓ ' : '') + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul><a class="btn primary" href="#heute">Starten</a></div>' +
       '<div class="card"><div class="spread"><h3>Nächste Wiederholungen</h3><span class="chip ' + (due ? 'amber' : 'green') + '">' + due + ' fällig</span></div><p class="small muted">Spaced Repetition: Was du falsch hattest, kommt bald wieder; was sitzt, in immer größeren Abständen. Bis morgen kommen ' + Math.max(0, dueTomorrow) + ' weitere dazu.</p><button class="btn" data-go="review"' + (due ? '' : ' disabled') + '>Jetzt wiederholen</button></div></div>' +
       '<div class="grid g2 section"><div class="card"><h3>Empfehlungen für dich</h3>' + (recs.length ? '<ul style="padding-left:18px;margin:6px 0 0">' + recs.map(function (r) { return '<li style="margin:6px 0"><a href="' + r.href + '">' + esc(r.text) + '</a></li>'; }).join('') + '</ul>' : '<p class="muted">Alles im grünen Bereich.</p>') + '</div>' +
       '<div class="card"><div class="spread"><h3>Lernserie</h3><span class="small muted">letzte 16 Wochen</span></div><div class="scroll" style="padding:6px 0"><div class="heat">' + heat + '</div></div><p class="small muted">Kurze tägliche Einheiten wirken besser als stundenlanges Lernen am Stück.</p></div></div>';
@@ -3937,6 +4030,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   /* ================= HEUTE ================= */
   V.heute = function (host) {
     const plan = RW.Planner.build(St.state), day = plan.days[0];
+    if (plan.crash) return V.crashHeute(host, plan);
     host.innerHTML = '<div class="page-head"><div><h1>Heute lernen</h1><p>' + U.fmtDate(new Date()) + ' · ca. ' + day.minutes + ' Minuten in kurzen Einheiten. Erst wiederholen, dann Neues – so bleibt es hängen.</p></div><button class="btn primary" data-all>Alles am Stück starten</button></div>' +
       '<div class="stack">' + day.blocks.map(function (b, i) {
         const T = b.topic ? RW.Topics.byId[b.topic] : null;
@@ -4055,10 +4149,11 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       '<div class="field"><label class="f" for="pl-min">Minuten pro Lerntag</label><input type="number" id="pl-min" min="10" max="240" step="5" value="' + esc(s.minutesPerDay) + '"></div>' +
       '<div class="field"><label class="f" for="pl-days">Lerntage pro Woche</label><select id="pl-days">' + [3, 4, 5, 6, 7].map(function (n) { return '<option' + (+s.daysPerWeek === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div>' +
       '<div><button class="btn primary">Plan aktualisieren</button></div></form>' +
+      (plan.crash ? '<div class="notice blue section"><b>Crashkurs-Modus:</b> Bis zur GLN sind es höchstens 3 Tage. Der Plan konzentriert sich auf die Themen mit den meisten Punkten – ca. 5–6 Stunden pro Tag, in 50-Minuten-Blöcken. Was liegen bleibt, kommt am nächsten Tag zuerst.</div>' : '') +
       (plan.tight ? '<div class="notice red section">Die Zeit ist knapp: Du bräuchtest etwa ' + plan.totalNeed + ' Minuten, hast aber nur ca. ' + plan.capacity + '. Der Plan konzentriert sich deshalb auf die prüfungsrelevantesten Themen. Mehr Minuten pro Tag helfen.' + (plan.uncovered.length ? ' Nicht mehr eingeplant: ' + esc(plan.uncovered.join(', ')) + '.' : '') + '</div>' : '') +
-      '<div class="section"><h2>' + plan.days.length + ' Lerntage bis zur GLN' + (s.glnDate ? ' am ' + U.fmtDate(plan.gln) : ' (Annahme: in 4 Wochen)') + '</h2></div>' +
+      '<div class="section"><h2>' + (plan.crash ? 'Crashkurs bis zur GLN am ' + U.fmtDate(plan.gln) : plan.days.length + ' Lerntage bis zur GLN' + (s.glnDate ? ' am ' + U.fmtDate(plan.gln) : ' (Annahme: in 4 Wochen)')) + '</h2></div>' +
       '<div class="stack">' + plan.days.map(function (d, i) {
-        return '<div class="card' + (i === 0 ? '' : ' flat') + '"><div class="spread"><b>' + (i === 0 ? 'Heute · ' : '') + U.fmtDate(d.date) + (d.exam ? ' <span class="chip blue">Prüfungstraining</span>' : '') + '</b><span class="chip">' + d.minutes + ' min</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">' + d.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul>' + (i === 0 ? '<a class="btn primary small" style="margin-top:10px" href="#heute">Heute starten</a>' : '') + '</div>';
+        return '<div class="card' + (i === 0 ? '' : ' flat') + '"><div class="spread"><b>' + (i === 0 ? 'Heute · ' : '') + U.fmtDate(d.date) + (d.crash ? ' · ' + esc(d.title) : d.exam ? ' <span class="chip blue">Prüfungstraining</span>' : '') + '</b><span class="chip">' + (d.crash ? U.fmtMin(d.minutes * 60) : d.minutes + ' min') + '</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">' + d.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul>' + (i === 0 ? '<a class="btn primary small" style="margin-top:10px" href="#heute">Heute starten</a>' : '') + '</div>';
       }).join('') + '</div>';
     D.$('#plan-f', host).addEventListener('submit', function (e) {
       e.preventDefault();
@@ -4098,6 +4193,56 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   function phaseName(id) { const r = LS.peek(id); const p = LS.PHASES[(r && r.phase ? r.phase : 1) - 1]; return 'Phase ' + p.n + ' von 5: ' + p.t; }
   V.lessonPhaseName = phaseName;
   function top() { try { window.scrollTo(0, 0); } catch (e) { /* ignorieren */ } }
+
+  /* ================= CRASHKURS: „Heute lernen“ ================= */
+  function kontoCards(n) {
+    const items = St.state.items;
+    const cs = RW.Cards.list.filter(function (c) { return c.kind === 'konto'; });
+    const rng = U.rng(U.seed());
+    const weak = cs.filter(function (c) { const it = items['c:' + c.id]; return it && it.q < 3; });
+    const fresh = rng.shuffle(cs.filter(function (c) { return !items['c:' + c.id]; }));
+    const rest = rng.shuffle(cs.filter(function (c) { const it = items['c:' + c.id]; return it && it.q >= 3; }));
+    return weak.concat(fresh, rest).slice(0, n).map(function (c) { return { t: 'card', id: c.id }; });
+  }
+  V.crashHeute = function (host, plan) {
+    const day = plan.days[0], cr = plan.crash;
+    const track = day.blocks.filter(function (b) { return b.done !== undefined; });
+    const nDone = track.filter(function (b) { return b.done; }).length;
+    const today = U.dayKey(new Date());
+    const exToday = St.state.exams.filter(function (e) { return U.dayKey(new Date(e.ts)) === today; }).pop();
+    const glnTxt = U.fmtDate(plan.gln);
+    let html = '<div class="page-head"><div><div class="small muted">Crashkurs bis zur GLN am ' + glnTxt + '</div><h1>' + esc(day.title) + '</h1><p>' +
+      (cr.idx === 3 ? 'Heute ist GLN. Nur noch kurz auffrischen – nichts Neues mehr. Viel Erfolg!' : 'ca. ' + U.fmtMin(day.minutes * 60) + ' · ' + nDone + ' von ' + track.length + ' Blöcken erledigt. Lern in 50-Minuten-Blöcken mit 10 Minuten Pause – und schlaf genug, im Schlaf festigt sich das Gelernte.') + '</p></div></div>' +
+      (cr.idx < 3 ? '<div class="bar" style="margin-bottom:18px"><i style="width:' + (track.length ? nDone / track.length * 100 : 0).toFixed(1) + '%"></i></div>' : '');
+    if (exToday && cr.idx === 2) html += '<div class="notice ' + (exToday.percent >= 81 ? 'green' : 'red') + '" style="margin-bottom:16px"><b>GLN-Simulation heute: ' + Math.round(exToday.percent) + ' %.</b> ' + (exToday.percent >= 81 ? 'Du bist auf Kurs für die 2. Jetzt Schwächen glätten und früh schlafen.' : 'Lern jetzt <b>kein neues Thema</b> mehr – trainiere nur deine Fehler aus der Auswertung. Das bringt die meisten Punkte.') + '</div>';
+    html += '<div class="stack">' + day.blocks.map(function (b, i) {
+      const T = b.topic ? RW.Topics.byId[b.topic] : null;
+      const st = b.done === true ? '<span class="chip green">✓ erledigt</span>' : '';
+      let body = '', act = '';
+      if (b.kind === 'learn') {
+        body = '<div class="row small" style="margin-top:4px">' + chip(b.topic) + (LS.status(b.topic) !== 'neu' && !b.done ? '<span class="muted">' + esc(phaseName(b.topic)) + '</span>' : '') + (b.note ? '<span class="muted">' + esc(b.note) + '</span>' : '') + '</div>';
+        act = '<a class="btn' + (b.done ? '' : ' primary') + '" href="#lernen/' + b.topic + '">' + (b.done ? 'Ansehen' : LS.status(b.topic) === 'neu' ? 'Unterricht starten' : 'Weiter') + '</a>';
+      } else if (b.kind === 'check') {
+        body = '<p class="small muted" style="margin:4px 0 8px">Öffne jedes Thema und klick auf „Ich kann das schon – direkt zum Wissenstest“. Nur wenn du unter 80 % bleibst: Tafel + gemeinsam üben.</p><ul class="plain">' + b.topics.map(function (t) { return '<li class="spread"><a href="#lernen/' + t + '">' + esc(RW.Topics.byId[t].title) + '</a>' + chip(t) + '</li>'; }).join('') + '</ul>';
+      } else if (b.kind === 'skim') {
+        body = '<div class="row small" style="margin-top:6px">' + b.topics.map(function (t) { return '<a class="btn small" href="#thema/' + t + '">' + esc(RW.Topics.byId[t].short) + '</a>'; }).join('') + '</div>';
+      } else if (b.kind === 'exam') act = b.done ? '<a class="btn" href="#gln">Ergebnis</a>' : '<a class="btn primary" href="#gln">Simulation starten</a>';
+      else act = '<button class="btn' + (b.done ? '' : ' primary') + '" data-cb="' + i + '">' + (b.done ? 'Trotzdem üben' : 'Starten') + '</button>';
+      if (b.kind === 'review' && b.done) body = '<p class="small muted" style="margin:4px 0 0">Gerade ist nichts fällig.</p>';
+      return '<div class="card crash-b' + (b.done ? ' done' : '') + (b.carried ? ' carried' : '') + '"><div class="spread"><div style="min-width:0"><div class="small muted">Block ' + (i + 1) + ' · ' + b.minutes + ' min</div><h3>' + esc(b.label) + '</h3>' + (T && b.kind !== 'learn' ? '' : '') + body + '</div><div class="row">' + st + act + '</div></div></div>';
+    }).join('') + '</div>';
+    if (plan.days.length > 1) html += '<div class="section"><h2>Die nächsten Tage</h2></div><div class="stack">' + plan.days.slice(1).map(function (d) { return '<div class="card flat"><div class="spread"><b>' + U.fmtDate(d.date) + ' · ' + esc(d.title) + '</b><span class="chip">' + U.fmtMin(d.minutes * 60) + '</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">' + d.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+    html += '<p class="small muted section">Die Reihenfolge richtet sich nach den Themen, die in deinen FOS-Prüfungen 2014/2015 und auf deinen Aufgabenblättern die meisten Punkte bringen. Was liegen bleibt, rutscht automatisch an den Anfang des nächsten Tages. GLN-Datum ändern: <a href="#plan">Lernplan</a>.</p>';
+    host.innerHTML = html;
+    D.$$('[data-cb]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const b = day.blocks[+btn.getAttribute('data-cb')];
+        if (b.kind === 'cards') RW.Session.start({ title: 'Kontonummern', items: kontoCards(b.minutes >= 20 ? 25 : 15), back: '#heute' });
+        else if (b.kind === 'review') { const r = RW.Session.review(20); RW.Session.start({ title: 'Wiederholungen', items: r.length ? r : RW.Session.mixed(6), back: '#heute' }); }
+        else if (b.kind === 'weak') RW.Session.start({ title: 'Schwächen trainieren', items: RW.Session.weakness(10).items, back: '#heute' });
+      });
+    });
+  };
 
   /* ================= LERNPFAD ================= */
   V.unterricht = function (host) {
@@ -4154,10 +4299,13 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     function intro(body) {
       const pre = LS.prereqs(id);
       const steps = LS.steps(id);
-      body.innerHTML = teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
+      const role = RW.Planner.crashRole(St.state, id);
+      const crashTip = role === 'check' ? '<div class="notice blue section"><b>Crashkurs:</b> Mach hier zuerst direkt den Wissenstest. Nur wenn du unter 80 % bleibst, lernen wir das Thema richtig – mit Tafel und gemeinsamem Üben.</div>' : role === 'skim' ? '<div class="notice blue section"><b>Crashkurs:</b> Für dieses Thema reicht dir bis Dienstag der <a href="#thema/' + id + '">Spickzettel</a>. Den Unterricht kannst du nach der GLN nachholen.</div>' : '';
+      body.innerHTML = crashTip + teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
         '<div class="grid g2 section"><div class="card"><h3>Das lernst du</h3><ol class="flow small">' + steps.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ol></div>' +
         '<div class="card"><h3>Das brauchst du dafür</h3>' + (pre.length ? '<ul class="plain">' + pre.map(function (p) { return '<li class="spread"><a href="#lernen/' + p + '">' + esc(RW.Topics.byId[p].title) + '</a>' + chip(p) + '</li>'; }).join('') + '</ul><p class="small muted">Fehlt dir etwas davon, prüfe ich es kurz zu Beginn und bringe es dir notfalls zuerst bei.</p>' : '<p class="small muted">Keine Voraussetzungen – du kannst sofort anfangen.</p>') + '</div></div>' +
-        '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>';
+        (role === 'check' ? '<div class="row section"><button class="btn primary" data-skip>Direkt zum Wissenstest</button><button class="btn" data-go>Unterricht starten</button></div>'
+          : '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>');
       D.$('[data-go]', body).addEventListener('click', function () {
         const miss = LS.missing(id);
         if (miss.length) { view.pre = { list: miss, i: 0, failed: [] }; draw(); }
@@ -4897,8 +5045,18 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   }
   App.syncLabel = syncLabel;
 
+  /** Einmalig: GLN am Dienstag, 1.12.2026 (vom Schüler genannt). Danach gilt, was im Lernplan steht. */
+  const GLN_PRESET = '2026-12-01';
+  App.presetGln = function () {
+    const st = St.state.settings;
+    if (st.glnPreset) return false;
+    st.glnPreset = GLN_PRESET; st.glnDate = GLN_PRESET;
+    return true;
+  };
+
   App.init = function () {
     St.load();
+    const presetPending = App.presetGln(); // erst nur im Speicher – gespeichert wird nach dem Abgleich mit dem Konto
     App.registerCustom();
     App._hostTheme = document.documentElement.getAttribute('data-theme');
     layout();
@@ -4909,7 +5067,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     RW.Tutor.init();
     RW.Tutor.onReady(function () { if ((location.hash || '').indexOf('#tutor') === 0) App.render(); });
     St.on(function (what) { if (what === 'remote') syncLabel(); });
-    St.connectRemote().then(function (ok) { syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
+    St.connectRemote().then(function (ok) { if (App.presetGln() || presetPending) St.touch(); syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
     // Lernzeit: zählt nur, wenn die Seite sichtbar ist und du in den letzten 2 Minuten aktiv warst
     ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (ev) { document.addEventListener(ev, function () { lastInteract = Date.now(); }, { passive: true }); });
     setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - lastInteract < 120000) St.addTime(30); }, 30000);

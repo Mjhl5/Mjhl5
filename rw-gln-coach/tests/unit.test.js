@@ -391,3 +391,41 @@ test('Neues Grundlagenthema „Geld oder Erfolg?“: Abgrenzungs-Logik', () => {
     }
   }
 });
+
+test('Crashkurs: 3 Tage bis zur GLN – feste Reihenfolge, Erledigtes abgehakt, Liegengebliebenes zuerst', () => {
+  const S = RW.Store, P = RW.Planner, L = RW.Lesson; S.state = S.fresh();
+  const sat = new Date(2026, 10, 28, 9, 0), sun = new Date(2026, 10, 29, 9, 0), mon = new Date(2026, 10, 30, 9, 0), tue = new Date(2026, 11, 1, 7, 0);
+  S.state.settings.glnDate = '2026-12-01';
+  assert.equal(P.crash(S.state, new Date(2026, 10, 27)), null, '4 Tage vorher noch normaler Plan');
+  let plan = P.build(S.state, sat);
+  assert.ok(plan.crash); assert.equal(plan.days.length, 4);
+  assert.match(plan.days[0].title, /Tag 1 von 3/); assert.match(plan.days[3].title, /Prüfungstag/);
+  const mins = plan.days.slice(0, 3).map(d => d.minutes);
+  mins.forEach(m => assert.ok(m >= 300 && m <= 360, 'ca. 5–6 Stunden pro Tag: ' + m));
+  assert.equal(plan.days[0].blocks[0].kind, 'check');
+  assert.deepEqual(plan.days[0].blocks.filter(b => b.kind === 'learn').map(b => b.topic), ['g-begriffe', 'lg5-sollist', 'lg5-abgr', 'lg5-rap']);
+  assert.equal(P.crashNext(S.state, null, sat), 'g-bilanz');
+  assert.equal(P.crashRole(S.state, 'g-ust', sat), 'check');
+  assert.equal(P.crashRole(S.state, 'lg5-guv', sat), 'skim');
+  // Grundlagen-Check bestanden, Abgrenzung sicher
+  ['g-bilanz', 'g-buchungssatz', 'g-erfolg', 'g-ust', 'g-ikr', 'lg5-abgr'].forEach(t => { L.rec(t).status = 'sicher'; });
+  plan = P.build(S.state, sat);
+  assert.equal(plan.days[0].blocks[0].done, true);
+  assert.equal(plan.days[0].blocks.find(b => b.topic === 'lg5-abgr').done, true);
+  assert.equal(P.crashNext(S.state, null, sat), 'g-begriffe');
+  // Sonntag: ARAP/PRAP und Soll-Ist sind liegen geblieben → kommen nach den Wiederholungen zuerst
+  L.rec('g-begriffe').status = 'sicher';
+  plan = P.build(S.state, sun);
+  assert.equal(plan.days.length, 3); assert.match(plan.days[0].title, /Tag 2 von 3/);
+  assert.equal(plan.days[0].blocks[0].kind, 'review');
+  assert.deepEqual(plan.days[0].blocks.filter(b => b.carried).map(b => b.topic), ['lg5-sollist', 'lg5-rap']);
+  assert.equal(plan.days[0].blocks.find(b => !b.carried && b.kind === 'learn').topic, 'lg5-rst');
+  // Montag: Simulation im Plan; Prüfungstag: keine neuen Themen
+  plan = P.build(S.state, mon);
+  assert.ok(plan.days[0].blocks.some(b => b.kind === 'exam'));
+  plan = P.build(S.state, tue);
+  assert.equal(plan.days.length, 1);
+  assert.ok(plan.days[0].blocks.every(b => b.kind === 'cards' || b.kind === 'skim'));
+  // nach der GLN wieder normaler Plan
+  assert.equal(P.crash(S.state, new Date(2026, 11, 2)), null);
+});

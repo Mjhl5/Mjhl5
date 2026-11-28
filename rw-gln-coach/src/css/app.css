@@ -352,4 +352,11 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .altbar .row{margin-top:8px}
 .ai-out .msg{white-space:pre-wrap;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--paper)}
 @media (max-width:640px){.board{padding:14px 14px;font-size:16px;border-width:4px}.board h2{font-size:19px}.board table.bt{font-size:14px}}
+.crash-b{border-left:5px solid var(--blue)}
+.crash-b .spread>div:first-child{flex:1 1 280px}
+.crash-b h3{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:560px){.crash-b .spread>div:first-child{flex-basis:100%}}
+.crash-b.done{border-left-color:var(--green);background:var(--paper);box-shadow:none}
+.crash-b.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.crash-b.carried{border-left-color:var(--amber)}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}
