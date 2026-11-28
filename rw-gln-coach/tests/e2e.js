@@ -245,6 +245,17 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.reload(); await page.waitForSelector('.ledger');
   check(await page.evaluate(() => RW.Lesson.status('g-afa') === 'sicher' && RW.Lesson.status('g-begriffe') === 'grundlagen'), 'Lernstände bleiben nach Neuladen erhalten');
 
+  console.log('8a) Abschlussprüfungen 2023–2025');
+  await page.evaluate(() => { location.hash = '#aufgaben'; });
+  await page.waitForSelector('[data-pr="2024"]');
+  check((await page.$$('[data-pr]')).length === 4, 'Aufgaben-Trainer: Prüfungen 2025, 2024, 2023 und „alle nach Thema“');
+  await page.click('[data-pr="2024"]');
+  await page.waitForSelector('.task');
+  check(/FOS 2024/.test(await page.textContent('.task-head h3')) && /\/ 7/.test(await page.textContent('.sess-top')), 'Prüfung 2024 startet mit 7 Aufgaben');
+  await page.evaluate(() => { location.hash = '#aufgaben'; }); await page.waitForSelector('[data-theo]');
+  await page.click('[data-theo]'); await page.waitForSelector('.flash');
+  check((await page.textContent('.flash')).length > 20, 'Theoriefragen & Merkmale als Karteikarten');
+
   console.log('8b) Crashkurs: 3 Tage bis zur GLN');
   await page.evaluate(() => { RW.Store.state.settings.glnDate = RW.U.dayKey(RW.U.addDays(new Date(), 3)); RW.Store.state.lessons = {}; RW.Store.touch(); location.hash = '#heute'; RW.App.render(); });
   await page.waitForSelector('.crash-b');
@@ -252,6 +263,7 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   const blocks = await page.$$eval('.crash-b h3', els => els.map(e => e.textContent));
   check(/Grundlagen-Check/.test(blocks[0]) && blocks.some(b => /Abgrenzung/.test(b)) && blocks.some(b => /Fehler von heute/.test(b)) && !blocks.some(b => /Kontonummern/.test(b)), 'Blöcke: Grundlagen-Check, Abgrenzung …, abends Fehler wiederholen – keine Kontonummern pauken (' + blocks.length + ')');
   check(/Rückstellungen/.test(await page.textContent('#content')) && /Prüfungstag/.test(await page.textContent('#content')), 'Die nächsten Tage sind sichtbar');
+  check(blocks.some(b => /Prüfungsaufgaben 2023–2025/.test(b)), 'Crashkurs plant Prüfungsaufgaben 2023–2025 ein');
   await page.click('.crash-b a[href="#lernen/g-bilanz"]');
   await page.waitForSelector('[data-skip]');
   check(/Crashkurs/.test(await page.textContent('#ls-body .notice')) && await page.$('[data-skip].primary') !== null, 'Grundlagenthema: „Direkt zum Wissenstest“ ist der Hauptknopf');

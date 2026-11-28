@@ -44,9 +44,30 @@
     ['lg5-ja', 'Organe beim Jahresabschluss einer AG', 'Vorstand stellt auf → Abschlussprüfer prüft → Aufsichtsrat prüft/stellt fest → Hauptversammlung beschließt Gewinnverwendung → Vorstand veröffentlicht.'],
     ['lg5-bilanz', 'Gesetzliche Rücklage der AG', '10 % des Grundkapitals; jährlich mindestens 5 % des Jahresüberschusses, bis die Grenze erreicht ist.'],
     ['lg5-guv', 'Rohergebnis (GKV)', 'Gesamtleistung − Materialaufwand.'],
-    ['lg5-guv', 'Betriebsergebnis (GKV)', 'Rohergebnis − Personalaufwand − Abschreibungen − sonstige betriebliche Aufwendungen.']
+    ['lg5-guv', 'Betriebsergebnis (GKV)', 'Rohergebnis − Personalaufwand − Abschreibungen − sonstige betriebliche Aufwendungen.'],
+    ['lg5-ja', 'FOS 2025: Nennen Sie zwei Bestandteile des Jahresabschlusses laut HGB.', 'Bilanz und Gewinn- und Verlustrechnung; bei Kapitalgesellschaften zusätzlich der Anhang. Der Lagebericht ist kein Bestandteil.', 1],
+    ['lg5-ja', 'Merkmale für die Größenklassen von Kapitalgesellschaften', 'Bilanzsumme, Umsatzerlöse, Zahl der Arbeitnehmer – maßgeblich sind 2 von 3 Merkmalen an zwei aufeinanderfolgenden Abschlussstichtagen. (Schwellenwerte: Achtung, in deinen Unterlagen verschieden.)', 1],
+    ['lg5-ford', 'FOS 2023: In welche drei Gruppen werden Forderungen a. LL eingeteilt?', 'Einwandfreie, zweifelhafte und uneinbringliche Forderungen.', 1],
+    ['lg5-ford', 'Merkmale einer zweifelhaften Forderung', 'Zahlungseingang unsicher (z. B. Insolvenzverfahren beantragt/eröffnet, Mahnungen erfolglos). Umbuchung brutto: 2470 an 2400; die Umsatzsteuer bleibt noch unverändert.', 1],
+    ['lg5-ford', 'Merkmale einer uneinbringlichen Forderung', 'Ausfall steht endgültig fest (z. B. Insolvenz mangels Masse abgewiesen, fruchtlose Pfändung, Verjährung). Abschreibung netto (6951) + Umsatzsteuerkorrektur (4800).', 1],
+    ['lg5-uv', 'FOS 2023: Nennen Sie zwei Beispiele für Vorräte.', 'Roh-, Hilfs- und Betriebsstoffe, unfertige und fertige Erzeugnisse, Waren.', 1],
+    ['lg5-uv', 'Wie berechnet man die durchschnittlichen Anschaffungskosten?', 'Wert (€) aus Anfangsbestand und Zugängen ÷ Menge aus Anfangsbestand und Zugängen. Nicht durch die Inventurmenge teilen (FOS 2023: Aussage c ist falsch).', 1],
+    ['lg5-av', 'FOS 2023: „Das Anlagevermögen wird immer planmäßig abgeschrieben.“ Wahr oder falsch?', 'Falsch. Nur abnutzbares Anlagevermögen (Maschinen, Fuhrpark …) wird planmäßig abgeschrieben. Nicht abnutzbares (Grundstücke, Finanzanlagen) nicht; außerplanmäßig nur bei dauerhafter Wertminderung.', 1],
+    ['lg5-av', 'FOS 2025: Was gehört zu den Anschaffungskosten eines Grundstücks?', 'Kaufpreis + Notar- und Grundbuchkosten (netto) + Grunderwerbsteuer. Nicht: Vorsteuer und die jährliche Grundsteuer (Aufwand 7020).', 1],
+    ['lg5-av', 'Was mindert die Anschaffungskosten?', 'Anschaffungspreisminderungen: Rabatt, Skonto (netto), nachträgliche Preisminderung/Gutschrift (netto).', 1],
+    ['lg5-av', 'Beispiele für Anschaffungsnebenkosten einer Maschine', 'Transport/Fracht, Montage, Aufbau und Inbetriebnahme, Zölle – jeweils netto.', 1],
+    ['g-afa', 'Formel der Leistungsabschreibung', 'Anschaffungskosten ÷ Gesamtleistung × Leistung des Jahres. FOS 2024: 72.000 ÷ 360.000 km × 20.000 km = 4.000 €.', 1],
+    ['g-afa', 'Abschreibung im Jahr der Anschaffung', 'Monatsgenau; der Anschaffungsmonat zählt voll. Kauf am 07.10. → Oktober bis Dezember = 3 Monate.', 1],
+    ['g-afa', 'Verkauf einer Anlage: Welche Buchungen?', '1) Abschreibung bis zum Verkauf (6520 an Anlagekonto), 2) Erlös (2800/2400 an 5410 + 4800), 3) Restbuchwert ausbuchen (6979 an Anlagekonto). Erfolg = Nettoerlös − Restbuchwert.', 1],
+    ['g-afa', 'FOS 2024: Welche Abschreibung wählt ein Unternehmen, das maximalen Gewinn will?', 'Die mit dem geringeren Abschreibungsbetrag – weniger Aufwand bedeutet höheren Gewinn.', 1],
+    ['lg5-rst', 'Merkmale einer Rückstellung', 'Aufwand des alten Jahres; Verpflichtung dem Grunde nach wahrscheinlich, aber Höhe und/oder Fälligkeit ungewiss → geschätzt. Passivposten (Fremdkapital), § 249 HGB.', 1],
+    ['lg5-rst', 'FOS 2023: Steuerberater-Kostenvoranschlag für den Abschluss 2022 – was tun am 31.12.2022?', 'Rückstellung bilden (Kosten gehören zu 2022, Höhe nur geschätzt): 6770 an 3900, netto 3.300 €.', 1],
+    ['lg5-rap', 'Merkmale der aktiven Rechnungsabgrenzung (2900)', 'Ausgabe vor dem Abschlussstichtag, Aufwand für eine bestimmte Zeit danach. Beispiel FOS 2024: Kfz-Steuer 01.04.2023–31.03.2024 im Voraus bezahlt.', 1],
+    ['lg5-rap', 'Merkmale der passiven Rechnungsabgrenzung (4900)', 'Einnahme vor dem Abschlussstichtag, Ertrag für eine bestimmte Zeit danach. Beispiel FOS 2024: Januarmiete schon am 30.12. erhalten.', 1],
+    ['lg5-abgr', 'Merkmale sonstiger Forderungen (2690) und Verbindlichkeiten (4890)', 'Ertrag bzw. Aufwand gehört ins alte Jahr, das Geld fließt erst im neuen Jahr. Beispiele: Zinsen für Dezember erst im Februar (FOS 2023), Kreditzinsen Nov–Jan (FOS 2024).', 1],
+    ['lg5-fw', 'FOS 2024: Begründen Sie den Bilanzansatz einer FW-Verbindlichkeit mit 30 Tagen Zahlungsziel.', 'Restlaufzeit ≤ 1 Jahr → Bewertung zum Devisenkassamittelkurs am Abschlussstichtag (auch wenn der Wert gesunken ist). Ein nicht realisierter Gewinn wird gebucht → Imparitätsprinzip durchbrochen.', 1]
   ];
-  const cards = C.map(function (c, i) { return { id: 'b' + (i + 1), kind: 'begriff', topic: c[0], q: c[1], a: c[2] }; });
+  const cards = C.map(function (c, i) { return { id: 'b' + (i + 1), kind: 'begriff', topic: c[0], q: c[1], a: c[2], pr: !!c[3] }; });
   RW.Accounts.list.filter(function (a) { return a.core; }).forEach(function (a) {
     cards.push({ id: 'k' + a.nr, kind: 'konto', topic: 'g-ikr', q: a.name, a: a.nr, nr: a.nr });
   });

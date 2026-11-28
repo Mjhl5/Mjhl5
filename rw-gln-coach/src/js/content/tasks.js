@@ -190,6 +190,202 @@
     parts: [num('Bewertung zum 31.12.2014', 24575.58, { points: 2 }), num('Nicht realisierter Gewinn', 148.17), bk('Gegebenenfalls Buchung', [['S', '4400', 148.17], ['H', '5430', 148.17]], { points: 2 })],
     hints: ['683.550 ÷ 27,8142', 'Laufzeit ≤ 1 Jahr → Wert am Abschlussstichtag ansetzen.'], explain: 'Lehrer-Lösung: 683.550,00 CZK ÷ 27,8142 CZK/€ = 24.575,58 €. Bei Laufzeiten ≤ 1 Jahr muss der Wert am Abschlussstichtag angesetzt werden; nicht realisierter Gewinn 148,17 € (24.723,75 − 24.575,58) → 4400 an 5430.' });
 
+
+  /* =====================================================================
+   * Abschlussprüfungen FOS Saarland 2023, 2024, 2025 – nur die Teile zum Jahresabschluss (LG 5)
+   * und zu Anschaffungskosten/Abschreibungen. Aufgabentexte original (gekürzt nur um Layout).
+   * Amtliche Lösungen lagen NICHT vor → Lösungen selbst erstellt und nachgerechnet.
+   * ===================================================================== */
+  const SRC = function (y) { return 'Abschlussprüfung FOS Saarland ' + y + ' (Originaltext; Lösung selbst erstellt und nachgerechnet – keine amtliche Lösung)'; };
+  function chw(label, opts, ans, why, wrong, opt) { const p = ch(label, opts, ans, Object.assign({ why: why }, opt || {})); p.wrongWhy = wrong || {}; return p; }
+  function grid(label, cols, rows, opt) { return Object.assign({ type: 'grid', label: label, cols: cols, rows: rows }, opt || {}); }
+
+  /* ---------- 2024 (PrintFix GmbH, kleine KapG) ---------- */
+  add({ id: 'o-24-2', pr: 2024, topic: 'lg5-av', level: 3, exam: true, title: 'FOS 2024, Aufgabe 2.1–2.5 – Druckmaschine: Anschaffungskosten', source: SRC(2024),
+    text: 'Die PrintFix GmbH kauft bei der Schwabel GmbH (Kreditor 44001, zugleich Debitor 24001) eine neue digitale Druckmaschine; die Montage führen Mitarbeiter der Schwabel GmbH aus.<br><b>Beleg 1 – Rechnung vom 15.06.2023:</b> Digitaldruckmaschine 95.399,00 € · Montage 1.500,00 € · USt 19 % 18.410,81 € · Rechnungsbetrag 115.309,81 € · zahlbar bis 29.06.2023 mit 2 % Skonto, innerhalb 30 Tage ohne Abzug.<br>Die PrintFix GmbH überweist den fälligen Rechnungsbetrag am 20.06.2023. Nach der Inbetriebnahme wird ein Mangel festgestellt; die Schwabel GmbH akzeptiert eine nachträgliche Preisminderung.<br><b>Beleg 2 – Gutschrift vom 25.08.2023:</b> 2.200,00 € zuzüglich 19 % USt 418,00 € = 2.618,00 €; der Betrag wird überwiesen.',
+    parts: [bk('2.1 Eingangsrechnung vom 15.06.2023 (Beleg 1)', [['S', '0700', 96899], ['S', '2600', 18410.81], ['H', '4400', 115309.81]], { points: 3 }),
+      bk('2.2 Überweisung des fälligen Rechnungsbetrags am 20.06.2023', [['S', '4400', 115309.81], ['H', '0700', 1937.98], ['H', '2600', 368.22], ['H', '2800', 113003.61]], { points: 4 }),
+      bk('2.3 Gutschriftsanzeige vom 25.08.2023 (Beleg 2)', [['S', '2400', 2618], ['H', '0700', 2200], ['H', '2600', 418]], { points: 3 }),
+      bk('2.4 Eingang der Gutschrift am 21.09.2023 per Banküberweisung', [['S', '2800', 2618], ['H', '2400', 2618]], { points: 2 }),
+      num('2.5 Aktivierungspflichtige Anschaffungskosten der Druckmaschine', 92761.02, { points: 2, formula: true })],
+    hints: ['Die Montage ist Anschaffungsnebenkosten – sie gehört mit auf 0700.', 'Am 20.06. ist die Skontofrist noch offen: 2 % Skonto. Netto-Skonto (2 % von 96.899) mindert die AK, die Vorsteuer wird um 2 % von 18.410,81 korrigiert.', 'Die Gutschrift kommt nach der Zahlung: Schwabel schuldet uns jetzt Geld → Debitor 24001.', 'AK = Preis + Montage − Skonto (netto) − Preisminderung (netto).'],
+    explain: '2.1: 0700 96.899,00 / 2600 18.410,81 an 44001 115.309,81 (Montage = Anschaffungsnebenkosten). 2.2: Skonto 2.306,20 € brutto = 1.937,98 € netto (mindert die AK → 0700 im Haben) + 368,22 € Vorsteuerkorrektur; überwiesen 113.003,61 €. 2.3: Preisminderung mindert die AK; da schon bezahlt ist, entsteht eine Forderung an Schwabel: 24001 2.618,00 an 0700 2.200,00 / 2600 418,00. 2.4: 2800 an 24001 2.618,00. 2.5: 95.399,00 + 1.500,00 − 1.937,98 − 2.200,00 = 92.761,02 €. <b>Achtung:</b> Die handschriftlichen Einträge auf dem Blatt zu 2.1 und 2.2 sind falsch – dort fehlt die Montage (0700 95.399,00 → Soll ≠ Haben), und bei 2.2 wurden Bruttobeträge auf 0700 und 2600 gebucht.' });
+
+  add({ id: 'o-24-26', pr: 2024, topic: 'g-afa', level: 2, exam: true, title: 'FOS 2024, Aufgabe 2.6–2.7 – Linear oder nach Leistung?', source: SRC(2024),
+    text: 'Ein am 02.04.2023 erworbener Transporter hatte Anschaffungskosten in Höhe von 72.000,00 €. Die Nutzungsdauer gemäß AfA-Tabelle beträgt 9 Jahre. Die erwartete Gesamtkilometerleistung liegt bei 360.000 km. Im ersten Nutzungsjahr beträgt die Fahrleistung 20.000 km.',
+    parts: [num('2.6.1 Lineare Abschreibung für das erste Nutzungsjahr', 6000, { points: 2, formula: true }),
+      num('2.6.2 Leistungsabschreibung für das erste Nutzungsjahr', 4000, { points: 2, formula: true }),
+      chw('2.6.3 Welche Abschreibungsart sollte ein nach maximalem Gewinn strebendes Unternehmen im ersten Jahr wählen?', ['Leistungsabschreibung – 4.000 € < 6.000 €: weniger Aufwand, also höherer Gewinn', 'Lineare Abschreibung – mehr Abschreibung bedeutet mehr Gewinn', 'Egal – beide Arten ergeben denselben Gewinn'], 0, 'Abschreibung ist Aufwand. Weniger Aufwand → höherer Gewinn.', { 1: 'Abschreibung ist Aufwand – mehr Abschreibung macht den Gewinn KLEINER.', 2: 'Im ersten Jahr unterscheiden sich die Beträge (6.000 € gegenüber 4.000 €), also auch der Gewinn.' }, { points: 2, errType: 'prinzip' }),
+      bk('2.7 Buchung der gewählten Abschreibung am 31.12.2023', [['S', '6520', 4000], ['H', '0840', 4000]], { points: 2 })],
+    hints: ['Linear: 72.000 ÷ 9 = 8.000 € pro Jahr – im ersten Jahr nur April bis Dezember (9 Monate).', 'Leistung: 72.000 ÷ 360.000 km = 0,20 € je km.', 'Weniger Abschreibung = weniger Aufwand = mehr Gewinn.'],
+    explain: 'Linear: 72.000 ÷ 9 × 9/12 = 6.000 €. Leistung: 72.000 ÷ 360.000 = 0,20 €/km × 20.000 km = 4.000 €. Wer maximalen Gewinn will, wählt den geringeren Aufwand → Leistungsabschreibung. Buchung: 6520 an 0840 4.000 €.' });
+
+  add({ id: 'o-24-31', pr: 2024, topic: 'lg5-rap', level: 2, exam: true, title: 'FOS 2024, Aufgabe 3.1 – Kfz-Steuer im Voraus (Screenshot)', source: SRC(2024),
+    text: 'Screenshot der Buchhaltungssoftware der PrintFix GmbH: Datum 03.04.2023 · Buchungstext „Transporter 01.04.2023 bis 31.03.2024“ · Betrag (brutto) 408,00 € · Soll 7030 Kfz-Steuer · Haben 2800 Bank · Steuer: keine.',
+    parts: [tx('3.1.1 Geben Sie den Geschäftsfall an', [['kfz steuer', 'kfzsteuer', 'kraftfahrzeugsteuer'], ['408'], ['bank', 'ueberw'], ['31 03 2024', '31 3 2024', 'voraus', 'zeitraum', '12 monate', 'bis maerz']], 3, 'Am 03.04.2023 wird die Kfz-Steuer für den Transporter für den Zeitraum 01.04.2023 bis 31.03.2024 in Höhe von 408,00 € per Bank überwiesen.', { points: 2 }),
+      bk('3.1.2 Notwendiger Buchungssatz zum 31.12.2023', [['S', '2900', 102], ['H', '7030', 102]], { points: 2 })],
+    hints: ['Gezahlt wurde für 12 Monate. Wie viele davon liegen im Jahr 2024?', 'Januar bis März 2024 = 3 Monate: 408 ÷ 12 × 3.', 'Geld schon bezahlt, Aufwand teilweise im neuen Jahr → aktive Rechnungsabgrenzung.'],
+    explain: 'Vorauszahlung für 12 Monate. 3 Monate (Januar–März 2024) gehören ins neue Jahr: 408 ÷ 12 × 3 = 102 €. Aufwand kürzen, aktiv abgrenzen: 2900 an 7030 102,00 €.' });
+
+  add({ id: 'o-24-32', pr: 2024, topic: 'lg5-abgr', level: 2, exam: true, title: 'FOS 2024, Aufgabe 3.2 – Kreditzinsen nachträglich', source: SRC(2024),
+    text: 'Die Kreditzinsen in Höhe von insgesamt 600,00 € werden von uns vertragsgemäß nachträglich am 31. Januar 2023 für die Monate November, Dezember und Januar überwiesen.<br><small class="muted">Hinweis: So steht es im Original. Aus der Teilaufgabe „Buchungssatz zum 31.01.2024“ geht hervor, dass der 31. Januar 2024 gemeint ist.</small>',
+    parts: [bk('Buchungssatz zum 31.12.2023', [['S', '7510', 400], ['H', '4890', 400]], { points: 2 }),
+      bk('Buchungssatz zum 31.01.2024', [['S', '4890', 400], ['S', '7510', 200], ['H', '2800', 600]], { points: 3 })],
+    hints: ['600 € für 3 Monate = 200 € pro Monat. November und Dezember gehören zu 2023.', 'Aufwand im alten Jahr, Zahlung erst im neuen → 4890.', 'Bei der Zahlung: 4890 auflösen; der Januar ist Aufwand 2024.'],
+    explain: '31.12.2023: 7510 an 4890 400 € (Nov + Dez). 31.01.2024: 4890 400 € / 7510 200 € (Januar) an 2800 600 €.' });
+
+  add({ id: 'o-24-33', pr: 2024, topic: 'lg5-rap', level: 2, exam: true, title: 'FOS 2024, Aufgabe 3.3 – Januarmiete im Voraus erhalten', source: SRC(2024),
+    text: 'Für ein vermietetes Gebäude erhalten wir bereits am 30.12.2023 die Januarmiete in Höhe von 1.200,00 € per Banküberweisung.',
+    parts: [bk('Buchungssatz zum 30.12.2023', [['S', '2800', 1200], ['H', '5401', 1200]], { points: 2 }),
+      bk('Buchungssatz zum 31.12.2023', [['S', '5401', 1200], ['H', '4900', 1200]], { points: 2 })],
+    hints: ['Am 30.12. wird zuerst die Zahlung gebucht (Mietertrag).', 'Am 31.12.: Der Ertrag gehört ins neue Jahr → Ertrag kürzen, passiv abgrenzen.'],
+    explain: '30.12.: 2800 an 5401 1.200 €. 31.12.: 5401 an 4900 1.200 € (Geld vorher, Ertrag im neuen Jahr → PRAP). Wer am 30.12. gleich 2800 an 4900 bucht, braucht am 31.12. keine Buchung mehr – das ist fachlich gleichwertig; die Prüfung fragt aber beide Schritte einzeln ab.' });
+
+  add({ id: 'o-24-34', pr: 2024, topic: 'lg5-rst', level: 3, exam: true, title: 'FOS 2024, Aufgabe 3.4 – Unwetterschaden: Rückstellung', source: SRC(2024),
+    text: 'Durch ein Unwetter entstehen am 27.12.2023 Schäden am Firmengebäude. Das beauftragte Bauunternehmen Uwe Lattek GmbH (Kreditor 44003) erstellt am 28.12.2023 einen Kostenvoranschlag über 2.500,00 € netto. Die Reparatur wird am 10.01.2024 durchgeführt. Die Rechnung über 2.800,00 € netto bezahlt die PrintFix GmbH am 11.01.2024 per Banküberweisung.',
+    parts: [bk('Buchungssatz zum 28.12.2023', [['S', '6160', 2500], ['H', '3900', 2500]], { points: 2 }),
+      bk('Buchungssatz zum 11.01.2024', [['S', '3900', 2500], ['S', '6990', 300], ['S', '2600', 532], ['H', '2800', 3332]], { points: 4 })],
+    hints: ['Der Schaden entstand 2023, die genaue Höhe ist noch ungewiss → Rückstellung (unterlassene Instandhaltung, nachgeholt in den ersten 3 Monaten).', 'Rückstellung mit dem Kostenvoranschlag (netto): Fremdinstandhaltung an Sonstige Rückstellungen.', 'Rechnung höher als die Rückstellung → 300 € periodenfremder Aufwand. Vorsteuer 19 % von 2.800 €.'],
+    explain: '28.12.2023: 6160 an 3900 2.500 €. 11.01.2024: 3900 2.500 € / 6990 300 € / 2600 532 € an 2800 3.332 € (Rückstellung zu niedrig geschätzt → periodenfremder Aufwand).' });
+
+  add({ id: 'o-24-4', pr: 2024, topic: 'lg5-fw', level: 3, exam: true, title: 'FOS 2024, Aufgabe 4 – Verbindlichkeit in Schweizer Franken', source: SRC(2024),
+    text: 'Die PrintFix GmbH kauft am 10.12.2023 in der Schweiz bei der HelveticaColours AG (Kreditor 44002) eine Spezialdruckfarbe für 9.767,34 SFR. Bei Lieferung und Rechnungseingang am 15.12.2023 beträgt der Devisenkassamittelkurs 0,9866 SFR/€. Das Zahlungsziel beträgt 30 Tage. Am Bilanzstichtag beträgt der Devisenkassamittelkurs 0,9900 SFR/€. (Zölle werden vernachlässigt. Die Einfuhrumsatzsteuer ist bereits gebucht und bezahlt.)',
+    parts: [bk('4.1 Buchungssatz bei Rechnungseingang am 15.12.2023', [['S', '6000', 9900], ['H', '4400', 9900]], { points: 2, alts: [[['S', '6020', 9900], ['H', '4400', 9900]]] }),
+      num('4.2 Mit welchem Eurobetrag ist die Verbindlichkeit zu bilanzieren?', 9866, { points: 1, formula: true }),
+      tx('4.2 Begründung', [['stichtag', 'abschlussstichtag', 'bilanzstichtag', '31 12'], ['ein jahr', '1 jahr', 'restlaufzeit', 'kurzfristig', '30 tage'], ['devisenkassamittelkurs', 'dkmk', 'kurs']], 2, 'Die Restlaufzeit beträgt höchstens ein Jahr (Zahlungsziel 30 Tage). Deshalb wird die Verbindlichkeit zum Devisenkassamittelkurs am Abschlussstichtag bewertet: 9.767,34 SFR ÷ 0,9900 SFR/€ = 9.866,00 €.', { points: 1 }),
+      bk('4.3 Korrekturbuchung am Bilanzstichtag 31.12.2023', [['S', '4400', 34], ['H', '5430', 34]], { points: 2 }),
+      chw('4.4 Gegen welchen Bewertungsgrundsatz wird hier verstoßen?', ['Imparitätsprinzip – ein nicht realisierter Gewinn wird ausgewiesen', 'Höchstwertprinzip – der höhere Wert wurde angesetzt', 'Niederstwertprinzip für Vermögen', 'Gegen keinen Grundsatz'], 0, 'Nicht realisierte Gewinne dürfen grundsätzlich nicht ausgewiesen werden. Bei Restlaufzeit ≤ 1 Jahr schreibt § 256a HGB den Stichtagskurs aber vor – das Imparitätsprinzip wird durchbrochen.', { 1: 'Nach dem Höchstwertprinzip bliebe der höhere Zugangswert (9.900 €). Angesetzt wird aber der niedrigere Stichtagswert.', 2: 'Es geht um eine Schuld, nicht um Vermögen.', 3: 'Doch: Es wird ein Gewinn gebucht, der noch nicht realisiert ist.' }, { points: 1, errType: 'prinzip' })],
+    hints: ['Euro = SFR ÷ Kurs: 9.767,34 ÷ 0,9866.', 'Einfuhrumsatzsteuer ist schon gebucht → keine Vorsteuer in 4.1.', 'Am 31.12.: 9.767,34 ÷ 0,9900. Die Schuld ist gesunken → nicht realisierter Gewinn.', 'Restlaufzeit ≤ 1 Jahr → Stichtagswert, auch wenn er niedriger ist.'],
+    explain: 'Zugang: 9.767,34 ÷ 0,9866 = 9.900,00 € → 6000 an 44002 9.900,00 € (Druckfarbe als Rohstoff; als Hilfsstoff 6020 wird ebenfalls akzeptiert). 31.12.: 9.767,34 ÷ 0,9900 = 9.866,00 €. Restlaufzeit ≤ 1 Jahr → Bewertung zum DKMK am Abschlussstichtag → 44002 an 5430 34,00 €. Verstoß gegen das Imparitätsprinzip (nicht realisierter Gewinn wird ausgewiesen).' });
+
+  /* ---------- 2025 (SaarKeramik GmbH, mittelgroße KapG) ---------- */
+  add({ id: 'o-25-2', pr: 2025, topic: 'lg5-av', level: 2, exam: true, title: 'FOS 2025, Aufgabe 2.1–2.2 – Grundstück: Anschaffungskosten', source: SRC(2025),
+    text: 'Zum Bau eines neuen Hochregallagers kauft die SaarKeramik GmbH am 02.02.2024 in Saarbrücken ein unbebautes Grundstück im Wert von 2.700.000,00 €. Für das Grundstück fallen neben dem Kaufpreis Notar- und Grundbuchkosten sowie Grunderwerbsteuer und die jährliche Grundsteuer an. Der Kauf des Grundstücks ist bereits gebucht.<br><b>Beleg 1 – Notar, Kostenberechnung vom 19.02.2024:</b> Gebühr für Kaufvertrag 27.000,00 € + USt 19 % 5.130,00 € = 32.130,00 €.<br><b>Beleg 2 – Gerichtskasse, Kostenrechnung vom 06.03.2024:</b> Gebühr für Eigentumsumschreibung im Grundbuch 13.500,00 €.<br><b>Beleg 3 – Finanzamt, Bescheid vom 21.03.2024:</b> Grunderwerbsteuer 175.500,00 €.',
+    parts: [bk('Eingangsrechnung am 19.02.2024 (Beleg 1)', [['S', '0500', 27000], ['S', '2600', 5130], ['H', '4400', 32130]], { points: 3 }),
+      bk('Kostenrechnung der Gerichtskasse am 06.03.2024, sofort per Bank bezahlt (Beleg 2)', [['S', '0500', 13500], ['H', '2800', 13500]], { points: 2 }),
+      bk('Bescheid vom Finanzamt am 21.03.2024, sofort per Bank bezahlt (Beleg 3)', [['S', '0500', 175500], ['H', '2800', 175500]], { points: 2 }),
+      num('2.2 Aktivierungspflichtige Anschaffungskosten des Grundstücks', 2916000, { points: 2, formula: true })],
+    hints: ['Notar, Grundbuch und Grunderwerbsteuer sind Anschaffungsnebenkosten → auf 0500 aktivieren (Kontenrahmen: „Aktivierungspflichtige Steuern“).', 'Die Vorsteuer des Notars gehört nicht zu den AK.', 'Die jährliche Grundsteuer ist laufender Aufwand (7020) – keine AK.'],
+    explain: 'Notar: 0500 27.000 / 2600 5.130 an 4400 32.130. Grundbuch: 0500 an 2800 13.500. Grunderwerbsteuer: 0500 an 2800 175.500. AK = 2.700.000 + 27.000 + 13.500 + 175.500 = 2.916.000 € (ohne Vorsteuer, ohne Grundsteuer). <b>Achtung:</b> Auf dem Blatt steht handschriftlich „0400“ statt 4400 und bei der Gerichtskasse 2.700.000 € statt 13.500 €.' });
+
+  add({ id: 'o-25-23', pr: 2025, topic: 'lg5-av', level: 3, exam: true, title: 'FOS 2025, Aufgabe 2.3 – Maschine mit Skonto (Kontoauszug)', source: SRC(2025),
+    text: 'Die SaarKeramik GmbH hat am 11.03.2024 bei der Maschinenwerke ROBOT GmbH (Kreditor 44002) eine vollautomatische Verpackungsmaschine gekauft. Die Eingangsrechnung ist bereits gebucht.<br><b>Kontoauszug vom 20.03.:</b> Lastschrift Maschinenwerke ROBOT GmbH, Rech. Nr. 24-462 abzüglich 2 % Skonto – 104.374,90 €.',
+    parts: [bk('Buchungssatz zum Kontoauszug', [['S', '4400', 106505], ['H', '0760', 1790], ['H', '2600', 340.10], ['H', '2800', 104374.90]], { points: 4, alts: [[['S', '4400', 106505], ['H', '0700', 1790], ['H', '2600', 340.10], ['H', '2800', 104374.90]]] })],
+    hints: ['Die Lastschrift ist der Betrag NACH Skonto, also 98 % des Rechnungsbetrags.', 'Rechnungsbetrag = 104.374,90 ÷ 0,98 = 106.505,00 € → Skonto brutto 2.130,10 €.', 'Skonto netto = 2.130,10 ÷ 1,19 = 1.790,00 € (mindert die AK), Vorsteuerkorrektur 340,10 €.'],
+    explain: '104.374,90 ÷ 0,98 = 106.505,00 € Rechnungsbetrag. Skonto 2.130,10 € brutto = 1.790,00 € netto + 340,10 € USt. Buchung: 44002 106.505,00 an 0760 1.790,00 / 2600 340,10 / 2800 104.374,90. Im Kontenrahmen gibt es 0760 Verpackungsanlagen und -maschinen; 0700 wird ebenfalls akzeptiert.' });
+
+  add({ id: 'o-25-24', pr: 2025, topic: 'g-afa', level: 3, exam: true, title: 'FOS 2025, Aufgabe 2.4 – Anlagendatei und Verkauf eines Transporters', source: SRC(2025),
+    text: 'Die SaarKeramik GmbH hat am 07.10.2021 einen Transporter gekauft (Anlagendatei: Konto 0840, Anschaffungskosten 40.500,00 €, lineare Abschreibung, Nutzungsdauer 9 Jahre). Das Fahrzeug wird am 23.02.2024 verkauft. Die entsprechende Ausgangsrechnung ist bereits gebucht. Mit dem Verkauf erzielt die SaarKeramik GmbH einen Erlös von brutto 34.510,00 €.',
+    parts: [grid('2.4.1 Anlagendatei: fehlende Abschreibungsbeträge und Restbuchwerte', ['Betrag €', 'Restbuchwert €'], [
+        { label: '07.10.2021 Anschaffung', cells: [g(40500), g(40500)] }, { label: '31.12.2021 zeitanteilige Abschreibung', cells: [a(1125), a(39375)] },
+        { label: '31.12.2022 Abschreibung', cells: [a(4500), a(34875)] }, { label: '31.12.2023 Abschreibung', cells: [a(4500), a(30375)] },
+        { label: '23.02.2024 zeitanteilige Abschreibung', cells: [a(750), a(29625)] }], { points: 3 }),
+      bk('2.4.2 Buchung der zeitanteiligen Abschreibung am 23.02.2024', [['S', '6520', 750], ['H', '0840', 750]], { points: 2 }),
+      bk('2.4.3 Ausbuchen des Restbuchwertes', [['S', '6979', 29625], ['H', '0840', 29625]], { points: 2 }),
+      num('2.4.4 Erfolg aus dem Verkauf (Gewinn positiv, Verlust negativ)', -625, { points: 1, formula: true })],
+    hints: ['40.500 ÷ 9 = 4.500 € pro Jahr = 375 € pro Monat.', '2021: Oktober bis Dezember = 3 Monate. 2024: Januar und Februar = 2 Monate.', 'Erfolg = Nettoerlös − Restbuchwert. Nettoerlös = 34.510 ÷ 1,19.'],
+    explain: 'Abschreibung 375 €/Monat: 2021 1.125 € → 39.375 €; 2022 4.500 € → 34.875 €; 2023 4.500 € → 30.375 €; 2024 750 € → 29.625 €. Buchungen: 6520 an 0840 750 €; Restbuchwert ausbuchen: 6979 an 0840 29.625 €. Erfolg: 34.510 ÷ 1,19 = 29.000 € netto − 29.625 € = <b>Verlust 625 €</b>. (Auf dem Blatt steht bei 2.4.4 handschriftlich „29.625 − 750“ – das ist nicht der Erfolg.)' });
+
+  add({ id: 'o-25-31', pr: 2025, topic: 'lg5-abgr', level: 2, exam: true, title: 'FOS 2025, Aufgabe 3.1 – Zinsen einer Geldanlage (Screenshot)', source: SRC(2025),
+    text: 'Screenshot der SaarKeramik GmbH: Datum 31.12.2024 · Buchungstext „Geldanlage bis 31.05.25, Anteil 2024“ · Betrag 700,00 € · Soll 2690 Sonstige Forderungen · Haben 5710 Zinserträge · Steuer: keine.<br>Am 1. Juni 2025 werden die Zinsen für den gesamten Anlagezeitraum in Höhe von 4.200,00 € auf das Kontokorrentkonto überwiesen.',
+    parts: [tx('3.1.1 Geben Sie den Geschäftsfall an', [['zins'], ['700'], ['2024', 'altes jahr', 'anteil'], ['2025', 'erst', 'spaeter', 'nachtraeglich', '31 05', 'juni']], 3, 'Wir haben Geld bis zum 31.05.2025 angelegt. Die Zinsen werden erst am Ende der Anlage (2025) gezahlt. Der Anteil für 2024 (700 €) ist Ertrag des alten Jahres und wird am 31.12.2024 als sonstige Forderung erfasst.', { points: 1 }),
+      bk('3.1.2 Buchungssatz am 01.06.2025', [['S', '2800', 4200], ['H', '2690', 700], ['H', '5710', 3500]], { points: 3 })],
+    hints: ['2690 im Soll, 5710 im Haben: Ertrag des alten Jahres, Geld kommt erst später.', 'Bei der Zahlung wird die Forderung (700 €) aufgelöst; der Rest ist Zinsertrag 2025.'],
+    explain: '31.12.2024: Zinsertrag 2024 (700 €) als sonstige Forderung. 01.06.2025: 2800 4.200 an 2690 700 / 5710 3.500.' });
+
+  add({ id: 'o-25-32', pr: 2025, topic: 'lg5-abgr', level: 2, exam: true, title: 'FOS 2025, Aufgabe 3.2 – Provisionsabrechnung für Dezember', source: SRC(2025),
+    text: 'Der Handelsvertreter der SaarKeramik GmbH stellt am 31. Dezember seine Provisionsabrechnung für den Monat Dezember in Höhe von 5.800,00 € zuzüglich 19 % USt in Rechnung. Die Zahlung erfolgt am 6. Januar 2025.',
+    parts: [bk('3.2.1 Buchungssatz am 31.12.2024', [['S', '6150', 5800], ['S', '2600', 1102], ['H', '4890', 6902]], { points: 3, alts: [[['S', '6150', 5800], ['S', '2600', 1102], ['H', '4400', 6902]]] }),
+      bk('3.2.2 Zahlung per Banküberweisung am 06.01.2025', [['S', '4890', 6902], ['H', '2800', 6902]], { points: 2, alts: [[['S', '4400', 6902], ['H', '2800', 6902]]] })],
+    hints: ['Aufwand im Dezember, Zahlung im Januar.', 'Rechnung liegt vor → Vorsteuer wird mitgebucht (Regel deines Lehrers: Rechnung da → Steuer ja).'],
+    explain: '31.12.2024: 6150 5.800 / 2600 1.102 an 4890 6.902 (nach der Regel aus deinem Unterricht: Rechnung da → Steuer ja). 06.01.2025: 4890 an 2800 6.902. Weil die Rechnung schon vorliegt, ist auch 4400 statt 4890 vertretbar – beides wird akzeptiert.' });
+
+  add({ id: 'o-25-33', pr: 2025, topic: 'lg5-rst', level: 2, exam: true, title: 'FOS 2025, Aufgabe 3.3 – Gewerbesteuer-Rückstellung', source: SRC(2025),
+    text: 'Für das Jahr 2024 ist von einer Gewerbesteuerzahlung in Höhe von 14.500,00 € auszugehen. Die SaarKeramik GmbH erhält den Gewerbesteuerbescheid über 13.000,00 € am 15. April 2025 und zahlt sofort per Banküberweisung.',
+    parts: [bk('3.3.1 Buchungssatz am 31.12.2024', [['S', '7700', 14500], ['H', '3800', 14500]], { points: 2 }),
+      bk('3.3.2 Buchungssatz am 15.04.2025', [['S', '3800', 14500], ['H', '2800', 13000], ['H', '5490', 1500]], { points: 3 })],
+    hints: ['Steuer für 2024, Höhe noch nicht sicher → Steuerrückstellung (3800).', 'Bescheid niedriger als die Rückstellung → Differenz ist periodenfremder Ertrag.'],
+    explain: '31.12.2024: 7700 an 3800 14.500. 15.04.2025: 3800 14.500 an 2800 13.000 / 5490 1.500.' });
+
+  add({ id: 'o-25-4', pr: 2025, topic: 'lg5-ford', level: 3, exam: true, title: 'FOS 2025, Aufgabe 4 – Forderung an die Manz OHG', source: SRC(2025),
+    text: 'Eine Forderung an die Maschinenbau Manz OHG (Debitor 24001) steht seit einiger Zeit offen. Sie besteht seit dem 22.03.2024 und beträgt 6.545,00 € brutto. Die SaarKeramik GmbH rechnet am 09.11.2024 nicht mehr mit dem Eingang dieser Forderung. Am 20.11.2024 einigt sich die SaarKeramik GmbH mit der Manz OHG doch noch auf einen Nachlass in Höhe von 30,00 % der Forderung. Die restliche Zahlung geht am 10.12.2024 auf dem Konto der SaarKeramik GmbH ein.',
+    parts: [bk('4.1 Buchungssatz am 09.11.2024', [['S', '2470', 6545], ['H', '2400', 6545]], { points: 2, alts: [[['S', '6951', 5500], ['S', '4800', 1045], ['H', '2400', 6545]]] }),
+      bk('4.2 Buchungssatz am 10.12.2024', [['S', '2800', 4581.50], ['S', '6951', 1650], ['S', '4800', 313.50], ['H', '2470', 6545]], { points: 4, alts: [[['S', '2800', 4581.50], ['H', '5455', 3850], ['H', '4800', 731.50]]] })],
+    hints: ['Die Forderung ist unsicher → zuerst auf 2470 umbuchen (brutto).', 'Nachlass 30 % von 6.545 = 1.963,50 € brutto = 1.650 € netto + 313,50 € USt. Zahlung 70 % = 4.581,50 €.', 'Schema wie die Insolvenzquote im Skript (S. 22).'],
+    explain: 'Lösung nach dem Schema deines Skripts: 09.11.: Umbuchung 2470 an 24001 6.545 (2 Punkte = eine Zeile). 10.12.: 2800 4.581,50 / 6951 1.650,00 / 4800 313,50 an 2470 6.545,00. <b>Mehrdeutig formuliert:</b> „rechnet nicht mehr mit dem Eingang“ kann man auch als „uneinbringlich“ lesen. Dann: 09.11. 6951 5.500 / 4800 1.045 an 24001; 10.12. 2800 4.581,50 an 5455 3.850 / 4800 731,50. Beide Wege werden akzeptiert – frag deinen Lehrer, welcher gemeint ist. Die Punktzahlen (2 und 4) sprechen für den ersten Weg.' });
+
+  add({ id: 'o-25-81', pr: 2025, topic: 'lg5-ja', level: 1, exam: true, title: 'FOS 2025, Aufgabe 8.1 – Bestandteile des Jahresabschlusses', source: SRC(2025),
+    text: 'Um Erkenntnisse über die Vermögens-, Finanz- und Ertragslage des Unternehmens zu gewinnen, wertet die SaarKeramik GmbH (mittelgroße Kapitalgesellschaft) ihren Jahresabschluss im Rahmen der Bilanzanalyse aus. Nennen Sie zwei Bestandteile des Jahresabschlusses laut HGB.',
+    parts: [tx('Zwei Bestandteile', [['bilanz'], ['guv', 'verlustrechnung', 'gewinn und verlust'], ['anhang']], 2, 'Bilanz, Gewinn- und Verlustrechnung (bei Kapitalgesellschaften zusätzlich der Anhang). Der Lagebericht ist kein Bestandteil.', { points: 2 })],
+    hints: ['§ 242 HGB für alle Kaufleute, § 264 HGB zusätzlich für Kapitalgesellschaften.'],
+    explain: 'Bilanz und GuV (bei der GmbH zusätzlich der Anhang). Der Lagebericht ergänzt den Abschluss, ist aber kein Bestandteil.' });
+
+  /* ---------- 2023 (SpielSatzSieg GmbH, kleine KapG) ---------- */
+  add({ id: 'o-23-2', pr: 2023, topic: 'lg5-av', level: 3, exam: true, title: 'FOS 2023, Aufgabe 2.1–2.4 – Multifunktionskopierer', source: SRC(2023),
+    text: 'Die SpielSatzSieg GmbH stattet ihre Verwaltungs- und Entwicklungsabteilung mit einem neuen Multifunktionskopierer aus.<br><b>Beleg 1 – KOPIERER-Saarland GmbH (Kreditor 44001), Rechnung 589_2022 vom 27.04.2022:</b> Farbkopierer 9.792,00 € abzüglich 10 % Rabatt 979,20 € · Nettobetrag 8.812,80 € · + 19 % USt 1.674,43 € · Bruttobetrag 10.487,23 € · zahlbar innerhalb von 30 Tagen oder innerhalb von 10 Tagen nach Rechnungsdatum unter Abzug von 2 % Skonto.<br><b>Beleg 2 – Spedition Graf GmbH (Kreditor 44002), Rechnung 543/22 vom 28.04.2022:</b> Lieferung (Transport) 285,00 € · Aufbau und Inbetriebnahme 180,00 € · netto 465,00 € · + 19 % USt 88,35 € · brutto 553,35 € · zahlbar ohne Abzug innerhalb von 10 Tagen.<br>Beide Rechnungen werden am 03.05.2022 per Online-Banking bezahlt. Der Kopierer wird über eine betriebsgewöhnliche Nutzungsdauer von 7 Jahren linear abgeschrieben.',
+    parts: [bk('2.1 Eingangsrechnung der KOPIERER-Saarland GmbH vom 27.04.2022', [['S', '0860', 8812.80], ['S', '2600', 1674.43], ['H', '4400', 10487.23]]),
+      bk('2.1 Eingangsrechnung der Spedition Graf GmbH vom 28.04.2022', [['S', '0860', 465], ['S', '2600', 88.35], ['H', '4400', 553.35]]),
+      bk('2.2 Ausgleich der Rechnung Nr. 589_2022 (Beleg 1) am 03.05.2022', [['S', '4400', 10487.23], ['H', '0860', 176.25], ['H', '2600', 33.49], ['H', '2800', 10277.49]], { alts: [[['S', '4400', 10487.23], ['H', '0860', 176.26], ['H', '2600', 33.49], ['H', '2800', 10277.48]]] }),
+      bk('2.2 Ausgleich der Rechnung Nr. 543/22 (Beleg 2) am 03.05.2022', [['S', '4400', 553.35], ['H', '2800', 553.35]]),
+      num('2.3 Aktivierungspflichtige Anschaffungskosten des Kopierers', 9101.55, { formula: true }),
+      num('2.4 Zeitanteilige Abschreibung für 2022', 975.17, { formula: true }),
+      bk('2.4 Buchung der Abschreibung am Jahresende', [['S', '6520', 975.17], ['H', '0860', 975.17]])],
+    hints: ['Rabatt mindert den Preis (steht schon auf der Rechnung). Transport, Aufbau und Inbetriebnahme sind Anschaffungsnebenkosten → 0860.', 'Zahlung am 03.05. = innerhalb von 10 Tagen nach dem 27.04. → 2 % Skonto (nur Beleg 1).', 'AK = 8.812,80 + 465,00 − Skonto netto.', 'AfA 2022: AK ÷ 7 × 9/12 (April bis Dezember).'],
+    explain: 'Skonto: 2 % von 10.487,23 = 209,74 € brutto → 176,25 € netto + 33,49 € USt; überwiesen 10.277,49 € (ebenfalls richtig: 2 % von 8.812,80 = 176,26 € netto, dann 10.277,48 €). AK = 8.812,80 + 465,00 − 176,25 = 9.101,55 €. AfA 2022 = 9.101,55 ÷ 7 × 9/12 = 975,17 € → 6520 an 0860.' });
+
+  add({ id: 'o-23-25', pr: 2023, topic: 'g-afa', level: 3, exam: true, title: 'FOS 2023, Aufgabe 2.5 – Verkauf des alten Kopierers', source: SRC(2023),
+    text: 'Die SpielSatzSieg GmbH verkauft am 18.05.2022 einen alten Kopierer für netto 1.350,00 € gegen Bankscheck. Der Kopierer wurde am 15.01.2017 zu Anschaffungskosten von 4.200,00 € erworben und wird ebenfalls über eine Nutzungsdauer von 7 Jahren linear abgeschrieben.',
+    parts: [num('2.5.1 Restbuchwert zum Zeitpunkt des Verkaufs', 950, { formula: true }),
+      bk('2.5.2 Buchungssatz für die Abschreibung 2022', [['S', '6520', 250], ['H', '0860', 250]]),
+      bk('2.5.3 Alle weiteren Buchungen für den Verkauf (Erlös und Ausbuchen des Restbuchwerts)', [['S', '2800', 1606.50], ['S', '6979', 950], ['H', '5410', 1350], ['H', '4800', 256.50], ['H', '0860', 950]], { alts: [
+        [['S', '2860', 1606.50], ['S', '6979', 950], ['H', '5410', 1350], ['H', '4800', 256.50], ['H', '0860', 950]],
+        [['S', '2800', 1606.50], ['H', '0860', 950], ['H', '5460', 400], ['H', '4800', 256.50]]] }),
+      num('2.5.4 Erfolg aus dem Verkauf (Gewinn positiv, Verlust negativ)', 400)],
+    hints: ['4.200 ÷ 7 = 600 € pro Jahr = 50 € pro Monat. Der Januar 2017 zählt voll.', '2017–2021 = 5 Jahre = 3.000 € → Ende 2021: 1.200 €. 2022: Januar bis Mai = 5 Monate = 250 €.', 'Erlös: 2800 an 5410 + 4800. Restbuchwert: 6979 an 0860.'],
+    explain: 'Restbuchwert: 4.200 − 3.000 − 250 = 950 €. Abschreibung 2022: 6520 an 0860 250 €. Verkauf: 2800 1.606,50 an 5410 1.350 / 4800 256,50; Abgang: 6979 an 0860 950. Erfolg: 1.350 − 950 = Gewinn 400 €. (Statt 2800 ist auch 2860 Schecks möglich.)' });
+
+  add({ id: 'o-23-3', pr: 2023, topic: 'lg5-uv', level: 1, exam: true, title: 'FOS 2023, Aufgabe 3 – Vorräte: Beispiele und Aussagen prüfen', source: SRC(2023),
+    text: '3.1 Nennen Sie zwei Beispiele für Vermögensgegenstände, die man in der Bilanz unter den Vorräten ausweist. 3.2 Beurteilen Sie folgende Aussagen. (In der Prüfung: Korrigieren Sie gegebenenfalls falsche Aussagen – die Korrektur steht nach dem Prüfen in der Erklärung.)',
+    parts: [tx('3.1 Zwei Beispiele für Vorräte', [['rohstoff'], ['hilfsstoff'], ['betriebsstoff'], ['fremdbauteil'], ['unfertige'], ['fertige erzeugnis', 'fertigerzeugnis', 'erzeugnisse'], ['ware']], 2, 'Roh-, Hilfs- und Betriebsstoffe, unfertige und fertige Erzeugnisse, Waren (2 genügen).', { points: 1 }),
+      ch('a) „Ausgangswert für die Bewertung von Vorratsvermögen sind die Anschaffungs- oder Herstellungskosten.“', ['wahr', 'falsch'], 0, { errType: 'prinzip', why: 'Wahr (§ 253 Abs. 1 HGB).', points: 0.5 }),
+      ch('b) „Das Anlagevermögen wird immer planmäßig abgeschrieben.“', ['wahr', 'falsch'], 1, { errType: 'prinzip', why: 'Falsch: Nur abnutzbares Anlagevermögen wird planmäßig abgeschrieben. Nicht abnutzbares (z. B. Grundstücke, Finanzanlagen) nicht – dort nur außerplanmäßig bei dauerhafter Wertminderung.', points: 0.5 }),
+      ch('c) „Bei der einfachen Durchschnittsbewertung erhält man die durchschnittlichen Anschaffungskosten, indem man die Menge aus Anfangsbestand und Zugängen durch die Inventurmenge teilt.“', ['wahr', 'falsch'], 1, { errType: 'formel', why: 'Falsch: Ø-AK = Wert (€) aus Anfangsbestand und Zugängen ÷ Menge aus Anfangsbestand und Zugängen.', points: 0.5 }),
+      ch('d) „Bei der Durchschnittsbewertung ist das (strenge) Niederstwertprinzip zu beachten, d. h. man vergleicht die durchschnittlichen Anschaffungskosten mit dem Tageswert und muss den niedrigeren der beiden Werte für die Ermittlung des Bilanzansatzes auswählen.“', ['wahr', 'falsch'], 0, { errType: 'prinzip', why: 'Wahr: Umlaufvermögen → strenges NWP.', points: 0.5 })],
+    hints: ['Vorräte = Bilanzposten B I: Stoffe, Erzeugnisse, Waren.', 'b) Wird ein Grundstück abgeschrieben?', 'c) Durchschnitt = Wert ÷ Menge.'],
+    explain: '3.1: z. B. Rohstoffe, Hilfsstoffe, fertige Erzeugnisse. a) wahr. b) falsch – nur abnutzbares AV wird planmäßig abgeschrieben (Grundstücke, Finanzanlagen nicht). c) falsch – Ø-AK = Wert aus AB und Zugängen ÷ Menge aus AB und Zugängen. d) wahr.' });
+
+  add({ id: 'o-23-41', pr: 2023, topic: 'lg5-abgr', level: 2, exam: true, title: 'FOS 2023, Aufgabe 4.1 – Mieter zahlt verspätet', source: SRC(2023),
+    text: 'Die SpielSatzSieg GmbH erhält per Banküberweisung monatlich 2.200,00 € im Voraus aus einem Mietvertrag. Da sich der Mieter in Zahlungsschwierigkeiten befindet, zahlt er die November- und Dezembermiete des Jahres 2022 erst am 5. Januar 2023 zusammen mit der Januarmiete 2023.',
+    parts: [bk('4.1.1 Buchungssatz am 31.12.2022', [['S', '2690', 4400], ['H', '5401', 4400]]),
+      bk('4.1.2 Buchungssatz am 05.01.2023', [['S', '2800', 6600], ['H', '2690', 4400], ['H', '5401', 2200]])],
+    hints: ['November und Dezember: Ertrag 2022, Geld erst 2023 → sonstige Forderung.', 'Am 5. Januar kommen 3 Mieten: zwei lösen die Forderung auf, eine ist Ertrag 2023.'],
+    explain: '31.12.2022: 2690 an 5401 4.400 (2 × 2.200). 05.01.2023: 2800 6.600 an 2690 4.400 / 5401 2.200.' });
+
+  add({ id: 'o-23-42', pr: 2023, topic: 'lg5-abgr', level: 2, exam: true, title: 'FOS 2023, Aufgabe 4.2 – Zinsen für eine Geldanlage', source: SRC(2023),
+    text: 'Die SpielSatzSieg GmbH hat bei ihrer Hausbank 100.000,00 € für zwei Monate (Dezember 2022 und Januar 2023) angelegt. Der Zinssatz beträgt 2,40 % pro Jahr. Die Zinsen werden am 1. Februar 2023 auf das Bankkonto ausgezahlt.',
+    parts: [num('4.2.1 Höhe der monatlichen Zinsgutschrift', 200, { formula: true }),
+      bk('4.2.2 Buchungssatz am 31.12.2022', [['S', '2690', 200], ['H', '5710', 200]]),
+      bk('4.2.3 Zahlung der Zinsen am 01.02.2023', [['S', '2800', 400], ['H', '2690', 200], ['H', '5710', 200]])],
+    hints: ['100.000 × 2,40 % = 2.400 € pro Jahr ÷ 12.', 'Dezember: Ertrag 2022, Geld erst 2023 → 2690.'],
+    explain: 'Monatlich 100.000 × 0,024 ÷ 12 = 200 €. 31.12.2022: 2690 an 5710 200. 01.02.2023: 2800 400 an 2690 200 / 5710 200.' });
+
+  add({ id: 'o-23-43', pr: 2023, topic: 'lg5-rst', level: 3, exam: true, title: 'FOS 2023, Aufgabe 4.3 – Kosten für Jahresabschluss und Steuererklärung', source: SRC(2023),
+    text: 'Der Steuerberater der SpielSatzSieg GmbH, Rudolf Best (Kreditor 44003), ist beauftragt, den Jahresabschluss und die Steuererklärung für das Geschäftsjahr 2022 zu erstellen. Sein Kostenvoranschlag für diese beratende Tätigkeit beläuft sich auf 3.300,00 € zuzüglich 19 % USt. Die Arbeiten für den Jahresabschluss 2022 finden im April 2023 statt. Am 07.05.2023 erhält die SpielSatzSieg GmbH die Rechnung des Steuerberaters über 3.748,50 € einschließlich 19 % USt.',
+    parts: [chw('4.3.1 Muss der Sachverhalt im Jahresabschluss 2022 berücksichtigt werden?', ['Ja – Rückstellung: Die Kosten gehören wirtschaftlich zu 2022, ihre genaue Höhe ist aber noch ungewiss (Kostenvoranschlag, netto).', 'Ja – sonstige Verbindlichkeit (4890), weil der Betrag feststeht.', 'Nein – die Arbeit wird erst 2023 erledigt und bezahlt.', 'Ja – aktive Rechnungsabgrenzung (2900).'], 0, 'Verpflichtung für 2022, Höhe ungewiss → Rückstellung (Vorsichtsprinzip).', { 1: 'Es gibt nur einen Kostenvoranschlag – die genaue Höhe steht noch nicht fest. Ungewisse Höhe → Rückstellung.', 2: 'Verursacht sind die Kosten im Jahr 2022 (Abschluss und Steuererklärung für 2022). Aufwand des alten Jahres muss erfasst werden.', 3: 'Eine ARAP setzt voraus, dass im alten Jahr schon bezahlt wurde – hier wurde nichts bezahlt.' }, { errType: 'prinzip' }),
+      bk('4.3.1 Buchungssatz am 31.12.2022', [['S', '6770', 3300], ['H', '3900', 3300]]),
+      num('4.3.2 Um wie viel € ändert sich der Gewinn 2023? (Erhöhung positiv, Minderung negativ)', 150),
+      bk('4.3.2 Buchungssatz am 07.05.2023', [['S', '3900', 3300], ['S', '2600', 598.50], ['H', '4400', 3748.50], ['H', '5490', 150]])],
+    hints: ['Die Kosten betreffen den Abschluss 2022 – die Höhe ist aber nur geschätzt.', 'Rückstellung netto mit dem Kostenvoranschlag: 6770 an 3900.', 'Rechnung netto: 3.748,50 ÷ 1,19 = 3.150 €. Weniger als die Rückstellung → periodenfremder Ertrag.'],
+    explain: '31.12.2022: Rückstellung für ungewisse Verbindlichkeiten: 6770 an 3900 3.300 €. Rechnung: 3.748,50 ÷ 1,19 = 3.150 € netto, Vorsteuer 598,50 €. Die Rückstellung war um 150 € zu hoch → der Gewinn 2023 steigt um 150 € (periodenfremder Ertrag). 07.05.2023: 3900 3.300 / 2600 598,50 an 44003 3.748,50 / 5490 150.' });
+
+  add({ id: 'o-23-5', pr: 2023, topic: 'lg5-ford', level: 2, exam: true, title: 'FOS 2023, Aufgabe 5 – Forderungen bewerten, Insolvenzquote', source: SRC(2023),
+    text: 'Die SpielSatzSieg GmbH muss ihre „Forderungen aus Lieferungen und Leistungen“ für den Jahresabschluss bewerten. Dazu teilt sie die Forderungen in Gruppen ein. Über das Vermögen des Kunden Björn Kramer e. K. (Debitor 24001) wird am 03.05.2022 ein Insolvenzverfahren eröffnet. Die Höhe der Forderung beträgt 6.722,50 € einschließlich 19 % USt. Nach Abschluss des Insolvenzverfahrens erhält die SpielSatzSieg GmbH am 25.11.2022 nur noch 22 % ihrer Forderung.',
+    parts: [tx('5.1 Nennen Sie die drei Gruppen', [['einwandfrei'], ['zweifelhaft'], ['uneinbringlich']], 3, 'Einwandfreie, zweifelhafte und uneinbringliche Forderungen.'),
+      bk('5.2.1 Buchungssatz am 03.05.2022', [['S', '2470', 6722.50], ['H', '2400', 6722.50]]),
+      bk('5.2.2 Buchungssatz am 25.11.2022', [['S', '2800', 1478.95], ['S', '6951', 4406.34], ['S', '4800', 837.21], ['H', '2470', 6722.50]])],
+    hints: ['Insolvenzeröffnung → zweifelhaft → Umbuchung brutto.', 'Quote 22 % (brutto) = 1.478,95 €. Ausfall 78 % = 5.243,55 € brutto.', 'Ausfall netto = 5.243,55 ÷ 1,19 = 4.406,34 €; USt 837,21 €.'],
+    explain: '5.1: einwandfreie, zweifelhafte, uneinbringliche Forderungen. 03.05.: 2470 an 24001 6.722,50. 25.11.: 2800 1.478,95 / 6951 4.406,34 / 4800 837,21 an 2470 6.722,50.' });
+
   list.forEach(function (t) { t.gid = 'orig'; });
   const byId = {}; list.forEach(function (t) { byId[t.id] = t; });
   RW.Tasks = { list: list, byId: byId };

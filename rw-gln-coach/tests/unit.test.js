@@ -429,3 +429,32 @@ test('Crashkurs: 3 Tage bis zur GLN – feste Reihenfolge, Erledigtes abgehakt, 
   // nach der GLN wieder normaler Plan
   assert.equal(P.crash(S.state, new Date(2026, 11, 2)), null);
 });
+
+test('Abschlussprüfungen 2023–2025: alle Jahresabschluss-Aufgaben stimmen, typische Fehler werden erkannt', () => {
+  const ex = Tasks.list.filter(t => t.pr);
+  assert.ok(ex.length >= 20, 'Prüfungsaufgaben: ' + ex.length);
+  for (const y of [2023, 2024, 2025]) assert.ok(ex.some(t => t.pr === y), 'Jahr ' + y);
+  for (const t of ex) {
+    assert.ok(t.exam && t.source && RW.Topics.byId[t.topic], t.id);
+    for (const p of t.parts) {
+      if (p.type === 'booking') for (const alt of p.sol) {
+        const S = U.sum(alt.filter(l => l[0] === 'S'), l => l[2]), H = U.sum(alt.filter(l => l[0] === 'H'), l => l[2]);
+        assert.ok(Math.abs(S - H) < 0.005, t.id + ' ' + p.label + ' unausgeglichen');
+        alt.forEach(l => assert.ok(RW.Accounts.get(l[1]), t.id + ' Konto ' + l[1]));
+      }
+      assert.ok(C.check(p, right(p)).correct, t.id + ' ' + p.label);
+    }
+  }
+  // Handschriftliche Einträge auf den Blättern werden als falsch erkannt
+  const p24 = Tasks.byId['o-24-2'].parts[0];
+  const hand = C.check(p24, ans(['S', '0700', '95.399'], ['S', '2600', '18.410,81'], ['H', '4400', '115.309,81']));
+  assert.equal(hand.correct, false); assert.ok(hand.types.includes('betrag') || hand.types.includes('unausgeglichen'));
+  const p25 = Tasks.byId['o-25-2'].parts[1];
+  assert.equal(C.check(p25, ans(['S', '0500', '2.700.000'], ['H', '2800', '2.700.000'])).correct, false);
+  // Kreditorenkonten 44001 und Skonto-Varianten (2023) werden akzeptiert
+  const p23 = Tasks.byId['o-23-2'].parts[2];
+  assert.ok(C.check(p23, ans(['S', '44001', '10.487,23'], ['H', '0860', '176,26'], ['H', '2600', '33,49'], ['H', '2800', '10.277,48'])).correct);
+  assert.ok(C.check(Tasks.byId['o-25-23'].parts[0], ans(['S', '44002', '106.505'], ['H', '0700', '1.790'], ['H', '2600', '340,10'], ['H', '2800', '104.374,90'])).correct);
+  // Theorie-Karten aus den Prüfungen
+  assert.ok(RW.Cards.list.filter(c => c.pr).length >= 15);
+});

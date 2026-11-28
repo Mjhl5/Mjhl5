@@ -291,3 +291,28 @@ Die Aufgabentypen und Punkte stammen aus den Lehrer-Lösungen:
 
 ## 7. Benötigte Grundlagen (Voraussetzungen für LG 5)
 Soll/Haben · aktive und passive Bestandskonten · Aufwands- und Ertragskonten · einfacher und zusammengesetzter Buchungssatz · USt/Vorsteuer 19 % (netto ↔ brutto) · IKR-Kontenklassen 0–9 · Inventur/Inventar · Bilanz und GuV · Privatkonto · lineare Abschreibung · Stoffeinkauf (aufwandsorientiert über 60x0) · Prozent- und Dreisatzrechnung · Währungsumrechnung (Fremdwährung ÷ Kurs).
+
+## Nachtrag (28.11.2026): Abschlussprüfungen FOS Saarland 2023, 2024, 2025
+
+Die drei Prüfungen haben je 150 Minuten, 100 Punkte und erlauben als Hilfsmittel nur den beigefügten Kontenrahmen und einen Taschenrechner. Notenschlüssel 2024/2025: 1 ab 90, 2 ab 75, 3 ab 60, 4 ab 45, 5 ab 25 Punkten. **Amtliche Lösungen lagen nicht bei.** Auf 2024 (S. 4–6) und 2025 (S. 5–9) stehen handschriftliche Einträge. Alle Lösungen in der App habe ich deshalb selbst erstellt und nachgerechnet.
+
+| Prüfung | Teil zum Jahresabschluss (in der App) | Andere Lerngebiete (nicht in der App) |
+|---|---|---|
+| 2023 (SpielSatzSieg GmbH) | 2 Anschaffungskosten Kopierer, Skonto, AfA, Anlagenverkauf · 3 Vorräte, wahr/falsch · 4 sonstige Forderungen (Miete, Zinsen), Rückstellung Steuerberater · 5 Forderungsgruppen, Insolvenzquote | 1 Gehaltsabrechnung · 6 Bilanzkennzahlen · 7 Kalkulation · 8 Deckungsbeitrag/Engpass |
+| 2024 (PrintFix GmbH) | 2 Anschaffungskosten Druckmaschine, Skonto, Gutschrift, linear vs. Leistungs-AfA · 3 ARAP Kfz-Steuer, 4890 Zinsen, PRAP Miete, Rückstellung Unwetter · 4 Fremdwährung SFR | 1 Gehalt · 5 Kalkulation · 6 BAB, Normal-/Istkosten · 7 Engpass · 8 Deckungsgrad, Liquidität |
+| 2025 (SaarKeramik GmbH) | 2 Grundstück (AK mit Notar, Grundbuch, Grunderwerbsteuer), Skonto Maschine, Anlagendatei + Verkauf · 3 sonstige Forderung Zinsen, Provision, Gewerbesteuer-Rückstellung · 4 Forderung mit Nachlass · 8.1 Bestandteile des Jahresabschlusses | 1 Gehalt · 5 Abgrenzungsrechnung KLR, BAB · 6 Kalkulation · 7 Deckungsbeitrag · 8.2 Kennzahlen |
+
+**Auffälligkeiten (nicht eigenmächtig geändert, in der App als Hinweis):**
+- **2024, 3.2:** Der Text nennt die Zahlung am „31. Januar 2023“. Die Teilaufgabe fragt die Buchung „zum 31.01.2024“ ab, gemeint ist also 2024.
+- **2024, 4.1:** Ob „Spezialdruckfarbe“ ein Rohstoff (6000) oder ein Hilfsstoff (6020) ist, lässt die Aufgabe offen. Die App akzeptiert beides.
+- **2025, 2.3:** Im Kontenrahmen gibt es 0760 Verpackungsanlagen. Die App akzeptiert 0760 und 0700.
+- **2025, 3.2:** Die Rechnung liegt am 31.12. vor. Nach der Regel des Lehrers (Rechnung da → Steuer ja) wird 6150/2600 an 4890 gebucht. 4400 wird ebenfalls akzeptiert.
+- **2025, 4.1:** „rechnet nicht mehr mit dem Eingang“ ist mehrdeutig. Gemeint sein kann zweifelhaft (Umbuchung auf 2470; dafür sprechen die 2 Punkte) oder uneinbringlich. Die App akzeptiert beide Wege und weist darauf hin.
+- **Handschriftliche Einträge, die falsch sind:**
+  - 2024, 2.1: Die Montage fehlt, dadurch ist die Buchung unausgeglichen.
+  - 2024, 2.2: Auf 0700 und 2600 wurden Bruttobeträge gebucht.
+  - 2025, 2.1: „0400“ statt 4400; bei der Gerichtskasse 2.700.000 € statt 13.500 €.
+  - 2025, 2.4.4: Der Erfolg ist kein Restbuchwert minus Abschreibung, sondern ein Verlust von 625 €.
+- **Kontenrahmen:** Die Konten 0760 und 6979 (Anlagenabgänge) stehen im IKR-Blatt 2025 und wurden in die Kontenliste der App aufgenommen.
+
+**Theorie- und Merkmalsfragen** (z. B. „Nennen Sie …“, „Merkmale …“, „wahr oder falsch?“, „Begründen Sie …“) gibt es als eigene Karteikarten („Theoriefragen & Merkmale“). Außerdem sind sie in die Wissenstests der jeweiligen Themen eingebaut.

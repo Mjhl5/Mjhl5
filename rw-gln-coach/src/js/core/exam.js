@@ -28,7 +28,7 @@
       let t = null;
       if (opts.mode === 'original' || (opts.mode === 'gemischt' && r.chance(0.5))) {
         const pool = originals.filter(function (o) { return o.topic === b.topic && tasks.indexOf(o) < 0; });
-        if (pool.length) t = JSON.parse(JSON.stringify(r.pick(pool)));
+        if (pool.length) { t = JSON.parse(JSON.stringify(r.pick(pool))); if (RW.Lesson) t.parts.forEach(function (p) { if (p.type === 'choice' && p.options.length > 2) RW.Lesson.shuffle(p, r); }); }
       }
       if (!t) {
         const lv = opts.level === 'mix' || !opts.level ? r.pick([2, 2, 3, 3, 1]) : +opts.level;

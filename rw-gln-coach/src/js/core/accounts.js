@@ -13,6 +13,7 @@
 0540|Verwaltungsgebäude|A
 0700|Technische Anlagen und Maschinen|A|*
 0720|Anlagen und Maschinen der mechanischen Bearbeitung|A
+0760|Verpackungsanlagen und -maschinen|A
 0800|Andere Anlagen/Betriebs- und Geschäftsausstattung|A
 0810|Werkstätteneinrichtung|A
 0820|Werkzeuge, Werksgeräte und Modelle|A
@@ -139,6 +140,7 @@
 6952|Einstellung in Einzelwertberichtigung (EWB)|AW
 6953|Einstellung in Pauschalwertberichtigung (PWB)|AW
 6960|Verluste aus dem Abgang von Vermögensgegenständen|AW
+6979|Anlagenabgänge (Restbuchwert bei Verkauf)|AW
 6980|Zuführungen zu Rückstellungen für Gewährleistung|AW|*
 6990|Periodenfremde Aufwendungen|AW|*
 7020|Grundsteuer|AW|*

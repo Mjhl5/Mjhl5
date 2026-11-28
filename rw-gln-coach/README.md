@@ -24,7 +24,7 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 | **Heute lernen** | Kurze Einheiten aus deinem Lernplan: erst Wiederholungen, dann Unterricht bzw. Übung. |
 | **Grundlagen / Lerngebiet 5** | Themenlisten mit Lernstand. Zu jedem Thema gibt es zusätzlich einen Spickzettel: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage → Feynman-Erklärung. |
 | **Buchungssätze** | Geschäftsfall → Buchungssatz. Die App prüft Konten, Nummern, Soll/Haben, Vollständigkeit und Beträge. |
-| **Aufgaben-Trainer** | Leicht, mittel, schwer, gemischt oder GLN-ähnlich. Dazu deine Originalaufgaben mit geprüften Lösungen und eigene Aufgaben. |
+| **Aufgaben-Trainer** | Leicht, mittel, schwer, gemischt oder GLN-ähnlich. Dazu deine Originalaufgaben mit geprüften Lösungen, die **Jahresabschluss-Aufgaben der Abschlussprüfungen 2023, 2024 und 2025** (nach Jahr oder Thema), „Theoriefragen & Merkmale“ als Karteikarten und eigene Aufgaben. |
 | **Karteikarten** | Begriffe, Regeln und alle Kontonummern aus dem Unterricht, mit Spaced Repetition. |
 | **Fehleranalyse** | Alle Fehler dauerhaft gespeichert, nach Fehlerart und Thema. Zeigt den Trend pro Woche und startet ein Schwächen-Training. |
 | **GLN-Simulation** | Mit Zeitlimit, ohne Hilfen. Danach Punkte, Note nach deinem Notenschlüssel, Fehler mit Lösungen und Verbesserungsplan. |

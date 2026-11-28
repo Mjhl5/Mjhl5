@@ -10,7 +10,7 @@
 
   function resolve(it) {
     if (it.t === 'gen') { const def = RW.Gen.REG[it.gid]; const lv = it.level === 'auto' || !it.level ? S.levelFor(def.topic) : +it.level; return RW.Gen.make(it.gid, lv); }
-    if (it.t === 'orig') return JSON.parse(JSON.stringify(RW.Tasks.byId[it.id]));
+    if (it.t === 'orig') { const t = JSON.parse(JSON.stringify(RW.Tasks.byId[it.id])); t.parts.forEach(function (p) { if (p.type === 'choice' && p.options.length > 2 && RW.Lesson) RW.Lesson.shuffle(p); }); return t; }
     if (it.t === 'custom') { const c = St.state.custom.tasks.filter(function (x) { return x.id === it.id; })[0]; return c ? JSON.parse(JSON.stringify(c)) : null; }
     if (it.t === 'task') return it.task;
     if (it.t === 'lask') return RW.Lesson.askTask(it.topic, it.i);
@@ -28,6 +28,18 @@
       out.push({ t: 'gen', gid: gens[i % gens.length], level: 'auto' });
     }
     return out;
+  };
+  /** Aufgaben aus den Abschlussprüfungen 2023–2025 (Jahresabschluss-Teil), optional nach Jahr/Themen */
+  S.exams = function (opt) {
+    opt = opt || {};
+    const order = RW.Topics.list.map(function (t) { return t.id; });
+    return RW.Tasks.list.filter(function (t) { return t.pr && (!opt.year || t.pr === opt.year) && (!opt.topics || opt.topics.indexOf(t.topic) >= 0); })
+      .sort(function (a, b) { return opt.year ? 0 : (order.indexOf(a.topic) - order.indexOf(b.topic)) || (b.pr - a.pr); })
+      .map(function (t) { return { t: 'orig', id: t.id }; });
+  };
+  S.theory = function (n) {
+    const r = U.rng(U.seed());
+    return r.shuffle(RW.Cards.list.filter(function (c) { return c.pr; })).slice(0, n || 30).map(function (c) { return { t: 'card', id: c.id }; });
   };
   S.review = function (max) {
     const due = RW.SRS.dueList(St.state.items).slice(0, max || 15);

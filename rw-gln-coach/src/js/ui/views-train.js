@@ -49,6 +49,9 @@
       '<div class="field"><label class="f" for="tr-l">Schwierigkeit</label><select id="tr-l">' + LVOPT + '</select></div>' +
       '<div class="field"><label class="f" for="tr-y">Art</label><select id="tr-y"><option value="neu">Neu erzeugt</option><option value="gln">GLN-ähnlich (Prüfungsaufgaben + schwer)</option><option value="orig">Originale aus dem Unterricht</option><option value="eigene">Eigene Aufgaben</option></select></div>' +
       '<div class="field"><label class="f" for="tr-n">Anzahl</label><select id="tr-n"><option>5</option><option selected>10</option><option>20</option></select></div><div class="row"><button class="btn primary">Starten</button><button type="button" class="btn" data-rev>Gelöste Aufgaben wiederholen (' + RW.SRS.dueList(s.items).length + ' fällig)</button></div></form>' +
+      '<div class="section card"><h2 style="margin-bottom:6px">Abschlussprüfungen 2023 · 2024 · 2025</h2><p class="small muted">Alle Aufgaben zum Jahresabschluss (Abgrenzung, Rückstellungen, Fremdwährung, Forderungen, Anschaffungskosten, Abschreibung, Anlagenverkauf, Bestandteile) – Originaltexte, Lösungen von mir nachgerechnet (amtliche Lösungen lagen nicht vor). Klausuren übernehmen oft Fragen daraus.</p><div class="row">' +
+        [2025, 2024, 2023].map(function (y) { return '<button class="btn small" data-pr="' + y + '">Prüfung ' + y + ' (' + RW.Tasks.list.filter(function (t) { return t.pr === y; }).length + ')</button>'; }).join('') +
+        '<button class="btn small primary" data-pr="all">Alle nach Thema (' + RW.Tasks.list.filter(function (t) { return t.pr; }).length + ')</button><button class="btn small" data-theo>Theoriefragen & Merkmale (' + RW.Cards.list.filter(function (c) { return c.pr; }).length + ' Karten)</button></div></div>' +
       '<div class="section"><h2>Aufgabenbibliothek – Originale</h2><p class="muted small">Aufgaben aus deinen Unterlagen mit geprüften Lösungen. „rekonstruiert“ heißt: Der Aufgabentext lag nicht vor und wurde aus den Werten deines Lösungsblatts gebildet.</p>' +
       RW.Topics.list.filter(function (t) { return byTopic[t.id]; }).map(function (t) {
         return '<details class="card flat" style="margin-bottom:8px"><summary><b>' + esc(t.ch + ' ' + t.title) + '</b> <span class="small muted">(' + byTopic[t.id].length + ')</span></summary><div class="stack" style="margin-top:10px">' + byTopic[t.id].map(function (o) {
@@ -78,6 +81,8 @@
     host.addEventListener('click', function (e) {
       const o = e.target.closest('[data-o]'); if (o) RW.Session.start({ title: RW.Tasks.byId[o.getAttribute('data-o')].title, items: [{ t: 'orig', id: o.getAttribute('data-o') }], back: '#aufgaben' });
       if (e.target.closest('[data-rev]')) RW.Session.start({ title: 'Wiederholung', items: RW.Session.review(20), back: '#aufgaben' });
+      const pr = e.target.closest('[data-pr]'); if (pr) { const y = pr.getAttribute('data-pr'); RW.Session.start({ title: y === 'all' ? 'Prüfungen 2023–2025 (Jahresabschluss)' : 'Abschlussprüfung ' + y, items: RW.Session.exams(y === 'all' ? {} : { year: +y }), back: '#aufgaben' }); }
+      if (e.target.closest('[data-theo]')) RW.Session.start({ title: 'Theoriefragen & Merkmale', items: RW.Session.theory(30), back: '#aufgaben' });
     });
   };
 

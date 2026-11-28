@@ -63,6 +63,8 @@
       } else if (b.kind === 'exam') act = b.done ? '<a class="btn" href="#gln">Ergebnis</a>' : '<a class="btn primary" href="#gln">Simulation starten</a>';
       else act = '<button class="btn' + (b.done ? '' : ' primary') + '" data-cb="' + i + '">' + (b.done ? 'Trotzdem üben' : 'Starten') + '</button>';
       if (b.kind === 'review' && b.done) body = '<p class="small muted" style="margin:4px 0 0">Gerade ist nichts fällig.</p>';
+      if (b.kind === 'exams') { const ts = RW.Tasks.list.filter(function (t) { return t.pr && b.topics.indexOf(t.topic) >= 0; }); const dn = ts.filter(function (t) { return St.state.items['t:' + t.id]; }).length; body = '<p class="small muted" style="margin:4px 0 0">Originalaufgaben aus den Abschlussprüfungen (Klausuren nehmen oft Fragen daraus) · ' + dn + ' von ' + ts.length + ' bearbeitet</p>'; }
+      if (b.kind === 'theory') body = '<p class="small muted" style="margin:4px 0 0">„Nennen Sie …“, „Merkmale …“, „wahr oder falsch?“ – kurze Theoriefragen, wie sie in Klausuren gestellt werden.</p>';
       return '<div class="card crash-b' + (b.done ? ' done' : '') + (b.carried ? ' carried' : '') + '"><div class="spread"><div style="min-width:0"><div class="small muted">Block ' + (i + 1) + ' · ' + b.minutes + ' min</div><h3>' + esc(b.label) + '</h3>' + (T && b.kind !== 'learn' ? '' : '') + body + '</div><div class="row">' + st + act + '</div></div></div>';
     }).join('') + '</div>';
     if (plan.days.length > 1) html += '<div class="section"><h2>Die nächsten Tage</h2></div><div class="stack">' + plan.days.slice(1).map(function (d) { return '<div class="card flat"><div class="spread"><b>' + U.fmtDate(d.date) + ' · ' + esc(d.title) + '</b><span class="chip">' + U.fmtMin(d.minutes * 60) + '</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">' + d.blocks.map(function (b) { return '<li>' + esc(b.label) + ' · ' + b.minutes + ' min</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
@@ -74,6 +76,8 @@
         if (b.kind === 'cards') RW.Session.start({ title: 'Kontonummern', items: kontoCards(b.minutes >= 20 ? 25 : 15), back: '#heute' });
         else if (b.kind === 'review') { const r = RW.Session.review(20); RW.Session.start({ title: 'Wiederholungen', items: r.length ? r : RW.Session.mixed(6), back: '#heute' }); }
         else if (b.kind === 'weak') RW.Session.start({ title: 'Schwächen trainieren', items: RW.Session.weakness(10).items, back: '#heute' });
+        else if (b.kind === 'exams') { const its = RW.Session.exams({ topics: b.topics }); const open = its.filter(function (x) { return !St.state.items['t:' + x.id]; }); RW.Session.start({ title: b.label, items: open.length ? open : its, back: '#heute' }); }
+        else if (b.kind === 'theory') RW.Session.start({ title: 'Theoriefragen & Merkmale', items: RW.Session.theory(20), back: '#heute' });
       });
     });
   };

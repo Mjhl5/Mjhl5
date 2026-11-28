@@ -1,6 +1,6 @@
 # Phase 6 – Testprotokoll (26.11.2026)
 
-## Fachlogik (`node --test tests/unit.test.js`): 32 von 32 bestanden
+## Fachlogik (`node --test tests/unit.test.js`): 33 von 33 bestanden
 - **Zahleneingaben:**
   - Gelesen werden 1.234,56 · 1234,56 · 1234.56 · 4.500 · 11.045,66 € · −106,76 · 1,234.50.
   - Ungültige Eingaben (Text, leer, 1,2,3) werden abgelehnt.
@@ -71,6 +71,7 @@
 - **Notenschlüssel** lässt sich ändern und wird für Noten verwendet.
 - **Bildschirmgrößen 390, 720, 1280 und 1440 px:** In keinem Bereich läuft die Seite seitlich über.
 - **Hell und dunkel:** beide geprüft.
+- **Abschlussprüfungen 2023–2025 (22 Aufgaben):** Jede Buchung ist ausgeglichen, alle Konten existieren, jede Musterlösung besteht die eigene Prüfung. Die falschen handschriftlichen Einträge (2024 2.1, 2025 2.1) werden als falsch erkannt; Kreditorenkonten (44001 …) und beide Skonto-Rundungswege (2023) werden akzeptiert. Im Browser: Prüfung 2024 startet mit 7 Aufgaben, Theorie-Karten laufen, der Crashkurs plant die Prüfungsaufgaben ein.
 - **Crashkurs (3 Tage):** Tag 1–3 mit je 5–6 Stunden; Erledigtes wird abgehakt; Liegengebliebenes rutscht an den Anfang des nächsten Tages; am Prüfungstag nichts Neues; 4 Tage vorher und nach der GLN gilt wieder der normale Plan (Unit-Test mit festen Daten). Im Browser: „Heute lernen“ zeigt Tag 1 von 3, Grundlagenthemen starten direkt mit dem Wissenstest, Kontonummern-Block startet Karteikarten, auf dem Handy kein seitliches Scrollen.
 - **Unterricht wie ein Schüler durchgeklickt:**
   - Lernpfad zeigt alle 21 Themen und empfiehlt das erste Grundlagenthema.
