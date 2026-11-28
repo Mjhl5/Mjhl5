@@ -1,6 +1,6 @@
 # Phase 6 – Testprotokoll (26.11.2026)
 
-## Fachlogik (`node --test tests/unit.test.js`): 33 von 33 bestanden
+## Fachlogik (`node --test tests/unit.test.js`): 38 von 38 bestanden
 - **Zahleneingaben:**
   - Gelesen werden 1.234,56 · 1234,56 · 1234.56 · 4.500 · 11.045,66 € · −106,76 · 1,234.50.
   - Ungültige Eingaben (Text, leer, 1,2,3) werden abgelehnt.
@@ -72,7 +72,26 @@
 - **Bildschirmgrößen 390, 720, 1280 und 1440 px:** In keinem Bereich läuft die Seite seitlich über.
 - **Hell und dunkel:** beide geprüft.
 - **Abschlussprüfungen 2023–2025 (22 Aufgaben):** Jede Buchung ist ausgeglichen, alle Konten existieren, jede Musterlösung besteht die eigene Prüfung. Die falschen handschriftlichen Einträge (2024 2.1, 2025 2.1) werden als falsch erkannt; Kreditorenkonten (44001 …) und beide Skonto-Rundungswege (2023) werden akzeptiert. Im Browser: Prüfung 2024 startet mit 7 Aufgaben, Theorie-Karten laufen, der Crashkurs plant die Prüfungsaufgaben ein.
+- **Videokurs:**
+  - Alle 21 Kapitel haben einen Sprechertext für jedes ihrer 73 Unterthemen, dazu Warum, Regel und Formeln.
+  - Jedes Unterthema bekommt direkt danach eine Quizfrage.
+  - Jedes Kapitel enthält auf allen drei Stufen Regeln, Beispiel, typische Fehler, Kapitel-Quiz und Übung. FORTGESCHRITTEN übt mit Prüfungsaufgaben.
+  - Abdeckungsprüfung: alle 30 Prüfungsaufgaben und alle 30 Aufgabentypen sind im Kurs.
+  - Rund 1.200 Quizfragen aus allen Pools wurden geprüft: eindeutige Antworten, richtige Auswertung, Fehlererklärung nie an der richtigen Antwort.
+  - Funktionen geprüft: ähnliche Frage nach Fehlern, Punkte (Wiederholung zählt halb), Trefferquote, Schwächen, Fehlerliste, Abschlusstest über alle 21 Themen, Speichern und Laden.
+  - Sprechform: Kontonummern („48 90“), Beträge, Daten und Abkürzungen werden richtig vorgelesen.
+- **Fehler gefunden und behoben:** Der Generator „Zusammengesetzter Buchungssatz“ (Stufe schwer) konnte bei kleinen Beträgen eine negative Bankzahlung erzeugen. Danach wurden alle 30 Generatoren × 3 Stufen × 1.500 Zufallsaufgaben geprüft: 260.201 Teilaufgaben, alle ausgeglichen, gültige Konten, keine negativen Beträge, Musterlösung besteht. Dazu kommt ein Regressionstest.
 - **Crashkurs (3 Tage):** Tag 1–3 mit je 5–6 Stunden; Erledigtes wird abgehakt; Liegengebliebenes rutscht an den Anfang des nächsten Tages; am Prüfungstag nichts Neues; 4 Tage vorher und nach der GLN gilt wieder der normale Plan (Unit-Test mit festen Daten). Im Browser: „Heute lernen“ zeigt Tag 1 von 3, Grundlagenthemen starten direkt mit dem Wissenstest, Kontonummern-Block startet Karteikarten, auf dem Handy kein seitliches Scrollen.
+- **Videokurs im Browser:**
+  - Ein Kapitel wurde komplett abgespielt: Leertaste pausiert und setzt fort, Countdown sichtbar, ohne Antwort erscheint „Zeit abgelaufen“ mit Lösung und Erklärung, danach eine ähnliche Frage.
+  - Punkte und Trefferquote werden gezählt, Zurückspringen und Kapitelsprung funktionieren.
+  - „Falsche Antworten wiederholen“ läuft bis zur Auswertung, ebenso der Abschlusstest (alle 21 Themen, mit Note).
+  - Die Abdeckung meldet „alles abgedeckt“. Der Fortschritt bleibt nach dem Neuladen erhalten.
+- **Sprecher mit simulierten Stimmen:**
+  - Unter mehreren deutschen Stimmen wird „Microsoft Conrad (Natural)“ gewählt (tief, männlich, Tonhöhe 0,9, ruhiges Tempo).
+  - Pause und Weiter funktionieren an 12 von 12 zufälligen Stellen.
+  - Die Claude-Stimme wird auf Deutsch mit einer Anfrage pro Szene angesprochen.
+  - Echte Audioausgabe lässt sich im Testbrowser nicht hören. Sie hängt von den Stimmen deines Geräts bzw. von claude.ai ab.
 - **Unterricht wie ein Schüler durchgeklickt:**
   - Lernpfad zeigt alle 21 Themen und empfiehlt das erste Grundlagenthema.
   - Abgrenzung starten → 2 fehlende Grundlagen werden geprüft → falsche Antwort → Lehrer schlägt vor, „Geld oder Erfolg?“ zuerst zu lernen.

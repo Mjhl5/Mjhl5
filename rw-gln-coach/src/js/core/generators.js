@@ -67,7 +67,7 @@
         parts: [bk('Buchungssatz', l)], hints: ['Beim Einkauf zahlen wir Umsatzsteuer – für uns ist das Vorsteuer (eine Forderung ans Finanzamt).', 'Konten: ' + L(asset.k) + ', 2600 Vorsteuer, ' + (viaBank ? '2800 Bank' : '4400 Verbindlichkeiten a. LL') + '.', 'Vorsteuer = ' + e(net) + ' × 19 % = ' + e(ust) + '.'],
         explain: 'Das Anlagegut wird netto aktiviert, die Vorsteuer (' + e(ust) + ') ist eine Forderung gegenüber dem Finanzamt. ' + bookTxt(l) };
     }
-    const cash = U.r2(r.step(500, 3000, 100));
+    const cash = U.r2(r.step(500, Math.max(500, Math.min(3000, Math.floor(gross / 2 / 100) * 100)), 100)); // Barzahlung immer kleiner als der Rechnungsbetrag
     const bank = U.r2(gross - cash);
     const l = [['S', asset.k, net], ['S', '2600', ust], ['H', '2880', cash], ['H', '2800', bank]];
     return { title: 'Zusammengesetzter Buchungssatz', text: 'Wir kaufen ' + asset.w + ' für ' + e(net) + ' netto + 19 % USt. Wir zahlen ' + e(cash) + ' bar, den Rest per Banküberweisung.',

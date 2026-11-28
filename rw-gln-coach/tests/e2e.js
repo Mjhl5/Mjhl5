@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'RW-GLN-Coach.html');
 const SHOTS = path.join(__dirname, 'shots'); fs.mkdirSync(SHOTS, { recursive: true });
-const ROUTES = ['start', 'unterricht', 'lernen/lg5-abgr', 'lernen/g-bilanz', 'heute', 'grundlagen', 'lg5', 'thema/lg5-fw', 'thema/g-bilanz', 'buchung', 'aufgaben', 'karten', 'fehler', 'gln', 'tutor', 'plan', 'optionen', 'ueben'];
+const ROUTES = ['start', 'unterricht', 'lernen/lg5-abgr', 'lernen/g-bilanz', 'video', 'video/lg5-abgr', 'video/abdeckung', 'heute', 'grundlagen', 'lg5', 'thema/lg5-fw', 'thema/g-bilanz', 'buchung', 'aufgaben', 'karten', 'fehler', 'gln', 'tutor', 'plan', 'optionen', 'ueben'];
 let failures = 0;
 /** Sichtbare Aufgabe (TaskView) mit der Musterlösung ausfüllen */
 async function solve(page, sel, wrong) {
@@ -255,6 +255,65 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { location.hash = '#aufgaben'; }); await page.waitForSelector('[data-theo]');
   await page.click('[data-theo]'); await page.waitForSelector('.flash');
   check((await page.textContent('.flash')).length > 20, 'Theoriefragen & Merkmale als Karteikarten');
+
+  console.log('8c) Videokurs');
+  await page.evaluate(() => { RW.Speech.fast = true; location.hash = '#video'; });
+  await page.waitForSelector('.vlevels');
+  check((await page.$$('.trow')).length === 21, 'Videokurs: 21 Kapitel in der Übersicht');
+  await page.click('[data-lv="basic"]');
+  check(await page.evaluate(() => RW.Store.state.video.level) === 'basic', 'Stufe BASIC wählbar (BASIC / MITTEL / FORTGESCHRITTEN)');
+  await page.evaluate(() => { location.hash = '#video/g-ust'; });
+  await page.waitForSelector('#vbig');
+  check((await page.$$('.vseg')).length >= 15 && (await page.$$('#vlist button')).length >= 15, 'Player mit Zeitleiste und Kapitelstruktur');
+  await page.click('#vbig');
+  await page.waitForTimeout(30);
+  check(await page.evaluate(() => RW.Views.videoPlayer().state) === 'playing', 'Abspielen startet');
+  await page.keyboard.press('Space');
+  const pausedSt = await page.evaluate(() => RW.Views.videoPlayer().state);
+  await page.keyboard.press('Space');
+  check(pausedSt === 'paused' && await page.evaluate(() => RW.Views.videoPlayer().state) === 'playing', 'Leertaste pausiert und setzt fort');
+  let timeoutSeen = false, retrySeen = false, answered = 0, countdownSeen = false;
+  for (let k = 0; k < 1500; k++) {
+    const st = await page.evaluate(() => { const P = RW.Views.videoPlayer(); return P ? { s: P.state, kind: P.scenes[P.i].kind } : null; });
+    if (!st || st.s === 'ended') break;
+    if (await page.$('.vq.counting')) countdownSeen = true;
+    if (!timeoutSeen) {
+      const fb = await page.$('.vq-fb:not([hidden])');
+      if (fb && /Zeit abgelaufen/.test(await fb.textContent())) timeoutSeen = true;
+    } else if (await page.$('.vq-o:not([disabled])')) { await page.keyboard.press(String(1 + (answered % 2))); answered++; }
+    if (await page.$('.vq-head .chip.amber')) retrySeen = true;
+    if (st.kind === 'exercise' && st.s === 'waiting') await page.click('#vex-next');
+    await page.waitForTimeout(15);
+  }
+  check(countdownSeen, 'Quizfrage mit sichtbarem Countdown');
+  check(timeoutSeen, 'Ohne Antwort: „Zeit abgelaufen“, richtige Antwort und Erklärung');
+  check(retrySeen, 'Nach einem Fehler kommt eine ähnliche Frage');
+  const vs = await page.evaluate(() => ({ st: RW.Views.videoPlayer().state, ch: RW.Store.state.video.ch['g-ust'], v: RW.Store.state.video }));
+  check(vs.st === 'ended' && vs.ch.done, 'Kapitel bis zum Ende abgespielt und als gesehen gespeichert');
+  check(vs.v.n >= 6 && vs.v.points > 0 && vs.ch.n > 0, 'Antworten ausgewertet: Punkte und Trefferquote (' + vs.v.ok + '/' + vs.v.n + ', ' + vs.v.points + ' Punkte)');
+  check(vs.v.wrong.length > 0, 'Falsche Antworten landen in der Wiederholung');
+  await page.click('[data-c="prev"]');
+  check(await page.evaluate(() => RW.Views.videoPlayer().i) === (await page.evaluate(() => RW.Views.videoPlayer().scenes.length)) - 2, 'Zurückspringen zur vorherigen Szene');
+  await page.click('#vlist button[data-j="3"]');
+  check(await page.evaluate(() => RW.Views.videoPlayer().i) === 3, 'Sprung zu einem Unterthema über die Kapitelstruktur');
+  await page.evaluate(() => RW.Views.videoPlayer().pause());
+  await page.evaluate(() => { location.hash = '#video/fehler'; });
+  await page.waitForSelector('#qr-start'); await page.click('#qr-start');
+  for (let k = 0; k < 800 && !(await page.$('#qr-out .card')); k++) { if (await page.$('.vq-o:not([disabled])')) await page.keyboard.press('1'); await page.waitForTimeout(15); }
+  check(await page.$('#qr-out .card') !== null, 'Falsche Antworten wiederholen läuft bis zur Auswertung');
+  await page.evaluate(() => { location.hash = '#video/abschluss'; });
+  await page.waitForSelector('#ft-go'); await page.click('#ft-go'); await page.click('#qr-start');
+  for (let k = 0; k < 3000 && !(await page.$('#qr-out .card')); k++) { if (await page.$('.vq-o:not([disabled])')) await page.keyboard.press(String(1 + (k % 3))); await page.waitForTimeout(10); }
+  const ft = await page.evaluate(() => RW.Store.state.video.tests.slice(-1)[0]);
+  check(ft && ft.n >= 40 && Object.keys(ft.per).length === 21, 'Abschlusstest über alle 21 Themen (' + (ft && ft.n) + ' Fragen, ' + (ft && Math.round(ft.pct)) + ' %)');
+  check(/Note/.test(await page.textContent('#vq')) && await page.$('#qr-out table') !== null, 'Auswertung mit Note, Themen und Fehlern');
+  await page.evaluate(() => { location.hash = '#video/abdeckung'; });
+  await page.waitForSelector('.notice');
+  check(/Alles abgedeckt/.test(await page.textContent('.notice')), 'Abdeckung: jedes Unterthema, alle Prüfungsaufgaben und Aufgabentypen im Kurs');
+  await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(300);
+  await page.reload(); await page.waitForSelector('.ledger');
+  check(await page.evaluate(() => RW.Store.state.video.ch['g-ust'].done && RW.Store.state.video.tests.length >= 1), 'Videokurs-Fortschritt bleibt nach Neuladen erhalten');
+  await page.evaluate(() => { RW.Speech.fast = true; });
 
   console.log('8b) Crashkurs: 3 Tage bis zur GLN');
   await page.evaluate(() => { RW.Store.state.settings.glnDate = RW.U.dayKey(RW.U.addDays(new Date(), 3)); RW.Store.state.lessons = {}; RW.Store.touch(); location.hash = '#heute'; RW.App.render(); });

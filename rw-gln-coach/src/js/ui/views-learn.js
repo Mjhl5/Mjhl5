@@ -36,6 +36,7 @@
     }
     const rep = LS.toRepeat()[0];
     if (rep) out.push({ text: 'Wiederholen: „' + RW.Topics.byId[rep].title + '“ – Wissenstest erneut machen.', href: '#lernen/' + rep });
+    if (RW.Course && s.video && s.video.wrong && s.video.wrong.length >= 3) out.push({ text: 'Videokurs: ' + s.video.wrong.length + ' falsch beantwortete Quizfragen wiederholen.', href: '#video/fehler' });
     const lastEx = s.exams[s.exams.length - 1];
     if (started.length >= 8 && (!lastEx || Date.now() - lastEx.ts > 7 * 86400000)) out.push({ text: 'Zeit für eine GLN-Simulation unter echten Bedingungen.', href: '#gln' });
     const fey = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) >= 0.6 && !s.feynman[t.id]; })[0];

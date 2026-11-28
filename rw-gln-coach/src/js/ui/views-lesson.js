@@ -117,7 +117,7 @@
       const phase = r ? r.phase : 0;
       const un = LS.unlocked(id);
       const back = r && r.returnTo && RW.Topics.byId[r.returnTo] ? r.returnTo : '';
-      host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#unterricht">Unterricht</a> · Kapitel ' + esc(T.ch) + '</div><h1>' + esc(T.title) + '</h1><div class="row" style="margin-top:8px">' + chip(id) + '<a class="small" href="#thema/' + id + '">Spickzettel</a><button class="btn ghost small" data-tut>Tutor fragen</button></div></div></div>' +
+      host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#unterricht">Unterricht</a> · Kapitel ' + esc(T.ch) + '</div><h1>' + esc(T.title) + '</h1><div class="row" style="margin-top:8px">' + chip(id) + '<a class="small" href="#video/' + id + '">Als Video ansehen</a><a class="small" href="#thema/' + id + '">Spickzettel</a><button class="btn ghost small" data-tut>Tutor fragen</button></div></div></div>' +
         (back ? '<div class="notice blue">Du lernst gerade eine Grundlage für „' + esc(RW.Topics.byId[back].title) + '“. Sobald du die Grundlagen verstanden hast, geht es dort weiter. <a href="#lernen/' + back + '">Jetzt zurück</a></div>' : '') +
         (phase >= 1 ? '<nav class="phases" aria-label="Phasen">' + LS.PHASES.map(function (p) {
           const st = p.n === phase ? 'cur' : p.n > un ? 'lock' : phaseDone(id, p.n) ? 'done' : 'open';

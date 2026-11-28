@@ -458,3 +458,92 @@ test('Abschlussprüfungen 2023–2025: alle Jahresabschluss-Aufgaben stimmen, ty
   // Theorie-Karten aus den Prüfungen
   assert.ok(RW.Cards.list.filter(c => c.pr).length >= 15);
 });
+
+/* ---------------- Videokurs ---------------- */
+test('Videokurs: jedes Kapitel vollständig (Sprechertexte, Unterthemen mit Quiz, Regeln, Beispiel, Fehler, Übung)', () => {
+  const C = RW.Course;
+  for (const t of RW.Topics.list) {
+    const N = RW.Narration[t.id], les = RW.Lessons[t.id];
+    assert.ok(N, 'Sprechertext fehlt: ' + t.id);
+    assert.equal(N.steps.length, les.steps.length, t.id + ': für jedes Unterthema ein Sprechertext');
+    N.steps.forEach((s, i) => assert.ok(s.length >= 2 && s.every(x => x.length > 20), t.id + ' Schritt ' + i));
+    assert.ok(N.why.length > 40 && N.rule.length > 40 && N.formulas.length >= 1, t.id + ' why/rule/formulas');
+    for (const lv of ['basic', 'mittel', 'fortg']) {
+      const sc = C.chapter(t.id, lv), keys = sc.map(s => s.key);
+      ['title', 'meaning', 'why', 'rule', 'example', 'mistakes', 'exercise', 'end'].forEach(k => assert.ok(keys.includes(k), t.id + ' ' + lv + ' ' + k));
+      les.steps.forEach((_, i) => { assert.ok(keys.includes('step' + i) && keys.includes('q' + i), t.id + ' Unterthema ' + i + ' mit Quiz'); assert.ok(keys.indexOf('q' + i) === keys.indexOf('step' + i) + 1, 'Quiz direkt nach dem Unterthema'); });
+      assert.ok(sc.filter(s => s.kind === 'quiz').length >= les.steps.length + 1);
+      sc.filter(s => s.kind === 'quiz').forEach(s => assert.ok(C.build(s.desc, 7), t.id + ' Quiz baubar ' + JSON.stringify(s.desc)));
+      const ex = sc.find(s => s.kind === 'exercise'); assert.ok(ex.task, t.id + ' Übungsaufgabe');
+      if (lv === 'fortg' && Tasks.list.some(x => x.exam && x.topic === t.id)) assert.equal(ex.task.src, 'orig', t.id + ': FORTGESCHRITTEN übt mit Prüfungsaufgaben');
+    }
+  }
+  const cov = C.coverage();
+  assert.ok(cov.ok, 'Abdeckung: ' + JSON.stringify(cov.rows.filter(r => !r.ok)));
+  assert.equal(cov.examTasksInCourse, cov.examTasks); assert.equal(cov.gensInCourse, cov.gens);
+});
+
+test('Videokurs: Quizfragen aus allen Pools sind eindeutig und richtig ausgewertet', () => {
+  const C = RW.Course; let n = 0;
+  for (const t of RW.Topics.list) for (const lv of ['basic', 'mittel', 'fortg']) {
+    const pool = C.pool(t.id, lv);
+    assert.ok(pool.length >= 1, t.id + ' ' + lv + ' leer');
+    for (const d of pool) for (let s = 1; s <= 4; s++) {
+      const m = C.build(Object.assign({}, d, d.src === 'gen' ? { seed: s * 31 } : {}), s);
+      assert.ok(m, 'nicht baubar: ' + JSON.stringify(d));
+      assert.ok(m.opts.length >= 2 && m.opts.length <= 4 && m.ans >= 0 && m.ans < m.opts.length, JSON.stringify(d));
+      assert.equal(new Set(m.opts).size, m.opts.length, 'doppelte Antwort: ' + JSON.stringify(d));
+      Object.keys(m.wrong).forEach(k => assert.notEqual(+k, m.ans, 'Fehlererklärung an der richtigen Antwort'));
+      assert.ok(m.q.length > 10 && m.why.length > 3);
+      if (d.src === 'quiz') { const q = RW.Lessons[t.id].quiz[d.i]; assert.equal(C.strip(m.opts[m.ans]), q.o[q.a]); }
+      n++;
+    }
+  }
+  assert.ok(n > 1000, 'Fragen: ' + n);
+  // Buchungsfragen: richtige Option = Musterlösung, Ablenker sind keine gleichwertigen Lösungen
+  const task = Gen.make('abgr-aufwand', 2, 5), m = C.mcFromTask(task, U.rng(3));
+  assert.match(C.strip(m.opts[m.ans]), /7510|6700|6150|6160|6050|6900/);
+  assert.match(C.strip(m.opts[m.ans]), /an 4890/);
+});
+
+test('Videokurs: ähnliche Frage, Punkte, Trefferquote, Schwächen, Wiederholung falscher Antworten, Abschlusstest', () => {
+  const S = RW.Store, C = RW.Course; S.state = S.fresh();
+  const v = C.state(); assert.equal(v.level, 'mittel'); assert.equal(v.settings.think, 3);
+  const m = C.build({ src: 'ask', topic: 'lg5-rap', i: 3 }, 5);
+  let r = C.answer(m, (m.ans + 1) % m.opts.length);
+  assert.equal(r.ok, false); assert.equal(v.wrong.length, 1); assert.equal(v.points, 0);
+  const sim = C.build(C.similar(m.desc, 9), 9);
+  assert.ok(sim && sim.id !== m.id && sim.topic === 'lg5-rap', 'ähnliche Frage zum selben Thema');
+  r = C.answer(sim, sim.ans, { retry: true }); assert.ok(r.ok); assert.equal(r.pts, 8);
+  r = C.answer(m, m.ans); assert.equal(v.wrong.length, 0, 'richtig beantwortete Frage verlässt die Wiederholungsliste');
+  assert.equal(v.points, 8 + 15); assert.equal(Math.round(C.accuracy() * 100), 67);
+  for (let k = 0; k < 3; k++) C.answer(C.build({ src: 'quiz', topic: 'lg5-fw', i: 0 }, k), -1);
+  assert.equal(C.weak()[0].id, 'lg5-fw');
+  const g = C.build({ src: 'gen', gid: 'fw-kurz', level: 3, seed: 4 }, 4), g2 = C.build(C.similar(g.desc, 11), 11);
+  assert.equal(g2.desc.gid, 'fw-kurz'); assert.notEqual(g2.desc.seed, g.desc.seed);
+  const ft = C.finalTest('fortg', 77);
+  assert.ok(ft.length >= 40 && ft.length <= 42, 'Abschlusstest: ' + ft.length);
+  RW.Topics.list.forEach(t => assert.ok(ft.some(d => (d.topic || (d.gid && RW.Gen.REG[d.gid].topic) || (d.id && Tasks.byId[d.id].topic)) === t.id), 'Test deckt ' + t.id + ' ab'));
+  ft.forEach(d => assert.ok(C.build(d, 3)));
+  // Fortschritt wird gespeichert
+  C.mark('g-bilanz', 'title', 1, 19); assert.ok(C.progress('g-bilanz') > 0);
+  const json = S.exportJSON(); S.state = S.fresh(); S.importJSON(json);
+  assert.equal(C.state().points, 23); assert.ok(C.state().ch['g-bilanz'].seen.title);
+});
+
+test('Videokurs: Sprecher liest Kontonummern, Beträge, Daten und Abkürzungen richtig', () => {
+  const sp = RW.Speech.speakable;
+  assert.equal(sp('6700 an 4890'), '67 null null an 48 90');
+  assert.match(sp('Am 31.12. sind es 1.200,50 €.'), /31\. Dezember sind es 1200 Euro 50/);
+  assert.match(sp('USt = Netto × 0,19'), /Umsatzsteuer gleich Netto mal 0,19/);
+  assert.match(sp('Prüfung 2024 und Konto 2020'), /Prüfung 2024 und Konto 20 20/);
+  assert.match(sp('0700 und 44001'), /null 7 null null und 4 4 0 0 1/);
+  assert.match(sp('ARAP, PRAP, AfA, z. B. § 252'), /aktive Rechnungsabgrenzung, passive Rechnungsabgrenzung, Abschreibung, zum Beispiel Paragraf 252/);
+});
+
+test('Regression: zusammengesetzter Buchungssatz hat nie negative Beträge (5.000 Zufallsaufgaben)', () => {
+  for (let s = 1; s <= 5000; s++) {
+    const t = Gen.make('g-bestand', 3, s * 7 + 13);
+    t.parts[0].sol[0].forEach(l => assert.ok(l[2] > 0, t.id + ' ' + JSON.stringify(l)));
+  }
+});

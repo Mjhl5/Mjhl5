@@ -373,6 +373,123 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .kr .kr-r{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .kr .kr-r b{font-variant-numeric:tabular-nums}
 .kr .kr-s{color:var(--amber)}
+
+/* ---------- Videokurs ---------- */
+.vlevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:640px){.vlevels{grid-template-columns:minmax(0,1fr)}}
+.vlv{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.vlv b{font-family:Archivo,system-ui,sans-serif;letter-spacing:.02em}
+.vlv span{font-size:14px;color:var(--muted)}.vlv small{font-size:12px;color:var(--muted)}
+.vlv.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--blue-soft)}
+.vact{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+.vact b{font-size:16px}.vact span{font-size:14px;color:var(--muted)}
+.vact:hover{border-color:var(--blue)}
+.vp-h{margin:6px 0 14px}
+.vstage{position:relative;background:#0d1714;border-radius:14px;padding:14px;min-height:min(56vw,520px);display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.vscene{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.vcap{margin:10px auto 0;max-width:900px;width:100%;background:rgba(0,0,0,.62);color:#fff;font-size:17px;line-height:1.45;padding:8px 14px;border-radius:8px;text-align:center;min-height:1.45em}
+.vcap.empty{background:transparent}
+.vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;border:0;border-radius:99px;background:var(--blue);color:#fff;font:600 17px "Source Sans 3",system-ui,sans-serif;padding:14px 24px 14px 18px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+.vbig svg{width:26px;height:26px;fill:currentColor}
+.vctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.vbtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:700 13px Archivo,system-ui,sans-serif}
+.vbtn svg{width:20px;height:20px;fill:currentColor}
+.vbtn.vplay{background:var(--blue);border-color:var(--blue);color:#fff}
+.vbtn.vcc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtl{flex:1 1 200px;display:flex;gap:3px;align-items:center;height:44px;min-width:0}
+.vseg{flex:1;height:10px;border:0;border-radius:3px;background:var(--rule);cursor:pointer;padding:0;min-width:4px}
+.vseg.k-quiz{background:color-mix(in srgb,var(--amber) 35%,var(--rule))}
+.vseg.seen{background:var(--green)}.vseg.k-quiz.seen{background:var(--amber)}
+.vseg.cur{outline:2px solid var(--blue);outline-offset:1px;height:14px}
+.vnum{font-size:13px;color:var(--muted);white-space:nowrap}
+.vspeed{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px}
+.vvoice{margin-top:6px}
+@media (max-width:640px){.vtl{order:9;flex-basis:100%;height:24px}.vstage{padding:10px;min-height:340px}.vcap{font-size:15px}}
+.vlist{margin:0;padding-left:0;list-style:none;max-height:420px;overflow:auto}
+.vlist button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
+.vlist button:hover{background:var(--paper)}
+.vlist button.cur{background:var(--blue-soft);font-weight:600}
+.vlist button.seen .vk{background:var(--green);color:#fff}
+.vk{flex:none;min-width:30px;height:24px;border-radius:6px;background:var(--paper);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+/* Szenen */
+.vf{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.vf.on{opacity:1;transform:none}
+.vf.now{box-shadow:0 0 0 3px rgba(255,216,102,.35);border-radius:8px}
+@media (prefers-reduced-motion:reduce){.vf{transition:none;transform:none}}
+.vt{color:#eef6f2;text-align:center;padding:20px 10px}
+.vt-ch{font:700 14px Archivo,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8fe3b0}
+.vt h2{font-size:clamp(26px,4.4vw,44px);margin:10px 0 18px;color:#fff}
+.vt-agenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vt-agenda span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:14px}
+.vslide{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px 20px;max-width:960px;width:100%;margin:0 auto}
+.vslide-h{display:flex;align-items:center;gap:10px;font:800 20px Archivo,system-ui,sans-serif;margin-bottom:10px;color:var(--green-ink)}
+.vicon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff}
+.v-lead{font-size:19px;line-height:1.6}
+.vformulas{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.vformula{flex:1 1 260px;font:700 18px Archivo,system-ui,sans-serif;padding:12px 16px;border-radius:10px;background:var(--blue-soft);color:var(--blue);border:2px solid color-mix(in srgb,var(--blue) 35%,transparent);text-align:center}
+.vformula.on{animation:vglow 1.6s ease 1}
+@keyframes vglow{0%{box-shadow:0 0 0 0 rgba(29,67,194,.45)}100%{box-shadow:0 0 0 14px rgba(29,67,194,0)}}
+.vterms td{font-size:16px}
+.vmist{list-style:none;padding:0;margin:0}
+.vmist li{position:relative;padding:10px 12px 10px 40px;margin:6px 0;border-radius:8px;background:var(--red-soft);font-size:17px}
+.vmist li::before{content:'✗';position:absolute;left:14px;top:9px;color:var(--red);font-weight:800}
+.vboard{max-width:960px;width:100%;margin:0 auto}
+.vboard table.bt tr{opacity:1}
+.vboard .vf.on table.bt tbody tr{animation:vrow .5s ease both}
+.vboard .vf.on table.bt tbody tr:nth-child(2){animation-delay:.25s}.vboard .vf.on table.bt tbody tr:nth-child(3){animation-delay:.5s}.vboard .vf.on table.bt tbody tr:nth-child(4){animation-delay:.75s}.vboard .vf.on table.bt tbody tr:nth-child(5){animation-delay:1s}.vboard .vf.on table.bt tbody tr:nth-child(n+6){animation-delay:1.25s}
+@keyframes vrow{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.vexample .vf{margin:8px 0}
+.vex-task{background:var(--paper);border-radius:8px;padding:10px 12px;font-size:16px}
+.vthought{border-left:4px solid var(--amber);background:var(--amber-soft);padding:8px 12px;border-radius:0 8px 8px 0}
+.vbline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;padding:6px 10px;border-radius:8px;background:var(--paper)}
+.vres{padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.vres.vsum{background:var(--green-soft);border-color:transparent}
+.vbig-n{font:800 22px Archivo,system-ui,sans-serif;color:var(--green-ink)}
+.vex{max-height:none}
+.vex-more{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.vend{text-align:center}.vend .row{justify-content:center}.vend .kpis{max-width:420px;margin:12px auto}
+/* Quiz */
+.vquizbox{max-width:900px;width:100%;margin:0 auto;color:#eef6f2}
+.vquizbox .vslide-h{color:#8fe3b0}
+.vq{background:#13241e;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.vq-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.vq-head .muted{color:#a9c4b8}
+.vq-q{font:700 clamp(18px,2.4vw,23px)/1.4 Archivo,system-ui,sans-serif;color:#fff}
+.vq-opts{display:grid;gap:10px;margin-top:14px}
+.vq-o{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:17px;cursor:pointer;min-height:54px}
+.vq-o .mcs{color:#b9d3c8;font-size:14px}
+.vq-o i{font-style:normal;color:#ffd866;margin:0 4px}
+.vq-o:not([disabled]):hover{border-color:#8ea9ff;background:rgba(142,169,255,.12)}
+.vq-o[disabled]{cursor:default}
+.vq-l{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:800}
+.vq-o.picked{border-color:#8ea9ff}
+.vq-o.right{border-color:#4cc49a;background:rgba(76,196,154,.18)}.vq-o.right .vq-l{background:#4cc49a;color:#062019}
+.vq-o.wrong{border-color:#ff7a6e;background:rgba(255,122,110,.16)}.vq-o.wrong .vq-l{background:#ff7a6e;color:#2a0b08}
+.vq-bottom{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.vq-cd{position:relative;width:64px;height:64px;flex:none}
+.vq-cd svg{width:64px;height:64px;transform:rotate(-90deg)}
+.vq-cd circle{fill:none;stroke-width:4}
+.vq-cd .bg{stroke:rgba(255,255,255,.14)}
+.vq-cd .fg{stroke:#ffd866;stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset .1s linear}
+.vq-cd b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px Archivo,system-ui,sans-serif;color:#ffd866}
+.vq.counting .vq-cd b{animation:vpulse 1s ease infinite}
+@keyframes vpulse{0%{transform:scale(1.25)}60%{transform:scale(1)}}
+.vq-hint{color:#c9ddd4;flex:1;min-width:160px}
+.vq-mic{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.vq-mic svg{width:18px;height:18px;fill:currentColor}
+.vq-mic.on{background:#c3302a;border-color:#c3302a}
+.vq-fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px;line-height:1.5}
+.vq-fb.ok{background:rgba(76,196,154,.16);border:1px solid rgba(76,196,154,.5);color:#eafff6}
+.vq-fb.bad{background:rgba(255,122,110,.14);border:1px solid rgba(255,122,110,.5);color:#fff1ef}
+.vq-err{color:#ffd0c9}.vq-why{color:#d7e7e0}
+.vstage-q{min-height:0}
+.vrev{padding:8px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.vq{padding:12px}.vq-o{font-size:15px;padding:10px}.vslide{padding:14px}.v-lead{font-size:17px}.vformula{font-size:16px}}
+.vslide-h{flex-wrap:wrap}
+.vctl .vspeed{width:auto;flex:none}
+.vcap.empty{visibility:hidden}
+.vbig.corner{left:auto;right:14px;top:auto;bottom:14px;transform:none;padding:10px 16px 10px 12px;font-size:15px}
+.vbig.corner svg{width:20px;height:20px}
 @media print{.spine,.topbar,.tabbar,.task-foot{display:none}.app{display:block}}
 
 </style>
@@ -1075,7 +1192,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
         parts: [bk('Buchungssatz', l)], hints: ['Beim Einkauf zahlen wir Umsatzsteuer – für uns ist das Vorsteuer (eine Forderung ans Finanzamt).', 'Konten: ' + L(asset.k) + ', 2600 Vorsteuer, ' + (viaBank ? '2800 Bank' : '4400 Verbindlichkeiten a. LL') + '.', 'Vorsteuer = ' + e(net) + ' × 19 % = ' + e(ust) + '.'],
         explain: 'Das Anlagegut wird netto aktiviert, die Vorsteuer (' + e(ust) + ') ist eine Forderung gegenüber dem Finanzamt. ' + bookTxt(l) };
     }
-    const cash = U.r2(r.step(500, 3000, 100));
+    const cash = U.r2(r.step(500, Math.max(500, Math.min(3000, Math.floor(gross / 2 / 100) * 100)), 100)); // Barzahlung immer kleiner als der Rechnungsbetrag
     const bank = U.r2(gross - cash);
     const l = [['S', asset.k, net], ['S', '2600', ust], ['H', '2880', cash], ['H', '2800', bank]];
     return { title: 'Zusammengesetzter Buchungssatz', text: 'Wir kaufen ' + asset.w + ' für ' + e(net) + ' netto + 19 % USt. Wir zahlen ' + e(cash) + ' bar, den Rest per Banküberweisung.',
@@ -1846,7 +1963,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   function fresh() {
     return { v: 1, created: Date.now(), updatedAt: 0,
       settings: { theme: 'auto', glnDate: '', minutesPerDay: 30, daysPerWeek: 5, gradeKey: DEFAULT_GRADES.slice(), sizeClasses: 'skript', examMinutes: 90, name: '' },
-      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, onboarded: false };
+      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, video: {}, onboarded: false };
   }
   function migrate(s) {
     const f = fresh();
@@ -1949,7 +2066,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   /* ---------- Geräteübergreifend (claude.ai-Artifact, db-Fähigkeit) ---------- */
   function split(s) {
     return {
-      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, onboarded: s.onboarded },
+      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, video: s.video, onboarded: s.onboarded },
       log: { updatedAt: s.updatedAt, errors: s.errors, exams: s.exams }
     };
   }
@@ -2414,6 +2531,548 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   };
 
   RW.Planner = P;
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
+/* core/speech.js */
+/* RW GLN Coach – Sprecher für den Videokurs.
+ * Reihenfolge: 1) natürliche männliche deutsche Browserstimme (z. B. „Conrad“ in Edge), 2) Claude-Stimme (claude.ai, tts),
+ * 3) andere deutsche Browserstimme (tiefer gestellt), 4) ohne Ton (Untertitel, Zeit nach Textlänge).
+ * Außerdem: Text in Sprechform bringen (Kontonummern, Beträge, Abkürzungen) und Sprachantworten (claude.ai-Diktat). */
+(function (RW) {
+  'use strict';
+  const S = { claude: null, claudeBlocked: false, dict: null, fast: false, listeners: [], current: null, ctx: null };
+  const W = typeof window !== 'undefined' ? window : {};
+  const MALE = /conrad|killian|kasper|stefan|florian|ralf|bernd|christoph|klaus|jonas|markus|yannick|martin|viktor|hans|thomas|male\b|männlich|maennlich/i;
+  const FEMALE = /katja|hedda|amala|anna|helena|petra|marlene|vicki|sabine|female|weiblich|google deutsch|seraphina|louisa|elke|ingrid|tanja|klarissa|maja|gisela|ute\b/i;
+  const NATURAL = /natural|neural|online|premium|enhanced|siri/i;
+  const CLAUDE_VOICES = ['buttery', 'rounded', 'glassy', 'airy'];
+
+  function synth() { try { return W.speechSynthesis || null; } catch (e) { return null; } }
+  function webVoices() { const s = synth(); try { return s ? s.getVoices().filter(function (v) { return /^de/i.test(v.lang); }) : []; } catch (e) { return []; } }
+  function score(v) { let x = 0; if (MALE.test(v.name)) x += 5; if (FEMALE.test(v.name)) x -= 5; if (NATURAL.test(v.name)) x += 2; if (/de[-_]DE/i.test(v.lang)) x += 1; return x; }
+  function cfg() { const st = RW.Store && RW.Store.state; return (st && st.video && st.video.settings) || {}; }
+
+  /** Initialisieren: Browserstimmen laden, Claude-Stimme und Diktat anfragen (beides optional) */
+  S.init = function () {
+    const s = synth();
+    if (s && 'onvoiceschanged' in s) s.onvoiceschanged = function () { emit(); };
+    if (W.claude && typeof W.claude.use === 'function') {
+      W.claude.use('tts').then(function (t) { if (t) { S.claude = t; emit(); } }).catch(function () {});
+      W.claude.use('dictation').then(function (d) { if (d) { S.dict = d; emit(); } }).catch(function () {});
+    }
+  };
+  S.onChange = function (fn) { S.listeners.push(fn); };
+  function emit() { S.listeners.forEach(function (f) { try { f(); } catch (e) { /* Anzeige */ } }); }
+
+  /** Alle wählbaren Stimmen */
+  S.list = function () {
+    const out = [{ id: 'auto', label: 'Automatisch (tiefe männliche Stimme, wenn vorhanden)' }];
+    webVoices().sort(function (a, b) { return score(b) - score(a); }).forEach(function (v) {
+      out.push({ id: 'web:' + v.voiceURI, label: v.name + (MALE.test(v.name) ? ' · männlich' : FEMALE.test(v.name) ? ' · weiblich' : '') + (NATURAL.test(v.name) ? ' · natürlich' : ''), kind: 'web', male: MALE.test(v.name) });
+    });
+    if (S.claude && !S.claudeBlocked) CLAUDE_VOICES.forEach(function (n) { out.push({ id: 'claude:' + n, label: 'Claude-Stimme „' + n + '“ (claude.ai)', kind: 'claude' }); });
+    out.push({ id: 'silent', label: 'Ohne Ton (nur Untertitel)' });
+    return out;
+  };
+  /** Welche Stimme wird gerade benutzt? */
+  S.resolve = function () {
+    const want = cfg().voice || 'auto';
+    if (want === 'silent') return 'silent';
+    if (want.indexOf('claude:') === 0 && S.claude && !S.claudeBlocked) return want;
+    if (want.indexOf('web:') === 0 && webVoices().some(function (v) { return 'web:' + v.voiceURI === want; })) return want;
+    const best = webVoices().sort(function (a, b) { return score(b) - score(a); })[0];
+    if (best && score(best) >= 5) return 'web:' + best.voiceURI;
+    if (S.claude && !S.claudeBlocked) return 'claude:buttery';
+    if (best) return 'web:' + best.voiceURI;
+    return 'silent';
+  };
+  S.label = function () {
+    const id = S.resolve();
+    if (id === 'silent') return 'ohne Ton';
+    if (id.indexOf('claude:') === 0) return 'Claude-Stimme';
+    const v = webVoices().filter(function (x) { return 'web:' + x.voiceURI === id; })[0];
+    return v ? v.name : 'Browserstimme';
+  };
+
+  /* ---------- Sprechform ---------- */
+  const ABBR = [[/\bz\. ?B\./g, 'zum Beispiel'], [/\bd\. ?h\./g, 'das heißt'], [/\bggf\./g, 'gegebenenfalls'], [/\bbzw\./g, 'beziehungsweise'], [/\bu\. ?a\./g, 'unter anderem'], [/\binkl\./g, 'inklusive'], [/\bmax\./g, 'maximal'], [/\bvgl\./g, 'vergleiche'],
+    [/\bNr\./g, 'Nummer'], [/\bS\. (?=\d)/g, 'Seite '], [/§ ?/g, 'Paragraf '], [/\bAbs\./g, 'Absatz'], [/\ba\. ?LL\b/g, 'aus Lieferungen und Leistungen'], [/\bLL\b/g, 'Lieferungen und Leistungen'],
+    [/\bUSt\b/g, 'Umsatzsteuer'], [/\bAfA\b/g, 'Abschreibung'], [/\bAK\b/g, 'Anschaffungskosten'], [/\bARAP\b/g, 'aktive Rechnungsabgrenzung'], [/\bPRAP\b/g, 'passive Rechnungsabgrenzung'], [/\bRAP\b/g, 'Rechnungsabgrenzung'],
+    [/\bGuV\b/g, 'G und V'], [/\bHGB\b/g, 'H G B'], [/\bIKR\b/g, 'I K R'], [/\bNWP\b/g, 'Niederstwertprinzip'], [/\bHWP\b/g, 'Höchstwertprinzip'], [/\bDKMK\b/g, 'Devisenkassamittelkurs'], [/\bKapG\b/g, 'Kapitalgesellschaft'],
+    [/\bGLN\b/g, 'G L N'], [/\bFOS\b/g, 'F O S'], [/\bSFR\b/g, 'Schweizer Franken'], [/\bCHF\b/g, 'Schweizer Franken'], [/\bUSD\b/g, 'Dollar'], [/\bCZK\b/g, 'Kronen'], [/\bJÜ\b/g, 'Jahresüberschuss'], [/\bAV\b/g, 'Anlagevermögen'], [/\bUV\b/g, 'Umlaufvermögen'],
+    [/\bAB\b/g, 'Anfangsbestand'], [/\bSB\b/g, 'Schlussbestand'], [/\bGKV\b/g, 'Gesamtkostenverfahren'], [/\bGWG\b/g, 'geringwertige Wirtschaftsgüter'], [/\bGmbH\b/g, 'G m b H'], [/\bOHG\b/g, 'O H G'], [/\bAG\b/g, 'A G'], [/\bEDV\b/g, 'E D V'], [/\bKfz\b/g, 'K f z'],
+    [/\bVG\b/g, 'Vermögensgegenstände'], [/\bEK\b/g, 'Eigenkapital'], [/\bND\b/g, 'Nutzungsdauer']];
+  const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  function pair(p) { return p === '00' ? 'null null' : p[0] === '0' ? 'null ' + p[1] : p; }
+  function konto(nr) { return nr[0] === '0' ? nr.split('').map(function (d) { return d === '0' ? 'null' : d; }).join(' ') : pair(nr.slice(0, 2)) + ' ' + pair(nr.slice(2)); }
+  /** Text so umformen, dass ihn eine deutsche Stimme gut vorliest */
+  S.speakable = function (text) {
+    let t = String(text || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    ABBR.forEach(function (a) { t = t.replace(a[0], a[1]); });
+    // Datum 31.12.2024 / 31.12.
+    t = t.replace(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})?(?!\d)/g, function (m, d, mo, y) { const k = +mo; if (k < 1 || k > 12) return m; return (+d) + '. ' + MON[k - 1] + (y ? ' ' + y : ''); });
+    // Beträge 1.200,50 € → 1200 Euro 50
+    t = t.replace(/(\d[\d.]*),(\d{2})\s?€/g, function (m, a, c) { return a.replace(/\./g, '') + ' Euro' + (c === '00' ? '' : ' ' + c); });
+    // Kontonummern (vierstellig, im Kontenrahmen) → „48 90“; Personenkonten 44001 → „4 4 0 0 1“
+    t = t.replace(/\b(\d{4,5})\b/g, function (m, g, off, str) {
+      if (m.length === 5 && /^(240|440)\d\d$/.test(m)) return m.split('').join(' ');
+      if (m.length !== 4 || !RW.Accounts || !RW.Accounts.get(m)) return m;
+      // Jahreszahl (z. B. „Dezember 2020“, „Prüfung 2020“) bleibt eine Zahl
+      if (/^20\d\d$/.test(m) && /(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jahr|jahr|Prüfung|F O S)\s*$/.test(str.slice(Math.max(0, off - 16), off))) return m;
+      return konto(m);
+    });
+    t = t.replace(/(\d)\s?%/g, '$1 Prozent').replace(/€/g, ' Euro').replace(/÷/g, ' geteilt durch ').replace(/×/g, ' mal ').replace(/−/g, ' minus ').replace(/\s\+\s/g, ' plus ')
+      .replace(/\s=\s/g, ' gleich ').replace(/→/g, ', also ').replace(/↔/g, ' gehört zu ').replace(/≤/g, ' höchstens ').replace(/≥/g, ' mindestens ').replace(/≠/g, ' ungleich ').replace(/\s>\s/g, ' mehr als ').replace(/\s<\s/g, ' weniger als ')
+      .replace(/Σ/g, 'Summe ').replace(/Ø/g, 'Durchschnitt ').replace(/·/g, ', ').replace(/\s\/\s/g, ' oder ').replace(/(\d)\/(\d)/g, '$1 oder $2').replace(/„|“|"/g, '').replace(/\s+/g, ' ').trim();
+    return t;
+  };
+  /** Satzweise teilen (Browserstimmen brechen lange Texte sonst ab) */
+  function chunks(text) {
+    const parts = String(text).match(/[^.!?]+[.!?]*\s*/g) || [text];
+    const out = []; let cur = '';
+    parts.forEach(function (p) { if ((cur + p).length > 190 && cur) { out.push(cur.trim()); cur = p; } else cur += p; });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function durMs(text, rate) { const words = String(text).split(/\s+/).length; return S.fast ? 15 : Math.max(1400, words * 400 / (rate || 1)); }
+
+  /**
+   * Zeilen nacheinander sprechen. lines: Anzeige-Texte; onLine(i) beim Start jeder Zeile.
+   * Rückgabe: { done: Promise, pause(), resume(), stop() } – done löst bei „fertig“ auf und lehnt bei stop() ab.
+   */
+  S.say = function (lines, opt) {
+    opt = opt || {};
+    if (S.current) S.current.stop(true);
+    const rate = (cfg().rate || 1);
+    const id = opt.silent ? 'silent' : S.resolve();
+    const spoken = lines.map(S.speakable);
+    let i = 0, paused = false, stopped = false, timer = null, startedAt = 0, remain = 0, resolveFn, rejectFn;
+    const done = new Promise(function (res, rej) { resolveFn = res; rejectFn = rej; });
+    const h = { id: id, done: done, paused: function () { return paused; } };
+    S.current = h;
+    function finish() { if (stopped) return; stopped = true; if (S.current === h) S.current = null; resolveFn(); }
+    function line(k) { if (opt.onLine) opt.onLine(k); }
+
+    if (id === 'silent' || S.fast) {
+      const run = function (ms) { startedAt = Date.now(); remain = ms; timer = setTimeout(function () { i++; next(); }, ms); };
+      const next = function () { if (stopped || paused) return; if (i >= lines.length) return finish(); line(i); run(durMs(lines[i], rate)); };
+      h.pause = function () { if (paused || stopped) return; paused = true; clearTimeout(timer); remain = Math.max(0, remain - (Date.now() - startedAt)); };
+      h.resume = function () { if (!paused || stopped) return; paused = false; run(remain); };
+      h.stop = function (silent) { if (stopped) return; stopped = true; clearTimeout(timer); if (S.current === h) S.current = null; if (!silent) rejectFn({ code: 'stopped' }); else resolveFn(); };
+      next();
+      return h;
+    }
+
+    if (id.indexOf('claude:') === 0) {
+      const t = S.claude, voice = id.slice(7);
+      const unLine = t.onLine(function (e) { const k = e && e.id ? +String(e.id).slice(1) : (e && e.line) || 0; if (!isNaN(k)) line(k); });
+      line(0);
+      t.speak(spoken.map(function (s, k) { return { text: s.slice(0, 1990), id: 'L' + k }; }), { language: 'de', voice: voice, rate: Math.max(0.7, Math.min(1.5, 0.95 * rate)) })
+        .then(function () { unLine(); finish(); })
+        .catch(function (err) {
+          unLine();
+          if (stopped) return;
+          const code = err && err.code;
+          if (code === 'stopped') { stopped = true; if (S.current === h) S.current = null; rejectFn(err); return; }
+          if (code === 'not_granted') { S.claudeBlocked = true; emit(); }
+          else if (code === 'rate_limited' || code === 'unavailable' || code === 'upstream_error') { S.claudeBlocked = true; emit(); }
+          // weiter ohne Claude-Stimme (bei not_granted nur Untertitel), ab der aktuellen Zeile
+          stopped = true; if (S.current === h) S.current = null;
+          if (code === 'no_gesture') { rejectFn({ code: 'no_gesture' }); return; }
+          const rest = S.say(lines, { onLine: opt.onLine, silent: code === 'not_granted' });
+          rest.done.then(resolveFn, rejectFn);
+          h.pause = rest.pause; h.resume = rest.resume; h.stop = rest.stop;
+        });
+      h.pause = function () { if (stopped) return; paused = true; t.pause().catch(function () {}); };
+      h.resume = function () { if (stopped) return; paused = false; t.resume().catch(function () {}); };
+      h.stop = function (silent) { if (stopped) return; stopped = true; unLine(); t.stop().catch(function () {}); if (S.current === h) S.current = null; if (!silent) rejectFn({ code: 'stopped' }); else resolveFn(); };
+      return h;
+    }
+
+    // Browserstimme
+    const s = synth();
+    const voice = webVoices().filter(function (v) { return 'web:' + v.voiceURI === id; })[0];
+    const male = voice && MALE.test(voice.name);
+    let parts = [], p = 0, watchdog = null;
+    function speakPart() {
+      if (stopped || paused) return;
+      if (p >= parts.length) { i++; return nextLine(); }
+      const u = new W.SpeechSynthesisUtterance(parts[p]);
+      if (voice) u.voice = voice;
+      u.lang = (voice && voice.lang) || 'de-DE';
+      u.rate = Math.max(0.5, Math.min(2, 0.92 * rate));
+      u.pitch = male ? 0.9 : 0.75; // ruhig und tief
+      const myP = p;
+      u.onend = function () { clearTimeout(watchdog); if (stopped || paused || myP !== p) return; p++; speakPart(); };
+      u.onerror = function (e) { clearTimeout(watchdog); if (stopped || paused) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; p++; speakPart(); };
+      clearTimeout(watchdog);
+      watchdog = setTimeout(function () { if (!stopped && !paused && myP === p) { try { s.cancel(); } catch (x) { /* ignorieren */ } p++; speakPart(); } }, durMs(parts[p], rate) * 2.5 + 4000);
+      try { s.speak(u); } catch (e) { p++; setTimeout(speakPart, 50); }
+    }
+    function nextLine() {
+      if (stopped || paused) return;
+      if (i >= lines.length) return finish();
+      line(i); parts = chunks(spoken[i]); p = 0; speakPart();
+    }
+    h.pause = function () { if (paused || stopped) return; paused = true; clearTimeout(watchdog); try { s.cancel(); } catch (e) { /* ignorieren */ } };
+    h.resume = function () { if (!paused || stopped) return; paused = false; speakPart(); };
+    h.stop = function (silent) { if (stopped) return; stopped = true; clearTimeout(watchdog); try { s.cancel(); } catch (e) { /* ignorieren */ } if (S.current === h) S.current = null; if (!silent) rejectFn({ code: 'stopped' }); else resolveFn(); };
+    try { s.cancel(); } catch (e) { /* ignorieren */ }
+    nextLine();
+    return h;
+  };
+  S.stop = function () { if (S.current) S.current.stop(true); };
+
+  /* ---------- Töne für den Countdown ---------- */
+  /** Ton freischalten (muss aus einem Klick kommen) */
+  S.unlock = function () { try { const AC = W.AudioContext || W.webkitAudioContext; if (AC && !S.fast) { S.ctx = S.ctx || new AC(); if (S.ctx.state === 'suspended') S.ctx.resume(); } } catch (e) { /* ohne Ton */ } };
+  S.beep = function (kind) {
+    if (S.fast || cfg().sound === false) return;
+    try {
+      const AC = W.AudioContext || W.webkitAudioContext; if (!AC) return;
+      S.ctx = S.ctx || new AC();
+      const c = S.ctx, o = c.createOscillator(), g = c.createGain();
+      const f = { tick: 660, go: 880, ok: 988, bad: 220 }[kind] || 660;
+      o.frequency.value = f; o.type = 'sine'; g.gain.value = 0.0001;
+      o.connect(g); g.connect(c.destination);
+      const now = c.currentTime, len = kind === 'ok' || kind === 'bad' ? 0.28 : 0.09;
+      g.gain.exponentialRampToValueAtTime(0.12, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + len);
+      o.start(now); o.stop(now + len + 0.02);
+    } catch (e) { /* ohne Ton */ }
+  };
+
+  /* ---------- Sprachantwort ---------- */
+  S.canListen = function () { return !!S.dict || !!(W.SpeechRecognition || W.webkitSpeechRecognition); };
+  /** Muss direkt aus einem Klick/Tastendruck aufgerufen werden. onText(text, final). Rückgabe: stop() */
+  S.listen = function (onText) {
+    if (S.current) S.current.pause();
+    if (S.dict) {
+      const d = S.dict;
+      const u1 = d.onPartial(function (e) { onText(e.text || '', false); });
+      const u2 = d.onFinal(function (e) { onText(e.text || '', true); });
+      d.start({ language: 'de' }).catch(function () { u1(); u2(); });
+      return function () { u1(); u2(); return d.stop().catch(function () {}); };
+    }
+    const R = W.SpeechRecognition || W.webkitSpeechRecognition;
+    if (!R) return function () {};
+    try {
+      const r = new R(); r.lang = 'de-DE'; r.interimResults = true; r.continuous = false;
+      r.onresult = function (e) { let txt = ''; let fin = false; for (let k = 0; k < e.results.length; k++) { txt += e.results[k][0].transcript; fin = fin || e.results[k].isFinal; } onText(txt, fin); };
+      r.start();
+      return function () { try { r.stop(); } catch (e) { /* ignorieren */ } return Promise.resolve(); };
+    } catch (e) { return function () {}; }
+  };
+
+  RW.Speech = S;
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
+/* core/course.js */
+/* RW GLN Coach – Videokurs: Kapitel und Szenen, Quizfragen (Multiple Choice aus allen Aufgaben), Fortschritt, Abschlusstest, Abdeckung.
+ * Jedes Kapitel = ein Thema. Szenen: Titel → Was bedeutet das? → Warum wichtig? → je Unterthema Tafel + Quiz →
+ * Regeln & Formeln → Fachbegriffe → Beispiel Schritt für Schritt → typische Fehler → Theoriefragen → Kapitel-Quiz → Übungsaufgabe → Abschluss. */
+(function (RW) {
+  'use strict';
+  const U = RW.U;
+  const C = {};
+  C.LEVELS = [
+    { k: 'basic', t: 'BASIC', d: 'Einfache Grundlagen und Definitionen', gen: 1, pts: 10 },
+    { k: 'mittel', t: 'MITTEL', d: 'Rechenaufgaben und Verständnisfragen', gen: 2, pts: 15 },
+    { k: 'fortg', t: 'FORTGESCHRITTEN', d: 'Schwierige Prüfungsaufgaben auf deinem Schulniveau', gen: 3, pts: 20 }];
+  C.LV = C.LEVELS.reduce(function (m, l) { m[l.k] = l; return m; }, {});
+  function strip(h) { return String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+  C.strip = strip;
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) || 1; }
+  C.hash = hash;
+  function sentences(t) { return (String(t).match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function groupSentences(t, n) { const s = sentences(t), out = []; for (let i = 0; i < s.length; i += n) out.push(s.slice(i, i + n).join(' ')); return out; }
+
+  /* ---------- Zustand ---------- */
+  C.state = function () {
+    const s = RW.Store.state;
+    if (!s.video || typeof s.video !== 'object') s.video = {};
+    const v = s.video;
+    v.level = v.level || 'mittel';
+    v.settings = Object.assign({ voice: 'auto', rate: 1, subs: true, think: 3, sound: true, autoplay: true }, v.settings || {});
+    v.points = v.points || 0; v.n = v.n || 0; v.ok = v.ok || 0;
+    v.ch = v.ch || {}; v.wrong = v.wrong || []; v.tests = v.tests || [];
+    return v;
+  };
+  function chState(topic) { const v = C.state(); return v.ch[topic] || (v.ch[topic] = { seen: {}, last: 0, n: 0, ok: 0, pts: 0, done: false }); }
+  C.chState = chState;
+
+  /* ---------- Multiple Choice aus Aufgaben ---------- */
+  const SHORT = { '4890': 'Sonst. Verbindl.', '2690': 'Sonst. Forderungen', '2900': 'ARAP', '4900': 'PRAP', '3900': 'Sonst. Rückstellungen', '3800': 'Steuerrückstellungen', '3700': 'Pensionsrückst.', '2800': 'Bank', '2880': 'Kasse',
+    '2600': 'Vorsteuer', '4800': 'Umsatzsteuer', '4400': 'Verbindl. a. LL', '2400': 'Forderungen a. LL', '2470': 'Zweifelh. Ford.', '6951': 'Abschr. auf Ford.', '5490': 'Periodenfr. Erträge', '6990': 'Periodenfr. Aufw.',
+    '5430': 'Sonst. betr. Erträge', '6940': 'Sonst. Aufwend.', '6540': 'Abschr. GWG', '6520': 'Abschr. Sachanl.', '6550': 'Außerplanm. Abschr.', '5710': 'Zinserträge', '7510': 'Zinsaufwend.', '5401': 'Mieterträge', '6700': 'Mieten',
+    '7700': 'Gewerbesteuer', '7030': 'Kfz-Steuer', '0700': 'Maschinen', '0760': 'Verpackungsmasch.', '0840': 'Fuhrpark', '0860': 'Büromaschinen', '0500': 'Grundstücke', '6979': 'Anlagenabgänge', '5410': 'Sonst. Erlöse',
+    '5460': 'Ertr. Anlagenabgang', '5455': 'Ertr. abgeschr. Ford.', '4250': 'Darlehen', '3001': 'Privat', '5000': 'Umsatzerlöse', '6000': 'Aufw. Rohstoffe', '6010': 'Aufw. Fremdbauteile', '6020': 'Aufw. Hilfsstoffe',
+    '6030': 'Aufw. Betriebsstoffe', '2000': 'Rohstoffe', '2010': 'Fremdbauteile', '2020': 'Hilfsstoffe', '2030': 'Betriebsstoffe', '6150': 'Provisionen', '6160': 'Fremdinstandhaltung', '6770': 'Beratungskosten', '6900': 'Versicherungen', '6200': 'Löhne', '6800': 'Büromaterial', '6870': 'Werbung' };
+  function short(nr) { const a = RW.Accounts.get(nr); return SHORT[nr] || (a ? (a.name.length > 20 ? a.name.slice(0, 18) + '…' : a.name) : '?'); }
+  const CONF = { '4890': ['4850', '2690', '4900'], '2690': ['2650', '4890', '2900'], '2900': ['4900', '2690'], '4900': ['3900', '2900', '4890'], '3900': ['4900', '3800'], '3800': ['3900'], '6940': ['6540', '6990'], '6990': ['5490', '6940'],
+    '5490': ['6990', '5430'], '5430': ['6940', '5490'], '2470': ['2400', '6951'], '6951': ['6940', '2470'], '6520': ['6550', '6540'], '6550': ['6520'], '2600': ['4800'], '4800': ['2600'], '2400': ['4400', '2470'], '4400': ['2400', '4250'],
+    '4250': ['4400'], '5710': ['7510'], '7510': ['5710'], '5401': ['6700'], '6700': ['5401', '2900'], '0700': ['0860', '6520'], '0760': ['0700', '0860'], '0860': ['0700'], '0840': ['0860'], '6000': ['6020', '2000'], '6010': ['6000', '2010'],
+    '6020': ['6030', '2020'], '6030': ['6020', '2030'], '2000': ['6000'], '2010': ['6010'], '2020': ['6020'], '2030': ['6030'], '3001': ['6940'], '2880': ['2800'], '2800': ['2880'], '6979': ['6520', '5410'], '5410': ['5460', '6979'],
+    '0500': ['7020'], '6150': ['6160'], '6160': ['6150', '3900'], '7700': ['7030'], '5455': ['2470', '5430'], '6900': ['7030'], '7030': ['6900'], '6770': ['6150'], '5000': ['5401'], '5460': ['5410'] };
+  const MAIN = ['2800', '2880', '2600', '4800', '4400', '2400'];
+  function lineHtml(sol) {
+    const acc = function (side) { const seen = {}; return sol.filter(function (l) { return l[0] === side && !seen[l[1]] && (seen[l[1]] = 1); }).map(function (l) { return '<b>' + l[1] + '</b> <span class="mcs">' + U.esc(short(l[1])) + '</span>'; }).join(' + '); };
+    return sol.length ? acc('S') + ' <i>an</i> ' + acc('H') : 'Keine Buchung nötig';
+  }
+  function solKey(sol) { const k = function (side) { return sol.filter(function (l) { return l[0] === side; }).map(function (l) { return RW.Accounts.canonical(l[1]); }).sort().join(','); }; return sol.length ? k('S') + '|' + k('H') : 'none'; }
+  function bookingMC(p, rng) {
+    const sol = p.sol[0];
+    const alts = {}; p.sol.forEach(function (a) { alts[solKey(a)] = 1; });
+    const out = [{ s: sol, why: null }];
+    const add = function (s, why) { const k = solKey(s); if (alts[k] || out.some(function (o) { return solKey(o.s) === k; })) return; out.push({ s: s, why: why }); };
+    if (!sol.length) {
+      add([['S', '6940', 1], ['H', '4250', 1]], 'Hier wird nichts gebucht – ein Verlust ist nicht entstanden bzw. der höhere Wert ist schon gebucht.');
+      add([['S', '4250', 1], ['H', '5430', 1]], 'Ein nicht realisierter Gewinn darf hier nicht gebucht werden.');
+      add([['S', '6700', 1], ['H', '4890', 1]], 'Es gibt nichts abzugrenzen.');
+    } else {
+      const key = (sol.filter(function (l) { return MAIN.indexOf(l[1]) < 0; })[0] || sol[0])[1];
+      const keyLine = sol.filter(function (l) { return l[1] === key; })[0];
+      const swapped = sol.map(function (l) { return [l[0] === 'S' ? 'H' : 'S', l[1], l[2]]; });
+      add(swapped, 'Soll und Haben sind vertauscht. ' + RW.Accounts.sideReason(key, keyLine[0]));
+      const conf = (CONF[key] || []).filter(function (c) { return RW.Accounts.get(c); });
+      rng.shuffle(conf.slice()).forEach(function (c) { add(sol.map(function (l) { return l[1] === key ? [l[0], c, l[2]] : l; }), 'Nicht ' + c + ' ' + RW.Accounts.name(c) + ', sondern ' + key + ' ' + RW.Accounts.name(key) + '.'); });
+      const second = sol.filter(function (l) { return l[1] !== key && CONF[l[1]]; })[0];
+      if (second) CONF[second[1]].forEach(function (c) { if (RW.Accounts.get(c)) add(sol.map(function (l) { return l[1] === second[1] ? [l[0], c, l[2]] : l; }), 'Nicht ' + c + ' ' + RW.Accounts.name(c) + ', sondern ' + second[1] + ' ' + RW.Accounts.name(second[1]) + '.'); });
+      if (out.length < 3) add(sol.map(function (l) { return l[1] === key ? [l[0], l[0] === 'S' ? '6940' : '5430', l[2]] : l; }), 'Falsches Gegenkonto.');
+    }
+    const opts = out.slice(0, 3);
+    return { opts: opts.map(function (o) { return lineHtml(o.s); }), ans: 0, wrong: opts.reduce(function (m, o, i) { if (i && o.why) m[i] = o.why; return m; }, {}) };
+  }
+  function numberMC(p, rng) {
+    const v = p.answer, dec = p.dec === undefined ? 2 : p.dec, unit = p.unit === undefined ? '€' : p.unit;
+    const fmt = function (x) { return U.num(U.r2(x), dec) + (unit ? ' ' + unit : ''); };
+    const cands = [[v * 1.19, 'Hier wurde zusätzlich mit 1,19 malgenommen (Umsatzsteuer aufgeschlagen).'], [v / 1.19, 'Hier wurde zusätzlich durch 1,19 geteilt (Umsatzsteuer herausgerechnet).'], [v * 2, 'Das ist das Doppelte – prüfe Monate bzw. Anteil.'], [v / 2, 'Das ist die Hälfte – prüfe Monate bzw. Anteil.'],
+      [v * 1.5, 'Prüfe die Zahl der Monate.'], [v * 0.75, 'Prüfe die Zahl der Monate.'], [-v, 'Das Vorzeichen stimmt nicht.']];
+    const out = [{ t: fmt(v) }];
+    rng.shuffle(cands.slice(0, 4)).concat(cands.slice(4)).forEach(function (c) {
+      if (out.length >= 3) return;
+      const x = c[0]; if (!isFinite(x) || Math.abs(x - v) < 0.009 || (v > 0 && x <= 0)) return;
+      const t = fmt(x); if (out.some(function (o) { return o.t === t; })) return;
+      out.push({ t: t, why: c[1] });
+    });
+    return { opts: out.map(function (o) { return U.esc(o.t); }), ans: 0, wrong: out.reduce(function (m, o, i) { if (i) m[i] = o.why; return m; }, {}) };
+  }
+  function choiceMC(p, rng) {
+    let idx = p.options.map(function (_, i) { return i; });
+    if (idx.length > 4) { const wrong = idx.filter(function (i) { return i !== p.answer; }); const pref = wrong.filter(function (i) { return p.wrongWhy && p.wrongWhy[i]; }); idx = [p.answer].concat(rng.shuffle(pref).concat(rng.shuffle(wrong.filter(function (i) { return pref.indexOf(i) < 0; }))).slice(0, 3)); }
+    else idx = [p.answer].concat(idx.filter(function (i) { return i !== p.answer; }));
+    return { opts: idx.map(function (i) { return U.esc(p.options[i]); }), ans: 0, wrong: idx.reduce(function (m, oi, i) { if (i && p.wrongWhy && p.wrongWhy[oi]) m[i] = p.wrongWhy[oi]; return m; }, {}) };
+  }
+  function shuffleMC(m, rng, keepOrder) {
+    if (keepOrder) return m;
+    const perm = rng.shuffle(m.opts.map(function (_, i) { return i; }));
+    const wrong = {}; Object.keys(m.wrong).forEach(function (k) { wrong[perm.indexOf(+k)] = m.wrong[k]; });
+    m.opts = perm.map(function (i) { return m.opts[i]; }); m.ans = perm.indexOf(m.ans); m.wrong = wrong;
+    return m;
+  }
+  /** Teilaufgabe, die sich als Schnellfrage eignet */
+  function convertible(p) { return p.type === 'booking' || p.type === 'number' || (p.type === 'choice' && !Array.isArray(p.answer)); }
+  C.convertibleParts = function (task) { return task.parts.map(function (p, i) { return convertible(p) ? i : -1; }).filter(function (i) { return i >= 0; }); };
+  const GENERIC = /^(Buchungssatz|Deine Antwort|Antwort|Einordnung|Seite|Kontenart|Wert|Ergebnis)$/i;
+  C.mcFromTask = function (task, rng, partIndex) {
+    const conv = C.convertibleParts(task);
+    if (!conv.length) return null;
+    let pi = partIndex !== undefined && conv.indexOf(partIndex) >= 0 ? partIndex : null;
+    if (pi === null) { const pref = ['booking', 'choice', 'number']; for (let k = 0; k < pref.length && pi === null; k++) { const f = conv.filter(function (i) { return task.parts[i].type === pref[k]; }); if (f.length) pi = f[0]; } }
+    const p = task.parts[pi];
+    const label = p.label && !GENERIC.test(p.label) ? strip(p.label) : '';
+    let q = strip(task.text);
+    let m;
+    if (p.type === 'booking') { m = bookingMC(p, rng); q += (label ? ' ' + label + ':' : '') + ' Welcher Buchungssatz ist richtig?'; }
+    else if (p.type === 'number') { m = numberMC(p, rng); if (!/\?\s*$/.test(q)) q += ' ' + (label || 'Ergebnis') + '?'; }
+    else { m = choiceMC(p, rng); if (label) q += (/[?:]$/.test(label) ? ' ' : ' – ') + label; }
+    if (m.opts.length < 2) return null;
+    const why = strip(p.why || task.explain || '').slice(0, 420);
+    return shuffleMC({ q: q, opts: m.opts, ans: m.ans, wrong: m.wrong, why: why || ('Richtig ist: ' + strip(m.opts[m.ans]) + '.'), topic: task.topic, partIndex: pi, wf: p.type === 'choice' && p.options.length === 2 }, rng, p.type === 'choice' && /^(wahr|richtig|soll)$/i.test(p.options[0]));
+  };
+  function plainMC(q, o, a, why, wrong, topic, rng) {
+    return shuffleMC({ q: q, opts: o.map(U.esc), ans: a, wrong: wrong || {}, why: why, topic: topic }, rng, o.length === 2 && /^(wahr|richtig|soll)$/i.test(o[0]));
+  }
+
+  /** Frage aus einer Beschreibung bauen: {src:'quiz'|'check'|'ask'|'gen'|'orig', …} */
+  C.build = function (desc, seed) {
+    const rng = U.rng(seed || hash(JSON.stringify(desc)));
+    let m = null;
+    if (desc.src === 'quiz') { const q = RW.Lessons[desc.topic].quiz[desc.i]; if (q) m = plainMC(q.q, q.o, q.a, q.why, {}, desc.topic, rng); }
+    else if (desc.src === 'check') { const c = RW.Topics.byId[desc.topic].check; m = plainMC(c.q, c.options, c.answer, c.why, {}, desc.topic, rng); }
+    else if (desc.src === 'ask') { const t = RW.Lesson.askTask(desc.topic, desc.i); if (t) m = C.mcFromTask(t, rng); }
+    else if (desc.src === 'gen') { const t = RW.Gen.make(desc.gid, desc.level, desc.seed || seed || 1); m = C.mcFromTask(t, rng); if (m) m.topic = t.topic; }
+    else if (desc.src === 'orig') { const t = RW.Tasks.byId[desc.id]; if (t) m = C.mcFromTask(JSON.parse(JSON.stringify(t)), rng, desc.part); }
+    if (!m) return null;
+    m.desc = desc; m.id = JSON.stringify(desc); m.topic = m.topic || desc.topic;
+    return m;
+  };
+
+  /* ---------- Fragen-Pools je Thema und Stufe ---------- */
+  const MCOK = {};
+  /** Generatoren, deren Aufgaben sich als Schnellfrage eignen (z. B. nicht nur Tabellen) */
+  function mcAble(gid, lv) { const k = gid + ':' + lv; if (MCOK[k] === undefined) { let ok = true; for (let s = 1; s <= 3 && ok; s++) ok = C.convertibleParts(RW.Gen.make(gid, lv, s * 101)).length > 0; MCOK[k] = ok; } return MCOK[k]; }
+  function gensOf(topic) { return RW.Gen.forTopic(topic); }
+  function lvFor(gid, want) { const L = RW.Gen.REG[gid].levels; return L.indexOf(want) >= 0 ? want : L.reduce(function (b, x) { return Math.abs(x - want) < Math.abs(b - want) ? x : b; }, L[0]); }
+  C.pool = function (topic, level) {
+    const les = RW.Lessons[topic], out = [];
+    if (level === 'basic') {
+      les.quiz.forEach(function (_, i) { out.push({ src: 'quiz', topic: topic, i: i }); });
+      if (RW.Topics.byId[topic].check) out.push({ src: 'check', topic: topic });
+      les.steps.forEach(function (s, i) { if (s.ask && s.ask.parts[0].type === 'choice') out.push({ src: 'ask', topic: topic, i: i }); });
+      if (out.length < 3) gensOf(topic).forEach(function (g) { if (mcAble(g, lvFor(g, 1))) out.push({ src: 'gen', gid: g, level: lvFor(g, 1) }); });
+    } else if (level === 'mittel') {
+      gensOf(topic).forEach(function (g) { [lvFor(g, 2), lvFor(g, 1)].forEach(function (l, k, arr) { if ((k === 0 || l !== arr[0]) && mcAble(g, l)) out.push({ src: 'gen', gid: g, level: l }); }); });
+      les.steps.forEach(function (s, i) { if (s.ask && s.ask.parts[0].type !== 'choice') out.push({ src: 'ask', topic: topic, i: i }); });
+    } else {
+      gensOf(topic).forEach(function (g) { if (mcAble(g, lvFor(g, 3))) out.push({ src: 'gen', gid: g, level: lvFor(g, 3) }); });
+      RW.Tasks.list.filter(function (t) { return t.exam && t.topic === topic; }).forEach(function (t) { C.convertibleParts(t).forEach(function (k) { out.push({ src: 'orig', id: t.id, part: k }); }); });
+    }
+    return out;
+  };
+  /** Frage nach einem Unterthema (Tafel i) */
+  C.stepQuiz = function (topic, i) {
+    const les = RW.Lessons[topic];
+    if (les.steps[i] && les.steps[i].ask) return { src: 'ask', topic: topic, i: i };
+    return les.quiz.length ? { src: 'quiz', topic: topic, i: i % les.quiz.length } : { src: 'check', topic: topic };
+  };
+  /** Ähnliche Frage zum erneuten Versuch */
+  C.similar = function (desc, seed) {
+    const rng = U.rng(seed || U.seed());
+    if (desc.src === 'gen') return { src: 'gen', gid: desc.gid, level: desc.level, seed: (seed || U.seed()) };
+    const topic = desc.topic || (desc.src === 'orig' && RW.Tasks.byId[desc.id].topic);
+    if (desc.src === 'orig') {
+      const others = C.pool(topic, 'fortg').filter(function (d) { return d.src === 'orig' && JSON.stringify(d) !== JSON.stringify(desc); });
+      if (others.length) return rng.pick(others);
+      const g = gensOf(topic); if (g.length) return { src: 'gen', gid: rng.pick(g), level: 3, seed: rng.int(1, 2e9) };
+    }
+    const asked = (desc.src === 'ask' && RW.Lessons[topic].steps[desc.i].ask) ? RW.Lessons[topic].steps[desc.i].ask.parts[0].type : 'choice';
+    if (asked !== 'choice') { const g = gensOf(topic); if (g.length) return { src: 'gen', gid: rng.pick(g), level: 1, seed: rng.int(1, 2e9) }; }
+    const basics = C.pool(topic, 'basic').filter(function (d) { return JSON.stringify(d) !== JSON.stringify(desc) && d.src !== 'gen'; });
+    if (basics.length) return rng.pick(basics);
+    const g = gensOf(topic); return g.length ? { src: 'gen', gid: rng.pick(g), level: 1, seed: rng.int(1, 2e9) } : desc;
+  };
+
+  /* ---------- Kapitel und Szenen ---------- */
+  C.topics = function () { return RW.Topics.list.filter(function (t) { return RW.Lessons[t.id] && RW.Narration[t.id]; }); };
+  C.chapter = function (topic, level) {
+    const T = RW.Topics.byId[topic], les = RW.Lessons[topic], N = RW.Narration[topic], lv = C.LV[level] || C.LV.mittel;
+    const seed = hash(topic + '|' + level);
+    const sc = [];
+    const steps = les.steps;
+    sc.push({ key: 'title', kind: 'title', title: T.title, sub: 'Kapitel ' + T.ch,
+      lines: [les.intro, 'In diesem Kapitel lernst du: ' + steps.map(function (s) { return s.t.replace(/[?!:]+$/, ''); }).join('; ') + '. Nach jedem Unterthema kommt eine Quizfrage. Du hast dann drei Sekunden Zeit.'] });
+    sc.push({ key: 'meaning', kind: 'card', title: 'Was bedeutet das?', html: '<p class="v-lead">' + T.simple + '</p>', lines: groupSentences(strip(T.simple), 2) });
+    sc.push({ key: 'why', kind: 'card', title: 'Warum ist das wichtig?', html: '<p class="v-lead">' + U.esc(N.why) + '</p>', lines: groupSentences(N.why, 2), icon: '!' });
+    steps.forEach(function (s, i) {
+      sc.push({ key: 'step' + i, kind: 'board', title: s.t, html: s.h, lines: N.steps[i], step: i });
+      sc.push({ key: 'q' + i, kind: 'quiz', title: 'Quizfrage: ' + s.t, desc: C.stepQuiz(topic, i) });
+    });
+    sc.push({ key: 'rule', kind: 'rule', title: 'Regeln und Formeln', html: '<div class="rule">' + T.rule + '</div>', formulas: N.formulas,
+      lines: [N.rule, 'Die wichtigsten Formeln: ' + N.formulas.map(function (f) { return f[1] || f[0]; }).join(' – ')] });
+    if (les.terms && les.terms.length) sc.push({ key: 'terms', kind: 'terms', title: 'Fachbegriffe', terms: les.terms,
+      lines: ['Diese Fachbegriffe solltest du kennen.'].concat(les.terms.map(function (x) { return x[0] + ': ' + x[1] + '.'; })) });
+    sc.push({ key: 'example', kind: 'example', title: 'Beispiel Schritt für Schritt (' + lv.t + ')', level: lv.gen, gid: gensOf(topic)[seed % Math.max(1, gensOf(topic).length)], seed: seed });
+    sc.push({ key: 'mistakes', kind: 'mistakes', title: 'Typische Fehler', items: les.mistakes, lines: ['Achte auf diese typischen Fehler.'].concat(les.mistakes.map(function (m, i) { return 'Fehler ' + (i + 1) + ': ' + m; })) });
+    const cards = RW.Cards.list.filter(function (c) { return c.topic === topic && c.kind === 'begriff'; }).sort(function (a, b) { return (b.pr ? 1 : 0) - (a.pr ? 1 : 0); }).slice(0, 3);
+    if (cards.length) sc.push({ key: 'recall', kind: 'recall', title: 'Theoriefragen und Merkmale', cards: cards.map(function (c) { return c.id; }) });
+    const pool = C.pool(topic, level);
+    const r = U.rng(seed);
+    const picks = r.shuffle(pool.slice()).slice(0, 2);
+    picks.forEach(function (d, k) { sc.push({ key: 'cq' + k, kind: 'quiz', title: 'Kapitel-Quiz ' + (k + 1) + ' von ' + picks.length + ' (' + lv.t + ')', desc: Object.assign({}, d, d.src === 'gen' ? { seed: seed + k * 7919 } : {}) }); });
+    const exams = RW.Tasks.list.filter(function (t) { return t.topic === topic && t.exam; });
+    let ex;
+    if (level === 'fortg' && exams.length) ex = { src: 'orig', id: exams[seed % exams.length].id };
+    else if (gensOf(topic).length) ex = { src: 'gen', gid: gensOf(topic)[(seed >> 3) % gensOf(topic).length], level: lv.gen };
+    else if (exams.length) ex = { src: 'orig', id: exams[0].id };
+    sc.push({ key: 'exercise', kind: 'exercise', title: 'Deine Übungsaufgabe (' + lv.t + ')', task: ex, exams: exams.map(function (t) { return t.id; }) });
+    sc.push({ key: 'end', kind: 'end', title: 'Kapitel geschafft' });
+    return sc;
+  };
+  /** grobe Dauer in Sekunden (gesprochene Wörter + Quiz + Übung) */
+  C.duration = function (scenes) {
+    let s = 0;
+    scenes.forEach(function (x) {
+      if (x.lines) s += x.lines.join(' ').split(/\s+/).length / 2.3;
+      if (x.kind === 'quiz') s += 14; if (x.kind === 'example') s += 70; if (x.kind === 'recall') s += 30; if (x.kind === 'exercise') s += 150;
+    });
+    return Math.round(s);
+  };
+
+  /* ---------- Antworten, Punkte, Fortschritt ---------- */
+  C.answer = function (mc, chosen, opt) {
+    opt = opt || {};
+    const v = C.state(), ok = chosen === mc.ans;
+    const lv = C.LV[opt.level || v.level] || C.LV.mittel;
+    const pts = ok ? (opt.retry ? Math.round(lv.pts / 2) : lv.pts) : 0;
+    v.n++; if (ok) v.ok++; v.points += pts;
+    const topic = mc.topic;
+    if (topic) { const c = chState(topic); c.n++; if (ok) c.ok++; c.pts += pts; }
+    const id = mc.id;
+    if (!ok) { if (!v.wrong.some(function (w) { return w.id === id; })) v.wrong.push({ id: id, desc: mc.desc, topic: topic, ts: Date.now() }); if (v.wrong.length > 200) v.wrong.shift(); }
+    else v.wrong = v.wrong.filter(function (w) { return w.id !== id; });
+    RW.Store.touch();
+    return { ok: ok, pts: pts };
+  };
+  C.mark = function (topic, key, index, total) {
+    const c = chState(topic);
+    c.seen[key] = 1; c.last = index;
+    if (key === 'end') c.done = true;
+    c.total = total;
+    RW.Store.touch();
+  };
+  C.progress = function (topic) {
+    const c = C.state().ch[topic]; if (!c) return 0;
+    const total = c.total || C.chapter(topic, C.state().level).length;
+    return Math.min(1, Object.keys(c.seen).length / total);
+  };
+  C.accuracy = function (topic) { const c = topic ? C.state().ch[topic] : C.state(); return c && c.n ? c.ok / c.n : null; };
+  C.weak = function () {
+    const v = C.state();
+    return C.topics().map(function (t) { const c = v.ch[t.id]; return { id: t.id, n: c ? c.n : 0, acc: c && c.n ? c.ok / c.n : null }; })
+      .filter(function (x) { return x.n >= 2 && x.acc < 0.75; }).sort(function (a, b) { return a.acc - b.acc; });
+  };
+  C.continueAt = function () {
+    const v = C.state();
+    const open = C.topics().filter(function (t) { const c = v.ch[t.id]; return c && !c.done && Object.keys(c.seen).length; });
+    if (open.length) return open[0].id;
+    const fresh = C.topics().filter(function (t) { return !v.ch[t.id] || !v.ch[t.id].done; })[0];
+    return fresh ? fresh.id : C.topics()[0].id;
+  };
+
+  /* ---------- Abschlusstest ---------- */
+  C.finalTest = function (level, seed) {
+    const r = U.rng(seed || U.seed()), out = [];
+    C.topics().forEach(function (t) {
+      const lvPool = C.pool(t.id, level), base = C.pool(t.id, 'basic');
+      const a = r.pick(lvPool); if (a) out.push(Object.assign({}, a, a.src === 'gen' ? { seed: r.int(1, 2e9) } : {}));
+      const b = r.pick(base.length ? base : lvPool); if (b && JSON.stringify(b) !== JSON.stringify(a)) out.push(Object.assign({}, b, b.src === 'gen' ? { seed: r.int(1, 2e9) } : {}));
+    });
+    return r.shuffle(out);
+  };
+  C.saveTest = function (res) { const v = C.state(); v.tests.push(res); if (v.tests.length > 20) v.tests.shift(); RW.Store.touch(); };
+
+  /* ---------- Abdeckung: Ist wirklich jeder Prüfungspunkt im Kurs? ---------- */
+  C.coverage = function () {
+    const rows = RW.Topics.list.map(function (t) {
+      const les = RW.Lessons[t.id], N = RW.Narration[t.id];
+      const scenes = N ? C.chapter(t.id, 'fortg') : [];
+      const stepsOk = !!N && N.steps.length === les.steps.length && les.steps.every(function (_, i) { return scenes.some(function (s) { return s.key === 'step' + i; }) && scenes.some(function (s) { return s.key === 'q' + i; }); });
+      const gens = RW.Gen.forTopic(t.id);
+      const exams = RW.Tasks.list.filter(function (x) { return x.exam && x.topic === t.id; });
+      const origs = RW.Tasks.list.filter(function (x) { return x.topic === t.id; });
+      const examMC = exams.filter(function (x) { return C.convertibleParts(x).length; }).length;
+      const pools = { basic: C.pool(t.id, 'basic').length, mittel: C.pool(t.id, 'mittel').length, fortg: C.pool(t.id, 'fortg').length };
+      const has = function (k) { return scenes.some(function (s) { return s.kind === k; }); };
+      const ok = stepsOk && has('rule') && has('example') && has('mistakes') && has('exercise') && pools.basic > 0 && pools.mittel > 0 && pools.fortg > 0;
+      return { id: t.id, ch: t.ch, title: t.title, steps: les.steps.length, stepsOk: stepsOk, formulas: N ? N.formulas.length : 0, mistakes: les.mistakes.length, terms: (les.terms || []).length,
+        gens: gens.length, exams: exams.length, examMC: examMC, origs: origs.length, pools: pools, scenes: scenes.length, ok: ok };
+    });
+    const examsAll = RW.Tasks.list.filter(function (x) { return x.exam; });
+    return { rows: rows, ok: rows.every(function (r) { return r.ok; }), examTasks: examsAll.length, examTasksInCourse: examsAll.filter(function (x) { return rows.some(function (r) { return r.id === x.topic; }); }).length,
+      gens: Object.keys(RW.Gen.REG).length, gensInCourse: Object.keys(RW.Gen.REG).filter(function (g) { return rows.some(function (r) { return r.id === RW.Gen.REG[g].topic; }); }).length };
+  };
+
+  RW.Course = C;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
 /* core/exam.js */
@@ -3510,7 +4169,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
         ask: N('Eine Versicherung über 1.200 € wird am 1.10. für 12 Monate im Voraus bezahlt. Wie viel entfällt auf das NEUE Jahr?', 'Anteil neues Jahr', 900, ['Altes Jahr: Okt, Nov, Dez = 3 Monate.', 'Neues Jahr: 9 Monate × 100 €.'], '1.200 ÷ 12 = 100 € pro Monat; 9 Monate = 900 €.') },
       { t: 'Währung umrechnen', h: '<p>Kurse stehen als „Fremdwährung je 1 €“, z. B. 1 € = 1,3580 USD. Wie viele Euro sind 15.000 USD? Du musst <b>teilen</b>:</p><p class="big">Euro = Fremdwährung ÷ Kurs</p><p>15.000 ÷ 1,3580 = <b>11.045,66 €</b> (Nr. 359). Kontrolle: Weil 1 € mehr als 1 USD wert ist, muss der Euro-Betrag <b>kleiner</b> sein.</p>',
         ask: N('Rechne 25.000 CHF bei einem Kurs von 1,6250 CHF/€ in Euro um.', 'Betrag in €', 15384.62, ['Teilen, nicht malnehmen.', '25.000 ÷ 1,6250'], '25.000 ÷ 1,6250 = 15.384,62 € (Nr. 360).') },
-      { t: 'Runden', h: '<p>Kaufmännisch auf 2 Nachkommastellen: ab der dritten Stelle 5 aufrunden. Runde erst am <b>Ende</b> – Zwischenergebnisse nicht zu früh runden.</p>' }],
+      { t: 'Runden', h: '<p>Kaufmännisch auf 2 Nachkommastellen: ab der dritten Stelle 5 aufrunden (2,675 → 2,68).</p><p>In den Abschlussprüfungen 2023–2025 steht ausdrücklich: ' + Y('Alle Teilergebnisse kaufmännisch auf zwei Nachkommastellen runden') + ' – und mit dem gerundeten Teilergebnis weiterrechnen. Innerhalb <b>einer</b> Rechnung (z. B. Betrag ÷ Kurs) rundest du nicht zwischendurch.</p>' }],
     terms: [['Kurs (Mengennotierung)', 'Wie viel Fremdwährung man für 1 € bekommt'], ['DKMK', 'Devisenkassamittelkurs – Mittelwert aus Geld- und Briefkurs'], ['Kaufmännisch runden', 'Ab 5 aufrunden, 2 Nachkommastellen']],
     mistakes: ['Kurs malnehmen statt teilen.', 'Monate falsch zählen (Anfangsmonat vergessen).', 'Zu früh runden.'],
     alt: { einfach: 'Währung: immer durch den Kurs teilen. Monate: mit den Fingern abzählen.', alltag: 'Im Urlaub: 1 € = 1,10 USD. Ein T-Shirt kostet 22 USD. 22 ÷ 1,10 = 20 € – du teilst.', tabelle: tbl(['Fremdwährung', 'Kurs', '€'], [['15.000 USD', '1,3580', '11.045,66'], ['25.000 CHF', '1,6250', '15.384,62'], ['683.550 CZK', '27,8142', '24.575,58']]), visuell: '<div class="flowx"><div class="fx">15.000 USD</div><div class="arr">÷ 1,3580</div><div class="fx">11.045,66 €</div></div>', schritte: ['Kurs ablesen (Fremdwährung je 1 €).', 'Fremdwährungsbetrag ÷ Kurs.', 'Auf 2 Stellen runden.', 'Kontrolle: Ist das Ergebnis plausibel?'] },
@@ -3725,6 +4384,380 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   RW.Lessons = L;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
+/* content/narration.js */
+/* RW GLN Coach – Sprechertexte für den Videokurs.
+ * Je Thema: why (Warum wichtig?), rule (Regel in Sprechform), formulas ([Anzeige, Sprechform?]),
+ * steps: je Unterthema (Tafel der Lektion) eine Liste von Absätzen, die der Sprecher nacheinander sagt.
+ * Inhalte nach Skript LG 5, Aufgabenblättern, Lehrer-Lösungen und den Abschlussprüfungen 2014/2015 und 2023–2025. */
+(function (RW) {
+  'use strict';
+  const N = {};
+  function def(id, o) { N[id] = o; }
+
+  def('g-bilanz', {
+    why: 'Die Bilanz ist die Grundlage für alles, was du in Rechnungswesen machst. Wer Aktiv- und Passivkonten sicher unterscheidet, findet bei jedem Buchungssatz die richtige Seite. Und der Jahresabschluss endet genau hier: mit einer fertigen Bilanz.',
+    rule: 'Aktivkonten der Klassen 0 bis 2: Anfangsbestand und Zugänge im Soll, Abgänge im Haben. Passivkonten der Klassen 3 und 4: Anfangsbestand und Zugänge im Haben, Abgänge im Soll. Und immer gilt: Aktiva gleich Passiva.',
+    formulas: [['Aktiva = Passiva'], ['Vermögen = Eigenkapital + Fremdkapital']],
+    steps: [
+      ['Stell dir vor, du machst am 31.12. ein Foto von einem Unternehmen. Dieses Foto nennen wir Bilanz.',
+        'Die Bilanz hat zwei Seiten. Links stehen die Aktiva: alles, was das Unternehmen besitzt, zum Beispiel Maschinen, Rohstoffe, Forderungen und das Geld auf der Bank.',
+        'Rechts stehen die Passiva. Sie zeigen, woher das Geld für dieses Vermögen kommt: aus eigenem Geld, dem Eigenkapital, oder aus geliehenem Geld, den Schulden.',
+        'Weil jeder Euro Vermögen irgendwoher kommen muss, sind beide Seiten immer gleich groß. In unserem Beispiel sind es auf beiden Seiten hunderttausend Euro.'],
+      ['Warum ist das so wichtig? Jeder Geschäftsfall verändert Posten der Bilanz.',
+        'Wenn du weißt, ob ein Konto links oder rechts in der Bilanz steht, weißt du sofort, ob eine Zunahme ins Soll oder ins Haben gehört. Du musst also nicht raten, du kannst es ableiten.',
+        'Und am Jahresende, im Lerngebiet fünf, baust du aus allen Konten wieder eine Bilanz zusammen. Der Kreis schließt sich.'],
+      ['Jeder Bilanzposten bekommt ein eigenes Konto. Ein Konto sieht aus wie ein großes T: links steht Soll, rechts steht Haben.',
+        'Der Trick ist ganz einfach: Der Anfangsbestand steht im Konto auf derselben Seite wie in der Bilanz. Beim Aktivkonto Bank also links im Soll, beim Passivkonto Verbindlichkeiten rechts im Haben.',
+        'Zugänge kommen auf die Seite des Anfangsbestands. Abgänge kommen auf die andere Seite. Der Schlussbestand gleicht das Konto am Ende aus.'],
+      ['Woran erkennst du schnell, ob ein Konto aktiv oder passiv ist? An der ersten Ziffer der Kontonummer.',
+        'Die Kontenklassen null, eins und zwei sind Aktivkonten, also Vermögen. Die Kontenklassen drei und vier sind Passivkonten, also Kapital und Schulden.',
+        'Merke dir besonders: Eine Forderung bedeutet, jemand schuldet uns Geld. Das ist aktiv. Eine Verbindlichkeit bedeutet, wir schulden Geld. Das ist passiv.']]
+  });
+
+  def('g-buchungssatz', {
+    why: 'Der Buchungssatz ist die Sprache, in der du in jeder Klausur antwortest. Fast jede Aufgabe zum Jahresabschluss verlangt am Ende einen Buchungssatz. Mit den fünf Fragen sammelst du dort sichere Punkte.',
+    rule: 'Erstens: Welche Konten sind betroffen? Zweitens: Welche Kontenart? Drittens: Zunahme oder Abnahme? Viertens: Daraus folgt Soll oder Haben. Fünftens: Prüfen, ob die Soll-Summe gleich der Haben-Summe ist.',
+    formulas: [['Soll-Konto an Haben-Konto'], ['Summe Soll = Summe Haben']],
+    steps: [
+      ['Jeder Geschäftsfall verändert mindestens zwei Konten. Deshalb heißt das System doppelte Buchführung.',
+        'Der Buchungssatz sagt kurz und genau, was passiert: zuerst das Soll-Konto, dann das Wort „an“, dann das Haben-Konto.',
+        'Beispiel: Wir heben fünfhundert Euro von der Bank ab. Die Kasse wird mehr, die Bank wird weniger. Also: Kasse an Bank, fünfhundert Euro.'],
+      ['Mit fünf Fragen findest du jeden Buchungssatz. Erstens: Welche Konten sind betroffen? Zweitens: Welche Kontenart ist es – aktiv, passiv, Aufwand oder Ertrag?',
+        'Drittens: Nimmt das Konto zu oder ab? Viertens: Daraus folgt Soll oder Haben. Und fünftens die Kontrolle: Ist die Soll-Summe gleich der Haben-Summe?',
+        'Im Beispiel überweist ein Kunde tausendeinhundertneunzig Euro. Die Bank nimmt zu, also Soll. Die Forderungen nehmen ab, also Haben. Bank an Forderungen.'],
+      ['Manchmal sind mehr als zwei Konten betroffen. Dann sprechen wir von einem zusammengesetzten Buchungssatz.',
+        'Beim Kauf eines Lastwagens stehen im Soll der Fuhrpark mit dem Nettobetrag und die Vorsteuer. Im Haben stehen die Kasse und die Bank.',
+        'Wichtig ist nur: Die Summen müssen auf beiden Seiten gleich sein. Hier sind es siebenundvierzigtausendsechshundert Euro.'],
+      ['In der Prüfung schreibst du den Buchungssatz in eine Tabelle: Soll-Konto, Soll-Betrag, Haben-Konto, Haben-Betrag.',
+        'Verwende die vierstellige Kontonummer aus dem Kontenrahmen, am besten mit dem Namen dazu. Und prüfe am Ende kurz, ob beide Seiten gleich groß sind.']]
+  });
+
+  def('g-erfolg', {
+    why: 'Fast jede Buchung im Jahresabschluss betrifft Aufwand oder Ertrag: Abgrenzungen, Rückstellungen, Abschreibungen. Du musst sicher erkennen, ob ein Vorgang das Unternehmen ärmer oder reicher macht – oder ob nur Werte getauscht werden.',
+    rule: 'Aufwand steht immer im Soll, Ertrag immer im Haben. Ertrag minus Aufwand ergibt den Gewinn oder den Verlust.',
+    formulas: [['Ertrag − Aufwand = Gewinn (oder Verlust)']],
+    steps: [
+      ['Jetzt kommen zwei neue Begriffe: Aufwand und Ertrag.',
+        'Aufwand ist Werteverzehr. Das Unternehmen wird ärmer, zum Beispiel durch Miete, Löhne oder Material. Aufwandskonten findest du in den Klassen sechs und sieben.',
+        'Ertrag ist Wertezuwachs. Das Unternehmen wird reicher, zum Beispiel durch Umsatzerlöse oder Zinserträge. Ertragskonten stehen in Klasse fünf.',
+        'Ziehst du vom Ertrag den Aufwand ab, erhältst du den Gewinn – oder, wenn das Ergebnis negativ ist, den Verlust.'],
+      ['Warum wird Aufwand im Soll gebucht? Aufwand und Ertrag sind Unterkonten des Eigenkapitals.',
+        'Das Eigenkapital ist ein Passivkonto. Wird es weniger, steht das im Soll. Aufwand macht das Unternehmen ärmer – also Soll.',
+        'Ertrag macht das Unternehmen reicher. Das Eigenkapital wächst, und das steht im Haben. Deshalb: Aufwand im Soll, Ertrag im Haben.'],
+      ['Ein Beispiel: Wir überweisen die Miete. Es entsteht Aufwand, also Mietaufwendungen im Soll. Die Bank wird weniger, also Haben.',
+        'Am Jahresende werden alle Aufwands- und Ertragskonten im GuV-Konto gesammelt. Der Saldo ist der Gewinn oder Verlust und geht ins Eigenkapital.']]
+  });
+
+  def('g-begriffe', {
+    why: 'Dieses Thema ist die Grundlage für die zeitliche Abgrenzung – und die kam in jeder Abschlussprüfung von 2023 bis 2025 dran, jedes Mal mit mehreren Buchungssätzen.',
+    rule: 'Liegt der Erfolg im alten Jahr und fließt das Geld erst im neuen: 4890 beim Aufwand, 2690 beim Ertrag. Fließt das Geld schon im alten Jahr und gehört der Erfolg ins neue: 2900 beim Aufwand, 4900 beim Ertrag. Liegt beides im gleichen Jahr, gibt es keine Abgrenzung.',
+    formulas: [['Geld später → 2690 (Ertrag) / 4890 (Aufwand)'], ['Geld vorher → 2900 (Aufwand) / 4900 (Ertrag)']],
+    steps: [
+      ['Bei jedem Geschäftsfall kannst du zwei Fragen stellen. Erste Frage: Fließt Geld? Dann sprechen wir von Einzahlung oder Auszahlung.',
+        'Zweite Frage: Wird das Unternehmen reicher oder ärmer? Dann sprechen wir von Ertrag oder Aufwand.',
+        'Das ist nicht dasselbe! Wenn ein Kunde eine offene Rechnung bezahlt, fließt Geld. Verdient haben wir es aber schon beim Verkauf. Es ist also kein Ertrag.',
+        'In deinem Unterricht werden Einnahme und Ausgabe einfach im Sinne von „Geld fließt“ verwendet. Für die Abgrenzung reicht das völlig.'],
+      ['Das Handelsgesetzbuch sagt: Aufwand und Ertrag gehören in das Jahr, in dem sie wirtschaftlich entstehen – egal, wann bezahlt wird.',
+        'Beispiel: Die Miete für Dezember wird erst am fünften Januar bezahlt. Der Aufwand gehört trotzdem ins alte Jahr, denn die Halle wurde im Dezember genutzt.',
+        'Warum so streng? Sonst wäre der Gewinn falsch: in einem Jahr zu hoch und im nächsten zu niedrig.'],
+      ['Jetzt kommt die wichtigste Tabelle für die zeitliche Abgrenzung. Es gibt genau vier Fälle.',
+        'Liegt der Erfolg im alten Jahr und fließt das Geld erst im neuen Jahr, brauchst du beim Aufwand die sonstigen Verbindlichkeiten, Konto 4890, und beim Ertrag die sonstigen Forderungen, Konto 2690.',
+        'Floss das Geld schon im alten Jahr, gehört der Erfolg aber ins neue Jahr, brauchst du die Rechnungsabgrenzung: beim Aufwand die aktive, Konto 2900, beim Ertrag die passive, Konto 4900.',
+        'Merksatz: Geld kommt später – sonstige Forderung oder Verbindlichkeit. Geld kam vorher – Rechnungsabgrenzung.']]
+  });
+
+  def('g-ust', {
+    why: 'Fast jede Rechnung enthält Umsatzsteuer. In vielen Prüfungsaufgaben steckt hier ein versteckter Punkt: beim Skonto, beim Forderungsausfall, bei der Abgrenzung mit Rechnung. Wer brutto und netto sicher trennt, verliert keine Punkte.',
+    rule: 'Umsatzsteuer gleich Netto mal 19 Prozent. Brutto gleich Netto mal eins Komma eins neun. Netto gleich Brutto geteilt durch eins Komma eins neun. Beim Einkauf steht die Vorsteuer 2600 im Soll, beim Verkauf die Umsatzsteuer 4800 im Haben. Forderungen werden immer mit dem Nettobetrag abgeschrieben.',
+    formulas: [['USt = Netto × 0,19'], ['Brutto = Netto × 1,19'], ['Netto = Brutto ÷ 1,19']],
+    steps: [
+      ['Der Staat bekommt auf fast jeden Verkauf 19 Prozent Umsatzsteuer. Das Unternehmen sammelt sie nur ein und gibt sie ans Finanzamt weiter.',
+        'Deshalb ist die Umsatzsteuer für das Unternehmen weder Aufwand noch Ertrag. Man nennt sie einen durchlaufenden Posten.',
+        'Kaufen wir ein, zahlen wir Steuer an den Lieferanten. Für uns ist das Vorsteuer, Konto 2600. Die holen wir uns vom Finanzamt zurück.',
+        'Verkaufen wir, kassieren wir Steuer vom Kunden. Das ist Umsatzsteuer, Konto 4800. Die schulden wir dem Finanzamt.'],
+      ['So rechnest du: Umsatzsteuer gleich Netto mal null Komma eins neun. Brutto gleich Netto mal eins Komma eins neun.',
+        'Ist der Bruttobetrag gegeben, teilst du durch eins Komma eins neun. Fünftausendneunhundertfünfzig geteilt durch eins Komma eins neun ergibt fünftausend Euro netto.',
+        'Achtung, häufiger Fehler: Neunzehn Prozent vom Bruttobetrag ist falsch. Der Bruttobetrag sind hundertneunzehn Prozent.'],
+      ['Beim Einkauf auf Ziel buchst du den Aufwand oder die Anlage mit dem Nettobetrag und die Vorsteuer im Soll. Im Haben stehen die Verbindlichkeiten mit dem Bruttobetrag.',
+        'Beim Verkauf auf Ziel steht die Forderung brutto im Soll. Im Haben stehen die Umsatzerlöse netto und die Umsatzsteuer.'],
+      ['Die Umsatzsteuer begegnet dir im Jahresabschluss immer wieder.',
+        'Beim Forderungsausfall holen wir die Umsatzsteuer zurück. Abgeschrieben wird nur der Nettobetrag.',
+        'Bei der zeitlichen Abgrenzung gilt die Regel deines Lehrers: Rechnung da – Steuer ja. Rechnung nein – Steuer nein.',
+        'Und kommt zu einer Rückstellung später die Rechnung, buchst du die Vorsteuer mit.']]
+  });
+
+  def('g-ikr', {
+    why: 'Ein falsches Konto kostet in jeder Buchung Punkte – auch wenn der Gedanke richtig war. In der Prüfung hast du den Kontenrahmen. Du musst schnell die richtige Klasse finden und ähnliche Nummern sicher unterscheiden.',
+    rule: 'Klasse 0: Sachanlagen. Klasse 1: Finanzanlagen. Klasse 2: Umlaufvermögen und aktive Abgrenzung. Klasse 3: Eigenkapital und Rückstellungen. Klasse 4: Verbindlichkeiten und passive Abgrenzung. Klasse 5: Erträge. Klassen 6 und 7: Aufwendungen. Klasse 8: Abschluss.',
+    formulas: [['0–2 Aktiva · 3–4 Passiva · 5 Erträge · 6–7 Aufwand · 8 Abschluss', 'Klassen null bis zwei Aktiva, drei und vier Passiva, fünf Erträge, sechs und sieben Aufwand, acht Abschluss.']],
+    steps: [
+      ['Im Industriekontenrahmen hat jedes Konto eine vierstellige Nummer. Die erste Ziffer ist die Kontenklasse.',
+        'Null bis zwei ist Vermögen, also Aktiva. Drei und vier sind Eigenkapital, Rückstellungen und Verbindlichkeiten, also Passiva. Fünf sind Erträge. Sechs und sieben sind Aufwendungen. Acht ist der Abschluss.',
+        'In der Prüfung bekommst du den Kontenrahmen. Du musst die Nummern also nicht auswendig lernen – aber du musst wissen, in welcher Klasse du suchst.'],
+      ['Viele Konten bilden Paare mit gleichen Endziffern. Rohstoffe 2000 gehören zu den Aufwendungen für Rohstoffe 6000.',
+        'Forderungen 2400 und Verbindlichkeiten 4400, Vorsteuer 2600 und Umsatzsteuer 4800.',
+        'Und ganz wichtig für den Jahresabschluss: sonstige Forderungen 2690 und sonstige Verbindlichkeiten 4890, aktive Abgrenzung 2900 und passive Abgrenzung 4900.'],
+      ['Manche Nummern sehen sich sehr ähnlich. 6940 sind sonstige Aufwendungen, 6540 sind Abschreibungen auf geringwertige Wirtschaftsgüter.',
+        '4890 sind sonstige Verbindlichkeiten, 4850 sind Verbindlichkeiten gegenüber Mitarbeitern. 4900 ist die passive Abgrenzung, 3900 sind Rückstellungen.',
+        'Schau beim Abschreiben aus dem Kontenrahmen deshalb immer auch auf den Namen – nicht nur auf die Nummer.']]
+  });
+
+  def('g-stoffe', {
+    why: 'Beim Soll-Ist-Abgleich am Jahresende passt du genau diese Stoffkonten an die Inventur an. Und bei Kassendifferenzen musst du erkennen, ob eine Privatentnahme dahintersteckt.',
+    rule: 'Einkauf: Aufwandskonto des Stoffs plus Vorsteuer an Verbindlichkeiten. Privatentnahme: Privatkonto 3001 an Kasse oder Bank.',
+    formulas: [['Einkauf: 6000/6010/6020/6030 + 2600 an 4400', 'Einkauf: Aufwandskonto des Stoffs plus Vorsteuer an Verbindlichkeiten.'], ['Privatentnahme: 3001 an 2880']],
+    steps: [
+      ['In deinem Unterricht werden Stoffe aufwandsorientiert eingekauft. Das heißt: Beim Einkauf buchst du sie sofort als Aufwand.',
+        'Rohstoffe auf 6000, Fremdbauteile auf 6010, Hilfsstoffe auf 6020 und Betriebsstoffe auf 6030. Dazu die Vorsteuer, und im Haben die Verbindlichkeiten.',
+        'Die Bestandskonten 2000 bis 2030 werden erst am Jahresende über die Inventur angepasst.'],
+      ['Nimmt sich der Inhaber Geld für private Zwecke, ist das kein Aufwand. Das Unternehmen hat ja nichts verbraucht.',
+        'Die Entnahme mindert das Eigenkapital über das Privatkonto 3001. Die Buchung lautet: Privatkonto an Kasse.']]
+  });
+
+  def('g-afa', {
+    why: 'Abschreibungen kamen in allen drei Abschlussprüfungen von 2023 bis 2025 vor, meistens zusammen mit Anschaffungskosten und dem Verkauf einer Anlage – jedes Mal über zwanzig Punkte. Sie sind außerdem die Grundlage für die Bewertung des Anlagevermögens.',
+    rule: 'Abschreibung pro Jahr gleich Anschaffungskosten geteilt durch Nutzungsdauer. Im ersten Jahr wird monatsgenau abgeschrieben. Gebucht wird 6520 an das Anlagekonto. Beim Verkauf wird der Restbuchwert mit 6979 ausgebucht.',
+    formulas: [['AfA pro Jahr = AK ÷ Nutzungsdauer'], ['AfA im 1. Jahr = AfA pro Jahr ÷ 12 × Monate'], ['Leistungs-AfA = AK ÷ Gesamtleistung × Leistung des Jahres'], ['Erfolg beim Verkauf = Nettoerlös − Restbuchwert']],
+    steps: [
+      ['Eine Maschine wird jedes Jahr älter und verliert an Wert. Diesen Werteverzehr nennt man Abschreibung.',
+        'Statt den ganzen Kaufpreis auf einmal als Aufwand zu buchen, verteilt man ihn auf die Jahre, in denen die Maschine genutzt wird – die Nutzungsdauer.'],
+      ['Bei der linearen Abschreibung ist der Betrag jedes Jahr gleich: Anschaffungskosten geteilt durch Nutzungsdauer.',
+        'Eine EDV-Anlage kostet zweihunderttausend Euro und wird fünf Jahre genutzt. Das sind vierzigtausend Euro Abschreibung pro Jahr.',
+        'Der Buchwert sinkt jedes Jahr um diesen Betrag: Nach einem Jahr sind es hundertsechzigtausend, nach zwei Jahren hundertzwanzigtausend Euro.'],
+      ['Gebucht wird: Abschreibungen auf Sachanlagen, Konto 6520, an das Anlagekonto. Das Anlagekonto wird direkt weniger, deshalb steht es im Haben.',
+        'Ist eine Wertminderung dauerhaft und stärker, kommt eine außerplanmäßige Abschreibung auf Konto 6550 dazu.'],
+      ['Im Jahr der Anschaffung wird monatsgenau abgeschrieben. Der Anschaffungsmonat zählt voll. Kaufst du am siebten Oktober, sind es Oktober, November und Dezember – also drei Monate.',
+        'Wird eine Anlage verkauft, buchst du drei Dinge: erstens die Abschreibung bis zum Verkauf, zweitens den Erlös auf 5410 mit Umsatzsteuer, drittens das Ausbuchen des Restbuchwerts mit 6979 an das Anlagekonto.',
+        'Der Erfolg ist Nettoerlös minus Restbuchwert. In der Prüfung 2023 war es ein Gewinn von vierhundert Euro, 2025 ein Verlust von sechshundertfünfundzwanzig Euro.',
+        'Und die Leistungsabschreibung rechnest du so: Anschaffungskosten geteilt durch die Gesamtleistung, mal die Leistung des Jahres.']]
+  });
+
+  def('g-rechnen', {
+    why: 'Zeitanteile, Prozent und Währungen brauchst du bei der Abgrenzung, bei Abschreibungen und bei Fremdwährungsverbindlichkeiten. Ein Rechenfehler hier zieht sich durch die ganze Aufgabe.',
+    rule: 'Monate zählst du einschließlich Anfangs- und Endmonat. Euro gleich Fremdwährung geteilt durch Kurs. Zinsen gleich Kapital mal Zinssatz mal Monate geteilt durch zwölf. Teilergebnisse werden kaufmännisch auf zwei Nachkommastellen gerundet.',
+    formulas: [['Anteil = Betrag ÷ Monate gesamt × Monate'], ['Euro = Fremdwährung ÷ Kurs'], ['Zinsen = Kapital × Zinssatz × Monate ÷ 12']],
+    steps: [
+      ['Viele Aufgaben im Jahresabschluss verlangen Zeitanteile. Du zählst die Monate immer einschließlich Anfangs- und Endmonat.',
+        'Vom ersten Oktober bis zum 31.12. sind es Oktober, November und Dezember – also drei Monate.',
+        'Der Anteil ist: Gesamtbetrag geteilt durch die Zahl aller Monate, mal die Monate, die du suchst.'],
+      ['Wechselkurse stehen als Fremdwährung je ein Euro, zum Beispiel eins Komma drei fünf acht null Dollar für einen Euro.',
+        'Willst du wissen, wie viel Euro das sind, teilst du: Fremdwährungsbetrag geteilt durch Kurs.',
+        'Zur Kontrolle: Ist ein Euro mehr wert als ein Dollar, muss der Eurobetrag kleiner sein als der Dollarbetrag.'],
+      ['Gerundet wird kaufmännisch auf zwei Nachkommastellen. Ist die dritte Stelle eine fünf oder größer, rundest du auf.',
+        'In den Abschlussprüfungen steht ausdrücklich: Alle Teilergebnisse kaufmännisch auf zwei Nachkommastellen runden – und mit dem gerundeten Wert weiterrechnen.']]
+  });
+
+  def('lg5-ja', {
+    why: 'Theoriefragen zum Jahresabschluss sind leichte Punkte: Bestandteile, Aufgaben, Größenklassen. In der Abschlussprüfung 2025 wurde zum Beispiel nach zwei Bestandteilen gefragt.',
+    rule: 'Einzelunternehmen und Personengesellschaften: Bilanz und GuV. Kapitalgesellschaften: Bilanz, GuV und Anhang. Der Lagebericht ist kein Bestandteil. Die Größenklasse ergibt sich aus zwei von drei Merkmalen an zwei Stichtagen.',
+    formulas: [['Kapitalgesellschaft: Bilanz + GuV + Anhang'], ['Größenklasse: 2 von 3 Merkmalen (Bilanzsumme, Umsatz, Arbeitnehmer)']],
+    steps: [
+      ['Am Ende jedes Geschäftsjahres muss jeder Kaufmann einen Jahresabschluss aufstellen.',
+        'Bei Einzelunternehmen und Personengesellschaften besteht er aus Bilanz und Gewinn- und Verlustrechnung. Bei Kapitalgesellschaften wie der GmbH oder der AG kommt der Anhang dazu.',
+        'Der Lagebericht ergänzt den Abschluss, ist aber kein Bestandteil. Genau danach wurde in der Prüfung 2025 gefragt.',
+        'Der Jahresabschluss informiert Eigentümer und Gläubiger. Er ist die Grundlage für die Gewinnverteilung und für die Steuern.'],
+      ['Schauen wir uns eine Aktiengesellschaft an. Der Vorstand stellt den Jahresabschluss auf – in den ersten drei Monaten, bei kleinen Kapitalgesellschaften in sechs Monaten.',
+        'Der Abschlussprüfer prüft ihn. Danach prüft der Aufsichtsrat und stellt ihn fest.',
+        'Die Hauptversammlung beschließt, was mit dem Gewinn passiert. Zum Schluss veröffentlicht der Vorstand den Abschluss.'],
+      ['Wie viel geprüft und veröffentlicht werden muss, hängt von der Größe ab. Die Merkmale sind Bilanzsumme, Umsatzerlöse und die Zahl der Arbeitnehmer.',
+        'Entscheidend sind zwei von drei Merkmalen an zwei aufeinanderfolgenden Stichtagen. Kleine Kapitalgesellschaften müssen nicht geprüft werden.',
+        'Achtung: Die Schwellenwerte stehen in deinen Unterlagen unterschiedlich. Frag deinen Lehrer, welche in der Klausur gelten.']]
+  });
+
+  def('lg5-sollist', {
+    why: 'Erst wenn die Konten mit der Inventur übereinstimmen, kann man einen richtigen Abschluss machen. Diese Buchungen sind kurz und bringen sichere Punkte – wenn du die Gegenkonten kennst.',
+    rule: 'Fehlt Geld in der Kasse ohne Beleg: 6940 an Kasse. Zu viel Geld: Kasse an 5430. Privatentnahme: 3001 an Kasse. Fehlender Verbrauch von Stoffen: Aufwandskonto an Bestandskonto. Falsches Konto: richtiges Konto an falsches Konto.',
+    formulas: [['Differenz = Istbestand − Sollbestand'], ['Kasse zu wenig: 6940 an 2880 · zu viel: 2880 an 5430'], ['Korrektur: richtiges Konto an falsches Konto']],
+    steps: [
+      ['Der erste Schritt des Jahresabschlusses ist der Abgleich von Soll und Ist.',
+        'Im Konto steht der Sollbestand: das, was laut Buchführung da sein müsste. Die Inventur zählt den Istbestand: das, was wirklich da ist.',
+        'Die Inventur ist die Wahrheit. Weicht das Konto ab, passt du es mit einer Nachbuchung an.',
+        'Ursachen sind Buchungsfehler oder Wertänderungen, die nicht gebucht wurden – zum Beispiel Schwund, Diebstahl oder ein vergessener Beleg.'],
+      ['Fehlt Geld in der Kasse und gibt es keinen Beleg, buchst du einen sonstigen Aufwand: 6940 an Kasse.',
+        'Ist mehr Geld in der Kasse als gebucht, ist es ein sonstiger Ertrag: Kasse an 5430.',
+        'Steckt eine Privatentnahme dahinter, buchst du Privatkonto an Kasse.',
+        'Und ganz wichtig, das war ein Fehler auf deinem Aufgabenblatt Nummer sieben: Zwei Differenzen sind zwei getrennte Buchungen. Nicht verrechnen!'],
+      ['Ist der Bestand an Stoffen laut Inventur niedriger, wurde ein Verbrauch nicht gebucht, oder der Wert ist gesunken.',
+        'Beides ist Aufwand: das Aufwandskonto des Stoffs an das Bestandskonto. Zum Beispiel Aufwendungen für Betriebsstoffe an Betriebsstoffe.'],
+      ['Wurde auf ein falsches Konto gebucht, gibt es zwei Wege.',
+        'Erster Weg: Du stornierst die falsche Buchung, indem du sie umdrehst, und buchst danach richtig neu.',
+        'Zweiter Weg, kürzer: die Korrekturbuchung. Sie lautet immer: richtiges Konto an falsches Konto.']]
+  });
+
+  def('lg5-abgr', {
+    why: 'Die zeitliche Abgrenzung war in allen Abschlussprüfungen von 2023 bis 2025 dabei – mit Mieten, Zinsen und Provisionen. Das sind viele Buchungssätze und damit viele Punkte.',
+    rule: 'Aufwand im alten Jahr, Zahlung im neuen: Aufwand an 4890. Ertrag im alten Jahr, Zahlung im neuen: 2690 an Ertrag. Abgegrenzt wird nur der Anteil des alten Jahres. Und: Rechnung da – Steuer ja. Rechnung nein – Steuer nein.',
+    formulas: [['Anteil altes Jahr = Betrag ÷ Monate × Monate im alten Jahr'], ['31.12.: Aufwand an 4890 · 2690 an Ertrag'], ['Bei Zahlung: 4890 an 2800 · 2800 an 2690']],
+    steps: [
+      ['Manchmal gehört ein Aufwand oder Ertrag ins alte Jahr, das Geld fließt aber erst im neuen Jahr.',
+        'Damit der Gewinn stimmt, buchst du am 31.12. trotzdem schon den Aufwand oder Ertrag – und merkst dir die offene Zahlung.',
+        'Beim Aufwand ist das eine sonstige Verbindlichkeit, Konto 4890. Beim Ertrag eine sonstige Forderung, Konto 2690.'],
+      ['Ein Beispiel: Die Miete für Dezember, zweitausend Euro, wird erst am zehnten Januar bezahlt.',
+        'Am 31.12. buchst du: Mietaufwand an sonstige Verbindlichkeiten. Der Aufwand landet im alten Jahr, und wir merken uns die Schuld.',
+        'Am zehnten Januar bezahlst du: sonstige Verbindlichkeiten an Bank. Achtung: Jetzt entsteht kein neuer Aufwand mehr.'],
+      ['Umgekehrt beim Ertrag: Zinsen für das vierte Quartal, dreihundert Euro, bekommen wir erst am achten Januar.',
+        'Am 31.12. buchst du: sonstige Forderungen an Zinserträge. Am achten Januar: Bank an sonstige Forderungen.'],
+      ['Oft geht ein Zeitraum über den Jahreswechsel. Dann grenzt du nur den Anteil des alten Jahres ab.',
+        'Zinsen für November bis Februar, insgesamt zwölfhundert Euro, werden Ende Februar bezahlt. November und Dezember gehören ins alte Jahr: sechshundert Euro.',
+        'Am 31.12. also: Zinsaufwand an sonstige Verbindlichkeiten, sechshundert Euro. Bei der Zahlung löst du die sechshundert auf, und die anderen sechshundert sind Aufwand des neuen Jahres.'],
+      ['Jetzt die Regel deines Lehrers für die Umsatzsteuer: Rechnung da – Steuer ja. Rechnung nein – Steuer nein.',
+        'Liegt die Rechnung am 31.12. schon vor, buchst du die Vorsteuer gleich mit, und 4890 bekommt den Bruttobetrag.',
+        'Liegt noch keine Rechnung vor, buchst du nur netto. Die Vorsteuer kommt erst bei der Zahlung dazu.']]
+  });
+
+  def('lg5-rap', {
+    why: 'Aktive und passive Rechnungsabgrenzung kamen in den Abschlussprüfungen 2015 und 2024 dran. Wer die vier Fälle der Abgrenzungs-Tabelle sicher kann, holt hier volle Punkte.',
+    rule: 'Ausgabe vor dem Stichtag, Aufwand danach: 2900 an Aufwand. Einnahme vor dem Stichtag, Ertrag danach: Ertrag an 4900. Abgegrenzt wird der Anteil, der ins neue Jahr gehört.',
+    formulas: [['Betrag neues Jahr = Betrag ÷ Monate × Monate im neuen Jahr'], ['ARAP: 2900 an Aufwand · PRAP: Ertrag an 4900']],
+    steps: [
+      ['Jetzt ist es genau umgekehrt: Das Geld fließt schon im alten Jahr, der Aufwand oder Ertrag gehört aber ganz oder teilweise ins neue Jahr.',
+        'Haben wir im Voraus bezahlt, haben wir noch einen Anspruch auf eine Leistung. Das ist die aktive Rechnungsabgrenzung, Konto 2900.',
+        'Haben wir im Voraus Geld bekommen, schulden wir noch eine Leistung. Das ist die passive Rechnungsabgrenzung, Konto 4900.'],
+      ['Am ersten Oktober überweisen wir die Kfz-Versicherung für zwölf Monate, zwölfhundert Euro. Zuerst wird alles als Aufwand gebucht.',
+        'Aber nur Oktober bis Dezember gehören ins alte Jahr. Neun Monate gehören ins neue Jahr: neunhundert Euro.',
+        'Am 31.12. kürzt du deshalb den Aufwand: aktive Rechnungsabgrenzung an Versicherungsbeiträge, neunhundert Euro. Am ersten Januar wird daraus wieder Aufwand.',
+        'Genau so eine Aufgabe kam 2024 mit der Kfz-Steuer für einen Transporter.'],
+      ['Am ersten Dezember erhalten wir die Miete für Dezember bis Februar, viertausendfünfhundert Euro. Zwei Monate davon gehören ins neue Jahr.',
+        'Am 31.12. kürzt du den Ertrag: Mieterträge an passive Rechnungsabgrenzung, dreitausend Euro.',
+        'Du kannst auch gleich bei der Zahlung abgrenzen: Bank an Mieterträge und passive Rechnungsabgrenzung. Beide Wege sind richtig.'],
+      ['Eine typische Falle: Viele schreiben 3900 statt 4900. Das ist falsch.',
+        '3900 sind Rückstellungen. Bei einer Rückstellung ist die Höhe ungewiss. Bei einer Vorauszahlung kennen wir den Betrag genau – wir haben das Geld ja schon.']]
+  });
+
+  def('lg5-rst', {
+    why: 'Rückstellungen kamen 2023, 2024 und 2025 in der Abschlussprüfung vor: Steuerberater, Unwetterschaden, Gewerbesteuer. Fast immer werden die Bildung und die spätere Auflösung abgefragt.',
+    rule: 'Bildung am 31.12.: Aufwand an Rückstellung, für Steuern 3800, sonst 3900. Auflösung: Rückstellung an Bank. War sie zu hoch, kommt der Rest auf 5490. War sie zu niedrig, kommt die Differenz auf 6990.',
+    formulas: [['Bildung: Aufwand an 3800 / 3900'], ['Zu hoch geschätzt: Rest an 5490 · zu niedrig: 6990'], ['Differenz = Rückstellung − tatsächlicher Betrag (netto)']],
+    steps: [
+      ['Rückstellungen bildest du für Aufwand des alten Jahres, dessen Höhe oder Fälligkeit noch ungewiss ist. Du musst schätzen.',
+        'Der Unterschied zur sonstigen Verbindlichkeit: Dort steht der Betrag genau fest. Bei der Rückstellung nicht.',
+        'Typische Beispiele sind Steuernachzahlungen, Prozesskosten, Garantieverpflichtungen, Pensionen und unterlassene Instandhaltung.'],
+      ['Am 31.12. buchst du: Aufwandskonto an Rückstellungskonto.',
+        'Für Steuern wie die Gewerbesteuer nimmst du die Steuerrückstellungen, Konto 3800. Für alles andere die sonstigen Rückstellungen, Konto 3900.',
+        'Gebildet wird mit dem geschätzten Nettobetrag, zum Beispiel aus einem Kostenvoranschlag.'],
+      ['Im neuen Jahr kommt die Zahlung. Jetzt vergleichst du die Rückstellung mit dem tatsächlichen Betrag.',
+        'War die Rückstellung zu hoch, ist der Rest ein periodenfremder Ertrag, Konto 5490.',
+        'Passt sie genau, buchst du nur Rückstellung an Bank. War sie zu niedrig, ist die Differenz ein periodenfremder Aufwand, Konto 6990.'],
+      ['Kommt eine Rechnung mit Umsatzsteuer, buchst du die Vorsteuer mit. So war es in der Prüfung 2014 mit einem Anwalt und 2024 mit der Reparatur nach einem Unwetter.',
+        'Die Rückstellung wird aufgelöst, die Differenz geht auf 6990 oder 5490, die Vorsteuer auf 2600. Im Haben stehen Bank oder Verbindlichkeiten mit dem Bruttobetrag.']]
+  });
+
+  def('lg5-grunds', {
+    why: 'Die Bewertungsgrundsätze sind die Begründungen, die du in Prüfungen aufschreiben musst – zum Beispiel: Gegen welchen Bewertungsgrundsatz wird verstoßen? Das wurde 2014 und 2024 gefragt.',
+    rule: 'Für Vermögen gilt das Niederstwertprinzip, für Schulden das Höchstwertprinzip. Gewinne werden erst ausgewiesen, wenn sie realisiert sind. Imparitätsprinzip: Nicht realisierte Verluste müssen, nicht realisierte Gewinne dürfen grundsätzlich nicht ausgewiesen werden.',
+    formulas: [['Vermögen: Niederstwertprinzip · Schulden: Höchstwertprinzip'], ['Imparität: nicht realisierte Verluste MÜSSEN, nicht realisierte Gewinne DÜRFEN NICHT ausgewiesen werden', 'Imparitätsprinzip: Nicht realisierte Verluste müssen, nicht realisierte Gewinne dürfen nicht ausgewiesen werden.']],
+    steps: [
+      ['Wie viel ist eine Maschine wert? Der Kaufpreis? Der heutige Marktwert? Damit niemand seine Bilanz schönrechnet, schreibt das Handelsgesetzbuch die Bewertung vor.',
+        'Oberstes Ziel ist der Schutz der Gläubiger durch Vorsicht: Vermögen lieber etwas zu niedrig, Schulden lieber etwas zu hoch.',
+        'Die Werte der Handelsbilanz gelten grundsätzlich auch für die Steuerbilanz. Das nennt man Maßgeblichkeit.'],
+      ['Paragraf 252 nennt die allgemeinen Grundsätze. Bilanzidentität: Die Eröffnungsbilanz ist die Schlussbilanz des Vorjahres. Going Concern: Wir gehen davon aus, dass das Unternehmen weiterläuft.',
+        'Einzelbewertung: Jeder Gegenstand wird für sich bewertet. Stichtagsprinzip: Es zählen die Verhältnisse am 31.12. – auch wenn man etwas erst später erfährt.',
+        'Dazu kommen Vorsicht, Periodenabgrenzung und Stetigkeit: Einmal gewählte Methoden werden beibehalten.'],
+      ['Das Realisationsprinzip sagt: Gewinne werden erst ausgewiesen, wenn sie realisiert sind, also zum Beispiel durch einen Verkauf.',
+        'Für Vermögen gilt das Niederstwertprinzip: von zwei Werten der niedrigere. Für Schulden gilt das Höchstwertprinzip: von zwei Werten der höhere.',
+        'Und das wichtigste: das Imparitätsprinzip. Nicht realisierte Verluste müssen ausgewiesen werden, nicht realisierte Gewinne dürfen grundsätzlich nicht ausgewiesen werden. Dein Lehrer hat dazu notiert: sehr wichtig für die GLN.']]
+  });
+
+  def('lg5-av', {
+    why: 'Anschaffungskosten, Abschreibung und Bewertung des Anlagevermögens bringen in den Prüfungen besonders viele Punkte. 2023, 2024 und 2025 war Aufgabe zwei jedes Mal genau dazu.',
+    rule: 'Anschaffungskosten gleich Kaufpreis plus Anschaffungsnebenkosten minus Preisminderungen, jeweils netto. Sachanlagen werden nur bei dauerhafter Wertminderung außerplanmäßig abgeschrieben. Eine Zuschreibung geht höchstens bis zu den Anschaffungskosten.',
+    formulas: [['AK = Kaufpreis + Nebenkosten − Preisminderungen (netto)'], ['Skonto netto = Skonto brutto ÷ 1,19'], ['Wertansatz ≤ Anschaffungskosten']],
+    steps: [
+      ['Ein Anlagegut wird zuerst mit seinen Anschaffungskosten bewertet. Das steht in Paragraf 255.',
+        'Zum Kaufpreis kommen die Anschaffungsnebenkosten: Transport, Montage, Aufbau. Beim Grundstück sind es Notar, Grundbuch und Grunderwerbsteuer.',
+        'Abgezogen werden Preisminderungen: Rabatt, Skonto und eine nachträgliche Gutschrift – immer mit dem Nettobetrag.',
+        'Nicht dazu gehören die Vorsteuer und laufende Kosten wie die jährliche Grundsteuer. Diese Aufgabe kam in jeder Abschlussprüfung von 2023 bis 2025.'],
+      ['Anlagen bleiben lange im Unternehmen. Kurze Wertschwankungen spielen deshalb keine Rolle.',
+        'Außerplanmäßig abgeschrieben wird nur bei einer dauerhaften Wertminderung, zum Beispiel nach einem Wasserschaden oder durch technischen Fortschritt. Das nennt man das gemilderte Niederstwertprinzip.',
+        'Bei Finanzanlagen, zum Beispiel Aktien, darf man auch bei einer vorübergehenden Wertminderung abschreiben.'],
+      ['Eine EDV-Anlage kostet zweihunderttausend Euro, die Nutzungsdauer ist fünf Jahre. Nach zwei Jahren steht sie mit hundertzwanzigtausend Euro in den Büchern.',
+        'Im dritten Jahr werden planmäßig vierzigtausend Euro abgeschrieben. Wegen eines Nachfolgemodells ist sie aber nur noch zwanzigtausend Euro wert.',
+        'Also kommen sechzigtausend Euro außerplanmäßige Abschreibung dazu. Gebucht wird 6520 mit vierzigtausend und 6550 mit sechzigtausend Euro an das Anlagekonto.'],
+      ['Fällt der Grund für eine Abschreibung später weg, muss wieder zugeschrieben werden.',
+        'Aber nie über die Anschaffungskosten hinaus. Bei den Aktien aus Aufgabe 337 sind die Anschaffungskosten von hundertfünfzigtausend Euro die Obergrenze – auch wenn der Kurs auf zweihunderttausend steigt.']]
+  });
+
+  def('lg5-uv', {
+    why: 'Die Durchschnittsbewertung kam in den Prüfungen 2015 und 2023 dran – einmal als Rechnung und einmal als Wahr-oder-falsch-Aussage.',
+    rule: 'Im Umlaufvermögen gilt das strenge Niederstwertprinzip. Durchschnitt gleich Summe der Werte geteilt durch Summe der Mengen, jeweils aus Anfangsbestand und Zugängen. Bilanzansatz gleich Inventurmenge mal den niedrigeren Wert aus Durchschnitt und Tageswert.',
+    formulas: [['Ø = Summe Werte ÷ Summe Mengen (AB + Zugänge)', 'Durchschnitt gleich Summe der Werte geteilt durch Summe der Mengen.'], ['Bilanzansatz = Inventurmenge × niedrigerer Wert aus Ø und Tageswert', 'Bilanzansatz gleich Inventurmenge mal den niedrigeren Wert aus Durchschnitt und Tageswert.']],
+    steps: [
+      ['Im Umlaufvermögen, also bei den Vorräten, gilt das strenge Niederstwertprinzip: Es wird immer der niedrigere Wert genommen – aus Anschaffungskosten und Tageswert.',
+        'Steigt der Preis später wieder, wird zugeschrieben, aber nie über die Anschaffungskosten.'],
+      ['Wurde ein Stoff mehrmals zu verschiedenen Preisen gekauft, rechnest du einen Durchschnitt.',
+        'Du addierst alle Werte aus dem Anfangsbestand und allen Zugängen und teilst durch alle Mengen. Hier sind das sechsundzwanzigtausendsechshundertfünfzig Euro geteilt durch dreizehntausend Stück: zwei Euro fünf.',
+        'Dann vergleichst du mit dem Tageswert von zwei Euro dreißig. Der niedrigere Wert zählt. Fünftausend Stück mal zwei Euro fünf ergibt zehntausendzweihundertfünfzig Euro.',
+        'Achtung: In der Prüfung 2023 stand die Aussage, man teile durch die Inventurmenge. Diese Aussage ist falsch.'],
+      ['Beim permanenten Durchschnitt rechnest du nach jedem Zugang einen neuen Durchschnitt.',
+        'Jeder Abgang wird zum aktuellen Durchschnitt bewertet. Danach kommt der nächste Zugang dazu, und du rechnest wieder: Wert geteilt durch Menge.']]
+  });
+
+  def('lg5-ford', {
+    why: 'Die Forderungsbewertung kam in den Prüfungen 2023 und 2025 vor. Die Rechnung von brutto zu netto entscheidet hier über die Punkte.',
+    rule: 'Zweifelhaft: 2470 an 2400 mit dem Bruttobetrag. Uneinbringlich: 6951 netto und 4800 an 2470 brutto. Bei einer Quote: Bank, 6951 und 4800 an 2470. Zahlung auf eine abgeschriebene Forderung: Bank an 5455 und 4800.',
+    formulas: [['Zweifelhaft: 2470 an 2400 (brutto)'], ['Ausfall netto = Ausfall brutto ÷ 1,19'], ['Quote: 2800 + 6951 + 4800 an 2470']],
+    steps: [
+      ['Forderungen teilst du am Jahresende in drei Gruppen ein, wie bei einer Ampel.',
+        'Einwandfreie Forderungen: Die Zahlung ist sicher. Sie bleiben mit dem Nennbetrag stehen.',
+        'Zweifelhafte Forderungen: Die Zahlung ist unsicher, zum Beispiel wenn ein Insolvenzverfahren eröffnet wurde.',
+        'Uneinbringliche Forderungen: Der Ausfall steht fest. Genau nach diesen drei Gruppen wurde in der Prüfung 2023 gefragt.'],
+      ['Wird eine Forderung zweifelhaft, buchst du sie um: zweifelhafte Forderungen an Forderungen, mit dem Bruttobetrag.',
+        'Die Umsatzsteuer bleibt dabei noch unverändert, denn noch ist nichts verloren.'],
+      ['Steht der Ausfall fest, schreibst du den Nettobetrag ab, auf Konto 6951.',
+        'Die Umsatzsteuer, die in der Forderung steckt, bekommen wir vom Finanzamt zurück. Deshalb steht 4800 im Soll.',
+        'Im Haben steht die zweifelhafte Forderung mit dem Bruttobetrag.'],
+      ['Oft bekommt man noch einen Teil zurück, die Insolvenzquote. Die Quote wird vom Bruttobetrag gerechnet und geht auf die Bank.',
+        'Der Rest ist der Ausfall: netto auf 6951, die Steuer auf 4800. In der Prüfung 2023 waren es zweiundzwanzig Prozent Quote, 2025 ein Nachlass von dreißig Prozent.',
+        'Zahlt ein Kunde später doch noch auf eine schon abgeschriebene Forderung, buchst du einen Ertrag auf 5455, und die Umsatzsteuer lebt wieder auf.']]
+  });
+
+  def('lg5-fw', {
+    why: 'Dein Lehrer hat zur Fremdwährung geschrieben: für GLN und Prüfung sehr wichtig. Sie kam 2014, 2015 und 2024 in der Abschlussprüfung.',
+    rule: 'Euro gleich Fremdwährung geteilt durch den Devisenkassamittelkurs. Restlaufzeit über ein Jahr: der höhere Wert, ein Gewinn wird nicht gebucht. Restlaufzeit bis ein Jahr: immer der Wert am Abschlussstichtag – gesunken 4400 an 5430, gestiegen 6940 an 4400.',
+    formulas: [['Euro = Fremdwährung ÷ Kurs (DKMK)'], ['> 1 Jahr: höherer Wert · ≤ 1 Jahr: Wert am Stichtag'], ['≤ 1 Jahr gesunken: 4400 an 5430 · gestiegen: 6940 an 4400']],
+    steps: [
+      ['Kaufen wir im Ausland ein, schulden wir zum Beispiel Dollar oder Schweizer Franken. Wie viel das in Euro ist, hängt vom Kurs ab – und der ändert sich täglich.',
+        'Bewertet wird mit dem Devisenkassamittelkurs. Und so rechnest du: Euro gleich Fremdwährung geteilt durch Kurs.'],
+      ['Denk immer daran: Es geht um eine Schuld. Steigt ihr Eurowert, müssen wir mehr zahlen. Das ist ein Verlust.',
+        'Sinkt ihr Eurowert, müssen wir weniger zahlen. Das ist ein Gewinn. Beide sind aber noch nicht realisiert, denn bezahlt haben wir noch nicht.'],
+      ['Bei langen Laufzeiten, zum Beispiel einem Darlehen über fünf Jahre, gilt das Höchstwertprinzip: Der höhere Wert aus Zugang und Stichtag wird angesetzt.',
+        'Ist der Wert gestiegen, buchst du den Verlust: 6940 an das Darlehenskonto. Ist er gesunken, buchst du gar nichts.'],
+      ['Bei kurzen Laufzeiten bis zu einem Jahr wird immer der Wert am Abschlussstichtag angesetzt – egal, ob er höher oder niedriger ist.',
+        'Ist der Wert gesunken, buchst du einen nicht realisierten Gewinn: Verbindlichkeiten an 5430. Das Imparitätsprinzip wird dabei durchbrochen.',
+        'Ist er gestiegen, buchst du den Verlust: 6940 an Verbindlichkeiten. Das Imparitätsprinzip ist gewahrt.',
+        'Genau das kam 2024 mit Schweizer Franken dran: Zahlungsziel dreißig Tage, und der Wert sank um vierunddreißig Euro.'],
+      ['So schreibst du die Begründung in der Prüfung: Bei Restlaufzeiten bis zu einem Jahr ist die Fremdwährungsverbindlichkeit zum Devisenkassamittelkurs am Abschlussstichtag zu bewerten.',
+        'Dadurch entsteht ein nicht realisierter Gewinn. Das Imparitätsprinzip wurde durchbrochen.']]
+  });
+
+  def('lg5-bilanz', {
+    why: 'Am Ende des Abschlusses steht die fertige Bilanz. In Theoriefragen musst du Posten richtig einordnen und Rücklagen erklären können.',
+    rule: 'Aktiva: A Anlagevermögen, B Umlaufvermögen, C Rechnungsabgrenzung. Passiva: A Eigenkapital, B Rückstellungen, C Verbindlichkeiten, D Rechnungsabgrenzung. Die gesetzliche Rücklage einer AG: jedes Jahr mindestens fünf Prozent des Jahresüberschusses, bis zehn Prozent des Grundkapitals erreicht sind.',
+    formulas: [['Gesetzliche Rücklage: 5 % des JÜ, bis 10 % des Grundkapitals', 'Gesetzliche Rücklage: fünf Prozent des Jahresüberschusses, bis zehn Prozent des Grundkapitals erreicht sind.']],
+    steps: [
+      ['Kapitalgesellschaften gliedern ihre Bilanz nach Paragraf 266.',
+        'Auf der Aktivseite stehen: A Anlagevermögen, B Umlaufvermögen und C Rechnungsabgrenzung. Auf der Passivseite: A Eigenkapital, B Rückstellungen, C Verbindlichkeiten und D Rechnungsabgrenzung.',
+        'Sonstige Forderungen gehören zu B zwei, Forderungen und sonstige Vermögensgegenstände. Die aktive Abgrenzung 2900 steht unter C.'],
+      ['Rücklagen sind ein Polster im Eigenkapital. Offene Rücklagen stehen in der Bilanz. Stille Rücklagen sieht man nicht – sie entstehen durch Unterbewertung von Vermögen oder Überbewertung von Schulden.',
+        'Eine Aktiengesellschaft muss jedes Jahr mindestens fünf Prozent des Jahresüberschusses in die gesetzliche Rücklage stellen, bis zehn Prozent des Grundkapitals erreicht sind.']]
+  });
+
+  def('lg5-guv', {
+    why: 'Die GuV zeigt, wie der Gewinn entstanden ist. In Klausuren wird oft gefragt, wo ein Konto in der Staffel steht oder was ein Zwischenergebnis bedeutet.',
+    rule: 'Gesamtleistung minus Materialaufwand ergibt das Rohergebnis. Rohergebnis minus Personalaufwand, Abschreibungen und sonstige betriebliche Aufwendungen ergibt das Betriebsergebnis. Danach folgen Finanzergebnis und Steuern bis zum Jahresüberschuss.',
+    formulas: [['Gesamtleistung − Materialaufwand = Rohergebnis'], ['Rohergebnis − Personal − Abschreibungen − sonst. Aufwand = Betriebsergebnis', 'Rohergebnis minus Personal, Abschreibungen und sonstiger Aufwand gleich Betriebsergebnis.']],
+    steps: [
+      ['Die GuV einer Kapitalgesellschaft wird in Staffelform aufgestellt: Man beginnt oben mit den Umsatzerlösen und zieht Schritt für Schritt ab.',
+        'Umsatzerlöse, plus oder minus Bestandsveränderungen, plus aktivierte Eigenleistungen und sonstige betriebliche Erträge ergeben die Gesamtleistung.',
+        'Minus Materialaufwand ergibt das Rohergebnis. Minus Personalaufwand, Abschreibungen und sonstige betriebliche Aufwendungen ergibt das Betriebsergebnis.',
+        'Danach kommen das Finanzergebnis und die Steuern. Ganz unten steht der Jahresüberschuss oder Jahresfehlbetrag.'],
+      ['Jetzt ordnest du Konten zu: Umsatzerlöse 5000, Materialaufwand die Konten 6000 bis 6080, Personalaufwand 6200 bis 6400, Abschreibungen 6520 und 6550.',
+        'Die Gewerbesteuer gehört zu den Steuern vom Einkommen und Ertrag. Kfz-Steuer und Grundsteuer sind sonstige Steuern.']]
+  });
+
+  RW.Narration = N;
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
 /* ui/dom.js */
 /* RW GLN Coach – kleine DOM-Hilfen, Icons, Toast, Dialog */
 (function (RW) {
@@ -3750,6 +4783,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
     teach: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/>'
   };
   D.icon = function (name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; };
@@ -4258,6 +5292,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     }
     const rep = LS.toRepeat()[0];
     if (rep) out.push({ text: 'Wiederholen: „' + RW.Topics.byId[rep].title + '“ – Wissenstest erneut machen.', href: '#lernen/' + rep });
+    if (RW.Course && s.video && s.video.wrong && s.video.wrong.length >= 3) out.push({ text: 'Videokurs: ' + s.video.wrong.length + ' falsch beantwortete Quizfragen wiederholen.', href: '#video/fehler' });
     const lastEx = s.exams[s.exams.length - 1];
     if (started.length >= 8 && (!lastEx || Date.now() - lastEx.ts > 7 * 86400000)) out.push({ text: 'Zeit für eine GLN-Simulation unter echten Bedingungen.', href: '#gln' });
     const fey = started.filter(function (t) { return SRS.mastery(s.topics[t.id]) >= 0.6 && !s.feynman[t.id]; })[0];
@@ -4560,7 +5595,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
       const phase = r ? r.phase : 0;
       const un = LS.unlocked(id);
       const back = r && r.returnTo && RW.Topics.byId[r.returnTo] ? r.returnTo : '';
-      host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#unterricht">Unterricht</a> · Kapitel ' + esc(T.ch) + '</div><h1>' + esc(T.title) + '</h1><div class="row" style="margin-top:8px">' + chip(id) + '<a class="small" href="#thema/' + id + '">Spickzettel</a><button class="btn ghost small" data-tut>Tutor fragen</button></div></div></div>' +
+      host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#unterricht">Unterricht</a> · Kapitel ' + esc(T.ch) + '</div><h1>' + esc(T.title) + '</h1><div class="row" style="margin-top:8px">' + chip(id) + '<a class="small" href="#video/' + id + '">Als Video ansehen</a><a class="small" href="#thema/' + id + '">Spickzettel</a><button class="btn ghost small" data-tut>Tutor fragen</button></div></div></div>' +
         (back ? '<div class="notice blue">Du lernst gerade eine Grundlage für „' + esc(RW.Topics.byId[back].title) + '“. Sobald du die Grundlagen verstanden hast, geht es dort weiter. <a href="#lernen/' + back + '">Jetzt zurück</a></div>' : '') +
         (phase >= 1 ? '<nav class="phases" aria-label="Phasen">' + LS.PHASES.map(function (p) {
           const st = p.n === phase ? 'cur' : p.n > un ? 'lock' : phaseDone(id, p.n) ? 'done' : 'open';
@@ -4881,6 +5916,505 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 
     draw();
   };
+})(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
+
+/* ui/views-video.js */
+/* RW GLN Coach – Videokurs: Übersicht (#video), Player (#video/<thema>), Abschlusstest (#video/abschluss),
+ * Fehler wiederholen (#video/fehler), Abdeckung (#video/abdeckung). Der Lehrer spricht (Speech), die Tafel baut sich synchron auf,
+ * nach jedem Unterthema kommt eine Quizfrage mit 3-Sekunden-Countdown, danach Erklärung und bei Fehlern eine ähnliche Frage. */
+(function (RW) {
+  'use strict';
+  const U = RW.U, D = RW.DOM, St = RW.Store, C = RW.Course, S = RW.Speech, esc = U.esc;
+  const V = RW.Views = RW.Views || {};
+  const LETTER = ['A', 'B', 'C', 'D'];
+  const SVG = {
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+    replay: '<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg>', mic: '<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V22h2v-3.1A7 7 0 0019 12z"/></svg>' };
+  let P = null; // aktiver Player
+
+  function strip(h) { return C.strip(h); }
+  function cfg() { return C.state().settings; }
+  function pct(x) { return x === null || x === undefined ? '–' : Math.round(x * 100) + ' %'; }
+  function stopAll() { if (P) { P.destroy(); P = null; } S.stop(); }
+  V.videoStop = stopAll;
+
+  /* ================= ÜBERSICHT ================= */
+  function overview(host) {
+    const v = C.state(), ts = C.topics();
+    const done = ts.filter(function (t) { return v.ch[t.id] && v.ch[t.id].done; }).length;
+    const cont = C.continueAt(), CT = RW.Topics.byId[cont];
+    const weak = C.weak().slice(0, 4);
+    const lastTest = v.tests[v.tests.length - 1];
+    let html = '<div class="page-head"><div><h1>Videokurs Rechnungswesen</h1><p>Dein Lehrer erklärt jedes Thema an der Tafel – mit Beispielen, typischen Fehlern, Übungen und Quizfragen mit 3-Sekunden-Countdown. Alles aus deinen Unterlagen und den Abschlussprüfungen.</p></div>' +
+      '<a class="btn primary" href="#video/' + cont + '">' + (v.ch[cont] && Object.keys(v.ch[cont].seen).length ? 'Weiterschauen' : 'Kurs starten') + ': ' + esc(CT.short) + '</a></div>' +
+      '<div class="kpis"><div class="kpi"><b>' + v.points + '</b><span>Punkte</span></div><div class="kpi"><b>' + pct(C.accuracy()) + '</b><span>Trefferquote (' + v.ok + ' von ' + v.n + ')</span></div>' +
+      '<div class="kpi"><b>' + done + ' / ' + ts.length + '</b><span>Kapitel geschafft</span></div><div class="kpi"><b>' + (lastTest ? Math.round(lastTest.pct) + ' %' : '–') + '</b><span>letzter Abschlusstest</span></div></div>' +
+      '<div class="card section"><div class="spread"><h3>Schwierigkeit</h3><span class="small muted">gilt für Beispiele, Kapitel-Quiz, Übungsaufgabe und Abschlusstest</span></div><div class="vlevels">' +
+      C.LEVELS.map(function (l) { return '<button class="vlv' + (v.level === l.k ? ' on' : '') + '" data-lv="' + l.k + '"><b>' + l.t + '</b><span>' + esc(l.d) + '</span><small>' + l.pts + ' Punkte je richtige Antwort</small></button>'; }).join('') + '</div></div>' +
+      '<div class="grid g3 section">' +
+      '<a class="card vact" href="#video/fehler"><b>Falsche Antworten wiederholen</b><span>' + v.wrong.length + ' offen</span></a>' +
+      '<a class="card vact" href="#video/abschluss"><b>Abschlusstest</b><span>über alle ' + ts.length + ' Themen</span></a>' +
+      '<a class="card vact" href="#video/abdeckung"><b>Abdeckung prüfen</b><span>Ist jeder Prüfungspunkt drin?</span></a></div>' +
+      (weak.length ? '<div class="card section"><h3>Deine Schwächen</h3><p class="small muted">Themen mit weniger als 75 % richtigen Antworten.</p><div class="stack">' + weak.map(function (w) { const T = RW.Topics.byId[w.id]; return '<div class="spread"><span>' + esc(T.title) + ' <span class="chip red">' + pct(w.acc) + '</span></span><a class="btn small" href="#video/' + w.id + '">Kapitel wiederholen</a></div>'; }).join('') + '</div></div>' : '') +
+      '<details class="card section" id="vset"><summary><b>Stimme und Einstellungen</b> <span class="small muted">· aktiv: <span id="vset-voice">' + esc(S.label()) + '</span></span></summary><div id="vset-body" style="margin-top:12px"></div></details>' +
+      '<div class="section"><h2>Kapitel</h2></div><div class="topics">';
+    let stage = '';
+    ts.forEach(function (t) {
+      if (t.stage !== stage) { stage = t.stage; html += '<div class="stage-h">' + esc(RW.Topics.STAGES[stage]) + '</div>'; }
+      const c = v.ch[t.id], pr = C.progress(t.id), mins = Math.max(4, Math.round(C.duration(C.chapter(t.id, v.level)) / 60));
+      html += '<a class="trow" href="#video/' + t.id + '"><span class="ch">' + esc(t.ch) + '</span><span><span class="tt">' + esc(t.title) + '</span><br><span class="w">ca. ' + mins + ' min · ' + RW.Lessons[t.id].steps.length + ' Unterthemen' + (c && c.n ? ' · Quiz ' + pct(c.ok / c.n) : '') + '</span></span><span class="tb">' + D.bar(pr) + '</span><span class="ts">' + (c && c.done ? '<span class="chip green">✓ gesehen</span>' : pr > 0 ? '<span class="chip blue">' + Math.round(pr * 100) + ' %</span>' : '<span class="chip">neu</span>') + '</span></a>';
+    });
+    host.innerHTML = html + '</div>';
+    D.$$('[data-lv]', host).forEach(function (b) { b.addEventListener('click', function () { C.state().level = b.getAttribute('data-lv'); St.touch(); overview(host); }); });
+    settingsPanel(D.$('#vset-body', host), function () { const el = D.$('#vset-voice', host); if (el) el.textContent = S.label(); });
+  }
+
+  function settingsPanel(box, onChange) {
+    function paint() {
+      const st = cfg(), list = S.list();
+      box.innerHTML = '<div class="grid g2"><div class="field"><label class="f" for="vs-voice">Stimme</label><select id="vs-voice">' + list.map(function (o) { return '<option value="' + esc(o.id) + '"' + (st.voice === o.id ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') + '</select>' +
+        '<div class="row" style="margin-top:8px"><button class="btn small" id="vs-test">Probe hören</button><span class="small muted">Aktiv: ' + esc(S.label()) + '</span></div></div>' +
+        '<div class="field"><label class="f" for="vs-rate">Sprechtempo</label><select id="vs-rate">' + [[0.8, 'langsam'], [0.9, 'ruhig'], [1, 'normal'], [1.1, 'etwas schneller'], [1.25, 'schnell']].map(function (r) { return '<option value="' + r[0] + '"' + (+st.rate === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label class="f" for="vs-think">Bedenkzeit bei Quizfragen</label><select id="vs-think">' + [3, 5, 8, 15].map(function (n) { return '<option value="' + n + '"' + (+st.think === n ? ' selected' : '') + '>' + n + ' Sekunden' + (n === 3 ? ' (Standard)' : '') + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><span class="f">Optionen</span><label class="row small"><input type="checkbox" id="vs-subs"' + (st.subs ? ' checked' : '') + '> Untertitel anzeigen</label><label class="row small"><input type="checkbox" id="vs-sound"' + (st.sound !== false ? ' checked' : '') + '> Töne beim Countdown</label><label class="row small"><input type="checkbox" id="vs-auto"' + (st.autoplay !== false ? ' checked' : '') + '> Automatisch zur nächsten Szene</label></div></div>' +
+        '<p class="small muted" style="margin-top:8px">Die App nimmt automatisch eine tiefe männliche deutsche Stimme, wenn dein Gerät eine hat. Besonders natürlich: „Microsoft Conrad (Natural)“ in Microsoft Edge unter Windows. Auf iPhone/Mac: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → „Martin“ oder „Yannick“ laden. Die Claude-Stimme gibt es in Chrome/Edge auf claude.ai.' + (S.canListen() ? ' Sprachantworten: Tippe bei einer Quizfrage auf das Mikrofon (oder Taste M) und sag z. B. „B“.' : '') + '</p>';
+      const set = function (k, val) { cfg()[k] = val; St.touch(); if (onChange) onChange(); };
+      D.$('#vs-voice', box).addEventListener('change', function () { set('voice', this.value); paint(); });
+      D.$('#vs-rate', box).addEventListener('change', function () { set('rate', +this.value); });
+      D.$('#vs-think', box).addEventListener('change', function () { set('think', +this.value); });
+      D.$('#vs-subs', box).addEventListener('change', function () { set('subs', this.checked); const cap = D.$('#vcap'); if (cap) cap.hidden = !this.checked; });
+      D.$('#vs-sound', box).addEventListener('change', function () { set('sound', this.checked); });
+      D.$('#vs-auto', box).addEventListener('change', function () { set('autoplay', this.checked); });
+      D.$('#vs-test', box).addEventListener('click', function () { S.say(['Hallo, ich bin dein Lehrer für Rechnungswesen. Wir gehen alles Schritt für Schritt durch – ganz in Ruhe. Am 31.12. buchst du zum Beispiel 6700 an 4890.']).done.catch(function () {}); });
+    }
+    paint();
+    S.onChange(function () { if (document.body.contains(box)) paint(); });
+  }
+
+  /* ================= QUIZ (eine Frage) ================= */
+  /**
+   * Zeigt eine Frage, liest sie vor, startet den Countdown (Bedenkzeit, Standard 3 s), wertet aus und erklärt.
+   * opt: {mode:'learn'|'test', retry, level, onDone({ok, chosen, mc}), say(lines) → Promise}
+   */
+  function quiz(box, mc, opt) {
+    const think = Math.max(1, +cfg().think || 3);
+    let chosen = null, left = think, timer = null, paused = false, finished = false, phase = 'read', stopListen = null;
+    box.innerHTML = '<div class="vq"><div class="vq-head"><span class="chip ' + (opt.retry ? 'amber' : 'blue') + '">' + (opt.retry ? 'Noch einmal – ähnliche Frage' : opt.mode === 'test' ? 'Abschlusstest' : 'Quizfrage') + '</span>' + (opt.badge ? '<span class="small muted">' + esc(opt.badge) + '</span>' : '') + '</div>' +
+      '<div class="vq-q">' + esc(mc.q) + '</div><div class="vq-opts">' + mc.opts.map(function (o, i) { return '<button class="vq-o" data-o="' + i + '" disabled><span class="vq-l">' + LETTER[i] + '</span><span class="vq-t">' + o + '</span></button>'; }).join('') + '</div>' +
+      '<div class="vq-bottom"><div class="vq-cd" aria-live="assertive"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg" id="vq-ring"/></svg><b id="vq-num"></b></div>' +
+      '<div class="vq-hint small" id="vq-hint">Hör zu – gleich hast du ' + think + ' Sekunden.</div>' + (S.canListen() ? '<button class="btn small vq-mic" id="vq-mic" title="Sprachantwort (Taste M)" disabled>' + SVG.mic + '<span>Antwort sagen</span></button>' : '') + '</div>' +
+      '<div class="vq-fb" id="vq-fb" hidden></div></div>';
+    const btns = D.$$('.vq-o', box), ring = D.$('#vq-ring', box), num = D.$('#vq-num', box), hint = D.$('#vq-hint', box), fb = D.$('#vq-fb', box), mic = D.$('#vq-mic', box);
+    const api = { pause: function () { paused = true; clearInterval(timer); }, resume: function () { if (!paused) return; paused = false; if (phase === 'count') tick(true); }, destroy: function () { finished = true; clearInterval(timer); if (stopListen) stopListen(); },
+      key: function (k) { if (phase !== 'count') return false; const i = '1234'.indexOf(k) >= 0 ? +k - 1 : 'abcd'.indexOf(k.toLowerCase()); if (i >= 0 && i < mc.opts.length) { choose(i); return true; } if (k.toLowerCase() === 'm' && mic) { mic.click(); return true; } return false; } };
+    btns.forEach(function (b) { b.addEventListener('click', function () { choose(+b.getAttribute('data-o')); }); });
+    if (mic) mic.addEventListener('click', function () {
+      if (phase !== 'count' || stopListen) return;
+      mic.classList.add('on'); hint.textContent = 'Ich höre zu …';
+      stopListen = S.listen(function (text) { const i = matchSpoken(text, mc); hint.textContent = '„' + text + '“'; if (i >= 0) choose(i); });
+    });
+    function render() { num.textContent = phase === 'count' ? Math.ceil(left) : ''; ring.style.strokeDashoffset = String(119.4 * (1 - Math.max(0, left) / think)); }
+    function tick(resume) {
+      phase = 'count';
+      if (!resume) { btns.forEach(function (b) { b.disabled = false; }); if (mic) mic.disabled = false; hint.textContent = 'Antworte jetzt: tippen, Taste 1–' + mc.opts.length + (mic ? ' oder Mikrofon' : '') + '.'; S.beep('tick'); }
+      box.querySelector('.vq').classList.add('counting');
+      render();
+      const step = S.fast ? 10 : 100;
+      timer = setInterval(function () {
+        if (paused || finished) return;
+        const before = Math.ceil(left);
+        left -= step / 1000 * (S.fast ? 30 : 1);
+        if (Math.ceil(left) < before && left > 0) S.beep('tick');
+        render();
+        if (left <= 0) { clearInterval(timer); reveal(); }
+      }, step);
+    }
+    function choose(i) { if (phase !== 'count' || chosen !== null) return; chosen = i; btns[i].classList.add('picked'); clearInterval(timer); reveal(); }
+    function reveal() {
+      if (finished || phase === 'reveal') return;
+      phase = 'reveal'; box.querySelector('.vq').classList.remove('counting'); num.textContent = '';
+      if (stopListen) { stopListen(); stopListen = null; } if (mic) { mic.disabled = true; mic.classList.remove('on'); }
+      btns.forEach(function (b, i) { b.disabled = true; if (i === mc.ans) b.classList.add('right'); else if (i === chosen) b.classList.add('wrong'); });
+      const res = C.answer(mc, chosen === null ? -1 : chosen, { retry: opt.retry, level: opt.level });
+      S.beep(res.ok ? 'ok' : 'bad');
+      const right = LETTER[mc.ans] + ': ' + strip(mc.opts[mc.ans]);
+      const wrongWhy = chosen !== null && chosen !== mc.ans ? (mc.wrong[chosen] || '') : '';
+      fb.hidden = false;
+      fb.className = 'vq-fb ' + (res.ok ? 'ok' : 'bad');
+      fb.innerHTML = '<b>' + (res.ok ? '✓ Richtig! +' + res.pts + ' Punkte' : chosen === null ? '⏱ Zeit abgelaufen.' : '✗ Leider falsch.') + '</b> ' + (res.ok ? '' : 'Richtig ist ' + esc(right) + '. ') +
+        (wrongWhy ? '<br><span class="vq-err">Dein Fehler: ' + esc(wrongWhy) + '</span>' : '') + '<br><span class="vq-why">' + esc(mc.why) + '</span>';
+      const lines = res.ok ? ['Richtig!', mc.why] : [chosen === null ? 'Die Zeit ist abgelaufen. Richtig ist ' + right + '.' : 'Leider falsch. Richtig ist ' + right + '.'].concat(wrongWhy ? ['Dein Fehler: ' + wrongWhy] : []).concat([mc.why]);
+      const short = opt.mode === 'test' ? [res.ok ? 'Richtig.' : 'Falsch. Richtig ist ' + right + '.'] : lines;
+      opt.say(short).then(function () { if (!finished) { finished = true; opt.onDone({ ok: res.ok, chosen: chosen, mc: mc }); } });
+    }
+    // Frage vorlesen, dann Countdown
+    opt.say([mc.q]).then(function () { if (!finished && phase === 'read') tick(false); });
+    return api;
+  }
+  /** gesprochene Antwort einer Option zuordnen (A/B/C, eins/zwei/drei, Kontonummer, Stichwort) */
+  function matchSpoken(text, mc) {
+    const t = ' ' + U.norm(text) + ' ';
+    const L = [[' a ', ' ah ', ' antwort a ', ' 1 ', ' eins ', ' erste '], [' b ', ' be ', ' bee ', ' antwort b ', ' 2 ', ' zwei ', ' zweite '], [' c ', ' ce ', ' zeh ', ' antwort c ', ' 3 ', ' drei ', ' dritte '], [' d ', ' de ', ' 4 ', ' vier ', ' vierte ']];
+    for (let i = 0; i < mc.opts.length; i++) if (L[i].some(function (w) { return t.indexOf(w) >= 0; })) return i;
+    let best = -1, bestScore = 0, second = 0;
+    mc.opts.forEach(function (o, i) {
+      const words = U.norm(strip(o)).split(' ').filter(function (w) { return w.length >= 3 || /^\d{4}$/.test(w); });
+      const sc = words.filter(function (w) { return t.indexOf(' ' + w + ' ') >= 0 || (w.length > 4 && t.indexOf(w) >= 0); }).length / Math.max(1, words.length);
+      if (sc > bestScore) { second = bestScore; bestScore = sc; best = i; } else if (sc > second) second = sc;
+    });
+    return bestScore >= 0.5 && bestScore > second ? best : -1;
+  }
+
+  /* ================= PLAYER ================= */
+  function Player(host, topic) {
+    const v = C.state();
+    const self = this;
+    this.topic = topic; this.level = v.level; this.host = host;
+    this.scenes = C.chapter(topic, this.level);
+    this.i = 0; this.state = 'idle'; this.token = 0; this.speech = null; this.quiz = null; this.timer = null;
+    const c = C.chState(topic);
+    this.i = c.last && !c.done && c.last < this.scenes.length ? c.last : 0;
+    this.layout();
+    this.onKey = function (e) {
+      if (/input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) return;
+      if (self.quiz && self.quiz.key(e.key)) { e.preventDefault(); return; }
+      if (e.key === ' ' || e.key === 'k') { e.preventDefault(); self.toggle(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); self.go(self.i + 1, self.state === 'playing'); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); self.go(self.i - 1, self.state === 'playing'); }
+    };
+    document.addEventListener('keydown', this.onKey);
+    this.go(this.i, false);
+  }
+  Player.prototype.layout = function () {
+    const T = RW.Topics.byId[this.topic], lv = C.LV[this.level], self = this;
+    this.host.innerHTML = '<div class="vp"><div class="small muted"><a href="#video">Videokurs</a> · Kapitel ' + esc(T.ch) + ' · <span class="chip blue">' + lv.t + '</span> · <a href="#lernen/' + this.topic + '">Unterricht &amp; Übungen</a></div>' +
+      '<h1 class="vp-h">' + esc(T.title) + '</h1>' +
+      '<div class="vstage" id="vstage"><div class="vscene" id="vscene"></div><div class="vcap" id="vcap"' + (cfg().subs ? '' : ' hidden') + '></div><button class="vbig" id="vbig" aria-label="Abspielen">' + SVG.play + '<span id="vbig-t">Abspielen</span></button></div>' +
+      '<div class="vctl"><button class="vbtn" data-c="prev" aria-label="Vorherige Szene">' + SVG.prev + '</button><button class="vbtn vplay" data-c="play" aria-label="Abspielen/Pause">' + SVG.play + '</button><button class="vbtn" data-c="next" aria-label="Nächste Szene">' + SVG.next + '</button><button class="vbtn" data-c="replay" aria-label="Szene wiederholen">' + SVG.replay + '</button>' +
+      '<div class="vtl" id="vtl">' + this.scenes.map(function (s, i) { return '<button class="vseg k-' + s.kind + '" data-j="' + i + '" title="' + esc(s.title) + '"></button>'; }).join('') + '</div>' +
+      '<span class="vnum" id="vnum"></span><select class="vspeed" id="vspeed" aria-label="Tempo">' + [0.8, 0.9, 1, 1.1, 1.25].map(function (r) { return '<option value="' + r + '"' + (+cfg().rate === r ? ' selected' : '') + '>' + String(r).replace('.', ',') + '×</option>'; }).join('') + '</select>' +
+      '<button class="vbtn vcc' + (cfg().subs ? ' on' : '') + '" data-c="cc" aria-label="Untertitel">UT</button></div>' +
+      '<div class="vvoice small muted" id="vvoice">Sprecher: ' + esc(S.label()) + ' · Leertaste = Pause, ← → = Szene zurück/vor</div>' +
+      '<div class="grid g2 section"><div class="card"><h3>Kapitelstruktur</h3><ol class="vlist" id="vlist">' + this.scenes.map(function (s, i) { return '<li><button data-j="' + i + '"><span class="vk">' + kindLabel(s.kind) + '</span>' + esc(s.title) + '</button></li>'; }).join('') + '</ol></div>' +
+      '<div class="card"><h3>Dein Stand in diesem Kapitel</h3><div id="vstat"></div><details style="margin-top:10px"><summary class="small"><b>Stimme und Einstellungen</b></summary><div id="vset2" style="margin-top:10px"></div></details></div></div></div>';
+    const h = this.host;
+    D.$('#vbig', h).addEventListener('click', function () { self.play(); });
+    D.$$('[data-c]', h).forEach(function (b) { b.addEventListener('click', function () {
+      const c = b.getAttribute('data-c');
+      if (c === 'play') self.toggle(); else if (c === 'prev') self.go(self.i - 1, self.state === 'playing' || self.state === 'waiting'); else if (c === 'next') self.go(self.i + 1, self.state === 'playing' || self.state === 'waiting');
+      else if (c === 'replay') self.go(self.i, true); else if (c === 'cc') { cfg().subs = !cfg().subs; St.touch(); D.$('#vcap', h).hidden = !cfg().subs; b.classList.toggle('on', cfg().subs); }
+    }); });
+    D.$$('[data-j]', h).forEach(function (b) { b.addEventListener('click', function () { self.go(+b.getAttribute('data-j'), true); }); });
+    D.$('#vspeed', h).addEventListener('change', function () { cfg().rate = +this.value; St.touch(); });
+    settingsPanel(D.$('#vset2', h), function () { const el = D.$('#vvoice', h); if (el) el.firstChild.textContent = 'Sprecher: ' + S.label() + ' · Leertaste = Pause, ← → = Szene zurück/vor'; });
+    this.stat();
+  };
+  function kindLabel(k) { return { title: '▶', card: 'i', board: '✎', quiz: '?', rule: '∑', terms: 'Aa', example: '1·2', mistakes: '✗', recall: '💭', exercise: '✍', end: '★' }[k] || '•'; }
+  Player.prototype.stat = function () {
+    const c = C.chState(this.topic), el = D.$('#vstat', this.host); if (!el) return;
+    el.innerHTML = '<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>' + c.pts + '</b><span>Punkte</span></div><div class="kpi"><b>' + (c.n ? Math.round(c.ok / c.n * 100) + ' %' : '–') + '</b><span>Treffer (' + c.ok + '/' + c.n + ')</span></div><div class="kpi"><b>' + Math.round(C.progress(this.topic) * 100) + ' %</b><span>gesehen</span></div></div>';
+  };
+  Player.prototype.ui = function () {
+    const h = this.host, self = this;
+    const playBtn = D.$('.vplay', h); if (playBtn) playBtn.innerHTML = this.state === 'playing' || this.state === 'waiting' ? SVG.pause : SVG.play;
+    const big = D.$('#vbig', h); if (big) { big.hidden = this.state === 'playing' || this.state === 'waiting'; big.classList.toggle('corner', this.state === 'paused' || (this.i > 0 && this.state !== 'ended')); D.$('#vbig-t', h).textContent = this.state === 'paused' ? 'Weiter' : this.state === 'ended' ? 'Nochmal' : this.i > 0 && this.state === 'idle' ? 'Weiter ab hier' : 'Abspielen'; }
+    D.$$('.vseg', h).forEach(function (b, j) { b.classList.toggle('cur', j === self.i); b.classList.toggle('seen', !!C.chState(self.topic).seen[self.scenes[j].key]); });
+    D.$$('#vlist button', h).forEach(function (b, j) { b.classList.toggle('cur', j === self.i); b.classList.toggle('seen', !!C.chState(self.topic).seen[self.scenes[j].key]); });
+    const num = D.$('#vnum', h); if (num) num.textContent = 'Szene ' + (this.i + 1) + ' / ' + this.scenes.length;
+  };
+  Player.prototype.caption = function (t) { const cap = D.$('#vcap', this.host); if (cap) { cap.textContent = t || ''; cap.classList.toggle('empty', !t); } };
+  Player.prototype.clear = function () {
+    this.token++;
+    if (this.speech) { this.speech.stop(true); this.speech = null; }
+    if (this.quiz) { this.quiz.destroy(); this.quiz = null; }
+    clearTimeout(this.timer);
+  };
+  Player.prototype.destroy = function () { this.clear(); document.removeEventListener('keydown', this.onKey); };
+  Player.prototype.say = function (lines, onLine) {
+    const self = this, tok = this.token;
+    if (this.speech) this.speech.stop(true);
+    const h = S.say(lines, { onLine: function (k) { if (tok !== self.token) return; self.caption(lines[k]); if (onLine) onLine(k); } });
+    this.speech = h;
+    return h.done.then(function () { if (self.speech === h) self.speech = null; if (tok === self.token) self.caption(''); }, function (err) {
+      if (err && err.code === 'no_gesture' && tok === self.token) { self.state = 'paused'; self.resumeFn = function () { self.go(self.i, true); }; self.ui(); }
+      return new Promise(function () {}); // gestoppt: Kette endet hier
+    });
+  };
+  Player.prototype.toggle = function () { if (this.state === 'waiting') return; if (this.state === 'playing') this.pause(); else this.play(); };
+  Player.prototype.play = function () {
+    S.unlock();
+    if (this.state === 'waiting') return;
+    if (this.state === 'paused') {
+      this.state = 'playing';
+      if (this.resumeFn) { const f = this.resumeFn; this.resumeFn = null; f(); }
+      else { if (this.speech) this.speech.resume(); if (this.quiz) this.quiz.resume(); }
+      this.ui(); return;
+    }
+    if (this.state === 'ended') { this.go(0, true); return; }
+    this.run();
+  };
+  Player.prototype.pause = function () {
+    if (this.state !== 'playing' && this.state !== 'waiting') return;
+    this.state = 'paused';
+    if (this.speech) this.speech.pause();
+    if (this.quiz) this.quiz.pause();
+    clearTimeout(this.timer);
+    if (!this.speech && !this.quiz) { const self = this; this.resumeFn = function () { self.complete(); }; }
+    this.ui();
+  };
+  Player.prototype.go = function (i, autoplay) {
+    if (i < 0 || i >= this.scenes.length) return;
+    this.clear();
+    this.i = i; this.state = 'idle'; this.resumeFn = null;
+    this.render();
+    this.ui();
+    if (autoplay) this.run();
+  };
+  /** Szene zeichnen (noch ohne Ton) */
+  Player.prototype.render = function () {
+    const sc = this.scenes[this.i], box = D.$('#vscene', this.host), T = RW.Topics.byId[this.topic];
+    this.caption('');
+    box.className = 'vscene k-' + sc.kind;
+    let h = '';
+    if (sc.kind === 'title') h = '<div class="vt"><div class="vt-ch">' + esc(sc.sub) + '</div><h2 class="vf">' + esc(sc.title) + '</h2><div class="vf vt-agenda">' + RW.Lessons[this.topic].steps.map(function (s, k) { return '<span>' + (k + 1) + '. ' + esc(s.t) + '</span>'; }).join('') + '</div></div>';
+    else if (sc.kind === 'card') h = '<div class="vslide"><div class="vslide-h">' + (sc.icon ? '<span class="vicon">' + sc.icon + '</span>' : '') + esc(sc.title) + '</div><div class="vf">' + sc.html + '</div></div>';
+    else if (sc.kind === 'board') h = '<section class="board vboard"><h2>' + esc(sc.title) + '</h2>' + sc.html + '</section>';
+    else if (sc.kind === 'rule') h = '<div class="vslide"><div class="vslide-h">Regeln und Formeln</div><div class="vf">' + sc.html + '</div><div class="vformulas">' + sc.formulas.map(function (f) { return '<div class="vformula vf">' + esc(f[0]) + '</div>'; }).join('') + '</div></div>';
+    else if (sc.kind === 'terms') h = '<div class="vslide"><div class="vslide-h">Fachbegriffe</div><table class="t vterms"><tbody>' + sc.terms.map(function (x) { return '<tr class="vf"><td><b>' + esc(x[0]) + '</b></td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    else if (sc.kind === 'mistakes') h = '<div class="vslide"><div class="vslide-h">Typische Fehler</div><ul class="vmist">' + sc.items.map(function (m) { return '<li class="vf">' + esc(strip(m)) + '</li>'; }).join('') + '</ul></div>';
+    else if (sc.kind === 'example') h = this.exampleHtml(sc);
+    else if (sc.kind === 'quiz' || sc.kind === 'recall') h = '<div class="vquizbox"><div class="vslide-h">' + esc(sc.title) + '</div><div id="vq"></div></div>';
+    else if (sc.kind === 'exercise') h = '<div class="vslide vex"><div class="vslide-h">' + esc(sc.title) + '</div><div id="vex-task"></div><div id="vex-fb"></div>' + (sc.exams.length ? '<div class="vex-more"><b class="small">Prüfungsaufgaben zu diesem Kapitel:</b><div class="row">' + sc.exams.map(function (id) { return '<button class="btn small" data-ex="' + id + '">' + esc(RW.Tasks.byId[id].title.split(' – ')[0]) + '</button>'; }).join('') + '</div></div>' : '') + '<div class="row" style="margin-top:12px"><button class="btn primary" id="vex-next">Weiter im Video</button></div></div>';
+    else if (sc.kind === 'end') {
+      const c = C.chState(this.topic), next = C.topics()[C.topics().findIndex(function (t) { return t.id === T.id; }) + 1];
+      h = '<div class="vslide vend"><div class="vslide-h">★ Kapitel geschafft</div><h2 class="vf">' + esc(T.title) + '</h2><div class="vf kpis"><div class="kpi"><b>' + c.pts + '</b><span>Punkte</span></div><div class="kpi"><b>' + (c.n ? Math.round(c.ok / c.n * 100) + ' %' : '–') + '</b><span>Trefferquote</span></div></div>' +
+        '<div class="vf row">' + (next ? '<a class="btn primary" href="#video/' + next.id + '">Nächstes Kapitel: ' + esc(next.short) + '</a>' : '<a class="btn primary" href="#video/abschluss">Zum Abschlusstest</a>') + '<button class="btn" data-again>Kapitel wiederholen</button><a class="btn" href="#lernen/' + T.id + '">Unterricht &amp; Übungen</a></div></div>';
+    }
+    box.innerHTML = h;
+    if (sc.kind === 'board') { const b = D.$('.vboard', box); Array.prototype.slice.call(b.children, 1).forEach(function (el) { el.classList.add('vf'); }); }
+    const self = this;
+    D.$$('[data-again]', box).forEach(function (b) { b.addEventListener('click', function () { self.go(0, true); }); });
+    if (sc.kind === 'exercise') this.mountExercise(sc);
+    if (sc.kind === 'example') { const ab = D.$('[data-other]', box); if (ab) ab.addEventListener('click', function () { sc.seed = U.seed(); self.go(self.i, true); }); }
+    if (sc.kind === 'title') D.$$('.vf', box).forEach(function (el) { el.classList.add('on'); });
+  };
+  Player.prototype.reveal = function (k, L, map) {
+    const fr = D.$$('#vscene .vf', this.host);
+    const n = map ? map(k) : Math.min(fr.length, Math.ceil((k + 1) * fr.length / Math.max(1, L)));
+    fr.forEach(function (el, j) { if (j < n) el.classList.add('on'); el.classList.toggle('now', j === n - 1); });
+  };
+  Player.prototype.revealAll = function () { D.$$('#vscene .vf', this.host).forEach(function (el) { el.classList.add('on'); el.classList.remove('now'); }); };
+  /** Szene abspielen */
+  Player.prototype.run = function () {
+    const sc = this.scenes[this.i], self = this, tok = ++this.token;
+    this.state = 'playing'; this.ui();
+    const fin = function () { if (tok === self.token) self.complete(); };
+    if (sc.kind === 'quiz') return this.runQuiz(sc, tok);
+    if (sc.kind === 'recall') return this.runRecall(sc, tok);
+    if (sc.kind === 'example') { const L = sc._lines; return this.say(L, function (k) { self.reveal(k, L, function (x) { return x + 1; }); }).then(fin); }
+    if (sc.kind === 'exercise') { this.say(['Jetzt bist du dran. Löse diese Aufgabe in Ruhe – das Video wartet auf dich. Wenn du Hilfe brauchst, nimm einen Hinweis. Danach klickst du auf „Weiter im Video“.']).then(function () { if (tok === self.token) { self.state = 'waiting'; self.ui(); } }); return; }
+    if (sc.kind === 'end') { const c = C.chState(this.topic); return this.say(['Geschafft! Du hast das Kapitel ' + RW.Topics.byId[this.topic].title + ' abgeschlossen.' + (c.n ? ' Deine Trefferquote in diesem Kapitel: ' + Math.round(c.ok / c.n * 100) + ' Prozent.' : '') + ' Wiederhole falsche Antworten regelmäßig – dann sitzt es in der Klausur.'], function () { self.revealAll(); }).then(fin); }
+    const lines = sc.lines || [sc.title];
+    const map = sc.kind === 'terms' || sc.kind === 'mistakes' ? function (k) { return k; } : sc.kind === 'rule' ? function (k) { return k === 0 ? 1 : 1 + sc.formulas.length; } : null;
+    this.say(lines, function (k) { self.reveal(k, lines.length, map); }).then(function () { if (tok === self.token) { self.revealAll(); fin(); } });
+  };
+  Player.prototype.complete = function () {
+    const sc = this.scenes[this.i], self = this;
+    C.mark(this.topic, sc.key, Math.min(this.i + 1, this.scenes.length - 1), this.scenes.length);
+    this.stat();
+    if (this.i >= this.scenes.length - 1) { this.state = 'ended'; this.ui(); return; }
+    if (cfg().autoplay === false) { this.state = 'idle'; this.go(this.i + 1, false); return; }
+    this.ui();
+    const tok = this.token;
+    this.timer = setTimeout(function () { if (tok === self.token && self.state === 'playing') self.go(self.i + 1, true); }, S.fast ? 5 : 700);
+  };
+  Player.prototype.runQuiz = function (sc, tok) {
+    const self = this, box = D.$('#vq', this.host), seed = C.hash(this.topic + sc.key + this.level) + (C.chState(this.topic).n || 0);
+    const first = C.build(sc.desc, seed);
+    if (!first) { this.complete(); return; }
+    const ask = function (mc, retry) {
+      self.quiz = quiz(box, mc, { retry: retry, level: self.level, badge: RW.Topics.byId[self.topic].short, say: function (l) { return self.say(l); },
+        onDone: function (r) {
+          self.quiz = null; self.stat();
+          if (tok !== self.token) return;
+          if (!r.ok && !retry) {
+            const sim = C.build(C.similar(mc.desc, seed + 99991), seed + 7);
+            if (sim) return self.say(['Versuch es noch einmal mit einer ähnlichen Frage.']).then(function () { if (tok === self.token) ask(sim, true); });
+          }
+          self.complete();
+        } });
+    };
+    ask(first, false);
+  };
+  Player.prototype.runRecall = function (sc, tok) {
+    const self = this, box = D.$('#vq', this.host);
+    const cards = sc.cards.map(function (id) { return RW.Cards.byId[id]; }).filter(Boolean);
+    let k = 0;
+    const think = Math.max(1, +cfg().think || 3);
+    const one = function () {
+      if (tok !== self.token) return;
+      if (k >= cards.length) return self.complete();
+      const c = cards[k];
+      box.innerHTML = '<div class="vq"><div class="vq-head"><span class="chip green">Theoriefrage ' + (k + 1) + ' von ' + cards.length + '</span><span class="small muted">erst selbst überlegen</span></div><div class="vq-q">' + esc(c.q) + '</div>' +
+        '<div class="vq-bottom"><div class="vq-cd"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg" id="vr-ring"/></svg><b id="vr-num"></b></div><div class="vq-hint small">Sag die Antwort laut oder im Kopf.</div></div><div class="vq-fb ok" id="vr-a" hidden></div></div>';
+      self.say(['Theoriefrage: ' + c.q]).then(function () {
+        if (tok !== self.token) return;
+        let left = think; const num = D.$('#vr-num', box), ring = D.$('#vr-ring', box);
+        const show = function () { num.textContent = Math.ceil(left); ring.style.strokeDashoffset = String(119.4 * (1 - left / think)); };
+        show(); S.beep('tick');
+        const iv = setInterval(function () {
+          if (tok !== self.token) { clearInterval(iv); return; }
+          if (self.state === 'paused') return;
+          left -= S.fast ? 3 : 0.1; if (left <= 0) { clearInterval(iv); num.textContent = ''; const a = D.$('#vr-a', box); a.hidden = false; a.innerHTML = '<b>Antwort:</b> ' + esc(c.a) + '<div class="row" style="margin-top:8px"><button class="btn small" data-kn="1">Gewusst ✓</button><button class="btn small" data-kn="0">Nicht gewusst ✗</button></div>';
+            D.$$('[data-kn]', a).forEach(function (b) { b.addEventListener('click', function () { St.record({ itemId: 'c:' + c.id, topic: null, score: +b.getAttribute('data-kn'), hints: 0, revealed: false, title: 'Karte: ' + c.q, results: [] }); a.querySelector('.row').innerHTML = '<span class="small muted">Gespeichert – kommt in deinen Wiederholungen.</span>'; }); });
+            self.say(['Die Antwort: ' + c.a]).then(function () { k++; one(); }); } else show();
+        }, 100);
+      });
+    };
+    one();
+  };
+  /** Beispiel: Aufgabe aus dem Generator Schritt für Schritt (Zeilen ↔ Bausteine) */
+  Player.prototype.exampleHtml = function (sc) {
+    const task = RW.Gen.make(sc.gid, sc.level, sc.seed);
+    const frags = [], lines = [];
+    const push = function (html, line) { frags.push(html); lines.push(line); };
+    push('<div class="vex-task"><div class="small muted">' + esc(task.title) + '</div>' + task.text + '</div>', 'Ich rechne dir jetzt ein Beispiel vor. ' + strip(task.text));
+    (task.hints || []).forEach(function (hnt, k) { push('<div class="vthought"><b>Gedanke ' + (k + 1) + ':</b> ' + esc(hnt) + '</div>', (k === 0 ? 'Erster Gedanke: ' : k === 1 ? 'Zweiter Gedanke: ' : 'Dann: ') + hnt); });
+    task.parts.forEach(function (p) {
+      if (p.type === 'booking') {
+        const sol = p.sol[0];
+        if (!sol.length) { push('<div class="vres"><b>' + esc(p.label) + ':</b> Keine Buchung nötig.</div>', p.label + ': Hier ist keine Buchung nötig.'); return; }
+        sol.forEach(function (l) {
+          push('<div class="vbline"><span class="chip ' + (l[0] === 'S' ? 'blue' : 'green') + '">' + (l[0] === 'S' ? 'Soll' : 'Haben') + '</span> <b>' + l[1] + '</b> ' + esc(RW.Accounts.name(l[1])) + ' <span class="tnum">' + U.eur(l[2]) + '</span></div>',
+            l[1] + ' ' + RW.Accounts.name(l[1]) + ' kommt ins ' + (l[0] === 'S' ? 'Soll' : 'Haben') + ', ' + U.eur(l[2]) + ' – ' + shortReason(l[1], l[0]) + '.');
+        });
+        const sum = U.sum(sol.filter(function (l) { return l[0] === 'S'; }), function (l) { return l[2]; });
+        push('<div class="vres">' + D.bookingTable(sol) + '<div class="small">Kontrolle: Soll = Haben = ' + U.eur(sum) + ' ✓</div></div>', 'Zusammen ergibt das den Buchungssatz. Kontrolle: Soll gleich Haben, ' + U.eur(sum) + '.');
+      } else if (p.type === 'number') push('<div class="vres"><b>' + esc(p.label) + ':</b> <span class="vbig-n">' + U.num(p.answer, p.dec === undefined ? 2 : p.dec) + (p.unit === undefined ? ' €' : p.unit ? ' ' + esc(p.unit) : '') + '</span></div>', p.label + ': ' + U.num(p.answer, p.dec === undefined ? 2 : p.dec) + (p.unit === undefined ? ' €' : p.unit ? ' ' + p.unit : '') + '.');
+      else if (p.type === 'choice') push('<div class="vres"><b>' + esc(p.label) + ':</b> ' + esc(Array.isArray(p.answer) ? p.answer.map(function (i) { return p.options[i]; }).join(', ') : p.options[p.answer]) + '</div>', p.label + ': ' + (Array.isArray(p.answer) ? p.answer.map(function (i) { return p.options[i]; }).join(', ') : p.options[p.answer]) + '.');
+      else if (p.type === 'grid') push('<div class="vres"><b>' + esc(p.label) + ':</b> ' + p.rows.map(function (r) { return esc(r.label) + ': ' + r.cells.filter(function (c) { return c.answer !== undefined; }).map(function (c) { return U.num(c.answer, c.dec === undefined ? 2 : c.dec); }).join(' / '); }).join(' · ') + '</div>', 'Die Werte der Tabelle trägst du Zeile für Zeile ein.');
+      else if (p.type === 'text') push('<div class="vres"><b>' + esc(p.label) + ':</b> ' + esc(p.model || '') + '</div>', p.label + ': ' + (p.model || ''));
+    });
+    if (task.explain) push('<div class="vres vsum"><b>Zusammengefasst:</b> ' + task.explain + '</div>', 'Zusammengefasst: ' + strip(task.explain));
+    sc._lines = lines;
+    return '<div class="vslide vexample"><div class="vslide-h">' + esc(sc.title) + ' <button class="btn small" data-other style="margin-left:auto">Anderes Beispiel</button></div>' + frags.map(function (f) { return '<div class="vf">' + f + '</div>'; }).join('') + '</div>';
+  };
+  function shortReason(nr, side) {
+    const a = RW.Accounts.get(nr); if (!a) return '';
+    if (a.type === 'A') return side === 'S' ? 'denn das Aktivkonto nimmt zu' : 'denn das Aktivkonto nimmt ab';
+    if (a.type === 'P') return side === 'H' ? 'denn das Passivkonto nimmt zu' : 'denn das Passivkonto nimmt ab';
+    if (a.type === 'AW') return side === 'S' ? 'denn es entsteht Aufwand' : 'denn der Aufwand wird gemindert';
+    if (a.type === 'E') return side === 'H' ? 'denn es entsteht Ertrag' : 'denn der Ertrag wird gemindert';
+    if (a.type === 'PR') return 'denn die Privatentnahme mindert das Eigenkapital';
+    return 'Abschlusskonto';
+  }
+  Player.prototype.mountExercise = function (sc) {
+    const self = this, box = D.$('#vscene', this.host);
+    const mount = function (desc) {
+      let task = null;
+      if (desc.src === 'gen') task = RW.Gen.make(desc.gid, desc.level);
+      else { task = JSON.parse(JSON.stringify(RW.Tasks.byId[desc.id])); }
+      const key = desc.src === 'gen' ? 'g:' + desc.gid : 't:' + desc.id;
+      D.$('#vex-fb', box).innerHTML = '';
+      RW.TaskView.mount(D.$('#vex-task', box), task, { nextLabel: 'Neue Aufgabe', onNext: function () { mount(desc.src === 'gen' ? desc : sc.task); },
+        onDone: function (res) {
+          St.record({ itemId: key, topic: self.topic, level: task.level, score: res.score, hints: res.hints, revealed: res.revealed, title: task.title, results: res.results });
+          const v = C.state(), c = C.chState(self.topic), lv = C.LV[self.level], pts = res.revealed ? 0 : Math.round(lv.pts * res.score);
+          v.points += pts; c.pts += pts; St.touch(); self.stat();
+          const ok = res.score >= 0.999 && !res.revealed;
+          D.$('#vex-fb', box).innerHTML = '<div class="notice ' + (ok ? 'green' : 'blue') + '" style="margin-top:10px">' + (ok ? '✓ Sehr gut – alles richtig! +' + pts + ' Punkte.' : 'Schau dir die Lösung und die Erklärung genau an. Die Aufgabe kommt in deinen Wiederholungen wieder.' + (pts ? ' +' + pts + ' Punkte.' : '')) + '</div>';
+          self.say([ok ? 'Sehr gut, alles richtig!' : 'Schau dir die Lösung und die Erklärung genau an. Diese Aufgabe kommt in deinen Wiederholungen wieder.']);
+        } });
+    };
+    if (sc.task) mount(sc.task); else D.$('#vex-task', box).innerHTML = '<p class="muted">Zu diesem Kapitel gibt es keine Übungsaufgabe.</p>';
+    D.$$('[data-ex]', box).forEach(function (b) { b.addEventListener('click', function () { mount({ src: 'orig', id: b.getAttribute('data-ex') }); }); });
+    D.$('#vex-next', box).addEventListener('click', function () { self.clear(); self.state = 'playing'; self.complete(); });
+  };
+
+  /* ================= ABSCHLUSSTEST / FEHLER WIEDERHOLEN ================= */
+  function quizRun(host, opts) {
+    // opts: {title, descs, mode:'test'|'repeat', level}
+    const items = opts.descs.map(function (d, i) { return C.build(d, C.hash(JSON.stringify(d)) + i); }).filter(Boolean);
+    const res = [];
+    let i = 0, alive = true, cur = null, speech = null;
+    host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#video">Videokurs</a></div><h1>' + esc(opts.title) + '</h1><p>' + items.length + ' Fragen · je ' + (+cfg().think || 3) + ' Sekunden Bedenkzeit' + (opts.mode === 'test' ? ' · keine zweite Chance während des Tests' : ' · bei Fehlern kommt eine ähnliche Frage') + '</p></div></div>' +
+      '<div class="vstage vstage-q"><div class="vscene k-quiz"><div class="vquizbox"><div class="spread"><div class="vslide-h" id="qr-n"></div><div class="bar" style="flex:1;max-width:260px"><i id="qr-bar" style="width:0%"></i></div></div><div id="vq"><div class="vq"><div class="vq-q">Bereit? Tippe auf Start.</div><div class="row" style="margin-top:14px"><button class="btn primary" id="qr-start">Start</button></div></div></div></div></div><div class="vcap" id="vcap"' + (cfg().subs ? '' : ' hidden') + '></div></div>' +
+      '<div class="row section"><button class="btn" id="qr-pause">Pause</button><a class="btn ghost" href="#video">Beenden</a></div><div id="qr-out"></div>';
+    const box = D.$('#vq', host), cap = D.$('#vcap', host);
+    const say = function (lines) { if (speech) speech.stop(true); const h = S.say(lines, { onLine: function (k) { if (alive) cap.textContent = lines[k]; } }); speech = h; return h.done.then(function () { if (alive) cap.textContent = ''; }, function () { return new Promise(function () {}); }); };
+    const api = { stop: function () { alive = false; if (cur) cur.destroy(); if (speech) speech.stop(true); } };
+    stopAll(); P = { destroy: api.stop };
+    let paused = false;
+    D.$('#qr-pause', host).addEventListener('click', function () { paused = !paused; this.textContent = paused ? 'Weiter' : 'Pause'; if (paused) { if (cur) cur.pause(); if (speech) speech.pause(); } else { if (cur) cur.resume(); if (speech) speech.resume(); } });
+    const keyH = function (e) { if (!alive) { document.removeEventListener('keydown', keyH); return; } if (cur && cur.key(e.key)) e.preventDefault(); };
+    document.addEventListener('keydown', keyH);
+    function next() {
+      if (!alive) return;
+      if (i >= items.length) return finish();
+      D.$('#qr-n', host).textContent = 'Frage ' + (i + 1) + ' von ' + items.length; D.$('#qr-bar', host).style.width = (i / items.length * 100) + '%';
+      const mc = items[i];
+      const ask = function (m, retry) {
+        cur = quiz(box, m, { mode: opts.mode === 'test' ? 'test' : 'learn', retry: retry, level: opts.level, badge: RW.Topics.byId[m.topic] ? RW.Topics.byId[m.topic].short : '', say: say,
+          onDone: function (r) {
+            cur = null;
+            if (!retry) res.push({ mc: m, ok: r.ok, chosen: r.chosen });
+            if (!r.ok && !retry && opts.mode !== 'test') { const sim = C.build(C.similar(m.desc, C.hash(m.id) + i), i + 3); if (sim) return say(['Noch einmal mit einer ähnlichen Frage.']).then(function () { ask(sim, true); }); }
+            setTimeout(function () { i++; next(); }, S.fast ? 5 : 600);
+          } });
+      };
+      ask(mc, false);
+    }
+    function finish() {
+      alive = false; document.removeEventListener('keydown', keyH);
+      const ok = res.filter(function (r) { return r.ok; }).length, pctv = res.length ? ok / res.length * 100 : 0;
+      const per = {}; res.forEach(function (r) { const t = r.mc.topic; per[t] = per[t] || { n: 0, ok: 0 }; per[t].n++; if (r.ok) per[t].ok++; });
+      const weakT = Object.keys(per).filter(function (t) { return per[t].ok < per[t].n; });
+      if (opts.mode === 'test') C.saveTest({ ts: Date.now(), level: opts.level, n: res.length, ok: ok, pct: pctv, per: per });
+      D.$('#qr-bar', host).style.width = '100%';
+      const grade = RW.Exam.grade(pctv, St.state.settings.gradeKey);
+      box.innerHTML = '<div class="vq"><div class="vq-q">' + (opts.mode === 'test' ? 'Ergebnis: ' + ok + ' von ' + res.length + ' richtig (' + Math.round(pctv) + ' %) – das entspricht etwa Note ' + esc(grade) : 'Fertig: ' + ok + ' von ' + res.length + ' im ersten Versuch richtig.') + '</div></div>';
+      D.$('#qr-out', host).innerHTML = '<div class="grid g2 section"><div class="card"><h3>Nach Themen</h3><table class="t"><tbody>' + Object.keys(per).sort(function (a, b) { return per[a].ok / per[a].n - per[b].ok / per[b].n; }).map(function (t) { const T = RW.Topics.byId[t]; return '<tr><td>' + esc(T ? T.title : t) + '</td><td class="n"><span class="chip ' + (per[t].ok === per[t].n ? 'green' : per[t].ok ? 'amber' : 'red') + '">' + per[t].ok + '/' + per[t].n + '</span></td><td class="n">' + (per[t].ok < per[t].n ? '<a class="btn small" href="#video/' + t + '">Kapitel</a>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<div class="card"><h3>Deine Fehler mit Erklärung</h3>' + (res.filter(function (r) { return !r.ok; }).map(function (r) { return '<div class="vrev"><b>' + esc(r.mc.q.slice(0, 220)) + '</b><div class="small">Richtig: ' + esc(strip(r.mc.opts[r.mc.ans])) + (r.chosen !== null && r.chosen >= 0 && r.mc.wrong[r.chosen] ? '<br>Dein Fehler: ' + esc(r.mc.wrong[r.chosen]) : '') + '<br><span class="muted">' + esc(r.mc.why) + '</span></div></div>'; }).join('') || '<p class="muted">Keine Fehler – stark!</p>') + '</div></div>' +
+        '<div class="row section"><a class="btn primary" href="#video/fehler">Falsche Antworten wiederholen</a><a class="btn" href="#video">Zur Übersicht</a>' + (weakT.length ? '<a class="btn" href="#video/' + weakT[0] + '">Schwächstes Kapitel ansehen</a>' : '') + '</div>';
+      say([opts.mode === 'test' ? 'Der Test ist fertig. Du hast ' + ok + ' von ' + res.length + ' Fragen richtig beantwortet. Das sind ' + Math.round(pctv) + ' Prozent.' + (weakT.length ? ' Schau dir die Kapitel mit Fehlern noch einmal an.' : ' Hervorragend!') : 'Fertig! Wiederhole das regelmäßig.']);
+    }
+    D.$('#qr-start', host).addEventListener('click', function () { S.unlock(); next(); });
+    return api;
+  }
+  function finalTestStart(host) {
+    const v = C.state();
+    host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#video">Videokurs</a></div><h1>Abschlusstest</h1><p>Zwei Fragen zu jedem der ' + C.topics().length + ' Themen – gemischt, mit Countdown. Am Ende siehst du Punkte, Trefferquote, Note (nach deinem Notenschlüssel), deine Schwächen und alle Fehler mit Erklärung.</p></div></div>' +
+      '<div class="card"><h3>Schwierigkeit</h3><div class="vlevels">' + C.LEVELS.map(function (l) { return '<button class="vlv' + (v.level === l.k ? ' on' : '') + '" data-lv="' + l.k + '"><b>' + l.t + '</b><span>' + esc(l.d) + '</span></button>'; }).join('') + '</div><div class="row section"><button class="btn primary" id="ft-go">Test vorbereiten</button></div></div>' +
+      (v.tests.length ? '<div class="card section"><h3>Bisherige Tests</h3><table class="t"><tbody>' + v.tests.slice().reverse().map(function (t) { return '<tr><td>' + U.fmtDate(new Date(t.ts)) + '</td><td>' + C.LV[t.level].t + '</td><td class="n">' + t.ok + '/' + t.n + '</td><td class="n"><b>' + Math.round(t.pct) + ' %</b></td></tr>'; }).join('') + '</tbody></table></div>' : '');
+    D.$$('[data-lv]', host).forEach(function (b) { b.addEventListener('click', function () { C.state().level = b.getAttribute('data-lv'); St.touch(); finalTestStart(host); }); });
+    D.$('#ft-go', host).addEventListener('click', function () { quizRun(host, { title: 'Abschlusstest (' + C.LV[v.level].t + ')', descs: C.finalTest(v.level), mode: 'test', level: v.level }); });
+  }
+  function repeatWrong(host) {
+    const v = C.state();
+    if (!v.wrong.length) { host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#video">Videokurs</a></div><h1>Falsche Antworten wiederholen</h1><p>Gerade ist nichts offen – alle Fragen, die du falsch hattest, hast du inzwischen richtig beantwortet.</p></div></div><a class="btn primary" href="#video">Zur Übersicht</a>'; return; }
+    quizRun(host, { title: 'Falsche Antworten wiederholen', descs: v.wrong.slice(-30).map(function (w) { return w.desc; }), mode: 'repeat', level: v.level });
+  }
+  function coverage(host) {
+    const cv = C.coverage();
+    host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#video">Videokurs</a></div><h1>Abdeckung des Videokurses</h1><p>Automatische Kontrolle: Hat jedes Thema alle Unterthemen mit Quizfrage, Regeln, Beispiel, typische Fehler und Übung? Sind alle Prüfungsaufgaben und Aufgabentypen im Kurs?</p></div></div>' +
+      '<div class="notice ' + (cv.ok ? 'green' : 'red') + '"><b>' + (cv.ok ? '✓ Alles abgedeckt.' : 'Lücken gefunden.') + '</b> ' + cv.rows.length + ' Kapitel · ' + U.sum(cv.rows, function (r) { return r.steps; }) + ' Unterthemen mit je einer Quizfrage · ' + cv.examTasksInCourse + ' von ' + cv.examTasks + ' Prüfungsaufgaben · ' + cv.gensInCourse + ' von ' + cv.gens + ' Aufgabentypen.</div>' +
+      '<div class="scroll section"><table class="t"><thead><tr><th>Kapitel</th><th class="n">Unterthemen</th><th class="n">Formeln</th><th class="n">Fehler</th><th class="n">Aufgabentypen</th><th class="n">Prüfungsaufgaben</th><th class="n">Fragen B / M / F</th><th class="n">Szenen</th><th></th></tr></thead><tbody>' +
+      cv.rows.map(function (r) { return '<tr><td>' + esc(r.ch + ' ' + r.title) + '</td><td class="n">' + r.steps + '</td><td class="n">' + r.formulas + '</td><td class="n">' + r.mistakes + '</td><td class="n">' + r.gens + '</td><td class="n">' + r.exams + '</td><td class="n">' + r.pools.basic + ' / ' + r.pools.mittel + ' / ' + r.pools.fortg + '</td><td class="n">' + r.scenes + '</td><td>' + (r.ok ? '<span class="chip green">✓</span>' : '<span class="chip red">fehlt</span>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="small muted section">Nicht im Kurs (andere Lerngebiete, nicht Jahresabschluss): Gehaltsabrechnung, Kalkulation, Betriebsabrechnungsbogen, Deckungsbeitragsrechnung, Bilanzkennzahlen aus den Prüfungen 2023–2025.</p>';
+  }
+
+  /* ================= ROUTE ================= */
+  V.video = function (host, sub) {
+    stopAll();
+    if (!sub) return overview(host);
+    if (sub === 'abschluss') return finalTestStart(host);
+    if (sub === 'fehler') return repeatWrong(host);
+    if (sub === 'abdeckung') return coverage(host);
+    if (!RW.Topics.byId[sub] || !RW.Narration[sub]) { host.innerHTML = '<div class="empty">Kapitel nicht gefunden. <a href="#video">Zur Übersicht</a></div>'; return; }
+    P = new Player(host, sub);
+  };
+  V.videoPlayer = function () { return P; }; // für Tests
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
 
 /* ui/views-train.js */
@@ -5245,10 +6779,10 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
   'use strict';
   const U = RW.U, D = RW.DOM, St = RW.Store, V = RW.Views;
   const NAV = [
-    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
+    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['video', 'Videokurs', 'play'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
     ['buchung', 'Buchungssätze', 'ledger'], ['aufgaben', 'Aufgaben-Trainer', 'tasks'], ['karten', 'Karteikarten', 'cards'], ['fehler', 'Fehleranalyse', 'error'],
     ['gln', 'GLN-Simulation', 'exam'], ['tutor', 'KI-Tutor', 'tutor'], ['plan', 'Lernplan', 'plan'], ['optionen', 'Optionen', 'gear']];
-  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['heute', 'Heute', 'today'], ['buchung', 'Buchen', 'ledger'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
+  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['video', 'Video', 'play'], ['heute', 'Heute', 'today'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
   const App = {};
   let lastInteract = Date.now();
 
@@ -5256,7 +6790,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     let root = document.getElementById('root');
     if (!root) { root = document.createElement('div'); root.id = 'root'; document.body.appendChild(root); }
     root.innerHTML = '<div class="app"><nav class="spine" id="spine" aria-label="Hauptnavigation"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 6v22M6 12h22" stroke="currentColor" stroke-width="2"/><path d="M9 17h5M9 21h4M20 17h5M20 21h3" stroke="currentColor" stroke-width="1.6" opacity=".8"/></svg><span>RW GLN Coach<small>Lerngebiet 5 · Jahresabschluss</small></span></div>' +
-      '<div class="nav">' + NAV.map(function (n, i) { return (i === 5 || i === 10 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
+      '<div class="nav">' + NAV.map(function (n, i) { return (i === 6 || i === 11 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
       '<div class="main"><header class="topbar"><button id="menu-btn" aria-label="Menü öffnen">' + D.icon('menu') + '</button><span class="t" id="top-t">RW GLN Coach</span></header><main class="content" id="content" tabindex="-1"></main></div>' +
       '<nav class="tabbar" aria-label="Schnellnavigation">' + TABS.map(function (n) { return '<a href="' + (n[0] === 'menu' ? '#' : '#' + n[0]) + '" data-tab="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</nav></div>';
     D.$('#menu-btn').addEventListener('click', function () { D.$('#spine').classList.toggle('open'); });
@@ -5274,6 +6808,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     if (!V[route] && route !== 'thema' && route !== 'ueben') route = 'start';
     if (route === 'lernen' && !parts[1]) route = 'unterricht';
     if (V.examRunning && V.examRunning() && route !== 'gln') { location.hash = '#gln'; D.toast('Die Prüfung läuft noch – erst abgeben oder abbrechen.'); return; }
+    if (V.videoStop) V.videoStop();
     const content = D.$('#content');
     content.innerHTML = '';
     const host = document.createElement('div');
@@ -5281,6 +6816,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     try {
       if (route === 'thema') V.thema(host, parts[1], anchor);
       else if (route === 'lernen') V.lernen(host, parts[1]);
+      else if (route === 'video') V.video(host, parts[1]);
       else if (route === 'ueben') RW.Session.render(host);
       else V[route](host);
     } catch (err) {
@@ -5291,7 +6827,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     D.$$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     D.$$('[data-tab]').forEach(function (a) { if (a.getAttribute('data-tab') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const n = NAV.filter(function (x) { return x[0] === navKey; })[0];
-    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : route === 'lernen' && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : n ? n[1] : 'RW GLN Coach';
+    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : (route === 'lernen' || route === 'video') && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : n ? n[1] : 'RW GLN Coach';
     document.title = 'RW GLN Coach';
   };
 
@@ -5352,6 +6888,7 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
     window.addEventListener('hashchange', App.render);
     App.render();
     RW.Tutor.init();
+    if (RW.Speech) RW.Speech.init();
     RW.Tutor.onReady(function () { if ((location.hash || '').indexOf('#tutor') === 0) App.render(); });
     St.on(function (what) { if (what === 'remote') syncLabel(); });
     St.connectRemote().then(function (ok) { if (App.presetGln() || presetPending) St.touch(); syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });

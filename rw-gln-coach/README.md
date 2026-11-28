@@ -21,6 +21,7 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 |---|---|
 | **Start (Wissensbilanz)** | Links steht, was du kannst, rechts, was fehlt. Außerdem: Gesamtfortschritt, geschätzte Note, richtig/falsch, Lernzeit, Lernserie, fällige Wiederholungen, Empfehlungen. |
 | **Unterricht** | Die App bringt dir jedes der 21 Themen bei wie ein Lehrer an der Tafel – in 5 Phasen (siehe unten). Der Lernpfad zeigt deinen Lernstand je Thema und empfiehlt das nächste erst, wenn das aktuelle sicher sitzt. |
+| **Videokurs** | 21 Kapitel. Ein Sprecher erklärt jedes Thema an der Tafel, die Tafel baut sich dazu Schritt für Schritt auf, mit Untertiteln. Pro Kapitel: Was bedeutet das? → Warum wichtig? → je Unterthema Tafel + Quizfrage → Regeln & Formeln → Fachbegriffe → Beispiel Schritt für Schritt → typische Fehler → Theoriefragen → Kapitel-Quiz → Übungsaufgabe. Dazu drei Stufen (BASIC, MITTEL, FORTGESCHRITTEN), Punkte, Trefferquote, Schwächen, Fehlerwiederholung, Abschlusstest und eine Abdeckungsprüfung. |
 | **Heute lernen** | Kurze Einheiten aus deinem Lernplan: erst Wiederholungen, dann Unterricht bzw. Übung. |
 | **Grundlagen / Lerngebiet 5** | Themenlisten mit Lernstand. Zu jedem Thema gibt es zusätzlich einen Spickzettel: einfach erklärt → Regel → Beispiel → Übung → Verständnisfrage → Feynman-Erklärung. |
 | **Buchungssätze** | Geschäftsfall → Buchungssatz. Die App prüft Konten, Nummern, Soll/Haben, Vollständigkeit und Beträge. |
@@ -58,6 +59,12 @@ Liegt das GLN-Datum höchstens 3 Tage entfernt, zeigt „Heute lernen“ einen f
 Kontonummern werden nicht auswendig gelernt – in der GLN gibt es den Kontenrahmen. In jeder Buchungsaufgabe und in der GLN-Simulation kannst du ihn deshalb über den Knopf „Kontenrahmen“ nachschlagen (Suche nach Nummer oder Name).
 
 Erledigte Blöcke werden abgehakt, Liegengebliebenes kommt am nächsten Tag zuerst. Das GLN-Datum ist auf **Dienstag, 1.12.2026** voreingestellt und lässt sich im Lernplan ändern.
+
+## Videokurs: Bedienung
+- **Abspielen / Pause:** großer Knopf, Play-Taste oder Leertaste. **← / →** springt eine Szene zurück oder vor, **↺** wiederholt die Szene. Über die Zeitleiste oder die Kapitelstruktur springst du direkt zu jedem Unterthema. Die App merkt sich, wo du aufgehört hast.
+- **Quizfragen:** Erst liest der Sprecher die Frage vor. Danach hast du **3 Sekunden** (Countdown 3 – 2 – 1) zum Antworten: tippen, Taste 1–4 oder per Mikrofon („B“ sagen; Mikrofon antippen oder Taste M). Danach kommen die richtige Antwort und die Erklärung, und bei einem Fehler erklärt der Sprecher, was falsch war. Anschließend kommt eine **ähnliche Frage** zum erneuten Versuch. Die Bedenkzeit lässt sich bei Bedarf auf 5, 8 oder 15 Sekunden stellen.
+- **Stimme:** Die App wählt automatisch eine tiefe männliche deutsche Stimme, wenn dein Gerät eine hat. Am besten klingt „Microsoft Conrad (Natural)“ in **Microsoft Edge** unter Windows. Auf iPhone/Mac kannst du unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch die Stimme „Martin“ oder „Yannick“ laden. In Chrome/Edge auf claude.ai gibt es außerdem die Claude-Stimme. Ohne passende Stimme läuft der Kurs mit Untertiteln. Unter „Stimme und Einstellungen“ kannst du Stimme, Tempo, Untertitel, Töne und Bedenkzeit ändern („Probe hören“).
+- **Ehrlich gesagt:** Der „Videokurs“ ist ein animierter, gesprochener Player in der App. Es sind keine MP4-Dateien. Dafür ist alles interaktiv und lässt sich jederzeit anhalten.
 
 ## Wie gelernt wird
 - **Active Recall:** Du antwortest immer zuerst selbst. Bei Karteikarten deckst du erst danach auf.

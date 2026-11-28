@@ -12,7 +12,7 @@
   function fresh() {
     return { v: 1, created: Date.now(), updatedAt: 0,
       settings: { theme: 'auto', glnDate: '', minutesPerDay: 30, daysPerWeek: 5, gradeKey: DEFAULT_GRADES.slice(), sizeClasses: 'skript', examMinutes: 90, name: '' },
-      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, onboarded: false };
+      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, video: {}, onboarded: false };
   }
   function migrate(s) {
     const f = fresh();
@@ -115,7 +115,7 @@
   /* ---------- Geräteübergreifend (claude.ai-Artifact, db-Fähigkeit) ---------- */
   function split(s) {
     return {
-      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, onboarded: s.onboarded },
+      core: { v: s.v, created: s.created, updatedAt: s.updatedAt, settings: s.settings, days: s.days, items: s.items, topics: s.topics, errStats: s.errStats, feynman: s.feynman, custom: s.custom, seen: s.seen, lessons: s.lessons, video: s.video, onboarded: s.onboarded },
       log: { updatedAt: s.updatedAt, errors: s.errors, exams: s.exams }
     };
   }
