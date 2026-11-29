@@ -124,4 +124,32 @@
     s = s.replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').replace(/,\s*,/g, ',').replace(/,\s*([.!?])/g, '$1').trim();
     return s;
   };
+
+  /* ---------- Vorlesen im Unterricht ---------- */
+  const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '', rarr: '→', larr: '←', harr: '↔', euro: '€', ndash: '–', mdash: '—', hellip: '…', sect: '§', times: '×', divide: '÷', le: '≤', ge: '≥', middot: '·', bdquo: '„', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»' };
+  /** HTML einer Tafel in vorlesbare Absätze zerlegen (Tabellen und Grafiken werden nicht vorgelesen) */
+  Say.blocks = function (html) {
+    let h = String(html || '').replace(/<(table|svg|script|style)\b[\s\S]*?<\/\1>/gi, '\n');
+    h = h.replace(/<\s*(br|hr)\b[^>]*>/gi, '\n').replace(/<\/?(p|li|h[1-6]|div|blockquote|dd|dt|dl|ul|ol|figcaption|section|tr)\b[^>]*>/gi, '\n').replace(/<[^>]+>/g, '');
+    h = h.replace(/&(#\d+|[a-z]+);/gi, function (m, e) { if (e[0] === '#') return String.fromCharCode(+e.slice(1)); const v = ENT[e.toLowerCase()]; return v !== undefined ? v : ' '; });
+    return h.split('\n').map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(function (x) { return x.length > 1 && /[A-Za-zÄÖÜäöü0-9]/.test(x); });
+  };
+  /** HTML der „anders erklärt“-Kästen (gleich im Unterricht und in der Aufnahme) */
+  Say.altHtml = function (les, kind) {
+    const a = (les && les.alt) || {};
+    if (kind === 'schritte' && a.schritte) return '<p><b>Schritt für Schritt:</b></p><ol class="flow">' + a.schritte.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+    if (kind === 'einfach' && a.einfach) return '<p><b>Ganz einfach gesagt:</b> ' + a.einfach + '</p>';
+    if (kind === 'alltag' && a.alltag) return '<p><b>Wie im Alltag:</b> ' + a.alltag + '</p>';
+    if (kind === 'tabelle' && a.tabelle) return '<p><b>Als Tabelle:</b></p>' + a.tabelle;
+    if (kind === 'visuell' && a.visuell) return '<p><b>Als Bild:</b></p>' + a.visuell;
+    return '';
+  };
+  Say.ALT_KINDS = ['einfach', 'alltag', 'tabelle', 'visuell', 'schritte'];
+  /** alle vorlesbaren Texte eines Unterrichtsthemas: Einleitung, jede Tafel (Überschrift + Absätze), jede andere Erklärung */
+  Say.lessonLines = function (topic) {
+    const les = RW.Lessons && RW.Lessons[topic]; if (!les) return { intro: [], steps: [], alt: {} };
+    const alt = {};
+    Say.ALT_KINDS.forEach(function (k) { const h = Say.altHtml(les, k); if (h) alt[k] = Say.blocks(h); });
+    return { intro: les.intro ? [les.intro] : [], steps: les.steps.map(function (s) { return [s.t].concat(Say.blocks(s.h)); }), alt: alt };
+  };
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));

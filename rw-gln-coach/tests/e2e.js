@@ -393,6 +393,15 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   const tp = await page.evaluate(() => ({ files: RW.TafelAudio.files.length, t: RW.Speech.audio ? RW.Speech.audio.currentTime : 0, paused: RW.Speech.audio ? RW.Speech.audio.paused : true, pres: !!document.querySelector('#vpres .is-teacher'), lip: !!document.querySelector('#vpres.lipsync'), opts: Array.from(document.querySelectorAll('#vs-voice option')).map(o => o.value).join() }));
   check(tp.pres && (tp.files === 0 || (tp.t > 0.5 && !tp.paused && tp.lip)), 'Tafel-Kurs: Herr Hansen sichtbar' + (tp.files ? ', Sprachbank spielt (' + tp.t.toFixed(1) + ' s), Lip-Sync' : ' (Sprachbank noch leer)'));
   check(tp.opts === '' || tp.opts === 'rec,silent', 'Tafel-Kurs: Stimme nur Herr Hansen oder ohne Ton (' + tp.opts + ')');
+  await page.evaluate(() => { RW.Speech.stop(); location.hash = '#lernen/g-bilanz'; });
+  await page.waitForSelector('[data-go], .board [data-read]');
+  if (await page.$('[data-go]')) await page.click('[data-go]');
+  await page.waitForSelector('.board [data-read="board"]');
+  const canRead = await page.evaluate(() => !document.querySelector('.board [data-read="board"]').disabled);
+  if (canRead) { await page.click('.board [data-read="board"]'); await page.waitForTimeout(2500); }
+  const rd = await page.evaluate(() => ({ t: RW.Speech.audio ? RW.Speech.audio.currentTime : 0, playing: RW.Speech.audio ? !RW.Speech.audio.paused : false, mark: !!document.querySelector('.board .reading') }));
+  check(!canRead || (rd.playing && rd.t > 0.5 && rd.mark), 'Unterricht: „Vorlesen“ an der Tafel – Herr Hansen liest vor, gelesener Absatz markiert' + (canRead ? '' : ' (Aufnahme folgt)'));
+  if (canRead) await page.click('.board [data-read="board"]');
   await page.evaluate(() => { RW.Speech.stop(); RW.Speech.fast = true; location.hash = '#start'; });
   await page.waitForTimeout(300);
 

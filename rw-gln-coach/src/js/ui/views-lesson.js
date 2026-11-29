@@ -10,6 +10,43 @@
   const ALT = [['einfach', 'Einfacher erklären'], ['alltag', 'Alltagsbeispiel'], ['tabelle', 'Als Tabelle'], ['visuell', 'Visuell'], ['schritte', 'Schritt für Schritt'], ['beispiel', 'Anderes Beispiel']];
 
   function strip(h) { return String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* ---------- Vorlesen (Herr Hansen, aufgenommene Stimme) ---------- */
+  const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  function readBtn(key) { return '<button type="button" class="btn small read-btn" data-read="' + key + '">' + SPK + '<span>Vorlesen</span></button>'; }
+  let reading = null;
+  function normT(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ''); }
+  function marks(target, line) {
+    if (!target) return;
+    Array.prototype.forEach.call(target.querySelectorAll('.reading'), function (e) { e.classList.remove('reading'); });
+    if (line === null) return;
+    const want = normT(line);
+    const els = Array.prototype.filter.call(target.querySelectorAll('h2,h3,h4,p,li,blockquote,dd,dt,figcaption,div'), function (e) { return !e.closest('table,svg') && normT(e.textContent) === want; });
+    if (els.length) els[els.length - 1].classList.add('reading');
+  }
+  function stopReading() {
+    if (!reading) return;
+    const r = reading; reading = null;
+    try { r.h.stop(true); } catch (e) { /* */ }
+    r.btn.classList.remove('on'); r.btn.querySelector('span').textContent = 'Vorlesen'; marks(r.target, null);
+  }
+  /** Knopf verdrahten: liest die Zeilen mit Herrn Hansens Stimme vor und markiert den gelesenen Absatz */
+  function wireRead(btn, lines, target) {
+    if (!btn) return;
+    const S = RW.Speech;
+    lines = (lines || []).filter(Boolean);
+    if (!lines.length || !lines.every(function (l) { return S.has(l); })) {
+      btn.disabled = true; btn.title = 'Die Aufnahme dieses Textes folgt noch'; btn.querySelector('span').textContent = 'Vorlesen (folgt)'; return;
+    }
+    btn.addEventListener('click', function () {
+      if (reading && reading.btn === btn) { stopReading(); return; }
+      stopReading(); S.unlock();
+      btn.classList.add('on'); btn.querySelector('span').textContent = 'Stopp';
+      const h = S.say(lines, { onLine: function (k) { if (!document.body.contains(btn)) { stopReading(); return; } marks(target, lines[k]); } });
+      reading = { h: h, btn: btn, target: target };
+      h.done.then(function () { if (reading && reading.h === h) stopReading(); }, function () { if (reading && reading.h === h) stopReading(); });
+    });
+  }
+  V.readAloud = wireRead; V.stopReading = stopReading;
   function teach(html, cls) { return '<div class="teach' + (cls ? ' ' + cls : '') + '"><span class="av" aria-hidden="true">L</span><div class="bub">' + html + '</div></div>'; }
   function chip(id) { const k = LS.status(id); return '<span class="chip ' + LS.CHIP[k] + '">' + esc(LS.LABEL[k]) + '</span>'; }
   V.lessonChip = chip;
@@ -113,6 +150,7 @@
     V.lessonDebug = function () { return view; }; // für die Browser-Tests
 
     function draw() {
+      stopReading();
       const r = LS.peek(id);
       const phase = r ? r.phase : 0;
       const un = LS.unlocked(id);
@@ -139,11 +177,12 @@
       const steps = LS.steps(id);
       const role = RW.Planner.crashRole(St.state, id);
       const crashTip = role === 'check' ? '<div class="notice blue section"><b>Crashkurs:</b> Mach hier zuerst direkt den Wissenstest. Nur wenn du unter 80 % bleibst, lernen wir das Thema richtig – mit Tafel und gemeinsamem Üben.</div>' : role === 'skim' ? '<div class="notice blue section"><b>Crashkurs:</b> Für dieses Thema reicht dir bis Dienstag der <a href="#thema/' + id + '">Spickzettel</a>. Den Unterricht kannst du nach der GLN nachholen.</div>' : '';
-      body.innerHTML = crashTip + teach('<p>' + esc(les.intro) + '</p><p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
+      body.innerHTML = crashTip + teach('<p>' + esc(les.intro) + '</p>' + readBtn('intro') + '<p class="small">So läuft die Stunde: <b>1</b> Theorie verstehen → <b>2</b> Beispiele sehen → <b>3</b> gemeinsam üben → <b>4</b> selbstständig üben → <b>5</b> Wissenstest.</p>') +
         '<div class="grid g2 section"><div class="card"><h3>Das lernst du</h3><ol class="flow small">' + steps.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ol></div>' +
         '<div class="card"><h3>Das brauchst du dafür</h3>' + (pre.length ? '<ul class="plain">' + pre.map(function (p) { return '<li class="spread"><a href="#lernen/' + p + '">' + esc(RW.Topics.byId[p].title) + '</a>' + chip(p) + '</li>'; }).join('') + '</ul><p class="small muted">Fehlt dir etwas davon, prüfe ich es kurz zu Beginn und bringe es dir notfalls zuerst bei.</p>' : '<p class="small muted">Keine Voraussetzungen – du kannst sofort anfangen.</p>') + '</div></div>' +
         (role === 'check' ? '<div class="row section"><button class="btn primary" data-skip>Direkt zum Wissenstest</button><button class="btn" data-go>Unterricht starten</button></div>'
           : '<div class="row section"><button class="btn primary" data-go>Unterricht starten</button><button class="btn ghost" data-skip>Ich kann das schon – direkt zum Wissenstest</button></div>');
+      wireRead(D.$('[data-read="intro"]', body), [les.intro], body);
       D.$('[data-go]', body).addEventListener('click', function () {
         const miss = LS.missing(id);
         if (miss.length) { view.pre = { list: miss, i: 0, failed: [] }; draw(); }
@@ -178,12 +217,14 @@
       r.step = U.clamp(r.step || 0, 0, steps.length - 1);
       const s = steps[r.step];
       const answered = s.ask && r.asks[s.i];
-      body.innerHTML = (r.step === 0 ? teach('<p>' + esc(les.intro) + '</p>') : '') +
+      body.innerHTML = (r.step === 0 ? teach('<p>' + esc(les.intro) + '</p>' + readBtn('intro')) : '') +
         '<div class="spread section"><span class="small muted">Tafel ' + (r.step + 1) + ' von ' + steps.length + '</span><span class="sdots">' + steps.map(function (_, i) { return '<i class="' + (i < r.step ? 'd' : i === r.step ? 'c' : '') + '"></i>'; }).join('') + '</span></div>' +
-        '<section class="board" aria-label="Tafel"><h2>' + esc(s.t) + '</h2>' + s.h + '</section>' +
+        '<section class="board" aria-label="Tafel">' + readBtn('board') + '<h2>' + esc(s.t) + '</h2>' + s.h + '</section>' +
         (s.ask ? '<div class="section">' + teach('<p><b>Jetzt du.</b> Beantworte die Frage – ich warte auf deine Antwort, bevor wir weitermachen.</p>') + '<div id="ask"></div><div id="ask-fb"></div></div>' : '') +
         '<div class="row section"><button class="btn" data-prev' + (r.step === 0 ? ' disabled' : '') + '>Zurück</button><span class="grow"></span><button class="btn primary" data-next' + (s.ask && !answered ? ' disabled title="Erst die Frage beantworten"' : '') + '>' + (r.step === steps.length - 1 ? 'Weiter zu den Beispielen' : 'Weiter') + '</button></div>';
       const nextBtn = D.$('[data-next]', body);
+      wireRead(D.$('[data-read="board"]', body), [s.t].concat(RW.Say.blocks(s.h)), D.$('.board', body));
+      if (r.step === 0) wireRead(D.$('[data-read="intro"]', body), [les.intro], body);
       if (s.ask) {
         const task = LS.askTask(id, s.i); view.cur = task;
         RW.TaskView.mount(D.$('#ask', body), task, { chips: false, nextLabel: r.step === steps.length - 1 ? 'Weiter zu den Beispielen' : 'Weiter an der Tafel',
@@ -417,12 +458,10 @@
       if (kind === 'beispiel') {
         const t = LS.task(id, 1, Math.floor(Math.random() * 5));
         h = '<p><b>Noch ein Beispiel:</b> ' + t.text + '</p>' + t.parts.map(function (p) { return p.type === 'booking' ? D.bookingTable(p.sol[0]) : '<p><b>' + esc(p.label) + ':</b> ' + esc(C.solutionText(p)) + '</p>'; }).join('') + (t.explain ? '<p class="small">' + t.explain + '</p>' : '');
-      } else if (kind === 'schritte') h = '<p><b>Schritt für Schritt:</b></p><ol class="flow">' + les.alt.schritte.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
-      else if (kind === 'einfach') h = '<p><b>Ganz einfach gesagt:</b> ' + les.alt.einfach + '</p>';
-      else if (kind === 'alltag') h = '<p><b>Wie im Alltag:</b> ' + les.alt.alltag + '</p>';
-      else if (kind === 'tabelle') h = '<p><b>Als Tabelle:</b></p>' + les.alt.tabelle;
-      else if (kind === 'visuell') h = '<p><b>Als Bild:</b></p>' + les.alt.visuell;
-      out.innerHTML = '<div class="board small-board section">' + h + '</div>' + (RW.Tutor.available() ? '<div class="row" style="margin-top:8px"><button class="btn small" data-ai>' + (step ? 'KI: genau diese Tafel anders erklären' : 'KI: noch anders erklären') + '</button></div><div class="ai-out"></div>' : '');
+      } else h = RW.Say.altHtml(les, kind);
+      stopReading();
+      out.innerHTML = '<div class="board small-board section">' + (kind !== 'beispiel' ? readBtn('alt') : '') + h + '</div>' + (RW.Tutor.available() ? '<div class="row" style="margin-top:8px"><button class="btn small" data-ai>' + (step ? 'KI: genau diese Tafel anders erklären' : 'KI: noch anders erklären') + '</button></div><div class="ai-out"></div>' : '');
+      if (kind !== 'beispiel') wireRead(D.$('[data-read="alt"]', out), RW.Say.blocks(h), D.$('.board', out));
       const ai = D.$('[data-ai]', out);
       if (ai) ai.addEventListener('click', function () {
         ai.disabled = true;

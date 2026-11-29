@@ -693,3 +693,14 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .vpres.lipsync .mouth .m-t{display:inline;transition:transform 70ms linear}
 .vpres .sh,.vpres .el{transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
 .vpres .sh,.vpres .el,.vpres .mouth,.vpres .m-t,.vpres .eyes{transform-origin:0 0}
+
+/* Vorlesen im Unterricht */
+.board{position:relative}
+.read-btn{float:right;display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 10px}
+.board .read-btn{background:rgba(255,255,255,.12);color:var(--chalk,#f4f2e9);border-color:rgba(255,255,255,.35)}
+.board .read-btn:hover{background:rgba(255,255,255,.2)}
+.read-btn.on{background:#f2c94c;color:#22313f;border-color:#f2c94c}
+.board .read-btn.on{background:#f2c94c;color:#22313f}
+.read-btn[disabled]{opacity:.55;cursor:not-allowed}
+.reading{background:rgba(242,201,76,.22);border-radius:6px;box-shadow:0 0 0 4px rgba(242,201,76,.22);transition:background .2s}
+.teach .read-btn{float:none;margin:4px 0 6px}

@@ -734,3 +734,17 @@ test('Stimme: Kapitel 5 und Tafel-Kurs mit derselben aufgenommenen Stimme, Lip-S
     Object.values(B.clips).forEach(c => assert.ok(c[2] > c[1] && c[2] <= B.files[c[0]].dur + 0.05));
   }
 });
+
+test('Vorlesen im Unterricht: Tafeltexte in Absätze zerlegt, Tabellen ausgelassen, gleiche Texte wie in der Aufnahme', () => {
+  const Y = RW.Say, S = RW.Speech, B = RW.TafelAudio;
+  const bl = Y.blocks('<p>Links steht, <b>was</b> das Unternehmen hat.</p><table><tr><td>Bank</td><td>20.000</td></tr></table><ul><li>Soll &rarr; links</li><li>Haben</li></ul>');
+  assert.deepEqual(bl, ['Links steht, was das Unternehmen hat.', 'Soll → links', 'Haben']);
+  RW.Topics.list.filter(T => RW.Lessons[T.id]).forEach(T => {
+    const L = Y.lessonLines(T.id);
+    assert.equal(L.steps.length, RW.Lessons[T.id].steps.length, T.id);
+    L.steps.forEach(st => assert.ok(st.length >= 1 && st[0], T.id + ': Tafel ohne Überschrift'));
+  });
+  // vollständige Sprachbank: jeder vorlesbare Satz ist aufgenommen
+  const complete = B && B.files.some(f => /lesson-/.test(f.src)) && B.files.filter(f => /lesson-/.test(f.src)).length >= 21;
+  if (complete) RW.Topics.list.filter(T => RW.Lessons[T.id]).forEach(T => { const L = Y.lessonLines(T.id); [L.intro].concat(L.steps, Object.values(L.alt)).forEach(a => a.forEach(t => assert.ok(S.has(t), T.id + ': ' + t.slice(0, 50)))); });
+});

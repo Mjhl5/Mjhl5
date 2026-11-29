@@ -54,8 +54,17 @@ function tafelTexts() {
 function tafelJobs() {
   return tafelTexts().map(g => ({ id: 'tafel-' + g.id, out: 'audio/tafel/' + g.id + '.mp3', units: g.texts.map(t => ({ key: RW.Speech.bankKey(t), text: Y.tts(RW.Speech.speakable(t)), gap: 0.5 })) }));
 }
+function lessonJobs() {
+  const Sp = RW.Speech, have = new Set();
+  tafelTexts().forEach(g => g.texts.forEach(t => have.add(Sp.bankKey(t))));
+  return RW.Topics.list.filter(T => RW.Lessons[T.id]).map(T => {
+    const L = Y.lessonLines(T.id), texts = [];
+    [L.intro].concat(L.steps, Object.values(L.alt)).forEach(arr => arr.forEach(t => { const k = Sp.bankKey(t); if (!have.has(k) && Sp.speakable(t).replace(/[^A-Za-zÄÖÜäöü0-9]/g, '')) { have.add(k); texts.push(t); } }));
+    return { id: 'lesson-' + T.id, out: 'audio/tafel/lesson-' + T.id + '.mp3', units: texts.map(t => ({ key: Sp.bankKey(t), text: Y.tts(Sp.speakable(t)), gap: 0.5 })) };
+  }).filter(j => j.units.length);
+}
 function writeTafel() {
-  const jobs = tafelJobs(), files = [], clips = {};
+  const jobs = tafelJobs().concat(lessonJobs()), files = [], clips = {};
   let have = 0, miss = 0;
   jobs.forEach(j => {
     const f = path.join(BUILD, 'out', j.id + '.json');
@@ -92,15 +101,15 @@ function writeK5() {
 
 if (cmd === 'spec') {
   fs.mkdirSync(BUILD, { recursive: true });
-  const sets = which === 'all' ? ['k5', 'tafel'] : [which];
+  const sets = which === 'all' ? ['k5', 'tafel', 'lesson'] : [which];
   sets.forEach(w => {
-    const jobs = w === 'k5' ? k5Jobs() : tafelJobs();
-    fs.writeFileSync(path.join(BUILD, 'spec-' + w + '.json'), JSON.stringify(Object.assign({}, SETTINGS, w === 'tafel' ? { kbps: 32 } : {}, { jobs: jobs }), null, 1));
+    const jobs = w === 'k5' ? k5Jobs() : w === 'lesson' ? lessonJobs() : tafelJobs();
+    fs.writeFileSync(path.join(BUILD, 'spec-' + w + '.json'), JSON.stringify(Object.assign({}, SETTINGS, w !== 'k5' ? { kbps: 32 } : {}, { jobs: jobs }), null, 1));
     console.log('spec-' + w + '.json:', jobs.length, 'Aufnahmen,', jobs.reduce((n, j) => n + j.units.reduce((m, u) => m + u.text.length, 0), 0), 'Zeichen');
   });
 } else if (cmd === 'apply') {
   if (which === 'k5' || which === 'all') writeK5();
-  if (which === 'tafel' || which === 'all') writeTafel();
+  if (which === 'tafel' || which === 'lesson' || which === 'all') writeTafel();
 } else if (cmd === 'text') {
   const v = K.byId[args[1]]; if (!v) { console.error('Unbekanntes Video'); process.exit(1); }
   K.units(v).forEach(u => console.log(u.key.padEnd(6), Y.tts(u.text)));
