@@ -53,7 +53,7 @@
     D.$$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     D.$$('[data-tab]').forEach(function (a) { if (a.getAttribute('data-tab') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const n = NAV.filter(function (x) { return x[0] === navKey; })[0];
-    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : (route === 'lernen' || route === 'video') && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : route === 'k5' && RW.K5.byId[parts[1]] ? RW.K5.byId[parts[1]].nr + ' ' + RW.K5.byId[parts[1]].title : n ? n[1] : 'RW GLN Coach';
+    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : (route === 'lernen' || route === 'video') && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : route === 'k5' && RW.K5.byId[parts[1]] ? 'Kapitel ' + RW.K5.byId[parts[1]].nr : n ? n[1] : 'RW GLN Coach';
     document.title = 'RW GLN Coach';
   };
 

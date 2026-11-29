@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SCRIPTS = ['core/util.js', 'core/accounts.js', 'core/checker.js', 'core/generators.js', 'core/srs.js', 'core/store.js', 'core/lesson.js', 'core/planner.js', 'core/speech.js', 'core/course.js', 'core/k5.js', 'core/exam.js', 'core/tutor.js',
-  'content/topics.js', 'content/tasks.js', 'content/cards.js', 'content/lessons.js', 'content/narration.js', 'content/k5.js', 'content/k5audio.js', 'ui/dom.js', 'ui/taskview.js', 'ui/session.js', 'ui/views-learn.js', 'ui/views-lesson.js', 'ui/views-video.js', 'ui/anim.js', 'ui/views-k5.js', 'ui/views-train.js', 'ui/views-exam.js', 'ui/app.js'];
+  'content/topics.js', 'content/tasks.js', 'content/cards.js', 'content/lessons.js', 'content/narration.js', 'content/k5.js', 'content/k5-52.js', 'content/k5-52b.js', 'content/k5-53.js', 'content/k5-53b.js', 'content/k5-54.js', 'content/k5audio.js', 'ui/dom.js', 'ui/taskview.js', 'ui/session.js', 'ui/views-learn.js', 'ui/views-lesson.js', 'ui/views-video.js', 'ui/anim.js', 'ui/views-k5.js', 'ui/views-train.js', 'ui/views-exam.js', 'ui/app.js'];
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">';
 const css = fs.readFileSync(path.join(ROOT, 'src/css/app.css'), 'utf8');
 const js = SCRIPTS.map(f => '/* ' + f + ' */\n' + fs.readFileSync(path.join(ROOT, 'src/js', f), 'utf8')).join('\n');

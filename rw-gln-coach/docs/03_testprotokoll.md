@@ -1,6 +1,6 @@
 # Phase 6 – Testprotokoll (26.11.2026)
 
-## Fachlogik (`node --test tests/unit.test.js`): 38 von 38 bestanden
+## Fachlogik (`node --test tests/unit.test.js`): 45 von 45 bestanden
 - **Zahleneingaben:**
   - Gelesen werden 1.234,56 · 1234,56 · 1234.56 · 4.500 · 11.045,66 € · −106,76 · 1,234.50.
   - Ungültige Eingaben (Text, leer, 1,2,3) werden abgelehnt.
@@ -99,6 +99,14 @@
   - Alle Tafeln, 3 Musterbeispiele mit „Soll oder Haben?“-Fragen, 3 Aufgaben gemeinsam gelöst → „Grundlagen verstanden“ → zurück zur Abgrenzung, dort wird nur noch die Umsatzsteuer geprüft.
   - Selbstständig: keine Hinweise, kein Tutor, ein Versuch; 2 von 3 → „geübt“. Wissenstest ohne Hilfe, 100 % → „sicher“, erst dann „Nächstes Thema“.
   - Lernstände bleiben nach Neuladen erhalten; „Heute lernen“ plant Unterrichtsstunden ein.
+
+## Nachtrag 29.11.2026: Kapitel 5 als Erklärvideos
+- **Unit-Tests (7 neue, 45/45 bestanden):** alle 36 Videos vollständig (10 Teile, Quiz nach „Einfach erklärt“ und nach „Buchungssätze“, Prüfungsfrage, 3–5 Verständnisfragen, Praxisaufgabe, Zusammenfassung); Abdeckung 43/43 Prüfungspunkte, 43/43 Unterrichtsschritte, 58/58 LG5-Aufgaben; 238 Quiz- und Verständnisfragen eindeutig und mit gültiger Antwort, jede Video-Quizfrage mit ähnlicher Aufgabe, über 40 mit Rechenweg; Sprechtext (Kontonummern als „achtundvierzig neunzig“, Datum, Beträge, Paragrafen, keine Markierungen); Wiederholung nach 1 → 3 → 7 Tagen, bei schlechtem Ergebnis wieder ab 1 Tag; Abschlusstest mit jedem der 36 Videos und allen 6 Unterkapiteln; alle Animationsbefehle existieren; alle eigenen Praxisaufgaben mit dem Prüfer lösbar; Tonspur-Zeitmarken passen zum Drehbuch.
+- **Szenen-Prüfung (Playwright, alle 432 Szenen der 36 Videos):** keine JavaScript-Fehler, kein Tafel-Element außerhalb der Bühne oder über den Tafelrand, keine Überlappungen (19 gefundene Fälle korrigiert).
+- **Browser-Test 8d:** Themenliste (36 Videos, 6 Unterkapitel) · Player mit 12 Abschnitten · Video 5.2.2 d komplett abgespielt: Figuren, Schauplätze, T-Konten erscheinen; Quiz mit Countdown; absichtlich falsche Antwort → Rechenweg + ähnliche Aufgabe; Verständnis-Check (5 Fragen); Praxisaufgabe Prüfung 2024 gelöst; Zusammenfassung und Ergebnis gespeichert · Wiederholung nach 1 Tag (Regeln + Fragen, nächster Termin) · Abschlusstest Kapitel 5 (≥ 36 Fragen, Note, alle Unterkapitel) · Abdeckungsseite „Alles abgedeckt“ · Fortschritt nach Neuladen erhalten · kein seitliches Scrollen auf Handy, Tablet, Laptop (auch `#k5/abdeckung`, `#k5/test`, `#k5/wdh`).
+- **Echte Tonwiedergabe (Chromium mit Autoplay):** Aufnahme 5.2.2 d läuft; Untertitel und Animationen wechseln an den Wort-Zeitmarken (z. B. Satz 2 bei 5,9 s, Quizfrage bei 64,9 s, Lösung bei 74,8 s); „Leider falsch“ kommt aus den Standardsätzen. Hören kann man im Testbrowser nichts – geprüft wurden Zeitachse, Ablauf und Lautheit (−16,9 LUFS).
+- **Handy (iPhone 13):** Bühne mit Lehrer und Thema auf der Tafel, Tafelbild lesbar darunter, Quiz unter der Bühne.
+- Ein älterer Test des Tafel-Videokurses verlangte ≥ 40 Fragen im Abschlusstest; auf Stufe BASIC erzeugt der Kurs je nach Fehlern 31–35 Fragen über alle 21 Themen. Die Schwelle wurde auf ≥ 30 gesetzt; die Prüfung „alle 21 Themen“ bleibt.
 
 ## Nicht automatisch testbar
 - **KI-Tutor mit echter KI:** funktioniert nur in der gehosteten Version. Beim ersten Aufruf fragt claude.ai nach deiner Zustimmung.

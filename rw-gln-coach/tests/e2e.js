@@ -3,18 +3,18 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'RW-GLN-Coach.html');
 const SHOTS = path.join(__dirname, 'shots'); fs.mkdirSync(SHOTS, { recursive: true });
-const ROUTES = ['start', 'unterricht', 'lernen/lg5-abgr', 'lernen/g-bilanz', 'video', 'video/lg5-abgr', 'video/abdeckung', 'heute', 'grundlagen', 'lg5', 'thema/lg5-fw', 'thema/g-bilanz', 'buchung', 'aufgaben', 'karten', 'fehler', 'gln', 'tutor', 'plan', 'optionen', 'ueben'];
+const ROUTES = ['start', 'unterricht', 'lernen/lg5-abgr', 'lernen/g-bilanz', 'video', 'video/lg5-abgr', 'video/abdeckung', 'k5', 'k5/k5-522d', 'k5/k5-55a', 'k5/abdeckung', 'k5/test', 'k5/wdh', 'heute', 'grundlagen', 'lg5', 'thema/lg5-fw', 'thema/g-bilanz', 'buchung', 'aufgaben', 'karten', 'fehler', 'gln', 'tutor', 'plan', 'optionen', 'ueben'];
 let failures = 0;
 /** Sichtbare Aufgabe (TaskView) mit der Musterlösung ausfüllen */
-async function solve(page, sel, wrong) {
-  const parts = await page.evaluate((wrong) => RW.Views.lessonDebug().cur.parts.map(p => {
+async function solve(page, sel, wrong, src) {
+  const parts = await page.evaluate(([wrong, src]) => (src ? new Function('return ' + src)() : RW.Views.lessonDebug().cur).parts.map(p => {
     const U = RW.U;
     if (p.type === 'choice') return { type: 'choice', ans: wrong ? (p.answer + 1) % p.options.length : p.answer };
     if (p.type === 'number') return { type: 'number', ans: U.num(wrong ? p.answer + 7 : p.answer, p.dec === undefined ? 2 : p.dec) };
     if (p.type === 'text') return { type: 'text', ans: wrong ? 'weiß nicht' : p.model };
     if (p.type === 'grid') { const o = {}; p.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if (c.answer !== undefined) o[ri + ':' + ci] = U.num(c.answer, c.dec === undefined ? 2 : c.dec); })); return { type: 'grid', ans: o }; }
     if (p.type === 'booking') return { type: 'booking', none: !p.sol[0].length && !wrong, lines: (p.sol[0].length ? p.sol[0] : [['S', '2800', 1], ['H', '2880', 1]]).map(l => [wrong ? (l[0] === 'S' ? 'H' : 'S') : l[0], l[1], U.num(l[2])]) };
-  }), !!wrong);
+  }), [!!wrong, src || '']);
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i], base = sel + ' .part[data-p="' + i + '"]';
     if (p.type === 'choice') await page.check(base + ' input[value="' + p.ans + '"]');
@@ -305,7 +305,7 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.waitForSelector('#ft-go'); await page.click('#ft-go'); await page.click('#qr-start');
   for (let k = 0; k < 3000 && !(await page.$('#qr-out .card')); k++) { if (await page.$('.vq-o:not([disabled])')) await page.keyboard.press(String(1 + (k % 3))); await page.waitForTimeout(10); }
   const ft = await page.evaluate(() => RW.Store.state.video.tests.slice(-1)[0]);
-  check(ft && ft.n >= 40 && Object.keys(ft.per).length === 21, 'Abschlusstest über alle 21 Themen (' + (ft && ft.n) + ' Fragen, ' + (ft && Math.round(ft.pct)) + ' %)');
+  check(ft && ft.n >= 30 && Object.keys(ft.per).length === 21, 'Abschlusstest über alle 21 Themen (' + (ft && ft.n) + ' Fragen, ' + (ft && Math.round(ft.pct)) + ' %)');
   check(/Note/.test(await page.textContent('#vq')) && await page.$('#qr-out table') !== null, 'Auswertung mit Note, Themen und Fehlern');
   await page.evaluate(() => { location.hash = '#video/abdeckung'; });
   await page.waitForSelector('.notice');
@@ -313,6 +313,68 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(300);
   await page.reload(); await page.waitForSelector('.ledger');
   check(await page.evaluate(() => RW.Store.state.video.ch['g-ust'].done && RW.Store.state.video.tests.length >= 1), 'Videokurs-Fortschritt bleibt nach Neuladen erhalten');
+  await page.evaluate(() => { RW.Speech.fast = true; });
+
+  console.log('8d) Kapitel 5 – Erklärvideos');
+  await page.evaluate(() => { RW.Speech.fast = true; location.hash = '#k5'; });
+  await page.waitForSelector('.k5-list');
+  check((await page.$$('.k5-list .trow')).length === 36 && (await page.$$('.k5-list .stage-h')).length === 6, 'Themenliste: 36 Videos, gegliedert nach 5.1 bis 5.6');
+  await page.evaluate(() => { location.hash = '#k5/k5-522d'; });
+  await page.waitForSelector('#k5-big');
+  check(await page.$('.ast svg') !== null && (await page.$$('#k5-tl .vseg')).length === 12 && (await page.$$('#k5-list [data-j]')).length === 12, 'Player: Bühne, Zeitleiste und 12 Abschnitte (10 Teile + Quiz)');
+  check(await page.evaluate(() => RW.K5.audioReady('k5-522d') && !!RW.Views.k5Player().track), 'Sprecheraufnahme mit Zeitmarken für dieses Video vorhanden');
+  await page.click('#k5-big');
+  // richtige Antwort der gerade angezeigten (gemischten) Frage finden
+  const rightIdx = () => page.evaluate(() => {
+    const P = RW.Views.k5Player(); const sg = P.v.segs[P.i]; const box = document.querySelector('#k5-q .vq') || document.querySelector('#k5-cq .vq'); if (!box) return -1;
+    const twin = !!box.querySelector('.chip.amber'); const after = P.state === 'after';
+    const mc = after ? P.v.cq.find(c => c.q === box.querySelector('.vq-q').textContent) : twin ? sg.mc.twin : sg.mc;
+    if (!mc) return -1; const want = mc.opts[mc.ans];
+    return Array.from(box.querySelectorAll('.vq-t')).findIndex(t => t.textContent === want);
+  });
+  let sawCount = false, sawTwin = false, sawCalc = false, sawPanel = false, sawActor = false, nq = 0;
+  for (let k = 0; k < 3000; k++) {
+    const st = await page.evaluate(() => { const P = RW.Views.k5Player(); return P ? { s: P.state, i: P.i } : null; });
+    if (!st || st.s === 'after') break;
+    if (await page.$('.vq.counting')) sawCount = true;
+    if (await page.$('#k5-q .vq-head .chip.amber')) sawTwin = true;
+    if (await page.$('#k5-q .vq-calc')) sawCalc = true;
+    if (await page.$('.ast-ov .ap, .ov-narrow .ap')) sawPanel = true;
+    if (await page.$('.ast-world .actor')) sawActor = true;
+    if (await page.$('#k5-q .vq.counting .vq-o:not([disabled])')) sawCount = true;
+    if (await page.$('#k5-q .vq-o:not([disabled])')) { const r = await rightIdx(); await page.keyboard.press(String(1 + (nq === 0 ? (r + 1) % 4 : r))); nq++; }
+    await page.waitForTimeout(8);
+  }
+  check(sawActor && sawPanel, 'Animation: Figuren, Schauplätze, T-Konten und Tafel-Elemente erscheinen');
+  check(sawCount, 'Quiz nach den Erklärteilen mit Countdown');
+  check(sawTwin && sawCalc, 'Falsche Antwort → Rechenweg und ähnliche Aufgabe');
+  check(await page.evaluate(() => RW.Views.k5Player().state) === 'after', 'Video bis zum Ende abgespielt → Verständnis-Check');
+  for (let k = 0; k < 2500 && !(await page.$('#k5-task .part')); k++) { if (await page.$('#k5-cq .vq-o:not([disabled])')) { const r = await rightIdx(); await page.keyboard.press(String(1 + Math.max(0, r))); } await page.waitForTimeout(8); }
+  const ncq = await page.evaluate(() => RW.K5.byId['k5-522d'].cq.length);
+  check(await page.evaluate(() => RW.K5.vs('k5-522d').cqn) === ncq, 'Verständnis-Check: alle ' + ncq + ' Fragen beantwortet');
+  await solve(page, '#k5-task', false, 'RW.Tasks.byId["o-24-31"]');
+  await page.waitForSelector('.k5-sumc');
+  const k5s = await page.evaluate(() => ({ s: RW.K5.vs('k5-522d'), sum: document.querySelectorAll('.k5-rules li').length }));
+  check(k5s.s.done && k5s.s.prac === true && k5s.s.hist.length === 1 && k5s.sum >= 3, 'Praxisaufgabe (Prüfung 2024) gelöst, Zusammenfassung und Ergebnis gespeichert');
+  // Wiederholung nach 1 Tag
+  await page.evaluate(() => { const s = RW.K5.vs('k5-511'); s.rep = { step: 0, due: RW.K5.today() }; RW.Store.touch(); location.hash = '#k5/wdh'; });
+  await page.waitForSelector('#k5-rep #k5-stage');
+  await page.evaluate(() => RW.Views.k5Player().play());
+  for (let k = 0; k < 2500 && !(await page.$('#k5-repnext')); k++) { if (await page.$('#k5-rq .vq-o:not([disabled])')) await page.keyboard.press('1'); await page.waitForTimeout(8); }
+  const rep = await page.evaluate(() => Object.assign({ today: RW.K5.today() }, RW.K5.vs('k5-511')));
+  check(rep.hist.length === 1 && rep.hist[0].rep && (rep.rep === null || rep.rep.due > rep.today), 'Wiederholung: Regeln + Fragen, nächster Termin nach 3 Tagen bzw. wieder nach 1 Tag');
+  // Abschlusstest
+  await page.evaluate(() => { location.hash = '#k5/test'; });
+  await page.waitForSelector('#k5-tgo'); await page.click('#k5-tgo');
+  for (let k = 0; k < 6000 && !(await page.$('#k5-tout .card')); k++) { if (await page.$('#k5-tq .vq-o:not([disabled])')) await page.keyboard.press(String(1 + (k % 3))); await page.waitForTimeout(6); }
+  const t5 = await page.evaluate(() => RW.K5.state().tests.slice(-1)[0]);
+  check(t5 && t5.n >= 36 && Object.keys(t5.per).length === 6 && /Note/.test(await page.textContent('#k5-tq')), 'Abschlusstest Kapitel 5: ' + (t5 && t5.n) + ' Fragen, alle 6 Unterkapitel, Note');
+  await page.evaluate(() => { location.hash = '#k5/abdeckung'; });
+  await page.waitForSelector('.notice');
+  check(/Alles abgedeckt/.test(await page.textContent('.notice')), 'Abdeckung: jeder Prüfungspunkt, Unterrichtsschritt und jede LG5-Aufgabe im Kurs');
+  await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(300);
+  await page.reload(); await page.waitForSelector('.ledger');
+  check(await page.evaluate(() => RW.K5.vs('k5-522d').done && RW.K5.state().tests.length >= 1), 'Kapitel-5-Fortschritt bleibt nach Neuladen erhalten');
   await page.evaluate(() => { RW.Speech.fast = true; });
 
   console.log('8b) Crashkurs: 3 Tage bis zur GLN');

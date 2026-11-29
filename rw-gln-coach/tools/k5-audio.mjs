@@ -81,7 +81,7 @@ for (const vid of Object.keys(takes)) {
     fal = JSON.parse(sh('python3', [path.join(ROOT, 'tools/k5-words.py'), wordsFile, spec]));
     fal.method = 'Transkription (' + Math.round(fal.matched * 100) + ' % der Wörter zugeordnet)';
   } else { fal = align(out, units); fal.method = 'Sprechpausen'; }
-  const u = fal.starts.map((s, i) => [+s.toFixed(2), +fal.ends[i].toFixed(2)]);
+  const u = fal.starts.map((s, i) => [+Math.min(s, fst.dur - 0.1).toFixed(2), +Math.min(fal.ends[i], fst.dur).toFixed(2)]);
   if (isCommon) { const m = {}; units.forEach((x, i) => { m[x.key] = u[i]; }); cur.common = { src: 'audio/k5/common.mp3', dur: +fst.dur.toFixed(2), u: m }; }
   else cur.files[vid] = { src: 'audio/k5/' + vid + '.mp3', dur: +fst.dur.toFixed(2), take: best.take, u: u };
   qa[vid] = { chosen: best.take, takes: res.map(r => ({ take: r.take, dur: +r.st.dur.toFixed(1), lufs: r.st.lufs, peak: r.st.peak, longSilences: r.st.longSilences, rate: r.j.rate, dev: r.j.dev, outliers: r.j.outliers, score: r.j.score })), final: { dur: +fst.dur.toFixed(1), lufs: fst.lufs, peak: fst.peak, dev: fal.dev, method: fal.method, kb: Math.round(fs.statSync(out).size / 1024) }, units: units.length };

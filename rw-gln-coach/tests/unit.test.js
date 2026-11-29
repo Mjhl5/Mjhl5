@@ -547,3 +547,109 @@ test('Regression: zusammengesetzter Buchungssatz hat nie negative Beträge (5.00
     t.parts[0].sol[0].forEach(l => assert.ok(l[2] > 0, t.id + ' ' + JSON.stringify(l)));
   }
 });
+
+/* ---------------- Kapitel 5 als Erklärvideos ---------------- */
+test('Kapitel 5: jeder Unterpunkt hat ein vollständiges Video (10 Teile, Quiz, Check, Praxis) – Abdeckung aller Prüfungspunkte', () => {
+  const K = RW.K5;
+  assert.equal(K.videos.length, 36);
+  ['5.1', '5.2', '5.3', '5.4', '5.5', '5.6'].forEach(g => assert.ok(K.videos.some(v => v.g === g), 'Gruppe ' + g));
+  const cv = K.coverage();
+  assert.ok(cv.ok, 'Abdeckung: ' + JSON.stringify({ rows: cv.rows.filter(r => !r.ok).map(r => r.id), vids: cv.vids.filter(r => !r.ok).map(r => r.id), steps: cv.steps.filter(r => !r.ok).length, tasks: cv.tasks.filter(r => !r.ok).map(r => r.id) }));
+  assert.ok(cv.rows.length >= 40 && cv.steps.length >= 40 && cv.tasks.length >= 40);
+  K.videos.forEach(v => {
+    K.PARTS.forEach(p => assert.ok(p[0] === 'exam' ? v.segs.some(s => s.exam) : v.segs.some(s => s.k === p[0]), v.id + ' Teil ' + p[0]));
+    // Quiz direkt nach den Erklärteilen (nach „Einfach erklärt“ und nach „Buchungssätze“)
+    const kinds = v.segs.map(s => s.k);
+    assert.equal(kinds[kinds.indexOf('explain') + 1], 'quiz', v.id + ' Quiz nach Erklärung');
+    assert.equal(kinds[kinds.indexOf('booking') + 1], 'quiz', v.id + ' Quiz nach Buchungssätzen');
+    assert.ok(v.cq.length >= 3 && v.cq.length <= 5, v.id + ' Verständnisfragen');
+    assert.ok(v.sum.length >= 3, v.id + ' Zusammenfassung');
+    assert.ok(v.practice || (v.tasks || []).length, v.id + ' Praxisaufgabe');
+  });
+});
+
+test('Kapitel 5: Quizfragen eindeutig, Antwort gültig, ähnliche Aufgabe und Rechenweg', () => {
+  const K = RW.K5; let calc = 0, n = 0;
+  K.videos.forEach(v => {
+    const all = Object.keys(v.quiz).map(q => v.quiz[q]).concat(v.cq);
+    all.forEach(m => {
+      n++;
+      assert.ok(m.q.length > 10 && m.why.length > 5, m.id + ' Text');
+      assert.equal(new Set(m.opts).size, m.opts.length, m.id + ' doppelte Optionen');
+      assert.ok(m.ans >= 0 && m.ans < m.opts.length, m.id + ' Antwortindex');
+      if (m.calc.length) calc++;
+      assert.ok(!/#\d|\{|\}/.test(m.q + m.why + m.opts.join('')), m.id + ' Markierung sichtbar');
+    });
+    Object.keys(v.quiz).forEach(q => { const m = v.quiz[q]; assert.ok(m.twin && m.twin.opts.length >= 2 && m.twin.ans >= 0, m.id + ' ähnliche Aufgabe'); });
+  });
+  assert.ok(n >= 36 * 6, 'Fragen: ' + n);
+  assert.ok(calc >= 40, 'Fragen mit Rechenweg: ' + calc);
+});
+
+test('Kapitel 5: Sprechtext – Kontonummern, Datum, Beträge, keine Markierungen', () => {
+  const K = RW.K5;
+  assert.equal(K.konto('4890'), 'achtundvierzig neunzig');
+  assert.equal(K.konto('2900'), 'neunundzwanzig null null');
+  assert.equal(K.konto('0860'), 'null acht sechzig');
+  assert.equal(K.konto('3001'), 'dreißig null eins');
+  assert.equal(K.konto('44003'), 'vierundvierzig null null drei');
+  assert.equal(K.spoken('Am 3.4. zahlst du 1.200 € (Konto #7030).'), 'Am 3. April zahlst du 1.200 Euro, Konto siebzig dreißig.');
+  assert.ok(/19 Prozent/.test(K.spoken('19 % USt')) && /Paragraf 255/.test(K.spoken('§ 255')) && /geteilt durch/.test(K.spoken('a ÷ b')));
+  assert.equal(K.display('{ARAP|A-Rap} auf #2900'), 'ARAP auf 2900');
+  K.videos.forEach(v => K.units(v).forEach(u => {
+    assert.ok(!/[#{}|€§÷×]/.test(u.text), v.id + ' ' + u.key + ': ' + u.text.slice(0, 60));
+    assert.ok(u.text.length < 400, v.id + ' ' + u.key + ' zu lang');
+  }));
+});
+
+test('Kapitel 5: schwierige Videos kommen nach 1, 3 und 7 Tagen wieder', () => {
+  const K = RW.K5, s = RW.Store.state; s.k5 = {};
+  let r = K.finish('k5-522d', { n: 5, ok: 2, practiceOk: false }, '2026-11-28');
+  assert.ok(r.hard); assert.equal(r.rep.due, '2026-11-29');
+  assert.deepEqual(K.due('2026-11-28'), []);
+  assert.equal(K.due('2026-11-29')[0].vid, 'k5-522d');
+  r = K.finish('k5-522d', { n: 5, ok: 5, rep: true }, '2026-11-29'); assert.equal(r.rep.due, '2026-12-02');
+  r = K.finish('k5-522d', { n: 5, ok: 2, rep: true }, '2026-12-02'); assert.equal(r.rep.due, '2026-12-03', 'schlecht → wieder ab 1 Tag');
+  r = K.finish('k5-522d', { n: 5, ok: 5, rep: true }, '2026-12-03'); assert.equal(r.rep.due, '2026-12-06');
+  r = K.finish('k5-522d', { n: 5, ok: 5, rep: true }, '2026-12-06'); assert.equal(r.rep.due, '2026-12-13');
+  r = K.finish('k5-522d', { n: 5, ok: 5, rep: true }, '2026-12-13'); assert.equal(r.rep.due, null, 'nach 1/3/7 Tagen fertig');
+  r = K.finish('k5-511', { n: 4, ok: 4, practiceOk: true }, '2026-11-28'); assert.ok(!r.hard); assert.equal(K.vs('k5-511').rep, null);
+  assert.equal(K.vs('k5-522d').hist.length, 6);
+});
+
+test('Kapitel 5: Antworten, Punkte, Fehlerliste und Abschlusstest über alle Unterpunkte', () => {
+  const K = RW.K5; RW.Store.state.k5 = {};
+  const mc = K.byId['k5-522d'].quiz.q1;
+  assert.ok(K.answer(mc, mc.ans, 'video').ok);
+  assert.ok(!K.answer(mc, (mc.ans + 1) % mc.opts.length, 'video').ok);
+  assert.equal(K.state().wrong.length, 1);
+  K.answer(mc, mc.ans, 'video'); assert.equal(K.state().wrong.length, 0, 'richtig beantwortet → aus der Fehlerliste');
+  assert.equal(K.vs('k5-522d').qn, 3); assert.equal(K.state().points, 20);
+  const t = K.finalTest(42);
+  assert.ok(t.length >= 36);
+  assert.equal(new Set(t.map(m => m.vid)).size, 36, 'jedes Video im Test');
+  assert.equal(new Set(t.map(m => K.byId[m.vid].g)).size, 6);
+  assert.equal(K.find(t[0].id), t[0]);
+});
+
+test('Kapitel 5: alle Animationsbefehle existieren, Praxisaufgaben sind lösbar', () => {
+  const vm = require('vm'), fs = require('fs'), path = require('path');
+  vm.runInThisContext(fs.readFileSync(path.join(__dirname, '../src/js/ui/anim.js'), 'utf8'));
+  const S = RW.Anim.Stage.prototype, K = RW.K5;
+  K.videos.forEach(v => v.segs.forEach(sg => sg.cues.concat(...sg.lines.map(l => l.cues), sg.mc ? sg.mc.show : []).forEach(c => assert.ok(S['c_' + c.a], v.id + ': ' + c.a))));
+  K.videos.filter(v => v.practice).forEach(v => v.practice.parts.forEach(p => {
+    const input = p.type === 'booking' ? { lines: p.sol[0].map(l => ({ s: l[0], k: l[1], b: String(l[2]) })) } : p.type === 'number' ? String(p.answer) : p.type === 'choice' ? p.answer : '';
+    assert.ok(C.check(p, input).correct, v.id + ' ' + p.label);
+  }));
+});
+
+test('Kapitel 5: Tonspur passt zum Drehbuch (Zeitmarken je Satz, Standardsätze)', () => {
+  const K = RW.K5, A = RW.K5Audio;
+  Object.keys(A.files).forEach(vid => {
+    const f = A.files[vid], u = K.units(K.byId[vid]);
+    assert.equal(f.u.length, u.length, vid);
+    f.u.forEach((r, i) => { assert.ok(r[1] > r[0], vid + ' ' + i); if (i) assert.ok(r[0] >= f.u[i - 1][1] - 0.01, vid + ' Überlappung ' + i); assert.ok(r[1] <= f.dur + 0.2, vid + ' Ende'); });
+    assert.ok(K.audioReady(vid));
+  });
+  if (A.common) K.COMMON.forEach(c => assert.ok(A.common.u[c[0]], 'Standardsatz ' + c[0]));
+});

@@ -52,7 +52,7 @@
     s = s.replace(/\((Konto [^)]*)\)/g, ', $1,').replace(/\bGuV\b/g, 'G-u-V');
     s = s.replace(/(\d)\s?%/g, '$1 Prozent').replace(/§§\s?/g, 'Paragrafen ').replace(/§\s?/g, 'Paragraf ').replace(/\s?€/g, ' Euro')
       .replace(/÷/g, ' geteilt durch ').replace(/×/g, ' mal ').replace(/\s=\s/g, ' gleich ').replace(/\s−\s/g, ' minus ').replace(/\s\+\s/g, ' plus ')
-      .replace(/→/g, ', also ').replace(/≤/g, 'höchstens ').replace(/≥/g, 'mindestens ').replace(/„|“|"/g, '').replace(/\s+/g, ' ').replace(/ ,/g, ',').trim();
+      .replace(/→/g, ', also ').replace(/≤/g, 'höchstens ').replace(/≥/g, 'mindestens ').replace(/„|“|"/g, '').replace(/\s+/g, ' ').replace(/ ,/g, ',').replace(/,\s*([.?!:])/g, '$1').trim();
     return s;
   };
 
@@ -123,6 +123,7 @@
     });
     v.cq = (meta.cq || []).map(function (q, i) { const mc = prepQuiz(q, v, 'c' + (i + 1)); mc.cq = true; return mc; });
     v.sum = (meta.sum || []).map(K.display);
+    if (v.practice) { v.practice.topic = v.practice.topic || v.topic; v.practice.orig = true; }
     K.videos.push(v); K.byId[id] = v;
     return v;
   };

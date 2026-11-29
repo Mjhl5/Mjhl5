@@ -267,7 +267,7 @@
     this.prevPlayed = i - 1;
     this.caption('');
     if (autoplay) this.playSeg(i);
-    else { this.state = 'idle'; this.ui(); }
+    else { this.state = 'idle'; this.stage.boardText(this.v.segs[i].t); this.ui(); }
   };
   Player.prototype.play = function () {
     S.unlock(); if (this.track) this.track.unlock(); const ct = commonTrack(); if (ct) ct.unlock();
@@ -471,7 +471,7 @@
     const due = K.due(), up = K.upcoming().filter(function (x) { return due.every(function (d) { return d.vid !== x.vid; }); });
     if (!due.length) {
       host.innerHTML = '<div class="page-head"><div><div class="small muted"><a href="#k5">Kapitel 5</a></div><h1>Wiederholung</h1><p>Heute ist nichts fällig. Videos, bei denen du unter 80 % hattest oder die Praxisaufgabe nicht geschafft hast, kommen nach 1, 3 und 7 Tagen automatisch wieder.</p></div></div>' +
-        (up.length ? '<div class="card"><h3>Geplant</h3><table class="t"><tbody>' + up.map(function (x) { const v = K.byId[x.vid]; return '<tr><td>' + esc(v.nr + ' ' + v.title) + '</td><td class="n">' + esc(U.fmtDate(U.parseDay(x.due))) + '</td><td class="n">Stufe ' + (x.step + 1) + '/3</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
+        (up.length ? '<div class="card"><h3>Geplant</h3><div class="scroll"><table class="t"><tbody>' + up.map(function (x) { const v = K.byId[x.vid]; return '<tr><td>' + esc(v.nr + ' ' + v.title) + '</td><td class="n">' + esc(U.fmtDate(U.parseDay(x.due))) + '</td><td class="n">Stufe ' + (x.step + 1) + '/3</td></tr>'; }).join('') + '</tbody></table></div></div>' : '') +
         '<div class="row section"><a class="btn primary" href="#k5">Zur Themenliste</a></div>';
       return;
     }
@@ -570,9 +570,9 @@
       '<div class="notice ' + (cv.ok ? 'green' : 'red') + '"><b>' + (cv.ok ? '✓ Alles abgedeckt.' : 'Lücken gefunden.') + '</b> ' + cv.rows.filter(function (r) { return r.ok; }).length + ' von ' + cv.rows.length + ' Prüfungspunkten · ' + cv.steps.filter(function (r) { return r.ok; }).length + ' von ' + cv.steps.length + ' Unterrichtsschritten · ' + cv.tasks.filter(function (r) { return r.ok; }).length + ' von ' + cv.tasks.length + ' Aufgaben · ' + cv.vids.filter(function (r) { return r.ok; }).length + ' von ' + cv.vids.length + ' Videos vollständig · ' + cv.vids.filter(function (r) { return r.audio; }).length + ' mit Sprecheraufnahme.</div>' +
       '<div class="card section"><h3>Videos: 10 Teile, Quiz, Check, Praxis</h3><div class="scroll"><table class="t"><thead><tr><th>Video</th>' + K.PARTS.map(function (p, i) { return '<th class="n" title="' + esc(p[1]) + '">' + (i + 1) + '</th>'; }).join('') + '<th class="n">Quiz</th><th class="n">Check</th><th class="n">Praxis</th><th class="n">Ton</th><th></th></tr></thead><tbody>' +
       cv.vids.map(function (r) { return '<tr><td><a href="#k5/' + r.id + '">' + esc(r.nr + ' ' + r.title) + '</a></td>' + r.parts.map(function (p) { return '<td class="n">' + (p ? '✓' : '–') + '</td>'; }).join('') + '<td class="n">' + r.quizzes + '</td><td class="n">' + r.cq + '</td><td class="n">' + (r.practice ? '✓' : '–') + '</td><td class="n">' + (r.audio ? '✓' : '–') + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="small muted">Teile: ' + K.PARTS.map(function (p, i) { return (i + 1) + ' ' + p[1]; }).join(' · ') + '</p></div>' +
-      '<div class="card section"><h3>Prüfungspunkte aus deinen Unterlagen</h3><div class="scroll"><table class="t"><tbody>' + cv.rows.map(function (r) { return '<tr><td class="nowrap">' + esc(r.sub) + '</td><td>' + esc(r.text) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
-      '<div class="grid g2 section"><div class="card"><h3>Unterrichtsschritte Lerngebiet 5</h3><table class="t"><tbody>' + cv.steps.map(function (r) { return '<tr><td>' + esc(RW.Topics.byId[r.topic].ch + ' · ' + r.title) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<div class="card"><h3>Aufgaben aus Unterricht und Prüfungen</h3><table class="t"><tbody>' + cv.tasks.map(function (r) { return '<tr><td>' + esc(r.title) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+      '<div class="card section"><h3>Prüfungspunkte aus deinen Unterlagen</h3><div class="scroll"><table class="t"><tbody>' + cv.rows.map(function (r) { return '<tr><td>' + esc(r.sub) + '</td><td>' + esc(r.text) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
+      '<div class="grid g2 section"><div class="card"><h3>Unterrichtsschritte Lerngebiet 5</h3><div class="scroll"><table class="t"><tbody>' + cv.steps.map(function (r) { return '<tr><td>' + esc(RW.Topics.byId[r.topic].ch + ' · ' + r.title) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
+      '<div class="card"><h3>Aufgaben aus Unterricht und Prüfungen</h3><div class="scroll"><table class="t"><tbody>' + cv.tasks.map(function (r) { return '<tr><td>' + esc(r.title) + '</td><td class="n">' + vl(r.vids) + '</td><td>' + chip(r.ok) + '</td></tr>'; }).join('') + '</tbody></table></div></div></div>';
   }
 
   /* ================= ROUTE ================= */

@@ -36,6 +36,11 @@
     }
     const rep = LS.toRepeat()[0];
     if (rep) out.push({ text: 'Wiederholen: „' + RW.Topics.byId[rep].title + '“ – Wissenstest erneut machen.', href: '#lernen/' + rep });
+    if (RW.K5 && RW.K5.videos.length) {
+      const k5due = RW.K5.due();
+      if (k5due.length) out.splice(due ? 1 : 0, 0, { text: 'Kapitel 5: ' + k5due.length + ' Video-Wiederholung' + (k5due.length > 1 ? 'en' : '') + ' heute fällig (Abstände 1 · 3 · 7 Tage).', href: '#k5/wdh' });
+      else { const nv = RW.K5.byId[RW.K5.continueAt()]; if (nv && !(s.k5 && s.k5.v && s.k5.v[nv.id] && s.k5.v[nv.id].done)) out.push({ text: 'Erklärvideo ' + nv.nr + ': „' + nv.title + '“ ansehen.', href: '#k5/' + nv.id }); }
+    }
     if (RW.Course && s.video && s.video.wrong && s.video.wrong.length >= 3) out.push({ text: 'Videokurs: ' + s.video.wrong.length + ' falsch beantwortete Quizfragen wiederholen.', href: '#video/fehler' });
     const lastEx = s.exams[s.exams.length - 1];
     if (started.length >= 8 && (!lastEx || Date.now() - lastEx.ts > 7 * 86400000)) out.push({ text: 'Zeit für eine GLN-Simulation unter echten Bedingungen.', href: '#gln' });

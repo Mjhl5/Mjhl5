@@ -109,7 +109,7 @@ Schritt fünf: Die Hauptversammlung beschließt über den Bilanzgewinn. Schritt 
 In diesem Unterpunkt wird nicht gebucht. Aber woher kommen die Zahlen für Bilanz und GuV? | pose teacher think
 Alle Bestandskonten werden über das Schlussbilanzkonto #8010 abgeschlossen, zum Beispiel #8010 an #2800 für den Bankbestand. | post t1 S "2800 Bank" "Endbestand"; book 8010 an 2800 at=BL w=1150 title="Abschluss eines Aktivkontos"
 Alle Aufwands- und Ertragskonten laufen über das GuV-Konto #8020. Sein Saldo ist der Gewinn oder Verlust des Jahres. | post t2 S "Aufwendungen" ""; post t2 H "Erträge" ""; hl t2
-Aus diesen beiden Konten stellt der Vorstand Bilanz und Gewinn- und Verlustrechnung auf. | note "8010 → Bilanz · 8020 → Gewinn- und Verlustrechnung" at=BL w=1150 id=n1 color=green
+Aus diesen beiden Konten stellt der Vorstand Bilanz und Gewinn- und Verlustrechnung auf. | note "8010 → Bilanz · 8020 → Gewinn- und Verlustrechnung" at=BL w=1150 id=book color=green
 ?? q2
 
 ## mistakes | Typische Fehler
@@ -158,99 +158,184 @@ Bei der GmbH stellen die Gesellschafter fest. | list+ "GmbH: Gesellschafter stel
     sum: ['Der Vorstand stellt den Jahresabschluss auf: in 3 Monaten (kleine Kapitalgesellschaft: 6 Monate).', 'Der Abschlussprüfer prüft und berichtet.', 'Der Aufsichtsrat prüft und billigt – damit ist der Abschluss festgestellt (GmbH: die Gesellschafter).', 'Die Hauptversammlung beschließt über die Verwendung des Bilanzgewinns.', 'Der Vorstand veröffentlicht (laut Skript: Handelsregister, Bundesanzeiger).']
   });
 
-  /* ====================================================================================================================
-   * 5.2.2 ZEITLICHE ABGRENZUNG
-   * ==================================================================================================================== */
-  K.add('k5-522d', '5.2.2 d', 'Aktive Rechnungsabgrenzung – im Voraus bezahlt', {
-    g: '5.2', topic: 'lg5-rap', steps: [0, 1], tasks: ['o-24-31'], place: 'cardealer', covers: ['522-arap', '522-anteil'],
+  K.add('k5-512', '5.1.2', 'Bestandteile und Aufgaben des Jahresabschlusses', {
+    g: '5.1', topic: 'lg5-ja', steps: [0], tasks: ['o-25-81'], place: 'bank', covers: ['512-bestand', '512-aufgaben'],
     s: `
 ## hook | Einstieg
-| place cardealer; actor lena lena x=330; actor max max x=1290 face=l; prop van van x=820
-Lena kauft für ihre Möbelfirma Holzform einen Lieferwagen im Autohaus Brenner. | pose max present; mood lena happy
-Am 1. Oktober zahlt sie gleich die Versicherung: 1.200 € für zwölf Monate im Voraus. | ~money lena max "1.200 €"
-Aber am 31. Dezember sind erst drei der zwölf Monate vorbei. Ist der ganze Betrag wirklich Aufwand des alten Jahres? | think lena "Alles Aufwand?"; mood lena worried
+| place bank; actor lena lena x=380; actor weber weber x=1250 face=l
+Lena braucht einen Kredit für eine neue Maschine. Herr Weber von der Bank ist freundlich, aber er sagt: | prop m machine x=820 s=0.8 label="neue Maschine"
+„Zeigen Sie mir zuerst Ihren Jahresabschluss.“ | say weber "Erst den Jahresabschluss, bitte!"; pose weber point
+Warum will die Bank den sehen? Und was gehört da überhaupt hinein? | think lena "Was gehört da rein?"; mood lena worried
 
 ## intro | Worum geht es?
 | place board
-Heute geht es um die aktive Rechnungsabgrenzung, kurz {ARAP|A-Rap}, auf dem Konto #2900. | title "5.2.2 d" "Aktive Rechnungsabgrenzung" "Konto 2900 · ARAP"
-Du brauchst sie, wenn das Geld schon im alten Jahr fließt, der Aufwand aber ganz oder teilweise ins neue Jahr gehört. | clear; term "Geld" "fließt im alten Jahr – wir zahlen im Voraus" at=L w=1150; ~term "Aufwand" "gehört ganz oder teilweise ins neue Jahr"
+Heute klären wir zwei Fragen: Woraus besteht der Jahresabschluss? Und wozu braucht man ihn? | title "5.1.2" "Bestandteile und Aufgaben" "§ 242 und § 264 HGB"
+Die Antwort steht im Handelsgesetzbuch, in den Paragrafen 242 und 264. | clear; term "§ 242 HGB" "gilt für jeden Kaufmann" at=L w=1150; ~term "§ 264 HGB" "Zusatz für Kapitalgesellschaften (AG, GmbH)"
 
 ## explain | Einfach erklärt
 | place board; pose teacher point
-Jedes Geschäftsjahr bekommt nur den Aufwand, der wirklich zu ihm gehört. | cal c1 10 12 old="3 Monate: altes Jahr" new="9 Monate: neues Jahr" title="Versicherungsschutz 1. Oktober bis 30. September" at=T w=1150
-Die Versicherung schützt uns von Oktober bis September: drei Monate im alten Jahr, neun im neuen. | hl c1
-Für neun Monate haben wir also bezahlt, aber den Schutz noch nicht bekommen. | note "Wir haben noch Anspruch auf 9 Monate Versicherungsschutz." at=BL w=1150 id=n1 color=blue
-Dieser Anspruch ist wie eine Forderung, deshalb steht er auf der Aktivseite der Bilanz. Daher der Name: aktive Rechnungsabgrenzung. | note "Anspruch auf Leistung = wie eine Forderung → Aktivseite" at=BL w=1150 id=n1 color=green
+Jeder Kaufmann macht am Jahresende eine Bilanz und eine Gewinn- und Verlustrechnung. Diese beiden zusammen sind der Jahresabschluss. | table "Unternehmen|Jahresabschluss besteht aus" "Einzelunternehmen, Personengesellschaften|Bilanz + GuV" at=L w=1150 id=tb
+Kapitalgesellschaften, also AG und GmbH, brauchen zusätzlich einen Anhang. Er erklärt die Zahlen. | row+ "Kapitalgesellschaften (AG, GmbH)|Bilanz + GuV + Anhang" id=tb; hlrow tb 2
+Und der Lagebericht? Er ergänzt den Abschluss, ist aber kein Bestandteil des Jahresabschlusses. | note "Lagebericht = Ergänzung, KEIN Bestandteil" at=BL w=1150 id=n1 color=red
 ?? q1
 
 ## story | Die Geschichte
-| place office; actor schulz schulz x=1180 face=l; actor lena lena x=330
-Im Büro hat Frau Schulz aus der Buchhaltung die Zahlung am 1. Oktober ganz normal gebucht. | inv i1 "Versicherung Nordstern" "Beitragsrechnung" "Kfz-Versicherung Lieferwagen 1.10. bis 30.9.|1.200" total=1.200 at=TR; ~stamp BEZAHLT on=i1 color=green
-Das Konto Versicherungsbeiträge zeigt deshalb 1.200 € Aufwand. | say schulz "1.200 € Aufwand gebucht."
-Am 31. Dezember schaut sie auf den Kalender und stutzt. | prop cal calendar x=760 y=620 s=0.8; mood schulz surprised; ~think schulz "9 Monate gehören ins neue Jahr!"
-Sie nimmt den Teil des neuen Jahres aus dem Aufwand heraus und parkt ihn auf dem Konto #2900. | pose schulz point; mood schulz happy
-Am 1. Januar holt sie ihn wieder heraus. Jetzt wird er Aufwand des neuen Jahres. | say lena "Clever!"; mood lena happy
+| place office; actor lena lena x=330; actor schulz schulz x=1200 face=l
+Zurück im Büro holt Frau Schulz den Jahresabschluss der Holzform GmbH aus dem Schrank. | prop f1 folder x=760 y=640 label="Bilanz"; ~prop f2 folder x=860 y=640 color=#2e9d5b label="GuV"; ~prop f3 folder x=960 y=640 color=#f08a24 label="Anhang"
+Die Bilanz zeigt, was die Firma besitzt und wem sie etwas schuldet. | hl f1; say schulz "Vermögen und Schulden"
+Die Gewinn- und Verlustrechnung zeigt, ob im Jahr Gewinn oder Verlust entstanden ist. Und der Anhang erklärt die Zahlen. | hl f2; ~hl f3
+Mit dem Ordner gehen nun drei Leute zufrieden nach Hause: die Bank, das Finanzamt und die Gesellschafter. | mood lena happy; say lena "Jeder braucht den Abschluss!"
 
 ## example | Beispiel mit echten Zahlen
-| place board; calc "Zahlung am 1.10.: 1.200 € für 12 Monate" at=L w=1150 title="Die Zahlen"
-Gezahlt wurden 1.200 € für zwölf Monate. | hl calc
-Pro Monat sind das 1.200 € ÷ 12 = 100 €. | calc+ "1.200 € ÷ 12 = 100 € pro Monat"
-Altes Jahr, Oktober bis Dezember: 3 × 100 € = 300 €. | calc+ "Altes Jahr: 3 Monate × 100 € = 300 €"
-Neues Jahr, Januar bis September: 9 × 100 € = 900 €. Diese 900 € werden abgegrenzt. | calc+ "!Neues Jahr: 9 Monate × 100 € = 900 € → abgrenzen"
+| place bank; actor weber weber x=330; actor lena lena x=1250 face=l; prop doc doc x=800 y=700 label="Jahresabschluss"
+Die Holzform GmbH hat einen Jahresüberschuss von 120.000 €. | table "Wer?|braucht den Abschluss für …" at=TR w=560 id=tw
+Die Bank prüft daran, ob Lena den Kredit zurückzahlen kann: Information für Gläubiger. | row+ "Bank (Gläubiger)|Information: Ist der Kredit sicher?" id=tw; pose weber think
+Das Finanzamt berechnet daraus die Steuern: Grundlage der Besteuerung. | row+ "Finanzamt|Grundlage der Besteuerung" id=tw
+Und die Gesellschafter sehen, wie viel Gewinn sie sich verteilen können: Grundlage der Gewinnverteilung. | row+ "Gesellschafter (Eigentümer)|Information + Gewinnverteilung" id=tw; mood lena happy
 
 ## steps | Schritt für Schritt
-| place board; pose teacher point
-Schritt eins, am 1. Oktober: Die Zahlung wird voll als Aufwand gebucht. | flow f1 "1.10.|Zahlung voll als Aufwand" at=T w=1150
-Schritt zwei, am 31. Dezember: Der Anteil des neuen Jahres kommt aus dem Aufwand heraus und auf die aktive Rechnungsabgrenzung. | flow+ f1 "31.12.|Anteil neues Jahr → 2900"
-Schritt drei, am 1. Januar: Die Abgrenzung wird aufgelöst und Aufwand des neuen Jahres. | flow+ f1 "1.1.|2900 auflösen → Aufwand"
-Ergebnis: Das alte Jahr trägt nur 300 € Aufwand, das neue Jahr 900 €. | note "Altes Jahr: 300 € Aufwand · Neues Jahr: 900 € Aufwand" at=BL w=1150 color=green
+| place board; pose teacher point; list "So prüfst du die Bestandteile" at=L w=1150
+Schritt eins: Welche Rechtsform hat das Unternehmen? | list+ "Rechtsform bestimmen" style=num
+Schritt zwei: Bilanz und GuV braucht jeder. Das steht in Paragraf 242. | list+ "Immer: Bilanz + GuV (§ 242 HGB)" style=num
+Schritt drei: Ist es eine Kapitalgesellschaft, kommt der Anhang dazu. Das steht in Paragraf 264. | list+ "AG/GmbH: + Anhang (§ 264 HGB)" style=num
+Schritt vier: Den Lagebericht nennst du nicht als Bestandteil, er ergänzt den Abschluss nur. | list+ "Lagebericht: ergänzt, ist kein Bestandteil" style=warn
 
 ## booking | Buchungssätze und Konten
-| place board; tk t1 6900 at=L w=520; tk t2 2900 at=R w=520
-Am 1. Oktober: #6900 Versicherungsbeiträge an #2800 Bank, 1.200 €. | book 6900=1.200 an 2800=1.200 at=BL w=1150 title="1.10. Zahlung"; post t1 S "2800 Bank" 1.200
-Am 31. Dezember: #2900 an #6900, 900 €. Im Soll steht #2900, weil unser Anspruch, ein Aktivkonto, zunimmt. | book 2900=900 an 6900=900 at=BL w=1150 title="31.12. Abgrenzung"; post t2 S "6900" 900 mark=new; ~post t1 H "2900" 900 mark=new
-Im Haben steht #6900, weil der Aufwand des alten Jahres sinkt. Im Konto bleiben genau 300 €. | hl t1
-Am 1. Januar wird aufgelöst: #6900 an #2900, 900 €. | book 6900=900 an 2900=900 at=BL w=1150 title="1.1. Auflösung"
+| place board; tk t1 8010 at=L w=520; tk t2 8020 at=R w=520
+Bilanz und GuV entstehen aus den Abschlusskonten. | pose teacher think
+Bestandskonten gehen ins Schlussbilanzkonto #8010: Aktivkonten im Soll, zum Beispiel #8010 an #2800, Passivkonten im Haben, zum Beispiel #4400 an #8010. | post t1 S "2800 Bank" ""; post t1 H "4400 Verb." ""; book 8010 an 2800 at=BL w=560 id=b1 title="Aktivkonto"; ~book 4400 an 8010 at=BR w=560 id=b2 title="Passivkonto"
+Aufwands- und Ertragskonten gehen ins GuV-Konto #8020: #8020 an Aufwandskonto, Ertragskonto an #8020. | post t2 S "Aufwand" ""; post t2 H "Ertrag" ""; book 8020 an 6000 at=BL w=560 id=b1 title="Aufwandskonto"; ~book 5000 an 8020 at=BR w=560 id=b2 title="Ertragskonto"
+Ist im GuV-Konto das Haben größer als das Soll, hat das Unternehmen Gewinn gemacht. | hl t2
 ?? q2
 
 ## mistakes | Typische Fehler
 | place board
-Fehler eins: den Anteil des alten Jahres abgrenzen. Abgegrenzt wird immer der Teil, der ins neue Jahr gehört. | book 2900=300 an 6900=300 at=L w=560 id=w1 title="falsch"; no w1; ~book 2900=900 an 6900=900 at=R w=560 id=r1 title="richtig"; ~ok r1
-Fehler zwei: #2900 mit #2690 verwechseln. #2690 nimmst du nur, wenn noch gar kein Geld geflossen ist. | note "2900 = Geld schon bezahlt · 2690 = Geld kommt erst noch" at=BL w=1150 id=n2 color=red
-Fehler drei: die Auflösung am 1. Januar vergessen. Dann fehlt dem neuen Jahr der Aufwand. | note "1.1.: Aufwandskonto an 2900 – nicht vergessen!" at=BL w=1150 id=n2 color=red
+Fehler eins: den Lagebericht als Bestandteil nennen. Er ist eine Ergänzung, kein Bestandteil. | note "Bestandteil: Bilanz, GuV, (Anhang) · NICHT: Lagebericht" at=L w=1150 id=n1 color=red
+Fehler zwei: den Anhang bei einem Einzelunternehmen verlangen. Den Anhang brauchen nur Kapitalgesellschaften. | note "Anhang nur bei AG und GmbH" at=BL w=1150 id=n2 color=yellow
+Achtung, Widerspruch in deinem Skript auf Seite 2: Dort heißt es, der Anhang werde auch Lagebericht genannt. Fachlich sind Anhang und Lagebericht verschieden. Frag im Zweifel deinen Lehrer. | note "⚡ Skript S. 2: „Anhang … auch Lagebericht genannt“ – fachlich: Anhang ≠ Lagebericht" at=BL w=1150 id=n2 color=blue
 
 ## summary | Die Regeln
 | place board; list "Das musst du können" at=L w=1150
-Geld im alten Jahr bezahlt, Aufwand ganz oder teilweise im neuen Jahr: aktive Rechnungsabgrenzung, Konto #2900. | list+ "Geld alt, Aufwand (teilweise) neu → 2900 ARAP"
-Am 31. Dezember buchst du #2900 an das Aufwandskonto, nur mit dem Anteil des neuen Jahres. | list+ "31.12.: 2900 an Aufwand (Anteil neues Jahr)"
-Am 1. Januar löst du auf: Aufwandskonto an #2900. | list+ "1.1.: Aufwand an 2900 (Auflösung)"
-Und gerechnet wird über Monate: Betrag durch Laufzeit, mal Monate im neuen Jahr. | list+ "Betrag ÷ Laufzeit × Monate im neuen Jahr"
+Jahresabschluss für jeden Kaufmann: Bilanz und Gewinn- und Verlustrechnung. | list+ "Jeder Kaufmann: Bilanz + GuV (§ 242)"
+Kapitalgesellschaften zusätzlich: der Anhang. | list+ "AG/GmbH: + Anhang (§ 264)"
+Der Lagebericht ist kein Bestandteil. | list+ "Lagebericht: kein Bestandteil" style=warn
+Aufgaben: Information für Eigentümer und Gläubiger, Grundlage der Gewinnverteilung und Grundlage der Besteuerung. | list+ "Aufgaben: Information · Gewinnverteilung · Besteuerung"
 ?? q3
 `,
     q: {
-      q1: Q('Am 1. Oktober zahlst du 1.200 € Versicherung für 12 Monate im Voraus. Welcher Teil gehört ins neue Jahr?', ['900 € (9 Monate)', '300 € (3 Monate)', '1.200 € (alles)', '0 € – bezahlt ist bezahlt'], 0,
-        'Oktober bis Dezember sind drei Monate im alten Jahr. Die restlichen neun Monate, also 900 €, gehören ins neue Jahr.',
-        ['', '300 € ist der Anteil des ALTEN Jahres (Oktober–Dezember). Abgegrenzt wird der Teil für das neue Jahr.', 'Nur der Anteil für die Zeit nach dem 31.12. gehört ins neue Jahr – nicht alles.', 'Bezahlt ist nicht gleich Aufwand: Aufwand ist der Verbrauch der Leistung, und 9 Monate Schutz kommen erst im neuen Jahr.'],
-        { calc: ['1.200 € ÷ 12 Monate = 100 € pro Monat', '9 Monate (Januar–September) × 100 € = 900 €'],
-          twin: Q('Am 1. November zahlst du 3.000 € Lagermiete für 6 Monate im Voraus. Welcher Betrag gehört ins neue Jahr?', ['2.000 €', '1.000 €', '3.000 €', '500 €'], 0, 'November und Dezember gehören ins alte Jahr, Januar bis April (4 Monate) ins neue: 4 × 500 € = 2.000 €.', ['', '1.000 € ist der Anteil des alten Jahres (2 Monate).', 'Nur der Anteil nach dem 31.12. – nicht alles.', '500 € ist nur ein Monat.'], { calc: ['3.000 € ÷ 6 = 500 € pro Monat', '4 Monate × 500 € = 2.000 €'] }) }),
-      q2: Q('Welcher Buchungssatz ist am 31. Dezember richtig?', ['2900 an 6900 900 €', '6900 an 2900 900 €', '2900 an 6900 300 €', '2690 an 6900 900 €'], 0,
-        'Am 31. Dezember wird der Anteil des neuen Jahres abgegrenzt: #2900 an #6900, 900 €. #2900 steht im Soll, weil der Anspruch zunimmt, #6900 im Haben, weil der Aufwand sinkt.',
-        ['', 'Das ist die Auflösung am 1. Januar – am 31.12. ist es genau umgekehrt.', '300 € ist der Anteil des alten Jahres; der bleibt Aufwand. Abgegrenzt werden 900 €.', '2690 (sonstige Forderungen) nimmst du, wenn noch KEIN Geld geflossen ist. Hier wurde schon bezahlt → 2900.'],
-        { show: 'book 2900=900 an 6900=900 at=BL w=1150 title="31.12. richtig"; ok book',
-          twin: Q('Lagermiete 3.000 € für November bis April wurde am 1.11. bezahlt (Konto 6700). Buchung am 31.12.?', ['2900 an 6700 2.000 €', '6700 an 2900 2.000 €', '2900 an 6700 1.000 €', '4900 an 6700 2.000 €'], 0, 'Vier von sechs Monaten gehören ins neue Jahr: 2.000 €. Aktive Abgrenzung: 2900 an 6700.', ['', 'Umgekehrt – das ist die Auflösung am 1.1.', '1.000 € ist der Anteil des alten Jahres.', '4900 ist passiv (Geld erhalten). Wir haben bezahlt → 2900.'], { calc: ['3.000 € ÷ 6 × 4 = 2.000 €'] }) }),
-      q3: Q('Prüfung 2024: Am 3.4. wurde die Kfz-Steuer für den Transporter für 1.4. bis 31.3. des Folgejahres bezahlt: 408 € (Konto #7030). Buchung am 31.12.?', ['2900 an 7030 102 €', '2900 an 7030 306 €', '7030 an 2900 102 €', '4900 an 7030 102 €'], 0,
-        'Januar bis März des Folgejahres, also drei Monate, gehören ins neue Jahr: 408 € ÷ 12 × 3 = 102 €. Der Aufwand wird gekürzt und aktiv abgegrenzt: #2900 an #7030, 102 €.',
-        ['', '306 € ist der Anteil des alten Jahres (April–Dezember) – der bleibt Aufwand.', 'Das wäre die Auflösung im neuen Jahr.', '4900 ist passiv. Wir haben aber bezahlt, nicht Geld erhalten.'],
-        { kind: 'exam', say: 'Prüfung 2024: Am 3. April wurde die Kfz-Steuer für den Transporter bezahlt, für die Zeit vom 1. April bis 31. März des Folgejahres: 408 €, Konto #7030. Wie lautet die Buchung am 31. Dezember?', calc: ['408 € ÷ 12 = 34 € pro Monat', '3 Monate (Januar–März) × 34 € = 102 €'], show: 'book 2900=102 an 7030:Kfz-Steuer=102 at=BL w=1150 title="31.12. Prüfung 2024"',
-          twin: Q('Am 1.9. zahlst du die Versicherung für ein Jahr: 2.400 € (6900). Buchung am 31.12.?', ['2900 an 6900 1.600 €', '2900 an 6900 800 €', '6900 an 2900 1.600 €', '2690 an 6900 1.600 €'], 0, 'September bis Dezember sind 4 Monate alt, Januar bis August 8 Monate neu: 2.400 € ÷ 12 × 8 = 1.600 €.', ['', '800 € ist der Anteil des alten Jahres.', 'Umgekehrt – das ist die Auflösung.', '2690 nur, wenn noch kein Geld geflossen ist.'], { calc: ['2.400 € ÷ 12 = 200 € pro Monat', '8 Monate × 200 € = 1.600 €'] }) })
+      q1: Q('Woraus besteht der Jahresabschluss einer GmbH?', ['Bilanz, GuV und Anhang', 'Bilanz und GuV', 'Bilanz, GuV, Anhang und Lagebericht', 'nur die Bilanz'], 0,
+        'Eine GmbH ist eine Kapitalgesellschaft: Bilanz, Gewinn- und Verlustrechnung und Anhang. Der Lagebericht ergänzt, ist aber kein Bestandteil.',
+        ['', 'Bilanz + GuV reicht beim Einzelunternehmen – Kapitalgesellschaften brauchen zusätzlich den Anhang.', 'Der Lagebericht ist kein Bestandteil des Jahresabschlusses.', 'Die Bilanz allein ist nie der ganze Jahresabschluss.'],
+        { twin: Q('Woraus besteht der Jahresabschluss eines Einzelunternehmens?', ['Bilanz und GuV', 'Bilanz, GuV und Anhang', 'Bilanz und Lagebericht', 'GuV und Anhang'], 0, 'Für jeden Kaufmann gilt § 242 HGB: Bilanz + Gewinn- und Verlustrechnung. Der Anhang kommt nur bei Kapitalgesellschaften dazu.') }),
+      q2: Q('Mit welcher Buchung wird ein Aufwandskonto abgeschlossen?', ['8020 GuV an Aufwandskonto', 'Aufwandskonto an 8020 GuV', '8010 SBK an Aufwandskonto', 'Aufwandskonto an 8010 SBK'], 0,
+        'Aufwandskonten haben ihren Saldo im Haben. Er geht ins Soll des G-u-V-Kontos: #8020 an Aufwandskonto.',
+        ['', 'So schließt du ein Ertragskonto ab (Ertragskonto an 8020).', 'Erfolgskonten gehen ins GuV-Konto, nicht ins Schlussbilanzkonto.', 'Erfolgskonten gehen ins GuV-Konto, nicht ins Schlussbilanzkonto.'],
+        { twin: Q('Mit welcher Buchung wird das Konto 2800 Bank abgeschlossen?', ['8010 SBK an 2800', '2800 an 8010 SBK', '8020 GuV an 2800', '2800 an 8020 GuV'], 0, 'Bank ist ein Aktivkonto (Bestandskonto): Der Endbestand geht ins Soll des Schlussbilanzkontos, also 8010 an 2800.') }),
+      q3: Q('Prüfung 2025 (Aufgabe 8.1): Die SaarKeramik GmbH ist eine mittelgroße Kapitalgesellschaft. Welche zwei Angaben sind Bestandteile ihres Jahresabschlusses?', ['Bilanz und Anhang', 'Lagebericht und Bilanz', 'Prüfungsbericht und GuV', 'Inventar und Bilanz'], 0,
+        'Bestandteile sind Bilanz, Gewinn- und Verlustrechnung und, bei Kapitalgesellschaften, der Anhang. Lagebericht, Prüfungsbericht und Inventar gehören nicht dazu.',
+        ['', 'Der Lagebericht ist kein Bestandteil.', 'Der Prüfungsbericht kommt vom Abschlussprüfer – er ist kein Bestandteil.', 'Das Inventar ist das Bestandsverzeichnis der Inventur, kein Teil des Jahresabschlusses.'],
+        { kind: 'exam', say: 'Prüfung 2025, Aufgabe 8.1: Die SaarKeramik GmbH ist eine mittelgroße Kapitalgesellschaft. Welche zwei Angaben sind Bestandteile ihres Jahresabschlusses?',
+          twin: Q('Welche Aufgabe hat der Jahresabschluss NICHT?', ['Werbung für neue Kunden', 'Information für Eigentümer und Gläubiger', 'Grundlage der Gewinnverteilung', 'Grundlage der Besteuerung'], 0, 'Die drei Aufgaben sind Information, Grundlage der Gewinnverteilung und Grundlage der Besteuerung.') })
     },
     cq: [
-      Q('Wofür steht das Konto 2900?', ['Aktive Rechnungsabgrenzung (ARAP)', 'Sonstige Forderungen', 'Passive Rechnungsabgrenzung (PRAP)', 'Sonstige Rückstellungen'], 0, '2900 = ARAP: Wir haben im Voraus bezahlt und noch Anspruch auf die Leistung.', ['', 'Sonstige Forderungen = 2690.', 'PRAP = 4900.', 'Sonstige Rückstellungen = 3900.']),
-      Q('Wann brauchst du eine aktive Rechnungsabgrenzung?', ['Geld im alten Jahr bezahlt, Aufwand (teilweise) im neuen Jahr', 'Aufwand im alten Jahr, Zahlung erst im neuen Jahr', 'Geld im alten Jahr erhalten, Ertrag im neuen Jahr', 'Ertrag im alten Jahr, Geld erst im neuen Jahr'], 0, 'ARAP: Wir zahlen vorher, die Leistung (der Aufwand) kommt später.', ['', 'Das ist der Fall für 4890 Sonstige Verbindlichkeiten.', 'Das ist die passive Rechnungsabgrenzung 4900.', 'Das ist der Fall für 2690 Sonstige Forderungen.']),
-      Q('Warum steht die ARAP auf der Aktivseite der Bilanz?', ['Wir haben noch Anspruch auf eine Leistung – wie bei einer Forderung.', 'Sie ist eine Schuld.', 'Sie ist ein Ertrag.', 'Sie gehört zum Eigenkapital.'], 0, 'Wer im Voraus bezahlt hat, bekommt die Leistung noch. Das ist ein Vermögenswert, also Aktivseite.'),
-      Q('Was passiert am 1. Januar mit der ARAP?', ['Sie wird aufgelöst: Aufwandskonto an 2900.', 'Nichts – sie bleibt das ganze Jahr stehen.', 'Sie wird überwiesen: 2900 an 2800.', 'Sie wird als Ertrag gebucht.'], 0, 'Am 1.1. wird aufgelöst, damit der Aufwand im neuen Jahr erscheint, wo er hingehört.'),
-      Q('Am 1.12. werden 1.800 € Zinsen für 6 Monate im Voraus gezahlt (7510). Wie viel wird abgegrenzt?', ['1.500 €', '300 €', '1.800 €', '900 €'], 0, 'Ein Monat (Dezember) gehört ins alte Jahr, fünf Monate ins neue: 1.800 € ÷ 6 × 5 = 1.500 €.', ['', '300 € ist der Anteil des alten Jahres (Dezember).', 'Nur der Anteil des neuen Jahres wird abgegrenzt.', '900 € wären 3 Monate.'], { calc: ['1.800 € ÷ 6 = 300 € pro Monat', '5 Monate × 300 € = 1.500 €'] })
+      Q('Welcher Paragraf verlangt von JEDEM Kaufmann Bilanz und GuV?', ['§ 242 HGB', '§ 264 HGB', '§ 253 HGB', '§ 255 HGB'], 0, '§ 242 HGB gilt für alle Kaufleute. § 264 ergänzt den Anhang für Kapitalgesellschaften.', ['', '§ 264 ist die Zusatzregel für Kapitalgesellschaften.', '§ 253 regelt die Bewertung.', '§ 255 definiert Anschaffungs- und Herstellungskosten.']),
+      Q('Wofür nutzt das Finanzamt den Jahresabschluss?', ['als Grundlage der Besteuerung', 'zur Gewinnverteilung an die Gesellschafter', 'als Werbung', 'für die Inventur'], 0, 'Aus dem Gewinn werden die Steuern berechnet – Grundlage der Besteuerung.'),
+      Q('Warum will eine Bank den Jahresabschluss sehen?', ['Sie ist Gläubigerin und will wissen, ob ihr Kredit sicher ist.', 'Sie verteilt den Gewinn.', 'Sie berechnet die Steuern.', 'Sie stellt den Abschluss auf.'], 0, 'Der Jahresabschluss informiert Eigentümer und Gläubiger – die Bank ist Gläubigerin.'),
+      Q('Was ist der Lagebericht?', ['eine Ergänzung zum Jahresabschluss, aber kein Bestandteil', 'ein Bestandteil des Jahresabschlusses', 'ein anderes Wort für Anhang', 'das Inventar'], 0, 'Fachlich: Der Lagebericht ergänzt den Abschluss, ist aber kein Bestandteil. (Dein Skript S. 2 widerspricht sich hier – frag im Zweifel deinen Lehrer.)')
     ],
-    sum: ['Geld im alten Jahr bezahlt, Aufwand (teilweise) im neuen Jahr → aktive Rechnungsabgrenzung, Konto 2900.', '31.12.: 2900 an Aufwandskonto – nur der Anteil des neuen Jahres.', '1.1.: Aufwandskonto an 2900 (Auflösung).', 'Rechnung: Betrag ÷ Laufzeit in Monaten × Monate im neuen Jahr.', 'Nicht verwechseln: 2690 = Geld kommt erst noch; 4900 = Geld im Voraus erhalten.']
+    sum: ['Jeder Kaufmann: Bilanz + Gewinn- und Verlustrechnung (§ 242 HGB).', 'Kapitalgesellschaften (AG, GmbH) zusätzlich: Anhang (§ 264 HGB).', 'Der Lagebericht ergänzt den Abschluss, ist aber kein Bestandteil.', 'Aufgaben: Information (Eigentümer, Gläubiger), Grundlage der Gewinnverteilung, Grundlage der Besteuerung.', 'Abschlusskonten: Bestandskonten → 8010 SBK, Erfolgskonten → 8020 GuV.']
   });
+
+  K.add('k5-513', '5.1.3', 'Größenklassen, Prüfung und Offenlegung', {
+    g: '5.1', topic: 'lg5-ja', steps: [2], tasks: [], place: 'factory', covers: ['513-groesse'],
+    s: `
+## hook | Einstieg
+| place factory; actor lena lena x=380; actor tom tom x=1180 face=l
+Die Holzform GmbH wächst: mehr Aufträge, neue Maschinen, neue Leute. | pose lena cheer; mood lena happy
+Doch mit der Größe ändern sich die Pflichten. Muss jetzt ein Wirtschaftsprüfer kommen? Und wer darf die Zahlen sehen? | think lena "Wer muss alles prüfen?"; mood tom surprised
+
+## intro | Worum geht es?
+| place board
+Heute geht es um die Größenklassen der Kapitalgesellschaften und was daraus folgt: Prüfung und Offenlegung. | title "5.1.3" "Größenklassen, Prüfung und Offenlegung" "Publizität"
+Die Größe entscheidet, wie streng die Regeln sind. | clear; term "Größenklasse" "klein, mittelgroß oder groß (laut IKR-Blatt auch Kleinst-)" at=L w=1150; ~term "Offenlegung" "Jahresabschluss elektronisch veröffentlichen"
+
+## explain | Einfach erklärt
+| place board; pose teacher point
+Es gibt drei Merkmale: Bilanzsumme, Umsatzerlöse und die Zahl der Arbeitnehmer. | list "Die drei Merkmale" "Bilanzsumme" "Umsatzerlöse" "Arbeitnehmer (im Jahresdurchschnitt)" at=L w=560 id=l1
+Ein Unternehmen gehört zu einer Klasse, wenn es zwei von drei Grenzen einhält, und zwar an zwei Stichtagen hintereinander. | note "Regel: 2 von 3 Merkmalen · an 2 aufeinanderfolgenden Stichtagen" at=R w=560 id=n1 color=yellow
+Kleine Kapitalgesellschaften müssen nicht geprüft werden. Offengelegt wird elektronisch, bis zum 31. Dezember des Folgejahres. | note "Kleine KapG: keine Prüfungspflicht · Offenlegung bis 31.12. des Folgejahres" at=BL w=1150 id=n2 color=green
+Ob das eingehalten wird, überwacht das Bundesamt für Justiz. | ~hl n2
+?? q1
+
+## story | Die Geschichte
+| place office; actor schulz schulz x=1200 face=l; actor lena lena x=330
+Frau Schulz prüft die Holzform GmbH an zwei Stichtagen hintereinander. | prop c1 calendar x=700 y=600 s=0.7 month=DEZ day=31; ~prop c2 calendar x=880 y=600 s=0.7 month=DEZ day=31
+Sie schaut auf drei Dinge: Wie groß ist die Bilanzsumme? Wie hoch sind die Umsatzerlöse? Wie viele Leute arbeiten hier? | table "Merkmal|Holzform" "Bilanzsumme|5 Mio. €" "Umsatzerlöse|14 Mio. €" "Arbeitnehmer|40" at=TR w=520 id=th
+Dann vergleicht sie mit den Grenzen. Und hier wird es spannend: In deinen Unterlagen stehen verschiedene Grenzwerte. | mood schulz surprised; say schulz "Drei Tabellen?!"
+Herr Hansen zeigt dir gleich alle drei. Welche gilt, sagt dir dein Lehrer. | say lena "Ich frage nach!"
+
+## example | Beispiel mit echten Zahlen
+| place board
+Hier sind die Grenzen für „klein“ aus deinen drei Quellen. | table "Quelle|Bilanzsumme|Umsatz|Arbeitnehmer" "Skript S. 2 (alter Stand)|< 4,84 Mio. €|< 9,68 Mio. €|< 50" "IKR-Blatt 2025|≤ 6 Mio. €|≤ 12 Mio. €|≤ 50" "HGB seit 2024 (Ergänzung)|≤ 7,5 Mio. €|≤ 15 Mio. €|≤ 50" at=T w=1150 id=tg
+Holzform hat 5 Millionen Euro Bilanzsumme, 14 Millionen Euro Umsatz und 40 Arbeitnehmer. | note "Holzform: 5 Mio. € · 14 Mio. € · 40 Arbeitnehmer" at=BL w=1150 id=n1 color=blue
+Nach dem IKR-Blatt: Bilanzsumme ja, Umsatz nein, Arbeitnehmer ja. Zwei von drei, also klein. | hlrow tg 2; note "IKR-Blatt: 5 ≤ 6 ✓ · 14 ≤ 12 ✗ · 40 ≤ 50 ✓ → 2 von 3 → klein" at=BL w=1150 id=n1 color=green
+Nach dem Skript wäre nur ein Merkmal erfüllt, also nicht klein, sondern mittelgroß. Die Quelle entscheidet über das Ergebnis! | note "Skript: 5 < 4,84 ✗ · 14 < 9,68 ✗ · 40 < 50 ✓ → nur 1 von 3 → mittelgroß" at=BL w=1150 id=n1 color=red
+
+## steps | Schritt für Schritt
+| place board; pose teacher point; list "So bestimmst du die Größenklasse" at=L w=1150
+Schritt eins: Für jedes Merkmal prüfen, ob die Grenze eingehalten ist. | list+ "Bilanzsumme, Umsatz, Arbeitnehmer mit der Grenze vergleichen" style=num
+Schritt zwei: Zählen. Sind mindestens zwei von drei eingehalten? | list+ "Mindestens 2 von 3 eingehalten?" style=num
+Schritt drei: Gilt das an zwei Stichtagen hintereinander? Erst dann gehört das Unternehmen in diese Klasse. | list+ "An 2 aufeinanderfolgenden Stichtagen?" style=num
+Schritt vier: Pflichten ableiten: Prüfung ja oder nein, und Offenlegung bis 31. Dezember des Folgejahres. | list+ "Pflichten: Prüfung? Offenlegung bis 31.12. Folgejahr" style=num
+
+## booking | Buchungssätze und Konten
+| place board; tk t1 8010 at=L w=520; tk t2 5000 at=R w=520
+Auch hier wird nichts gebucht. Aber die Merkmale kommen direkt aus deinen Konten. | pose teacher think
+Die Bilanzsumme ist die Summe einer Seite des Schlussbilanzkontos #8010. | post t1 S "Summe Aktiva" "Bilanzsumme"; hl t1
+Die Umsatzerlöse findest du auf dem Konto #5000 Umsatzerlöse für eigene Erzeugnisse. | post t2 H "Verkäufe" "Umsatz"; hl t2
+Und die Arbeitnehmer zählt die Personalabteilung, nicht die Buchhaltung. | note "Arbeitnehmer: Jahresdurchschnitt" at=BL w=1150 color=yellow
+?? q2
+
+## mistakes | Typische Fehler
+| place board
+Fehler eins: alle drei Merkmale verlangen. Zwei von drei reichen. | note "✗ 3 von 3 nötig  →  ✓ 2 von 3 reichen" at=L w=1150 id=n1 color=red
+Fehler zwei: nur einen Stichtag ansehen. Es müssen zwei aufeinanderfolgende sein. | note "✓ an 2 aufeinanderfolgenden Stichtagen" at=BL w=1150 id=n2 color=red
+Fehler drei: Grenzwerte aus verschiedenen Tabellen mischen. Nimm immer eine Quelle, am besten die, die dein Lehrer vorgibt. | note "Eine Tabelle – nicht mischen!" at=BL w=1150 id=n2 color=blue
+
+## summary | Die Regeln
+| place board; list "Das musst du können" at=L w=1150
+Drei Merkmale: Bilanzsumme, Umsatzerlöse, Arbeitnehmer. | list+ "Merkmale: Bilanzsumme · Umsatzerlöse · Arbeitnehmer"
+Zwei von drei Merkmalen an zwei aufeinanderfolgenden Stichtagen entscheiden. | list+ "2 von 3 · an 2 aufeinanderfolgenden Stichtagen"
+Kleine Kapitalgesellschaften müssen nicht geprüft werden. Offenlegung bis 31. Dezember des Folgejahres, überwacht vom Bundesamt für Justiz. | list+ "Klein: keine Prüfungspflicht · Offenlegung bis 31.12. Folgejahr · Bundesamt für Justiz"
+Die Grenzwerte sind in deinen Unterlagen verschieden. Frag deinen Lehrer, welche in der GLN gelten. | list+ "⚡ Grenzwerte: Skript ≠ IKR-Blatt ≠ HGB 2024 – Lehrer fragen" style=warn
+?? q3
+`,
+    q: {
+      q1: Q('Wann gehört ein Unternehmen zu einer Größenklasse?', ['wenn es 2 von 3 Merkmalen an 2 aufeinanderfolgenden Stichtagen erfüllt', 'wenn es alle 3 Merkmale an einem Stichtag erfüllt', 'wenn es 1 Merkmal erfüllt', 'wenn die Bilanzsumme passt'], 0,
+        'Entscheidend sind zwei von drei Merkmalen, und zwar an zwei aufeinanderfolgenden Stichtagen.',
+        ['', 'Drei von drei sind nicht nötig – und ein Stichtag reicht nicht.', 'Ein Merkmal reicht nicht, es müssen zwei sein.', 'Die Bilanzsumme ist nur eines von drei Merkmalen.'],
+        { twin: Q('Bis wann muss der Jahresabschluss offengelegt werden (Geschäftsjahr = Kalenderjahr)?', ['bis 31.12. des Folgejahres', 'bis 31.3. des Folgejahres', 'sofort am 31.12.', 'gar nicht'], 0, 'Offenlegung elektronisch bis zum 31.12. des Folgejahres – das Bundesamt für Justiz überwacht das.') }),
+      q2: Q('Nach dem IKR-Blatt 2025 gilt „klein“ bis 6 Mio. € Bilanzsumme, 12 Mio. € Umsatz, 50 Arbeitnehmer. Ein Unternehmen hat 7 Mio. €, 10 Mio. € und 45 Arbeitnehmer (an 2 Stichtagen). Klein?', ['ja – 2 von 3 Merkmalen erfüllt', 'nein – die Bilanzsumme ist zu hoch', 'nein – alle drei müssen passen', 'nur wenn der Lehrer zustimmt'], 0,
+        'Bilanzsumme 7 Millionen über 6: nicht erfüllt. Umsatz 10 Millionen unter 12: erfüllt. 45 Arbeitnehmer unter 50: erfüllt. Zwei von drei, also klein.',
+        ['', 'Ein Merkmal darf überschritten sein – zwei von drei reichen.', 'Es müssen nur zwei von drei passen.', 'Die Regel ist eindeutig: 2 von 3.'],
+        { calc: ['Bilanzsumme 7 Mio. € ≤ 6 Mio. €? ✗', 'Umsatz 10 Mio. € ≤ 12 Mio. €? ✓', 'Arbeitnehmer 45 ≤ 50? ✓', '2 von 3 erfüllt → klein'],
+          twin: Q('Gleiche Grenzen (6 / 12 / 50). Unternehmen: 5 Mio. €, 13 Mio. €, 60 Arbeitnehmer. Klein?', ['nein – nur 1 von 3 erfüllt', 'ja – die Bilanzsumme passt', 'ja – 2 von 3', 'das kann man nicht sagen'], 0, 'Nur die Bilanzsumme (5 ≤ 6) passt. Umsatz 13 > 12 und 60 > 50 Arbeitnehmer: nur 1 von 3 → nicht klein.', [], { calc: ['5 ≤ 6 ✓ · 13 ≤ 12 ✗ · 60 ≤ 50 ✗ → 1 von 3'] }) }),
+      q3: Q('Prüfungsfrage: Welche Kapitalgesellschaften müssen ihren Jahresabschluss NICHT prüfen lassen?', ['kleine', 'mittelgroße', 'große', 'alle müssen prüfen lassen'], 0,
+        'Kleine Kapitalgesellschaften sind nicht prüfungspflichtig. Offenlegen müssen aber alle, bis zum 31. Dezember des Folgejahres.',
+        ['', 'Mittelgroße Kapitalgesellschaften müssen prüfen lassen.', 'Große Kapitalgesellschaften müssen prüfen lassen.', 'Kleine sind von der Prüfungspflicht befreit.'],
+        { kind: 'exam', twin: Q('Wer überwacht die Offenlegung der Jahresabschlüsse?', ['das Bundesamt für Justiz', 'das Finanzamt', 'die Hauptversammlung', 'die Hausbank'], 0, 'Laut deinem Skript überwacht das Bundesamt für Justiz die Offenlegung.') })
+    },
+    cq: [
+      Q('Welches ist KEIN Merkmal der Größenklassen?', ['Eigenkapitalquote', 'Bilanzsumme', 'Umsatzerlöse', 'Zahl der Arbeitnehmer'], 0, 'Die drei Merkmale sind Bilanzsumme, Umsatzerlöse und Arbeitnehmer.'),
+      Q('Welche Grenze für Arbeitnehmer ist in allen drei deiner Quellen gleich (klein / mittelgroß)?', ['50 / 250', '10 / 50', '100 / 500', '25 / 250'], 0, 'Skript, IKR-Blatt und HGB 2024 nennen alle 50 (klein) und 250 (mittelgroß) Arbeitnehmer.'),
+      Q('Was folgt daraus, wenn eine GmbH „klein“ ist?', ['keine Prüfungspflicht, aber Offenlegung', 'keine Offenlegung', 'kein Jahresabschluss', 'doppelte Prüfung'], 0, 'Klein = nicht prüfungspflichtig. Offengelegt wird trotzdem (bis 31.12. des Folgejahres).'),
+      Q('Warum gibt es in deinen Unterlagen verschiedene Grenzwerte?', ['Die Werte wurden mehrfach gesetzlich angehoben – die Quellen haben verschiedene Stände.', 'Ein Druckfehler im HGB', 'Jedes Bundesland hat eigene Werte', 'Die Werte gelten nur für Banken'], 0, 'Skript (alter Stand), IKR-Blatt (2015–2023) und HGB seit 2024 sind verschiedene Stände. Welche gelten, sagt dein Lehrer.')
+    ],
+    practice: { id: 'k5p-513', title: 'Größenklasse bestimmen', source: 'Aufgabe wie in der Prüfung (Werte des IKR-Blatts 2025)', level: 2,
+      text: 'Grenzen „klein“ laut IKR-Blatt 2025: Bilanzsumme ≤ 6 Mio. €, Umsatzerlöse ≤ 12 Mio. €, Arbeitnehmer ≤ 50. Die Nordlicht GmbH hat an den letzten beiden Stichtagen: Bilanzsumme 5,5 Mio. €, Umsatzerlöse 12,8 Mio. €, 48 Arbeitnehmer.',
+      parts: [num('Wie viele der drei Merkmale hält die Nordlicht GmbH ein?', 2, { unit: '' }), ch('Größenklasse', ['klein', 'mittelgroß', 'groß'], 0, { why: '2 von 3 an zwei aufeinanderfolgenden Stichtagen → klein.' }), ch('Muss der Jahresabschluss geprüft werden?', ['nein', 'ja'], 0, { why: 'Kleine Kapitalgesellschaften sind nicht prüfungspflichtig.' })],
+      hints: ['5,5 ≤ 6 ✓ · 12,8 ≤ 12 ✗ · 48 ≤ 50 ✓'], explain: 'Bilanzsumme und Arbeitnehmer sind eingehalten (2 von 3) → klein → keine Prüfungspflicht, Offenlegung bis 31.12. des Folgejahres.' },
+    sum: ['Merkmale: Bilanzsumme, Umsatzerlöse, Arbeitnehmer.', 'Größenklasse: 2 von 3 Merkmalen an 2 aufeinanderfolgenden Stichtagen.', 'Kleine Kapitalgesellschaften: keine Prüfungspflicht.', 'Offenlegung elektronisch bis 31.12. des Folgejahres, überwacht vom Bundesamt für Justiz.', '⚡ Die Grenzwerte sind in Skript, IKR-Blatt und HGB 2024 verschieden – frag deinen Lehrer, welche in der GLN gelten.']
+  });
+
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
