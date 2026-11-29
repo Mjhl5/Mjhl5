@@ -164,6 +164,28 @@ Bei einer Textänderung erzeugt `piper-synth.py` nur die betroffenen Videos neu.
   - Eine Ersatzstimme gibt es bewusst nicht.
 - **Ohne Prozentwerte:** Kapitel-Ende und Testergebnis sprechen feste Sätze. Prozente und Note stehen auf dem Bildschirm.
 
+### Umfang der Aufnahmen (Stand 29.11.2026)
+| Teil | Umfang | Dateien |
+|---|---|---|
+| Kapitel 5 | 36 Videos, 2,4 h, plus 12 Standardsätze und Stimmprobe | 38 MP3 (48 kbit/s), 52 MB |
+| Tafel-Kurs | 21 Kapitel, alle 3 Niveaustufen, 4,6 h | 22 MP3 (32 kbit/s) |
+| Vorlesen im Unterricht | 21 Themen, 37 min (Tafelbilder, Einleitungen, „anders erklärt“) | 21 MP3 (32 kbit/s) |
+| Sprachbank gesamt | 2.259 aufgenommene Sätze, keine Lücke (Unit-Test) | Tafel + Vorlesen 75 MB |
+
+### Vorlesen im Unterricht
+- An jedem Tafelbild, an der Einleitung und an den Kästen „Ich erkläre es dir anders“ gibt es den Knopf **🔊 Vorlesen**.
+- Herr Hansen liest Absatz für Absatz; der gelesene Absatz ist gelb markiert. Ein zweiter Tipp stoppt.
+- Anzeige und Aufnahme nutzen dieselbe Zerlegung (`RW.Say.blocks`, `RW.Say.lessonLines`). Tabellen und Grafiken werden nicht vorgelesen.
+
+### Gezielte Neuaufnahme schwacher Sätze (`tools/voice-retake.py`)
+- Für jeden Satz, den die Stichprobe als unklar markiert, entstehen bis zu fünf neue Varianten. Die Stimme variiert leicht von Durchgang zu Durchgang.
+- Jede Variante wird gleich nachbearbeitet und auf die Lautstärke des alten Satzes angeglichen. Danach bewertet die Spracherkennung sie.
+- Eingesetzt wird eine Variante nur, wenn sie klar verständlicher ist. Zeitmarken, Untertitel und Lip-Sync der Datei werden neu berechnet.
+- Ergebnis in Kapitel 5: 12 Sätze verbessert, zum Beispiel:
+  - „Offene Rücklagen“: 64 % → 93 %
+  - „Dann Anlagevermögen“: 70 % → 100 %
+  - „Devisenkassamittelkurs“: 60 % → 90 %
+
 ### Wiedergabe auf iPhone und PC
 - MP3 (mono) spielt in allen Browsern.
 - Der Ton startet erst nach einem Tipp (Abspielknopf). Dabei werden die Audio-Elemente einmal stumm freigeschaltet, damit iOS/Safari danach ohne weiteren Tipp abspielt.
