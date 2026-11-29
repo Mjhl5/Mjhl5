@@ -76,6 +76,10 @@ def main():
         if not (os.path.exists(res_f) and os.path.exists(mp3)):
             report.append({'id': job['id'], 'status': 'fehlt'}); print('%-24s FEHLT' % job['id'], flush=True); continue
         res = json.load(open(res_f))
+        # Texte immer über die in der Aufnahme gespeicherten Schlüssel zuordnen (nicht über die Position)
+        if res.get('keys'):
+            by_key = {u['key']: u for u in job['units']}
+            job = dict(job, units=[by_key.get(k, {'key': k, 'text': t}) for k, t in zip(res['keys'], res.get('texts', [''] * len(res['keys'])))])
         x = decode(mp3)
         lufs, peak = loudness(mp3)
         units, flags = [], []

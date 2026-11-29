@@ -134,7 +134,7 @@ def main():
             with wave.open(w_, 'wb') as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
             tmp_mp3 = mp3 + '.neu.mp3'
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w_, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', str(spec.get('kbps', 48)) + 'k', tmp_mp3], check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w_, '-af', 'alimiter=limit=0.84:attack=2:release=40:level=disabled', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', str(spec.get('kbps', 48)) + 'k', tmp_mp3], check=True)
             os.replace(tmp_mp3, mp3)
         y = decode(mp3, sr)
         res['dur'] = round(len(y) / sr, 2)
