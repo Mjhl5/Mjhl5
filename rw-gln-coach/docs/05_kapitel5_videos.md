@@ -130,7 +130,7 @@ Qualitätsprüfung je Datei: Tempo (Zeichen je Sekunde), Lautheit, Spitze und ü
 | Abo | **Free** (10.000 Credits je Monat) | – |
 | Restguthaben | **126 Credits** | reicht nicht einmal für die Stimmprobe (273 Zeichen) |
 | Stimme Hans | Bibliotheksstimme. Die API antwortet `402 paid_plan_required` („Free users cannot use library voices via the API“) | Hans ist per API nur mit einem bezahlten Abo nutzbar (ab Starter) |
-| Bedarf | 35 fehlende Videos = **121.125 Credits**, plus Standardsätze 614 und Stimmprobe 273. Ein zweiter Take für schwierige Stellen kostet extra. | z. B. Creator-Abo (100.000/Monat) über zwei Monate oder Pro (500.000) |
+| Bedarf | 35 fehlende Videos = **121.125 Credits**, plus Standardsätze 614 und Stimmprobe 273. Ein zweiter Take für schwierige Stellen kostet extra. | bezahltes Abo mit genügend Credits nötig (aktuelle Tarife auf der ElevenLabs-Preisseite prüfen; ggf. über zwei Monate verteilt) |
 | Schlüssel | Ohne Berechtigung `user_read` | `quota` kann den Kontostand nicht anzeigen (optional) |
 
 Das bisher Aufgenommene (5.2.2 d, Standardsätze) wurde mit derselben Stimme Hans über die ElevenLabs-Verbindung erzeugt und mit der Wort-Transkription synchronisiert.
