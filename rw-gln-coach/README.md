@@ -50,6 +50,11 @@ Dein persönlicher Nachhilfelehrer für Rechnungswesen: **Lerngebiet 5 – Jahre
 
 **Schon gekonnt?** Mit „Ich kann das schon – direkt zum Wissenstest“ überspringst du den Unterricht. Bestehst du den Test nicht, beginnt der Unterricht ganz normal.
 
+**Vorlesen:**
+- Neben jedem Tafelbild, der Einleitung und den Kästen „Ich erkläre es dir anders“ gibt es den Knopf **🔊 Vorlesen**.
+- Herr Hansen liest den Text mit derselben Stimme wie in den Videos vor, Absatz für Absatz; der gerade gelesene Absatz wird gelb markiert.
+- Nochmal tippen beendet das Vorlesen. Tabellen werden nicht vorgelesen, nur die Texte.
+
 ## Crashkurs (höchstens 3 Tage bis zur GLN)
 Liegt das GLN-Datum höchstens 3 Tage entfernt, zeigt „Heute lernen“ einen festen Crashkurs mit ca. 5–6 Stunden pro Tag. Die Reihenfolge richtet sich nach den Themen, die in deinen FOS-Prüfungen und auf deinen Aufgabenblättern die meisten Punkte bringen:
 - **Tag 1:** Grundlagen-Check (direkt zum Wissenstest), Geld oder Erfolg?, Soll-/Ist-Abgleich, Abgrenzung, ARAP/PRAP, abends die Fehler des Tages wiederholen

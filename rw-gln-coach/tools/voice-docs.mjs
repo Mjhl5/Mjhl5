@@ -15,7 +15,8 @@ let s = fs.readFileSync(doc, 'utf8'), n = 0;
 K.videos.forEach(v => {
   const r = byId[v.id]; if (!r) return;
   const mm = Math.floor(r.dur / 60), ss = Math.round(r.dur % 60);
-  const cell = r.status === 'ok' ? '🎙 Herr Hansen · ' + mm + ':' + String(ss).padStart(2, '0') + ' · QA ✓' + (r.asr_mean ? ' (' + Math.round(r.asr_mean * 100) + ' %)' : '') : '🎙 Herr Hansen · QA prüfen';
+  const pct = r.asr_words || r.asr_mean;
+  const cell = '🎙 Herr Hansen · ' + mm + ':' + String(ss).padStart(2, '0') + (pct ? ' · Verständlichkeit ' + Math.round(pct * 100) + ' %' : '') + (r.status === 'ok' ? ' ✓' : '');
   const re = new RegExp('(\\| ✅ ' + v.nr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\|.*\\| )[^|]*( \\|)$', 'm');
   if (re.test(s)) { s = s.replace(re, '$1' + cell + '$2'); n++; }
 });
