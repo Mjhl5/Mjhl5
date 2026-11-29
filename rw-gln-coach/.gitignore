@@ -9,3 +9,5 @@ build/k5/takes.json
 build/k5/api/
 build/k5/tests/
 .env
+build/voice/
+build/video/

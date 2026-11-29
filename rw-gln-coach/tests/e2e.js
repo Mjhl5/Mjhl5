@@ -319,12 +319,12 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { RW.Speech.fast = true; location.hash = '#k5'; });
   await page.waitForSelector('.k5-list');
   check((await page.$$('.k5-list .trow')).length === 36 && (await page.$$('.k5-list .stage-h')).length === 6, 'Themenliste: 36 Videos, gegliedert nach 5.1 bis 5.6');
-  check(await page.evaluate(() => Array.from(document.querySelectorAll('#k5-vsel option')).map(x => x.value).join() === 'rec,mute' && !/Gerätestimme/.test(document.body.innerText)), 'Stimme: nur ElevenLabs oder ohne Ton – keine Computerstimme');
+  check(await page.evaluate(() => Array.from(document.querySelectorAll('#k5-vsel option')).map(x => x.value).join() === 'rec,mute' && !/Gerätestimme/.test(document.body.innerText)), 'Stimme: nur Herr Hansen (Aufnahme) oder ohne Ton – keine Computerstimme');
   await page.click('#k5set summary'); await page.click('#k5-test');
-  check(/ElevenLabs/.test(await page.textContent('#k5-test-n')), 'Stimme und Tempo testen: zeigt Sprecher und Tempo');
+  check(/Thorsten/.test(await page.textContent('#k5-test-n')), 'Stimme und Tempo testen: zeigt Sprecher und Tempo');
   await page.evaluate(() => { location.hash = '#k5/k5-511'; });
   await page.waitForSelector('#k5-big');
-  check(/ElevenLabs-Aufnahme fehlt noch/.test(await page.textContent('#k5-voice')) || await page.evaluate(() => RW.K5.audioReady('k5-511')), 'Video ohne Aufnahme: klarer Hinweis, Untertitel ohne Ton statt Computerstimme');
+  check(/Aufnahme fehlt noch/.test(await page.textContent('#k5-voice')) || await page.evaluate(() => RW.K5.audioReady('k5-511')), 'Video ohne Aufnahme: klarer Hinweis, Untertitel ohne Ton statt Computerstimme');
   await page.evaluate(() => { location.hash = '#k5/k5-522d'; });
   await page.waitForSelector('#k5-big');
   check(await page.$('.ast svg') !== null && (await page.$$('#k5-tl .vseg')).length === 12 && (await page.$$('#k5-list [data-j]')).length === 12, 'Player: Bühne, Zeitleiste und 12 Abschnitte (10 Teile + Quiz)');
@@ -382,6 +382,19 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.reload(); await page.waitForSelector('.ledger');
   check(await page.evaluate(() => RW.K5.vs('k5-522d').done && RW.K5.state().tests.length >= 1), 'Kapitel-5-Fortschritt bleibt nach Neuladen erhalten');
   await page.evaluate(() => { RW.Speech.fast = true; });
+
+  console.log('8e) Ton: echte Wiedergabe der Aufnahmen (nicht im Schnellmodus)');
+  await page.evaluate(() => { RW.Speech.fast = false; location.hash = '#k5/k5-512'; });
+  await page.waitForSelector('#k5-big'); await page.click('#k5-big'); await page.waitForTimeout(3000);
+  const k5play = await page.evaluate(() => { const P = RW.Views.k5Player(); const a = P.track && P.track.el; return { t: a ? a.currentTime : 0, paused: a ? a.paused : true, lip: !!document.querySelector('.ast.lipsync'), cap: document.querySelector('#k5-cap').textContent, pip: !!document.querySelector('.ast-pip:not([hidden]) .is-teacher, .ast-world .is-teacher') }; });
+  check(k5play.t > 1 && !k5play.paused && k5play.lip && k5play.cap.length > 5 && k5play.pip, 'Kapitel 5: Aufnahme läuft wirklich (' + k5play.t.toFixed(1) + ' s), Lehrer sichtbar, Mund bewegt sich, Untertitel laufen mit');
+  await page.evaluate(() => { RW.Views.k5Stop(); location.hash = '#video/g-bilanz'; });
+  await page.waitForSelector('#vbig'); await page.click('#vbig'); await page.waitForTimeout(3000);
+  const tp = await page.evaluate(() => ({ files: RW.TafelAudio.files.length, t: RW.Speech.audio ? RW.Speech.audio.currentTime : 0, paused: RW.Speech.audio ? RW.Speech.audio.paused : true, pres: !!document.querySelector('#vpres .is-teacher'), lip: !!document.querySelector('#vpres.lipsync'), opts: Array.from(document.querySelectorAll('#vs-voice option')).map(o => o.value).join() }));
+  check(tp.pres && (tp.files === 0 || (tp.t > 0.5 && !tp.paused && tp.lip)), 'Tafel-Kurs: Herr Hansen sichtbar' + (tp.files ? ', Sprachbank spielt (' + tp.t.toFixed(1) + ' s), Lip-Sync' : ' (Sprachbank noch leer)'));
+  check(tp.opts === '' || tp.opts === 'rec,silent', 'Tafel-Kurs: Stimme nur Herr Hansen oder ohne Ton (' + tp.opts + ')');
+  await page.evaluate(() => { RW.Speech.stop(); RW.Speech.fast = true; location.hash = '#start'; });
+  await page.waitForTimeout(300);
 
   console.log('8b) Crashkurs: 3 Tage bis zur GLN');
   await page.evaluate(() => { RW.Store.state.settings.glnDate = RW.U.dayKey(RW.U.addDays(new Date(), 3)); RW.Store.state.lessons = {}; RW.Store.touch(); location.hash = '#heute'; RW.App.render(); });

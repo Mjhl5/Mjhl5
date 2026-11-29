@@ -12,8 +12,10 @@
   'use strict';
   const K = RW.K5 = RW.K5 || {};
   K.videos = []; K.byId = {};
-  // Einzige Stimme des Kurses (ElevenLabs). Der API-Schlüssel steht nie im Code – nur in der Umgebungsvariablen ELEVENLABS_API_KEY (tools/elevenlabs.mjs).
-  K.VOICE = { name: 'Hans – Calm German Explainer', id: 'yamcvgNdKmgh0Ron7Bsz', model: 'eleven_v4', by: 'ElevenLabs', lang: 'de' };
+  // Einzige Stimme des Kurses: Thorsten (Thorsten-Voice, CC0) mit der Open-Source-Sprachsynthese Piper – lokal erzeugt, kostenlos, frei nutzbar.
+  K.VOICE = { name: 'Herr Hansen (Stimme: Thorsten)', id: 'de_DE-thorsten-high', model: 'piper', by: 'Piper · Thorsten-Voice, CC0', lang: 'de' };
+  // optionaler Wechsel zu ElevenLabs (bezahltes Abo nötig): tools/elevenlabs.mjs. Der API-Schlüssel steht nie im Code – nur in ELEVENLABS_API_KEY.
+  K.ELEVEN = { name: 'Hans – Calm German Explainer', id: 'yamcvgNdKmgh0Ron7Bsz', model: 'eleven_v4', by: 'ElevenLabs' };
   K.PARTS = [
     ['hook', 'Einstieg'], ['intro', 'Worum geht es?'], ['explain', 'Einfach erklärt'], ['story', 'Die Geschichte'], ['example', 'Beispiel mit echten Zahlen'],
     ['steps', 'Schritt für Schritt'], ['booking', 'Buchungssätze und Konten'], ['mistakes', 'Typische Fehler'], ['summary', 'Die Regeln'], ['exam', 'Prüfungsfrage']];
@@ -49,7 +51,11 @@
     let s = String(t).replace(/\{[^|}]*\|([^}]*)\}/g, '$1');
     s = s.replace(/#(\d{4,5})/g, function (m, nr) { return K.konto(nr); });
     // Datum 31.12. / 3.4.2024 → „31. Dezember“ / „3. April 2024“
-    s = s.replace(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})?(?![\d,])/g, function (m, d, mo, y) { const k = +mo; if (k < 1 || k > 12) return m; return (+d) + '. ' + MON[k - 1] + (y ? ' ' + y : ''); });
+    // (nicht in Gliederungsnummern wie 5.2.1.; vor einem neuen Satzteil mit Großbuchstaben eine kurze Pause)
+    s = s.replace(/(\d{1,2})\.(\d{1,2})\.(\d{4})?(?![\d,])/g, function (m, d, mo, y, off, str) {
+      const k = +mo; if (k < 1 || k > 12 || (off > 0 && /[\d.]/.test(str[off - 1]))) return m;
+      return (+d) + '. ' + MON[k - 1] + (y ? ' ' + y : '') + (/^\s+[A-ZÄÖÜ]/.test(str.slice(off + m.length)) ? '.' : '');
+    });
     s = s.replace(/\((Konto [^)]*)\)/g, ', $1,').replace(/\bGuV\b/g, 'G-u-V');
     s = s.replace(/(\d)\s?%/g, '$1 Prozent').replace(/§§\s?/g, 'Paragrafen ').replace(/§\s?/g, 'Paragraf ').replace(/\s?€/g, ' Euro')
       .replace(/÷/g, ' geteilt durch ').replace(/×/g, ' mal ').replace(/\s=\s/g, ' gleich ').replace(/\s−\s/g, ' minus ').replace(/\s\+\s/g, ' plus ')

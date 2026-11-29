@@ -678,7 +678,7 @@ test('Kapitel 5: ElevenLabs – Sprechtext-Positionen und Zeitmarken aus der Zei
   // Standardsätze und Stimmprobe
   assert.equal(K.ttsParts(K.commonUnits()).pos.length, K.COMMON.length);
   assert.ok(K.SAMPLE.length > 100 && !/[{}#~|]/.test(K.SAMPLE));
-  assert.equal(K.VOICE.by, 'ElevenLabs');
+  assert.equal(K.ELEVEN.by, 'ElevenLabs');
 });
 
 test('ElevenLabs: kein API-Schlüssel im Quellcode, nur Umgebungsvariable', () => {
@@ -695,4 +695,42 @@ test('ElevenLabs: kein API-Schlüssel im Quellcode, nur Umgebungsvariable', () =
   assert.ok(tool.includes('process.env.ELEVENLABS_API_KEY'));
   const ui = fs.readFileSync(path.join(root, 'src/js/ui/views-k5.js'), 'utf8');
   assert.ok(!/speechSynthesis|silent: voiceMode|S\.label\(\)/.test(ui), 'keine Gerätestimme im Kapitel-5-Kurs');
+  const sp = fs.readFileSync(path.join(root, 'src/js/core/speech.js'), 'utf8');
+  assert.ok(!/speechSynthesis|SpeechSynthesisUtterance|claude\.use\('tts'\)/.test(sp), 'keine Computer- oder Claude-Stimme im Tafel-Kurs');
+});
+
+test('Sprechtext für die Sprachsynthese: Zahlen, Beträge, Daten, Abkürzungen', () => {
+  const Y = RW.Say, K = RW.K5;
+  assert.equal(Y.cardinal(1200), 'tausendzweihundert');
+  assert.equal(Y.cardinal(101000), 'hunderteintausend');
+  assert.equal(Y.cardinal(2500000), 'zwei Millionen fünfhunderttausend');
+  assert.equal(Y.ordinal(31, 'n'), 'einunddreißigsten');
+  const t = s => Y.tts(K.spoken(s));
+  assert.equal(t('Am 31.12. buchen wir 900 €.'), 'Am einunddreißigsten Dezember buchen wir neunhundert Euro.');
+  assert.ok(/Anschaffungskosten zweiundsiebzigtausend Euro, Nutzungsdauer neun Jahre/.test(t('AK 72.000 €, ND 9 Jahre')));
+  assert.equal(t('Wie in 5.2.1.'), 'Wie in fünf Punkt zwei Punkt eins.');
+  assert.ok(/fünfundfünfzig Cent pro Liter/.test(t('AK 0,55 €/l')));
+  assert.ok(/neuntausendeinhunderteins Euro fünfundfünfzig/.test(t('Die AG zahlt 9.101,55 €.')) && /A-G/.test(t('Die AG zahlt.')));
+  assert.ok(/eins Komma drei fünf acht null U-S-Dollar pro Euro/.test(t('Kurs 1,3580 USD/ Euro')));
+  assert.ok(/Vorsichts-Prinzip/.test(t('Das Vorsichtsprinzip')) && /Umsatz-Steuer/.test(t('Umsatzsteuer')));
+  assert.ok(!/\d/.test(t('Prüfung 2024, Aufgabe 3.2: Miete 2.200 €/Monat, 19 % USt, Konto (#2900).')), 'keine Ziffern mehr im Sprechtext');
+  // Gliederungsnummer wird nicht als Datum gelesen
+  assert.ok(!/Januar/.test(K.spoken('Wie beim Inventurabgleich in 5.2.1.')));
+});
+
+test('Stimme: Kapitel 5 und Tafel-Kurs mit derselben aufgenommenen Stimme, Lip-Sync-Daten, Sprachbank', () => {
+  const K = RW.K5, A = RW.K5Audio, B = RW.TafelAudio, S = RW.Speech, C = RW.Course;
+  assert.ok(/Thorsten/.test(K.VOICE.name) && /Piper/.test(K.VOICE.by));
+  Object.keys(A.files).forEach(vid => { const f = A.files[vid]; if (f.env) assert.ok(Math.abs(f.env.length / 20 - f.dur) < 1.5, vid + ' Hüllkurve passt zur Dauer'); });
+  assert.equal(S.bankKey('Am 31.12. buchst du 6700 an 4890.'), S.bankKey('am 31.12. buchst du 6700 an 4890'));
+  assert.notEqual(S.bankKey('Soll'), S.bankKey('Haben'));
+  if (B && B.files.length) {
+    // jeder feste Satz der Kapitel (alle Niveaustufen) ist aufgenommen
+    let n = 0, miss = [];
+    C.topics().forEach(T => C.LEVELS.forEach(L => C.chapter(T.id, L.k).forEach(sc => (sc.lines || []).forEach(l => { n++; if (!S.has(l)) miss.push(T.id + ': ' + l.slice(0, 60)); }))));
+    assert.deepEqual(miss.slice(0, 5), [], 'Erklärsätze ohne Aufnahme');
+    C.PHRASES.forEach(p => assert.ok(S.has(p), 'fester Satz: ' + p));
+    B.files.forEach(f => assert.ok(Math.abs(f.env.length / 20 - f.dur) < 1.5));
+    Object.values(B.clips).forEach(c => assert.ok(c[2] > c[1] && c[2] <= B.files[c[0]].dur + 0.05));
+  }
 });

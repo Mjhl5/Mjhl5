@@ -1,6 +1,7 @@
 /* RW GLN Coach – Kapitel 5 als Erklärvideos.
  * #k5 Übersicht (Themenliste mit Häkchen) · #k5/<video> Player · #k5/wdh Wiederholung (1/3/7 Tage) · #k5/test Abschlusstest Kapitel 5 · #k5/abdeckung Abdeckung.
- * Ton: ausschließlich ElevenLabs-Aufnahmen (RW.K5Audio, eine Datei je Video, Zeitmarken je Satz – erzeugt mit tools/elevenlabs.mjs).
+ * Ton: eine einzige aufgenommene Stimme – Herr Hansen (Thorsten, Piper/Open Source; RW.K5Audio, eine Datei je Video, Zeitmarken je Satz,
+ *   Mundbewegung je 50 ms – erzeugt mit tools/voice.mjs + tools/piper-synth.py; optional ElevenLabs über tools/elevenlabs.mjs).
  * Es gibt KEINE Computer-/Gerätestimme: Fehlt eine Aufnahme, laufen Animation und Untertitel ohne Ton weiter. */
 (function (RW) {
   'use strict';
@@ -19,7 +20,7 @@
   V.k5Stop = stopAll;
   function pct(x) { return x === null || x === undefined ? '–' : Math.round(x * 100) + ' %'; }
   function mins(sec) { return Math.max(1, Math.round(sec / 60)); }
-  function voiceMode() { return cfg().k5voice === 'mute' ? 'mute' : 'rec'; } // rec = ElevenLabs-Aufnahme, mute = ohne Ton
+  function voiceMode() { return cfg().k5voice === 'mute' ? 'mute' : 'rec'; } // rec = Aufnahme, mute = ohne Ton
   K.duration = function (vid) {
     const a = K.audio(vid); if (a && a.dur) return a.dur + K.byId[vid].segs.filter(function (s) { return s.k === 'quiz'; }).length * 8;
     return K.chars(K.byId[vid]) / 13.5 + 30;
@@ -45,16 +46,20 @@
   /** Bereich [start, end] abspielen; onTime(t) läuft mit */
   Track.prototype.play = function (start, end, onTime) {
     const a = this.el, self = this;
-    let raf = 0, iv = 0, stopped = false, paused = false, res, rej;
+    let raf = 0, iv = 0, stopped = false, paused = false, res, rej, started = false;
     const done = new Promise(function (r, j) { res = r; rej = j; });
+    // Untertitel/Animation erst auslösen, wenn der Ton wirklich läuft (nicht schon beim Springen an die Stelle)
+    const onPlaying = function () { started = true; };
+    a.addEventListener('playing', onPlaying);
     const check = function () {
       if (stopped || paused) return;
       const t = a.currentTime;
-      if (onTime) onTime(t);
+      if (!started && t > start + 0.03) started = true;
+      if (onTime && started) onTime(t);
       if (t >= end - 0.03 || a.ended) { finish(); return; }
     };
     const loop = function () { check(); if (!stopped && !paused) raf = requestAnimationFrame(loop); };
-    function finish() { if (stopped) return; stopped = true; self.playing = false; cancelAnimationFrame(raf); clearInterval(iv); a.pause(); res(); }
+    function finish() { if (stopped) return; stopped = true; self.playing = false; cancelAnimationFrame(raf); clearInterval(iv); a.removeEventListener('playing', onPlaying); a.pause(); res(); }
     let tries = 0;
     function go() {
       a.muted = false; a.playbackRate = +cfg().rate || 1; self.playing = true;
@@ -72,7 +77,7 @@
     else { const on = function () { a.removeEventListener('loadedmetadata', on); if (!stopped) seekAndGo(); }; a.addEventListener('loadedmetadata', on); a.load(); }
     return {
       done: done,
-      pause: function () { if (stopped || paused) return; paused = true; self.playing = false; a.pause(); cancelAnimationFrame(raf); clearInterval(iv); },
+      pause: function () { if (stopped || paused) return; paused = true; started = false; self.playing = false; a.pause(); cancelAnimationFrame(raf); clearInterval(iv); },
       resume: function () { if (stopped || !paused) return; paused = false; go(); },
       stop: function () { if (stopped) return; stopped = true; self.playing = false; cancelAnimationFrame(raf); clearInterval(iv); a.pause(); res(); }
     };
@@ -83,11 +88,16 @@
     if (!K._common || K._common.src !== C.src) { K._common = new Track(C.src); K._common.src = C.src; }
     return K._common;
   }
-  /** kurzer Standardsatz („Richtig!“ …) aus der ElevenLabs-Aufnahme, sonst nur als Untertitel */
+  /** kurzer Standardsatz („Richtig!“ …) aus der Aufnahme, sonst nur als Untertitel */
   function sayCommon(key, holder) {
     const C = RW.K5Audio && RW.K5Audio.common, tr = commonTrack();
     const text = (K.COMMON.filter(function (c) { return c[0] === key; })[0] || [0, ''])[1];
-    if (tr && tr.usable() && C.u && C.u[key]) { const h = tr.play(C.u[key][0], C.u[key][1]); if (holder) holder.h = h; return h.done.catch(function () { return quietSay([text], holder); }); }
+    if (tr && tr.usable() && C.u && C.u[key]) {
+      const st = holder && holder.stage;
+      if (st) st.setTalking(true);
+      const h = tr.play(C.u[key][0], C.u[key][1], st ? function (t) { lip(st, C.env, t); } : null); if (holder) holder.h = h;
+      return h.done.then(function () { if (st) st.setTalking(false); }, function () { if (st) st.setTalking(false); return quietSay([text], holder); });
+    }
     return quietSay([text], holder);
   }
   /** ohne Aufnahme: Untertitel mit Lesezeit, KEINE Sprachausgabe des Geräts */
@@ -97,6 +107,11 @@
     if (holder) holder.h = h;
     return h.done.catch(function () { return new Promise(function () {}); });
   }
+  /** Mundöffnung zur Abspielzeit t aus der Hüllkurve (je 50 ms ein Wert 0–9) */
+  function lip(stage, env, t) { if (!stage || !env) return; const v = env.charCodeAt(Math.max(0, Math.floor(t * 20))) - 48; stage.setMouth(v >= 0 && v <= 9 ? v / 9 : 0); }
+  /** Geste passend zum Satz: Regel → Zeigefinger, Buchung/Konto → zeigen, Frage → offene Hände, Rechnung → präsentieren */
+  function gestureFor(text) { return RW.Anim.gestureFor(text); }
+  function scriptedTeacher(cues) { return (cues || []).some(function (c) { return (c.args || []).indexOf('teacher') >= 0 && /^(pose|give|walk|move|mood|wave|exit)$/.test(c.a); }); }
   function readTime(mc) { return S.fast ? 20 : Math.min(9000, Math.max(2500, (mc.q.length + mc.opts.join(' ').length) * 38)); }
   /** Antwortoptionen mischen (die richtige steht nicht immer vorn) */
   function shuffled(mc, seed) {
@@ -122,7 +137,7 @@
       '<a class="card vact" href="#k5/abdeckung"><b>Abdeckung prüfen</b><span>Jeder Prüfungspunkt von Kapitel 5 im Kurs?</span></a></div>' +
       '<details class="card section"><summary><b>So lernst du mit diesen Videos</b> <span class="small muted">· Lernpsychologie</span></summary><div class="k5-method">' + METHOD.map(function (m) { return '<div><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; }).join('') + '</div></details>' +
       '<details class="card section" id="k5set"><summary><b>Sprecher und Einstellungen</b> <span class="small muted">· ' + esc(voiceLabel()) + '</span></summary><div id="k5set-b" style="margin-top:12px"></div></details>' +
-      '<div class="section spread"><h2>Themenliste</h2><span class="small muted">' + produced + ' von ' + vids.length + ' Videos mit ElevenLabs-Aufnahme · ✓ = von dir angesehen</span></div><div class="topics k5-list">';
+      '<div class="section spread"><h2>Themenliste</h2><span class="small muted">' + produced + ' von ' + vids.length + ' Videos mit Sprecher-Aufnahme · ✓ = von dir angesehen</span></div><div class="topics k5-list">';
     let grp = '';
     vids.forEach(function (v) {
       if (v.g !== grp) { grp = v.g; html += '<div class="stage-h">' + esc(grp + ' ' + GROUPS[grp]) + '</div>'; }
@@ -157,7 +172,7 @@
   function testVoice(btn, note) {
     if (testH) { testH.stop(); testH = null; btn.textContent = 'Stimme und Tempo testen'; return; }
     const smp = voiceSample();
-    if (!smp) { note.textContent = 'Noch keine ElevenLabs-Aufnahme vorhanden – der Stimmtest ist möglich, sobald die Aufnahmen erzeugt sind (tools/elevenlabs.mjs sample).'; return; }
+    if (!smp) { note.textContent = 'Noch keine Aufnahme vorhanden – der Stimmtest ist möglich, sobald die Aufnahmen erzeugt sind (tools/voice.mjs).'; return; }
     const tr = testTr = new Track(smp.src);
     if (!tr.el) { note.textContent = smp.label + ' · ' + K.VOICE.name + ' (' + K.VOICE.by + ')'; return; }
     testH = tr.play(smp.a, smp.b); btn.textContent = 'Stopp';
@@ -168,8 +183,8 @@
   function settings(box) {
     const st = cfg();
     box.innerHTML = '<div class="grid g2"><div class="field"><label class="f" for="k5-vsel">Stimme</label><select id="k5-vsel">' +
-      [['rec', K.VOICE.name + ' (ElevenLabs)'], ['mute', 'ohne Ton – nur Untertitel']].map(function (o) { return '<option value="' + o[0] + '"' + (voiceMode() === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' +
-      '<p class="small muted" style="margin-top:6px">Einzige Stimme des Kurses: eine tiefe, warme männliche Stimme von ElevenLabs (Hochdeutsch), in allen Videos dieselbe. Eine Computerstimme gibt es nicht. ' + recordedCount() + ' von ' + K.videos.length + ' Videos sind bereits aufgenommen; bei den übrigen laufen Animation und Untertitel ohne Ton.</p>' +
+      [['rec', K.VOICE.name], ['mute', 'ohne Ton – nur Untertitel']].map(function (o) { return '<option value="' + o[0] + '"' + (voiceMode() === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' +
+      '<p class="small muted" style="margin-top:6px">Einzige Stimme des Kurses: Herr Hansen – eine ruhige, tiefe männliche Stimme in Hochdeutsch (Thorsten, Open-Source-Sprachsynthese Piper, frei nutzbar), in allen Videos und im Tafel-Kurs dieselbe. Eine Computerstimme gibt es nicht. ' + recordedCount() + ' von ' + K.videos.length + ' Videos sind bereits aufgenommen; bei den übrigen laufen Animation und Untertitel ohne Ton.</p>' +
       '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="k5-test">Stimme und Tempo testen</button></div><p class="small muted" id="k5-test-n" style="margin-top:6px" aria-live="polite"></p></div>' +
       '<div class="field"><label class="f" for="k5-rate">Tempo</label><select id="k5-rate">' + RATES.map(function (r) { return '<option value="' + r[0] + '"' + (+st.rate === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select>' +
       '<label class="f" for="k5-think" style="margin-top:10px">Bedenkzeit bei Quizfragen</label><select id="k5-think">' + [3, 5, 8, 15].map(function (n) { return '<option value="' + n + '"' + ((+st.think || 3) === n ? ' selected' : '') + '>' + n + ' Sekunden' + (n === 3 ? ' (Standard)' : '') + '</option>'; }).join('') + '</select>' +
@@ -216,7 +231,7 @@
       '<div class="vtl" id="k5-tl">' + v.segs.map(function (s, i) { return '<button class="vseg k-' + (s.k === 'quiz' ? 'quiz' : 'board') + '" data-j="' + i + '" title="' + esc(s.t) + '" style="flex:' + self.segWeight(i).toFixed(2) + '"></button>'; }).join('') + '</div>' +
       '<span class="vnum" id="k5-num"></span><select class="vspeed" id="k5-speed" aria-label="Tempo">' + [0.85, 0.95, 1, 1.1, 1.25].map(function (r) { return '<option value="' + r + '"' + ((+cfg().rate || 1) === r ? ' selected' : '') + '>' + String(r).replace('.', ',') + '×</option>'; }).join('') + '</select>' +
       '<button class="vbtn vcc' + (cfg().subs !== false ? ' on' : '') + '" data-c="cc" aria-label="Untertitel">UT</button><button class="vbtn" data-c="full" aria-label="Vollbild">' + ICON.full + '</button></div>' +
-      '<div class="small muted k5-voice" id="k5-voice">' + (this.track ? esc(voiceLabel()) : '<b>ElevenLabs-Aufnahme fehlt noch</b> – Animation und Untertitel laufen ohne Ton') + ' · Leertaste = Pause · ← → = Teil zurück/vor</div>' +
+      '<div class="small muted k5-voice" id="k5-voice">' + (this.track ? esc(voiceLabel()) : '<b>Aufnahme fehlt noch</b> – Animation und Untertitel laufen ohne Ton') + ' · Leertaste = Pause · ← → = Teil zurück/vor</div>' +
       '<div class="grid g2 section"><div class="card"><h3>Die 10 Teile dieses Videos</h3><ol class="vlist" id="k5-list">' + v.segs.map(function (s, i) { return '<li><button data-j="' + i + '"><span class="vk">' + (KIND[s.k] || '•') + '</span>' + esc(s.t) + '</button></li>'; }).join('') + '<li><button data-after="1"><span class="vk">✓</span>Verständnis-Check, Praxisaufgabe, Zusammenfassung</button></li></ol></div>' +
       '<div class="card"><h3>Dein Stand</h3><div id="k5-stat"></div><details style="margin-top:10px"><summary class="small"><b>Sprecher und Einstellungen</b></summary><div id="k5-set2" style="margin-top:10px"></div></details></div></div>' +
       '<div id="k5-after" class="section"></div></div>';
@@ -337,6 +352,7 @@
     const self = this, line = sg.lines[k];
     if (k > 0) this.stage.clearBubbles();
     this.caption(line.d);
+    if (this.track && this.track.usable() && !scriptedTeacher(line.cues)) this.stage.gesture(gestureFor(line.d));
     line.cues.forEach(function (c) {
       if (!c.delay) self.stage.run(c);
       else if (!range) { const tok = self.token; self.timers.push(setTimeout(function () { if (tok === self.token) self.stage.run(c); }, S.fast ? 1 : Math.max(600, line.s.split(' ').length * 380 * c.delay))); }
@@ -345,12 +361,13 @@
   Player.prototype.narrate = function (sg, tok) {
     const self = this, lines = sg.lines;
     if (!lines.length) return Promise.resolve();
-    this.stage.setTalking(true);
     if (this.track && this.track.usable()) {
-      const u = this.au.u, i0 = this.uIdx[sg.i + '.0'];
+      this.stage.setTalking(true);
+      const u = this.au.u, i0 = this.uIdx[sg.i + '.0'], env = this.au.env;
       let k = -1; const pend = [];
       const h = this.track.play(u[i0][0], u[i0 + lines.length - 1][1], function (t) {
         if (tok !== self.token) return;
+        lip(self.stage, env, t);
         while (k + 1 < lines.length && t >= u[i0 + k + 1][0] - 0.06) {
           k++; const r = u[i0 + k];
           self.fire(sg, k, r);
@@ -359,7 +376,7 @@
         for (let p = pend.length - 1; p >= 0; p--) if (t >= pend[p].at) { self.stage.run(pend[p].c); pend.splice(p, 1); }
       });
       this.h = h;
-      return h.done.then(function () { pend.forEach(function (p) { self.stage.run(p.c); }); }, function (err) {
+      return h.done.then(function () { pend.forEach(function (p) { self.stage.run(p.c); }); self.stage.setMouth(null); self.stage.gesture('idle'); }, function (err) {
         if (tok !== self.token) return new Promise(function () {});
         if (err && err.name === 'NotAllowedError') { self.state = 'idle'; self.stage.setTalking(false); self.ui(); return new Promise(function () {}); }
         self.track.failed = true; self.voiceNote(err);
@@ -368,7 +385,7 @@
     }
     return this.narrateQuiet(sg, tok, 0);
   };
-  Player.prototype.voiceNote = function (err) { const el = D.$('#k5-voice', this.host); if (el) el.textContent = 'Die ElevenLabs-Aufnahme konnte nicht abgespielt werden' + (err && err.name ? ' (' + err.name + ')' : '') + ' – weiter mit Untertiteln ohne Ton.'; };
+  Player.prototype.voiceNote = function (err) { const el = D.$('#k5-voice', this.host); if (el) el.textContent = 'Die Aufnahme konnte nicht abgespielt werden' + (err && err.name ? ' (' + err.name + ')' : '') + ' – weiter mit Untertiteln ohne Ton.'; };
   Player.prototype.narrateQuiet = function (sg, tok, from) {
     const self = this, lines = sg.lines.slice(from);
     return quietSay(lines.map(function (l) { return l.d; }), this, function (k) { if (tok === self.token) self.fire(sg, from + k); });
@@ -378,8 +395,9 @@
     const self = this, idx = this.uIdx[key];
     this.caption(text);
     if (this.track && this.track.usable() && idx !== undefined) {
-      const r = this.au.u[idx]; this.stage.setTalking(true);
-      const h = this.track.play(r[0], r[1]); this.h = h;
+      const r = this.au.u[idx], env = this.au.env; this.stage.setTalking(true);
+      this.stage.gesture(gestureFor(text));
+      const h = this.track.play(r[0], r[1], function (t) { lip(self.stage, env, t); }); this.h = h;
       return h.done.then(function () { self.stage.setTalking(false); }, function () { self.stage.setTalking(false); return quietSay([text], self); });
     }
     return quietSay([text], this);

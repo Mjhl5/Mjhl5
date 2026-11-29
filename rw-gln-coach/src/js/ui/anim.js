@@ -75,6 +75,29 @@
   A.head = function (type) {
     return '<svg viewBox="-62 -334 124 124" class="pip-svg"><g class="actor talkable is-teacher">' + A.figure(type || 'teacher') + '</g></svg>';
   };
+  /** Geste passend zum Satz: Frage → offene Hände, Regel → Zeigefinger, Buchung/Konto → zeigen, Rechnung → präsentieren */
+  let gStep = 0;
+  A.gestureFor = function (text) {
+    const t = String(text || '');
+    if (/\?\s*$/.test(t)) return 'shrug';
+    if (/\b(merk|wichtig|achtung|vorsicht|regel|prinzip|nie\b|immer\b|niemals|pflicht|muss|müssen)/i.test(t)) return 'up';
+    if (/\b(soll|haben|bucht|buchen|buchung|buchungssatz|konto|t-konto|bilanz|an\s+\d|an das|g-u-v|guv)\b/i.test(t)) return 'point';
+    if (/(euro|€|prozent|rechn|geteilt|mal\b|plus|minus|ergibt|summe|betrag)/i.test(t)) return 'present';
+    return ['give', 'idle', 'present', 'idle'][gStep++ % 4];
+  };
+  /** Präsentator außerhalb der Bühne (Tafel-Kurs): Geste und Lip-Sync */
+  A.gesturePresenter = function (box, name) { const g = box && box.querySelector('.actor'); if (g) actorPose(g, name); };
+  A.mouth = function (box, v) {
+    if (!box) return;
+    if (v === null || v === undefined) { box.classList.remove('lipsync'); box._mo = 0; return; }
+    box.classList.add('lipsync');
+    const m = box._mo = (box._mo || 0) * 0.3 + v * 0.7;
+    const e = box.querySelector('.m-t'); if (e) e.style.transform = 'scale(' + (0.78 + m * 0.32).toFixed(3) + ',' + (0.1 + m * 1.2).toFixed(3) + ')';
+  };
+  /** Lehrer als Präsentator (Kopf, Oberkörper, Arme – damit Gesten sichtbar sind) */
+  A.presenter = function () {
+    return '<svg viewBox="-136 -330 272 204" class="pip-svg" preserveAspectRatio="xMidYMin meet"><g class="actor talkable is-teacher">' + A.figure('teacher') + '</g></svg>';
+  };
 
   /* ================= REQUISITEN ================= */
   function txt(x, y, s, size, color, weight, anchor) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 22) + '" fill="' + (color || '#22313f') + '" font-weight="' + (weight || 700) + '" text-anchor="' + (anchor || 'middle') + '" font-family="inherit">' + esc(s) + '</text>'; }
@@ -171,7 +194,7 @@
     host.innerHTML = '<div class="ast-wrap"><div class="ast"><div class="ast-in"><svg class="ast-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs><marker id="ast-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="context-stroke"/></marker></defs>' +
       '<g class="ast-bg"></g><g class="ast-world"></g><g class="ast-fx"></g><text class="ast-bt" x="945" y="370" text-anchor="middle"></text></svg><div class="ast-ov ov-wide"></div>' +
-      '<div class="ast-pip" hidden><div class="pip-c">' + A.head('teacher') + '</div><span>Herr Hansen</span></div></div></div><div class="ast-ov ov-narrow"></div></div>';
+      '<div class="ast-pip" hidden><div class="pip-c">' + A.presenter() + '</div><span>Herr Hansen</span></div></div></div><div class="ast-ov ov-narrow"></div></div>';
     this.wrap = host.firstChild; this.el = this.wrap.firstChild; this.inner = this.el.firstChild;
     this.svg = this.inner.querySelector('svg');
     this.bg = this.svg.querySelector('.ast-bg'); this.world = this.svg.querySelector('.ast-world'); this.fx = this.svg.querySelector('.ast-fx'); this.bt = this.svg.querySelector('.ast-bt');
@@ -199,7 +222,23 @@
   /** Stichwort groß auf der Tafel (nur auf schmalen Bildschirmen sichtbar, wo das Tafelbild unter der Bühne steht) */
   S.boardText = function (t) { this.bt.textContent = this.isBoard() ? t : ''; };
   S.setPaused = function (p) { this.el.classList.toggle('paused', !!p); this.anims.forEach(function (a) { try { if (p) a.pause(); else if (a.playState === 'paused') a.play(); } catch (e) { /* */ } }); };
-  S.setTalking = function (t) { this.el.classList.toggle('talking', !!t); };
+  S.setTalking = function (t) { this.el.classList.toggle('talking', !!t); if (!t) this.setMouth(null); };
+  /** Lip-Sync: Mundöffnung 0–1 aus der Lautstärke der Aufnahme (null = Mund ruht) */
+  S.setMouth = function (v) {
+    if (v === null || v === undefined) { if (this.el.classList.contains('lipsync')) { this.el.classList.remove('lipsync'); this._mo = 0; } return; }
+    if (!this.el.classList.contains('lipsync')) this.el.classList.add('lipsync');
+    const m = this._mo = (this._mo || 0) * 0.3 + v * 0.7;
+    const tr = 'scale(' + (0.78 + m * 0.32).toFixed(3) + ',' + (0.1 + m * 1.2).toFixed(3) + ')';
+    const els = this.el.querySelectorAll('.is-teacher .m-t');
+    for (let i = 0; i < els.length; i++) els[i].style.transform = tr;
+  };
+  /** Geste des Lehrers (Figur auf der Bühne und im Präsentator-Fenster) */
+  S.gesture = function (name) {
+    const self = this;
+    Object.keys(this.items).forEach(function (k) { const it = self.items[k]; if (it.kind === 'actor' && it.type === 'teacher') actorPose(it.g, name); });
+    const pg = this.pip.querySelector('.actor'); if (pg) actorPose(pg, name);
+    this.lastGesture = name;
+  };
   S.instant = function (on) {
     this.el.classList.toggle('instant', !!on); this.wrap.classList.toggle('instant', !!on);
     if (!on) { Array.prototype.slice.call(this.wrap.querySelectorAll('.pop')).forEach(function (e) { e.classList.remove('pop'); }); void this.el.offsetWidth; }

@@ -28,8 +28,8 @@ const RW = load(); const K = RW.K5;
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : def; };
-const VOICE = opt('voice', process.env.ELEVENLABS_VOICE_ID || K.VOICE.id);
-const MODEL = opt('model', process.env.ELEVENLABS_MODEL || K.VOICE.model);
+const VOICE = opt('voice', process.env.ELEVENLABS_VOICE_ID || K.ELEVEN.id);
+const MODEL = opt('model', process.env.ELEVENLABS_MODEL || K.ELEVEN.model);
 const SPEED = opt('speed', null);
 const FORCE = !!opt('force', false), DRY = !!opt('dry', false);
 const OUT = path.join(ROOT, 'audio/k5'), BUILD = path.join(ROOT, 'build/k5');
@@ -71,7 +71,7 @@ function measure(file) {
 function master(src, dst) { sh('ffmpeg', ['-hide_banner', '-v', 'error', '-y', '-i', src, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '64k', dst]); }
 function readAudioJs() { const g = {}; new Function('window', fs.readFileSync(AUDIO_JS, 'utf8'))(g); return g.RW.K5Audio; }
 function writeAudioJs(cur) {
-  cur.voice = K.VOICE.name + ' (ElevenLabs, ' + MODEL + ')';
+  cur.voice = K.ELEVEN.name + ' (ElevenLabs, ' + MODEL + ')';
   const header = '/* RW GLN Coach – Tonspuren der Kapitel-5-Videos (automatisch erzeugt von tools/elevenlabs.mjs bzw. tools/k5-audio.mjs, nicht von Hand ändern).\n * Stimme: ElevenLabs. files[video] = { src, dur, take, method, u: [[start, ende] je Satz/Quizfrage/Lösung in der Reihenfolge von RW.K5.units] } */\n';
   fs.writeFileSync(AUDIO_JS, header + '(function (RW) {\n  \'use strict\';\n  RW.K5Audio = ' + JSON.stringify(cur) + ';\n})(typeof window !== \'undefined\' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));\n');
 }

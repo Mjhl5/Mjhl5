@@ -202,7 +202,8 @@
       lines: [N.rule, 'Die wichtigsten Formeln: ' + N.formulas.map(function (f) { return f[1] || f[0]; }).join(' – ')] });
     if (les.terms && les.terms.length) sc.push({ key: 'terms', kind: 'terms', title: 'Fachbegriffe', terms: les.terms,
       lines: ['Diese Fachbegriffe solltest du kennen.'].concat(les.terms.map(function (x) { return x[0] + ': ' + x[1] + '.'; })) });
-    sc.push({ key: 'example', kind: 'example', title: 'Beispiel Schritt für Schritt (' + lv.t + ')', level: lv.gen, gid: gensOf(topic)[seed % Math.max(1, gensOf(topic).length)], seed: seed });
+    const alts = C.LEVELS.map(function (l) { const sd = hash(topic + '|' + l.k); return { level: l.gen, gid: gensOf(topic)[sd % Math.max(1, gensOf(topic).length)], seed: sd }; });
+    sc.push({ key: 'example', kind: 'example', title: 'Beispiel Schritt für Schritt (' + lv.t + ')', level: lv.gen, gid: gensOf(topic)[seed % Math.max(1, gensOf(topic).length)], seed: seed, alts: alts });
     sc.push({ key: 'mistakes', kind: 'mistakes', title: 'Typische Fehler', items: les.mistakes, lines: ['Achte auf diese typischen Fehler.'].concat(les.mistakes.map(function (m, i) { return 'Fehler ' + (i + 1) + ': ' + m; })) });
     const cards = RW.Cards.list.filter(function (c) { return c.topic === topic && c.kind === 'begriff'; }).sort(function (a, b) { return (b.pr ? 1 : 0) - (a.pr ? 1 : 0); }).slice(0, 3);
     if (cards.length) sc.push({ key: 'recall', kind: 'recall', title: 'Theoriefragen und Merkmale', cards: cards.map(function (c) { return c.id; }) });
@@ -219,6 +220,44 @@
     sc.push({ key: 'end', kind: 'end', title: 'Kapitel geschafft' });
     return sc;
   };
+  /** Begründung für die Seite eines Kontos im Buchungssatz */
+  C.shortReason = function (nr, side) {
+    const a = RW.Accounts.get(nr); if (!a) return '';
+    if (a.type === 'A') return side === 'S' ? 'denn das Aktivkonto nimmt zu' : 'denn das Aktivkonto nimmt ab';
+    if (a.type === 'P') return side === 'H' ? 'denn das Passivkonto nimmt zu' : 'denn das Passivkonto nimmt ab';
+    if (a.type === 'AW') return side === 'S' ? 'denn es entsteht Aufwand' : 'denn der Aufwand wird gemindert';
+    if (a.type === 'E') return side === 'H' ? 'denn es entsteht Ertrag' : 'denn der Ertrag wird gemindert';
+    if (a.type === 'PR') return 'denn die Privatentnahme mindert das Eigenkapital';
+    return 'Abschlusskonto';
+  };
+  /** Sprechtexte des Beispiels „Schritt für Schritt“ (je Baustein ein Satz, gleiche Reihenfolge wie die Anzeige) */
+  C.exampleLines = function (task) {
+    const L = [];
+    L.push('Ich rechne dir jetzt ein Beispiel vor. ' + strip(task.text));
+    (task.hints || []).forEach(function (hnt, k) { L.push((k === 0 ? 'Erster Gedanke: ' : k === 1 ? 'Zweiter Gedanke: ' : 'Dann: ') + hnt); });
+    task.parts.forEach(function (p) {
+      if (p.type === 'booking') {
+        const sol = p.sol[0];
+        if (!sol.length) { L.push(p.label + ': Hier ist keine Buchung nötig.'); return; }
+        sol.forEach(function (l) { L.push(l[1] + ' ' + RW.Accounts.name(l[1]) + ' kommt ins ' + (l[0] === 'S' ? 'Soll' : 'Haben') + ', ' + U.eur(l[2]) + ' – ' + C.shortReason(l[1], l[0]) + '.'); });
+        const sum = U.sum(sol.filter(function (l) { return l[0] === 'S'; }), function (l) { return l[2]; });
+        L.push('Zusammen ergibt das den Buchungssatz. Kontrolle: Soll gleich Haben, ' + U.eur(sum) + '.');
+      } else if (p.type === 'number') L.push(p.label + ': ' + U.num(p.answer, p.dec === undefined ? 2 : p.dec) + (p.unit === undefined ? ' €' : p.unit ? ' ' + p.unit : '') + '.');
+      else if (p.type === 'choice') L.push(p.label + ': ' + (Array.isArray(p.answer) ? p.answer.map(function (i) { return p.options[i]; }).join(', ') : p.options[p.answer]) + '.');
+      else if (p.type === 'grid') L.push('Die Werte der Tabelle trägst du Zeile für Zeile ein.');
+      else if (p.type === 'text') L.push(p.label + ': ' + (p.model || ''));
+    });
+    if (task.explain) L.push('Zusammengefasst: ' + strip(task.explain));
+    return L;
+  };
+  /** feste Sätze des Tafel-Kurses (für die Sprachbank) */
+  C.PHRASES = ['Jetzt bist du dran. Löse diese Aufgabe in Ruhe – das Video wartet auf dich. Wenn du Hilfe brauchst, nimm einen Hinweis. Danach klickst du auf „Weiter im Video“.',
+    'Wiederhole falsche Antworten regelmäßig – dann sitzt es in der Klausur.', 'Versuch es noch einmal mit einer ähnlichen Frage.', 'Noch einmal mit einer ähnlichen Frage.',
+    'Sehr gut, alles richtig!', 'Schau dir die Lösung und die Erklärung genau an. Diese Aufgabe kommt in deinen Wiederholungen wieder.', 'Richtig!', 'Richtig.', 'Leider falsch.', 'Falsch.',
+    'Die Zeit ist abgelaufen.', 'Richtig ist Antwort A.', 'Richtig ist Antwort B.', 'Richtig ist Antwort C.', 'Richtig ist Antwort D.', 'Lies die Frage in Ruhe. Gleich läuft der Countdown.',
+    'Der Test ist fertig. Deine Punkte und Fehler siehst du jetzt auf dem Bildschirm.', 'Schau dir die Kapitel mit Fehlern noch einmal an.', 'Hervorragend!', 'Fertig! Wiederhole das regelmäßig.',
+    'Hallo, ich bin Herr Hansen, dein Lehrer für Rechnungswesen. Wir gehen alles Schritt für Schritt durch – ganz in Ruhe. Am 31.12. buchst du zum Beispiel 6700 an 4890.'];
+  C.endLine = function (topic) { return 'Geschafft! Du hast das Kapitel ' + RW.Topics.byId[topic].title + ' abgeschlossen.'; };
   /** grobe Dauer in Sekunden (gesprochene Wörter + Quiz + Übung) */
   C.duration = function (scenes) {
     let s = 0;

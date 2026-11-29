@@ -1,4 +1,4 @@
-# Kapitel 5 als Erklärvideos – Themenliste, Stimme, Lernpsychologie, Audio (ElevenLabs)
+# Kapitel 5 als Erklärvideos – Themenliste, Stimme, Lernpsychologie, Ton
 
 Stand: 29.11.2026 · Route in der App: `#k5` (Menü „Kapitel 5 – Videos“, unten „Videos“).
 
@@ -57,20 +57,47 @@ Automatische Abdeckungsprüfung (`#k5/abdeckung`, Unit-Test): **43/43 Prüfungsp
 
 Widersprüche aus deinen Unterlagen werden im Video offen genannt und **nicht** entschieden: Größenklassen-Schwellenwerte (5.1.3), „Anhang auch Lagebericht genannt“ (5.1.2), Lofo/Hifo vs. § 256 (5.3.4 d), „Ergebnis der gewöhnlichen Geschäftstätigkeit“ und UKV mit 19 vs. 16 Posten (5.6), § 150 AktG (5.5 b), mehrdeutige Prüfung 2025 Aufgabe 4 (5.3.5 b), Rundung bei Nr. 345 (5.3.4 c).
 
-## 2. Stimmtest (männlich, tief, ruhig, Deutsch)
+## 2. Die Stimme: Herr Hansen (Thorsten, Piper – Open Source)
 
-Vier ElevenLabs-Stimmen mit identischem Fachtext (Rechnungsabgrenzungsposten, Imparitätsprinzip, Kontonummern, Beträge, Datum), je zwei Takes, objektiv gemessen (YIN-Tonhöhe, EBU-R128-Lautheit, Pausen, Tempo) und per Spracherkennung (Scribe) auf Aussprache geprüft:
+**Warum nicht ElevenLabs?** ElevenLabs war zuerst vorgesehen (Stimme „Hans“). Dein Konto ist aber im Free-Abo:
+- Bibliotheksstimmen sind per API gesperrt (`402 paid_plan_required`).
+- Es waren nur noch 126 Credits übrig, der ganze Kurs braucht mehr als 400.000.
 
-| Stimme | Tonhöhe Median / untere Lage | Betonung (Halbton-Streuung) | Tempo | Pausen | Erkennung |
-|---|---|---|---|---|---|
-| **Hans – Calm German Explainer** | 119–121 Hz / **81–85 Hz** | **5,9–6,1** (lebendig) | 13,5 Zeichen/s | 10–11, Ø 0,45 s | 100 % |
-| Thomas – Warm German Explainer | 129 Hz / 96 Hz | 3,9 | 13,3 | 10, Ø 0,49 s | 100 % |
-| Daniel – calm, deep & thoughtful | 119 Hz / 93 Hz | 3,7 (eher monoton) | 15,3 (schnell) | 8, Ø 0,38 s | 100 % |
-| Felix Brandt | 125–129 Hz / 89 Hz | 4,4 | 14,7 | 8–9 | 100 % |
+Kaufen oder abschließen darf ich nichts. Die Anbindung bleibt deshalb als Option bestehen (`tools/elevenlabs.mjs`, siehe 4).
 
-**Gewählt: Hans** – tiefste Stimmlage, natürlichste Betonung, ruhiges Lerntempo, beide Takes nahezu identisch (konsistent über lange Texte). Modell `eleven_v4`, Stimme `yamcvgNdKmgh0Ron7Bsz`.
+**Geprüfte Alternativen** (kostenlos und rechtlich sauber nutzbar):
 
-Qualität der Aufnahme 5.2.2 d (5:28 min): Wort-Transkription 673/673 Wörter korrekt, Lautheit auf −16,9 LUFS normalisiert, Spitze −1,2 dB, keine Übersteuerung, Mono-MP3 64 kbit/s. Satz-Zeitmarken aus der Transkription → Untertitel und Animationen starten wortgenau (geprüft im Browser).
+| Lösung | Ergebnis |
+|---|---|
+| ElevenLabs, englische Standardstimmen | per API erlaubt, aber kein deutscher Sprecher und Kontingent zu klein |
+| Online-Vorlesedienste von Browsern (z. B. „edge-tts“) | nicht genutzt: inoffizielle Nutzung eines Dienstes, rechtlich unklar |
+| Große KI-Modelle (XTTS, Chatterbox, F5, Parler) | ohne Grafikkarte viele Stunden bis Tage Rechenzeit, teils nur nicht-kommerzielle Lizenz |
+| **Piper + Stimme Thorsten** | **gewählt**: Open Source (Piper), Stimmdaten von Thorsten Müller unter **CC0**, frei nutzbar; läuft lokal, etwa 4-mal schneller als Echtzeit |
+
+**Vergleich der deutschen Männerstimmen von Piper** (gleicher Fachtext, gemessen mit YIN-Tonhöhe und lokaler Spracherkennung Whisper):
+
+| Stimme | Grundton | Betonung (Halbton-Streuung) | Lizenz |
+|---|---|---|---|
+| **Thorsten high** | 131 Hz, nach −0,7 Halbtönen **≈ 118 Hz (tief)** | 3,7–3,8 (lebendig) | CC0 |
+| Thorsten medium | 126 Hz | 4,1 | CC0 |
+| Thorsten emotional | 168 Hz (zu hoch) | 4,5 | CC0 |
+| Karlsson low | 107 Hz | 3,5 | M-AILABS (geringere Klangqualität) |
+| Pavoque low | – | – | nur nicht-kommerziell |
+
+**Einstellung nach Verständlichkeitstest** (40 echte Sätze aus den Drehbüchern, Whisper-Wortgenauigkeit):
+- Gewählt sind Rauschen 0,5/0,7, Tempo 1,12 und eine Absenkung um 0,7 Halbtöne mit erhaltenen Formanten.
+- Eine stärkere Absenkung (−1,5 Halbtöne) kostete messbar Verständlichkeit. Deshalb habe ich sie verworfen.
+- Dazu kommen +2 dB Bass für Wärme und eine Lautheit von −16 LUFS.
+
+**Aussprache:** Piper liest Text über ein Lautwörterbuch (espeak-ng). Damit Fachbegriffe stimmen, bringt `RW.Say.tts` (`src/js/core/say.js`) jeden Satz vorher in Sprechform:
+- **Zahlen und Beträge:** „9.101,55 €“ → „neuntausendeinhunderteins Euro fünfundfünfzig“.
+- **Daten:** „am 31.12.“ → „am einunddreißigsten Dezember“.
+- **Gliederungsnummern:** „5.2.1“ → „fünf Punkt zwei Punkt eins“.
+- **Abkürzungen:** buchstabiert (A-G, E-D-V, G-u-V) oder ausgeschrieben (AK → Anschaffungskosten, DKMK → Devisenkassamittelkurs, USD → US-Dollar).
+- **Einheiten:** „€/l“ → „Euro pro Liter“.
+- **Fugen-s vor „sp/st“:** „Vorsichts-Prinzip“, „Umsatz-Steuer“. Ohne diese Hilfe sagt das Wörterbuch „Vorsicht-schprinzip“.
+
+Gefunden und behoben: Gliederungsnummern wie „5.2.1.“ wurden vorher als Datum gelesen („5.2. Januar“).
 
 ## 3. Lernpsychologie – was davon wie umgesetzt ist
 
@@ -85,56 +112,72 @@ Qualität der Aufnahme 5.2.2 d (5:28 min): Wort-Transkription 673/673 Wörter ko
 | Abrufübung / Testing-Effekt (Roediger & Karpicke 2006) | Quiz direkt nach den Erklärteilen mit Countdown (Standard 3 s, einstellbar), Antwort vor der Lösung; bei Fehler Erklärung des Denkfehlers + ähnliche Aufgabe. |
 | Verteiltes Wiederholen (Cepeda et al. 2006) | Unter 80 % oder Praxisaufgabe nicht gelöst → Kurz-Wiederholung nach 1, 3 und 7 Tagen (`#k5/wdh`, Startseite); schlechte Wiederholung → wieder ab 1 Tag. |
 
-## 4. Ton: ElevenLabs als einziger Sprachgenerator
+## 4. Ton, Lehrerfigur und Synchronität
 
-**Regel:** Der ganze Kurs spricht nur mit **einer** Stimme: ElevenLabs „Hans – Calm German Explainer“ (`yamcvgNdKmgh0Ron7Bsz`, Modell `eleven_v4`, Sprache Deutsch). Die frühere Computer- bzw. Gerätestimme ist aus Kapitel 5 entfernt. Fehlt die Aufnahme eines Videos, steht im Player „ElevenLabs-Aufnahme fehlt noch“, und Animation und Untertitel laufen ohne Ton.
+### Herr Hansen sichtbar und hörbar
+- **Lehrerfigur:**
+  - An der Tafel steht Herr Hansen als ganze Figur.
+  - In Geschichten-Szenen erscheint er als Präsentator-Fenster mit Kopf, Oberkörper und Armen.
+  - Im Tafel-Kurs hat er eine eigene Leiste unter der Tafel, damit er nichts verdeckt.
+- **Lip-Sync:**
+  - Für jede Aufnahme ist die Mundöffnung in 50-ms-Schritten gespeichert (`env`, 0–9).
+  - Der Player liest sie zur aktuellen Abspielzeit und öffnet oder schließt den Mund. In Sprechpausen ist der Mund zu.
+- **Gesten passend zum Satz** (`RW.Anim.gestureFor`): Frage → offene Hände, Regel/„merke“ → Zeigefinger hoch, Buchung/Konto → zeigt auf die Tafel, Rechnung/Euro → präsentiert.
+  - Wenn das Drehbuch eine Pose vorgibt, hat diese Vorrang.
+- **Animationen und Beispiele** starten mit dem jeweiligen Satz (Cues je Satz, `~`-Cues mitten im Satz).
 
-### API-Anbindung (`tools/elevenlabs.mjs`)
+### Synchronität
+- **Satzweise Synthese:** Jeder Satz wird einzeln erzeugt und mit festen Pausen aneinandergesetzt. Die Zeitmarken jedes Satzes sind dadurch exakt und nicht geschätzt.
+- **Auslösen erst bei Ton:** Untertitel, Animationen und Gesten starten erst, wenn der Ton wirklich läuft (Ereignis `playing`), nicht schon beim Springen an die Stelle.
+  - Vorher gab es am Abschnittsanfang bis zu 0,3 s Vorlauf.
+- **Messung im echten Player** (`tools/render-video.js`): Untertitel gegen gesprochenen Satz **±0,04 s**.
 
-Der API-Schlüssel steht **nie im Quellcode** und in keiner Datei des Repositorys. Er kommt nur aus der Umgebungsvariablen `ELEVENLABS_API_KEY`. Ein Unit-Test prüft, dass kein Schlüssel im Code steht.
+### Testvideo (Funktionstest, 30 s)
+- `node tools/render-video.js k5-522d 30 build/video/testvideo-30s.mp4` nimmt das Video aus dem echten App-Player auf.
+- Das Bild kommt aus Playwright. Der Ton ist genau die Tonspur, die der Player in diesem Moment abgespielt hat.
+- Geprüft wurden:
+  - Herr Hansen ist sichtbar.
+  - Eine männliche deutsche Stimme mit 118 Hz und lebendiger Betonung ist hörbar.
+  - Der Mund bewegt sich synchron.
+  - Es gibt keine Konsolenfehler.
+  - Der Ton startet 0,05 s nach dem Klick.
 
+### Produktion
 ```bash
-export ELEVENLABS_API_KEY=…            # PowerShell: $env:ELEVENLABS_API_KEY="…"
-# oder: .env.example nach .env kopieren (nicht eingecheckt) und node --env-file=.env tools/elevenlabs.mjs …
-node tools/elevenlabs.mjs voices       # deutsche männliche Stimmen (eigene + Bibliothek)
-node tools/elevenlabs.mjs test --speed 0.95          # Stimme und Tempo testen → build/k5/tests/*.mp3 + Messwerte
-node tools/elevenlabs.mjs test --voice <ID> --text "Neunundzwanzig null null an sechsundsechzig null null."
-node tools/elevenlabs.mjs estimate     # benötigte Credits, kostenlos
-node tools/elevenlabs.mjs quota        # Kontostand (Schlüssel braucht „User: Read“)
-node tools/elevenlabs.mjs sample       # Stimmprobe für „Stimme und Tempo testen“ in der App
-node tools/elevenlabs.mjs common       # Standardsätze („Richtig!“ …)
-node tools/elevenlabs.mjs generate all # alle fehlenden Videos; einzelne: generate k5-511 k5-512; neu: --force
-node tools/build.mjs                   # danach neu bauen
+python3 -m venv .venv && .venv/bin/pip install piper-tts faster-whisper num2words
+# Stimme laden (CC0): de_DE-thorsten-high.onnx + .onnx.json von huggingface.co/rhasspy/piper-voices → build/voice/models/
+node tools/voice.mjs spec all                                   # Sprechtexte (Kapitel 5 + Tafel-Kurs)
+.venv/bin/python tools/piper-synth.py build/voice/spec-k5.json  # 36 Videos + Standardsätze + Stimmprobe
+.venv/bin/python tools/piper-synth.py build/voice/spec-tafel.json   # Sprachbank des Tafel-Kurses
+node tools/voice.mjs apply all && node tools/build.mjs
+.venv/bin/python tools/voice-qa.py build/voice/spec-k5.json --asr 8   # Qualitätsprüfung je Video
 ```
+Bei einer Textänderung erzeugt `piper-synth.py` nur die betroffenen Videos neu.
 
-Optional: `ELEVENLABS_VOICE_ID` und `ELEVENLABS_MODEL` (Standard: Hans, `eleven_v4`). `generate` setzt nach einem Abbruch fort und hört bei Kontingent- oder Abo-Fehlern sofort auf. Bereits erzeugte Videos bleiben gespeichert.
+### Tafel-Kurs: Sprachbank
+- **Aufgenommen:**
+  - jeder Satz, der vorab feststeht, aus allen drei Niveaustufen: Einleitung, „Was bedeutet das?“, „Warum wichtig?“, Unterthemen, Regeln, Fachbegriffe, typische Fehler, Beispiel Schritt für Schritt, Theoriefragen mit Antwort, Quizfragen, die richtige Antwort, die Erklärung zu jeder falschen Antwort, die Begründung und alle festen Rückmeldungen.
+  - „Anderes Beispiel“ wechselt zwischen den drei aufgenommenen Beispielen des Kapitels.
+- **Nicht vorlesbar:** Rechenaufgaben, die zur Laufzeit mit Zufallszahlen entstehen. Sie kommen im Abschlusstest, beim Wiederholen von Fehlern und als „ähnliche Frage“ vor.
+  - Herr Hansen sagt dann „Lies die Frage in Ruhe. Gleich läuft der Countdown.“
+  - Die Frage steht auf dem Bildschirm; Rückmeldung und Erklärung spricht er wieder.
+  - Eine Ersatzstimme gibt es bewusst nicht.
+- **Ohne Prozentwerte:** Kapitel-Ende und Testergebnis sprechen feste Sätze. Prozente und Note stehen auf dem Bildschirm.
 
-**Ablauf je Video:**
+### Wiedergabe auf iPhone und PC
+- MP3 (mono) spielt in allen Browsern.
+- Der Ton startet erst nach einem Tipp (Abspielknopf). Dabei werden die Audio-Elemente einmal stumm freigeschaltet, damit iOS/Safari danach ohne weiteren Tipp abspielt.
+- Kein Web-Audio-Umweg, der auf iOS stumm bleiben könnte. Lip-Sync läuft über die vorab berechnete Hüllkurve.
+- Geprüft:
+  - in Chromium am PC: echte Wiedergabe im Browser-Test (Abschnitt 8e);
+  - in der iPhone-13-Emulation: Darstellung, kein seitliches Scrollen, keine Fehler.
+- Ein echtes iPhone stand in dieser Umgebung nicht zur Verfügung.
 
-1. Sprechtext aus dem Drehbuch (`RW.K5.ttsParts`): Kontonummern als Wörter, Datum, Euro und Prozent ausgeschrieben, `[pause]` zwischen den Teilen.
-2. ElevenLabs `POST /v1/text-to-speech/{voice}/with-timestamps` liefert die Audiodatei plus Zeitmarken je Zeichen.
-3. Die Lautheit wird normalisiert (−16 LUFS, Spitze −1,5 dB, Mono 64 kbit/s, Zeitachse unverändert).
-4. `RW.K5.timesFromAlignment` berechnet die Start- und Endzeit jedes Satzes, jeder Quizfrage und jeder Lösung aus den Zeichen-Zeitmarken.
-5. Das Ergebnis landet in `src/js/content/k5audio.js`. Untertitel und Animationen starten genau mit dem gesprochenen Satz.
-
-Qualitätsprüfung je Datei: Tempo (Zeichen je Sekunde), Lautheit, Spitze und überlange Pausen. Auffälligkeiten werden markiert.
-
-**Stimme und Tempo testen:**
-- In der App unter „Sprecher und Einstellungen“ → „Stimme und Tempo testen“. Das spielt die ElevenLabs-Stimmprobe (oder den Anfang eines aufgenommenen Videos) im gewählten Tempo 0,85× bis 1,25× ab.
-- Im Werkzeug mit `test --speed` (ElevenLabs-Sprechtempo 0,7 bis 1,2) und `--voice`. `tools/k5-voice.py` misst dazu Grundton (Tiefe), Tonhöhen-Variation (monoton oder lebendig), Klangwärme und Pausen.
-
-### Stand des ElevenLabs-Kontos (geprüft am 29.11.2026)
-
-| Punkt | Befund | Folge |
-|---|---|---|
-| Abo | **Free** (10.000 Credits je Monat) | – |
-| Restguthaben | **126 Credits** | reicht nicht einmal für die Stimmprobe (273 Zeichen) |
-| Stimme Hans | Bibliotheksstimme. Die API antwortet `402 paid_plan_required` („Free users cannot use library voices via the API“) | Hans ist per API nur mit einem bezahlten Abo nutzbar (ab Starter) |
-| Bedarf | 35 fehlende Videos = **121.125 Credits**, plus Standardsätze 614 und Stimmprobe 273. Ein zweiter Take für schwierige Stellen kostet extra. | bezahltes Abo mit genügend Credits nötig (aktuelle Tarife auf der ElevenLabs-Preisseite prüfen; ggf. über zwei Monate verteilt) |
-| Schlüssel | Ohne Berechtigung `user_read` | `quota` kann den Kontostand nicht anzeigen (optional) |
-
-Das bisher Aufgenommene (5.2.2 d, Standardsätze) wurde mit derselben Stimme Hans über die ElevenLabs-Verbindung erzeugt und mit der Wort-Transkription synchronisiert.
+### Optional: ElevenLabs
+- `tools/elevenlabs.mjs` bleibt als Option für ein bezahltes ElevenLabs-Abo (Stimme Hans).
+- Der API-Schlüssel steht nur in der Umgebungsvariablen `ELEVENLABS_API_KEY`, nie im Code.
+- Befehle: `voices`, `test --speed`, `estimate`, `quota`, `generate all`.
 
 ## 5. Technik
 
-`src/js/core/k5.js` (Drehbuch-Parser, Sprechtext, Fortschritt, Wiederholung, Abschlusstest, Abdeckung) · `src/js/content/k5*.js` (Drehbücher) · `src/js/ui/anim.js` (SVG-Bühne, Figuren, Schauplätze, Requisiten, Tafel-Elemente) · `src/js/ui/views-k5.js` (Übersicht, Player, Wiederholung, Abschlusstest, Abdeckung) · `src/js/content/k5audio.js` (Zeitmarken) · `audio/k5/*.mp3` · Werkzeuge `tools/elevenlabs.mjs` (ElevenLabs-API: Stimmen, Stimmtest, Kontingent, Aufnahmen mit Zeitmarken), `tools/k5-voice.py` (Stimmanalyse), `tools/k5-check.js`, `k5-audio.mjs`, `k5-align.py`, `k5-words.py`.
+`src/js/core/k5.js` (Drehbuch-Parser, Sprechtext, Fortschritt, Wiederholung, Abschlusstest, Abdeckung) · `src/js/content/k5*.js` (Drehbücher) · `src/js/ui/anim.js` (SVG-Bühne, Figuren, Schauplätze, Requisiten, Tafel-Elemente) · `src/js/ui/views-k5.js` (Übersicht, Player, Wiederholung, Abschlusstest, Abdeckung) · `src/js/content/k5audio.js` (Zeitmarken) · `audio/k5/*.mp3` · `src/js/core/say.js` (Sprechform) · `src/js/content/tafelaudio.js` (Sprachbank Tafel-Kurs) · Werkzeuge `tools/voice.mjs` + `tools/piper-synth.py` (Aufnahmen), `tools/voice-qa.py` (Qualitätsprüfung je Datei), `tools/render-video.js` (MP4 aus dem Player, Synchronitätsmessung), `tools/k5-voice.py` (Stimmanalyse), `tools/elevenlabs.mjs` (optional), `tools/k5-check.js`.

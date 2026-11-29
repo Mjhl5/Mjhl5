@@ -57,7 +57,7 @@
         '<div class="field"><label class="f" for="vs-rate">Sprechtempo</label><select id="vs-rate">' + [[0.8, 'langsam'], [0.9, 'ruhig'], [1, 'normal'], [1.1, 'etwas schneller'], [1.25, 'schnell']].map(function (r) { return '<option value="' + r[0] + '"' + (+st.rate === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label class="f" for="vs-think">Bedenkzeit bei Quizfragen</label><select id="vs-think">' + [3, 5, 8, 15].map(function (n) { return '<option value="' + n + '"' + (+st.think === n ? ' selected' : '') + '>' + n + ' Sekunden' + (n === 3 ? ' (Standard)' : '') + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><span class="f">Optionen</span><label class="row small"><input type="checkbox" id="vs-subs"' + (st.subs ? ' checked' : '') + '> Untertitel anzeigen</label><label class="row small"><input type="checkbox" id="vs-sound"' + (st.sound !== false ? ' checked' : '') + '> Töne beim Countdown</label><label class="row small"><input type="checkbox" id="vs-auto"' + (st.autoplay !== false ? ' checked' : '') + '> Automatisch zur nächsten Szene</label></div></div>' +
-        '<p class="small muted" style="margin-top:8px">Die App nimmt automatisch eine tiefe männliche deutsche Stimme, wenn dein Gerät eine hat. Besonders natürlich: „Microsoft Conrad (Natural)“ in Microsoft Edge unter Windows. Auf iPhone/Mac: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → „Martin“ oder „Yannick“ laden. Die Claude-Stimme gibt es in Chrome/Edge auf claude.ai.' + (S.canListen() ? ' Sprachantworten: Tippe bei einer Quizfrage auf das Mikrofon (oder Taste M) und sag z. B. „B“.' : '') + '</p>';
+        '<p class="small muted" style="margin-top:8px">Herr Hansen spricht mit der Stimme Thorsten (Open-Source-Sprachsynthese Piper, frei nutzbar) – derselben Stimme wie in den Kapitel-5-Videos. Alle Erklärungen, Beispiele, Theorie- und Quizfragen sind aufgenommen. Rechenaufgaben mit Zufallszahlen stehen auf dem Bildschirm; Herr Hansen kündigt sie an und gibt die Rückmeldung. Eine Computerstimme gibt es nicht.' + (S.canListen() ? ' Sprachantworten: Tippe bei einer Quizfrage auf das Mikrofon (oder Taste M) und sag z. B. „B“.' : '') + '</p>';
       const set = function (k, val) { cfg()[k] = val; St.touch(); if (onChange) onChange(); };
       D.$('#vs-voice', box).addEventListener('change', function () { set('voice', this.value); paint(); });
       D.$('#vs-rate', box).addEventListener('change', function () { set('rate', +this.value); });
@@ -65,7 +65,7 @@
       D.$('#vs-subs', box).addEventListener('change', function () { set('subs', this.checked); const cap = D.$('#vcap'); if (cap) cap.hidden = !this.checked; });
       D.$('#vs-sound', box).addEventListener('change', function () { set('sound', this.checked); });
       D.$('#vs-auto', box).addEventListener('change', function () { set('autoplay', this.checked); });
-      D.$('#vs-test', box).addEventListener('click', function () { S.say(['Hallo, ich bin dein Lehrer für Rechnungswesen. Wir gehen alles Schritt für Schritt durch – ganz in Ruhe. Am 31.12. buchst du zum Beispiel 6700 an 4890.']).done.catch(function () {}); });
+      D.$('#vs-test', box).addEventListener('click', function () { S.unlock(); S.say([C.PHRASES[C.PHRASES.length - 1]]).done.catch(function () {}); });
     }
     paint();
     S.onChange(function () { if (document.body.contains(box)) paint(); });
@@ -124,12 +124,13 @@
       fb.innerHTML = '<b>' + (res.ok ? '✓ Richtig! +' + res.pts + ' Punkte' : chosen === null ? '⏱ Zeit abgelaufen.' : '✗ Leider falsch.') + '</b> ' + (res.ok ? '' : 'Richtig ist ' + esc(right) + '. ') +
         (wrongWhy ? '<br><span class="vq-err">Dein Fehler: ' + esc(wrongWhy) + '</span>' : '') + '<br><span class="vq-why">' + esc(mc.why) + '</span>' +
         (mc.calc && mc.calc.length ? '<div class="vq-calc"><b>Rechenweg</b>' + mc.calc.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div>' : '');
-      const lines = res.ok ? ['Richtig!', mc.why] : [chosen === null ? 'Die Zeit ist abgelaufen. Richtig ist ' + right + '.' : 'Leider falsch. Richtig ist ' + right + '.'].concat(wrongWhy ? ['Dein Fehler: ' + wrongWhy] : []).concat([mc.why]);
-      const short = opt.mode === 'test' ? [res.ok ? 'Richtig.' : 'Falsch. Richtig ist ' + right + '.'] : lines;
+      const rightL = ['Richtig ist Antwort ' + LETTER[mc.ans] + '.', strip(mc.opts[mc.ans])];
+      const lines = res.ok ? ['Richtig!', mc.why] : [chosen === null ? 'Die Zeit ist abgelaufen.' : 'Leider falsch.'].concat(rightL).concat(wrongWhy ? [wrongWhy] : []).concat([mc.why]);
+      const short = opt.mode === 'test' ? (res.ok ? ['Richtig.'] : ['Falsch.'].concat(rightL)) : lines;
       (opt.sayReveal ? opt.sayReveal(res, chosen, wrongWhy) : opt.say(short)).then(function () { if (!finished) { finished = true; opt.onDone({ ok: res.ok, chosen: chosen, mc: mc }); } });
     }
     // Frage vorlesen, dann Countdown
-    (opt.sayQuestion ? opt.sayQuestion(mc) : opt.say([mc.q])).then(function () { if (!finished && phase === 'read') tick(false); });
+    (opt.sayQuestion ? opt.sayQuestion(mc) : opt.say(S.has(mc.q) ? [mc.q] : ['Lies die Frage in Ruhe. Gleich läuft der Countdown.', mc.q])).then(function () { if (!finished && phase === 'read') tick(false); });
     return api;
   }
   /** gesprochene Antwort einer Option zuordnen (A/B/C, eins/zwei/drei, Kontonummer, Stichwort) */
@@ -171,6 +172,7 @@
     this.host.innerHTML = '<div class="vp"><div class="small muted"><a href="#video">Videokurs</a> · Kapitel ' + esc(T.ch) + ' · <span class="chip blue">' + lv.t + '</span> · <a href="#lernen/' + this.topic + '">Unterricht &amp; Übungen</a></div>' +
       '<h1 class="vp-h">' + esc(T.title) + '</h1>' +
       '<div class="vstage" id="vstage"><div class="vscene" id="vscene"></div><div class="vcap" id="vcap"' + (cfg().subs ? '' : ' hidden') + '></div><button class="vbig" id="vbig" aria-label="Abspielen">' + SVG.play + '<span id="vbig-t">Abspielen</span></button></div>' +
+      (RW.Anim ? '<div class="vteach"><div class="vpres" id="vpres" aria-hidden="true"><div class="vpres-c">' + RW.Anim.presenter() + '</div></div><div class="vteach-t"><b>Herr Hansen</b><span id="vteach-s">dein Lehrer für Rechnungswesen</span></div></div>' : '') +
       '<div class="vctl"><button class="vbtn" data-c="prev" aria-label="Vorherige Szene">' + SVG.prev + '</button><button class="vbtn vplay" data-c="play" aria-label="Abspielen/Pause">' + SVG.play + '</button><button class="vbtn" data-c="next" aria-label="Nächste Szene">' + SVG.next + '</button><button class="vbtn" data-c="replay" aria-label="Szene wiederholen">' + SVG.replay + '</button>' +
       '<div class="vtl" id="vtl">' + this.scenes.map(function (s, i) { return '<button class="vseg k-' + s.kind + '" data-j="' + i + '" title="' + esc(s.title) + '"></button>'; }).join('') + '</div>' +
       '<span class="vnum" id="vnum"></span><select class="vspeed" id="vspeed" aria-label="Tempo">' + [0.8, 0.9, 1, 1.1, 1.25].map(function (r) { return '<option value="' + r + '"' + (+cfg().rate === r ? ' selected' : '') + '>' + String(r).replace('.', ',') + '×</option>'; }).join('') + '</select>' +
@@ -214,7 +216,11 @@
   Player.prototype.say = function (lines, onLine) {
     const self = this, tok = this.token;
     if (this.speech) this.speech.stop(true);
-    const h = S.say(lines, { onLine: function (k) { if (tok !== self.token) return; self.caption(lines[k]); if (onLine) onLine(k); } });
+    const pres = D.$('#vpres', this.host);
+    const h = S.say(lines, {
+      onLine: function (k) { if (tok !== self.token) return; self.caption(lines[k]); if (pres && RW.Anim) RW.Anim.gesturePresenter(pres, S.has(lines[k]) ? RW.Anim.gestureFor(lines[k]) : 'idle'); if (onLine) onLine(k); },
+      onMouth: function (v) { if (pres && RW.Anim) RW.Anim.mouth(pres, v); const st = D.$('#vteach-s', self.host); if (st) st.textContent = v === null ? 'dein Lehrer für Rechnungswesen' : 'erklärt …'; }
+    });
     this.speech = h;
     return h.done.then(function () { if (self.speech === h) self.speech = null; if (tok === self.token) self.caption(''); }, function (err) {
       if (err && err.code === 'no_gesture' && tok === self.token) { self.state = 'paused'; self.resumeFn = function () { self.go(self.i, true); }; self.ui(); }
@@ -276,7 +282,7 @@
     const self = this;
     D.$$('[data-again]', box).forEach(function (b) { b.addEventListener('click', function () { self.go(0, true); }); });
     if (sc.kind === 'exercise') this.mountExercise(sc);
-    if (sc.kind === 'example') { const ab = D.$('[data-other]', box); if (ab) ab.addEventListener('click', function () { sc.seed = U.seed(); self.go(self.i, true); }); }
+    if (sc.kind === 'example') { const ab = D.$('[data-other]', box); if (ab) ab.addEventListener('click', function () { const alts = sc.alts || []; if (!alts.length) { sc.seed = U.seed(); } else { let k = sc.altIdx === undefined ? alts.findIndex(function (a) { return a.seed === sc.seed; }) : sc.altIdx; for (let n = 0; n < alts.length; n++) { k = (k + 1) % alts.length; if (alts[k].gid && alts[k].seed !== sc.seed) break; } sc.altIdx = k; sc.gid = alts[k].gid; sc.level = alts[k].level; sc.seed = alts[k].seed; } self.go(self.i, true); }); }
     if (sc.kind === 'title') D.$$('.vf', box).forEach(function (el) { el.classList.add('on'); });
   };
   Player.prototype.reveal = function (k, L, map) {
@@ -293,8 +299,8 @@
     if (sc.kind === 'quiz') return this.runQuiz(sc, tok);
     if (sc.kind === 'recall') return this.runRecall(sc, tok);
     if (sc.kind === 'example') { const L = sc._lines; return this.say(L, function (k) { self.reveal(k, L, function (x) { return x + 1; }); }).then(fin); }
-    if (sc.kind === 'exercise') { this.say(['Jetzt bist du dran. Löse diese Aufgabe in Ruhe – das Video wartet auf dich. Wenn du Hilfe brauchst, nimm einen Hinweis. Danach klickst du auf „Weiter im Video“.']).then(function () { if (tok === self.token) { self.state = 'waiting'; self.ui(); } }); return; }
-    if (sc.kind === 'end') { const c = C.chState(this.topic); return this.say(['Geschafft! Du hast das Kapitel ' + RW.Topics.byId[this.topic].title + ' abgeschlossen.' + (c.n ? ' Deine Trefferquote in diesem Kapitel: ' + Math.round(c.ok / c.n * 100) + ' Prozent.' : '') + ' Wiederhole falsche Antworten regelmäßig – dann sitzt es in der Klausur.'], function () { self.revealAll(); }).then(fin); }
+    if (sc.kind === 'exercise') { this.say([C.PHRASES[0]]).then(function () { if (tok === self.token) { self.state = 'waiting'; self.ui(); } }); return; }
+    if (sc.kind === 'end') return this.say([C.endLine(this.topic), C.PHRASES[1]], function () { self.revealAll(); }).then(fin);
     const lines = sc.lines || [sc.title];
     const map = sc.kind === 'terms' || sc.kind === 'mistakes' ? function (k) { return k; } : sc.kind === 'rule' ? function (k) { return k === 0 ? 1 : 1 + sc.formulas.length; } : null;
     this.say(lines, function (k) { self.reveal(k, lines.length, map); }).then(function () { if (tok === self.token) { self.revealAll(); fin(); } });
@@ -377,7 +383,8 @@
       else if (p.type === 'text') push('<div class="vres"><b>' + esc(p.label) + ':</b> ' + esc(p.model || '') + '</div>', p.label + ': ' + (p.model || ''));
     });
     if (task.explain) push('<div class="vres vsum"><b>Zusammengefasst:</b> ' + task.explain + '</div>', 'Zusammengefasst: ' + strip(task.explain));
-    sc._lines = lines;
+    sc._lines = C.exampleLines(task);
+    if (sc._lines.length !== lines.length) sc._lines = lines;
     return '<div class="vslide vexample"><div class="vslide-h">' + esc(sc.title) + ' <button class="btn small" data-other style="margin-left:auto">Anderes Beispiel</button></div>' + frags.map(function (f) { return '<div class="vf">' + f + '</div>'; }).join('') + '</div>';
   };
   function shortReason(nr, side) {
@@ -457,7 +464,7 @@
       D.$('#qr-out', host).innerHTML = '<div class="grid g2 section"><div class="card"><h3>Nach Themen</h3><table class="t"><tbody>' + Object.keys(per).sort(function (a, b) { return per[a].ok / per[a].n - per[b].ok / per[b].n; }).map(function (t) { const T = RW.Topics.byId[t]; return '<tr><td>' + esc(T ? T.title : t) + '</td><td class="n"><span class="chip ' + (per[t].ok === per[t].n ? 'green' : per[t].ok ? 'amber' : 'red') + '">' + per[t].ok + '/' + per[t].n + '</span></td><td class="n">' + (per[t].ok < per[t].n ? '<a class="btn small" href="#video/' + t + '">Kapitel</a>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<div class="card"><h3>Deine Fehler mit Erklärung</h3>' + (res.filter(function (r) { return !r.ok; }).map(function (r) { return '<div class="vrev"><b>' + esc(r.mc.q.slice(0, 220)) + '</b><div class="small">Richtig: ' + esc(strip(r.mc.opts[r.mc.ans])) + (r.chosen !== null && r.chosen >= 0 && r.mc.wrong[r.chosen] ? '<br>Dein Fehler: ' + esc(r.mc.wrong[r.chosen]) : '') + '<br><span class="muted">' + esc(r.mc.why) + '</span></div></div>'; }).join('') || '<p class="muted">Keine Fehler – stark!</p>') + '</div></div>' +
         '<div class="row section"><a class="btn primary" href="#video/fehler">Falsche Antworten wiederholen</a><a class="btn" href="#video">Zur Übersicht</a>' + (weakT.length ? '<a class="btn" href="#video/' + weakT[0] + '">Schwächstes Kapitel ansehen</a>' : '') + '</div>';
-      say([opts.mode === 'test' ? 'Der Test ist fertig. Du hast ' + ok + ' von ' + res.length + ' Fragen richtig beantwortet. Das sind ' + Math.round(pctv) + ' Prozent.' + (weakT.length ? ' Schau dir die Kapitel mit Fehlern noch einmal an.' : ' Hervorragend!') : 'Fertig! Wiederhole das regelmäßig.']);
+      say(opts.mode === 'test' ? ['Der Test ist fertig. Deine Punkte und Fehler siehst du jetzt auf dem Bildschirm.', weakT.length ? 'Schau dir die Kapitel mit Fehlern noch einmal an.' : 'Hervorragend!'] : ['Fertig! Wiederhole das regelmäßig.']);
     }
     D.$('#qr-start', host).addEventListener('click', function () { S.unlock(); next(); });
     return api;
