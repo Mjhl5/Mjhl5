@@ -3,6 +3,7 @@
 
 Aufruf: python3 tools/voice-retake.py build/voice/spec-k5.json --from-qa build/voice/qa-k5.json [--tries 5]
         python3 tools/voice-retake.py build/voice/spec-tafel.json --changed   (nur Sätze mit geändertem Sprechtext neu)
+        python3 tools/voice-retake.py build/voice/spec-tafel.json --long 220  (lange Abschnitte in Teilen neu, damit nichts verschluckt wird)
         python3 tools/voice-retake.py build/voice/spec-k5.json --units k5-55b:33,k5-533b:29
 
 Für jeden Satz werden N Varianten erzeugt (die Stimme variiert leicht von Durchgang zu Durchgang), gleich nachbearbeitet
@@ -77,6 +78,16 @@ def main():
             for i, (k, t) in enumerate(zip(r['keys'], r['texts'])):
                 if k in now and now[k] != t:
                     targets.setdefault(jid, []).append(i); forced[(jid, i)] = now[k]
+    if '--long' in sys.argv:
+        import re
+        lim = int(arg('--long'))
+        for jid, job in jobs.items():
+            f = os.path.join(OUT, jid + '.json')
+            if not os.path.exists(f): continue
+            r = json.load(open(f))
+            for i, t in enumerate(r.get('texts') or [u['text'] for u in job['units']]):
+                if max(len(x) for x in re.split(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ])', t)) >= lim:
+                    targets.setdefault(jid, []).append(i); forced[(jid, i)] = t
     tries = int(arg('--tries', '5'))
     from faster_whisper import WhisperModel
     asr = WhisperModel(arg('--model', 'small'), device='cpu', compute_type='int8', cpu_threads=int(arg('--threads', '4')))
@@ -103,12 +114,7 @@ def main():
             old_score, old_hyp = score(old, text)
             best = (-1.0, None, old_hyp) if (jid, i) in forced else (old_score, None, old_hyp)
             for t in range(tries):
-                chunks = list(voice.synthesize(text, syn_config=cfg))
-                parts = []
-                for k, ch in enumerate(chunks):
-                    if k: parts.append(np.zeros(int(synth.SENT_GAP * sr), dtype=np.float32))
-                    parts.append(synth.trim(ch.audio_float_array.astype(np.float32), sr))
-                cand = process(np.concatenate(parts), sr, float(spec.get('pitch', -0.7)))
+                cand = process(synth.synth_unit(voice, cfg, text), sr, float(spec.get('pitch', -0.7)))
                 cand = np.concatenate([np.zeros(int(synth.EDGE * sr), dtype=np.float32), cand, np.zeros(int(synth.EDGE * sr), dtype=np.float32)])
                 cand = cand * (rms(old) / rms(cand))
                 sc, hyp = score(cand, text)

@@ -29,6 +29,59 @@ def trim(a, sr, thr=0.006):
     return a[max(0, idx[0] - pad): min(len(a), idx[-1] + pad)]
 
 
+MAXPIECE = 200   # längere Abschnitte spricht das Modell unvollständig (gemessen: ab ca. 240 Zeichen am Stück)
+
+
+def pieces(text, maxlen=MAXPIECE):
+    """Text in Abschnitte teilen: an Satzzeichen (auch vor Kleinbuchstaben, z. B. „… kosten). zwei Punkt zwei: …“),
+    zu lange Abschnitte zusätzlich an Kommas. Rückgabe: [(Abschnitt, Pause davor in s)]"""
+    import re
+    out = []
+    for k, sent in enumerate([x for x in re.split(r'(?<=[.!?;:])\s+', text.strip()) if x.strip()]):
+        if len(sent) <= maxlen:
+            out.append((sent, SENT_GAP if k else 0.0)); continue
+        cur, first = '', True
+        parts = []
+        for part in re.split(r'(?<=,)\s+', sent):
+            if len(part) <= maxlen:
+                parts.append(part); continue
+            # ohne Komma: an „ an “, „ oder “, „ plus “, „ und “ trennen, notfalls am Leerzeichen
+            sub = re.split(r'\s+(?=(?:an|oder|plus|und|minus|gleich)\s)', part)
+            buf = ''
+            for x in sub:
+                while len(x) > maxlen:
+                    cut = x.rfind(' ', 0, maxlen)
+                    cut = cut if cut > 40 else maxlen
+                    if buf: parts.append(buf); buf = ''
+                    parts.append(x[:cut]); x = x[cut:].strip()
+                if buf and len(buf) + 1 + len(x) > maxlen:
+                    parts.append(buf); buf = x
+                else:
+                    buf = (buf + ' ' + x).strip()
+            if buf: parts.append(buf)
+        for part in parts:
+            if cur and len(cur) + 1 + len(part) > maxlen:
+                out.append((cur, (SENT_GAP if k else 0.0) if first else 0.15)); cur, first = part, False
+            else:
+                cur = (cur + ' ' + part).strip()
+        if cur:
+            out.append((cur, (SENT_GAP if k else 0.0) if first else 0.15))
+    return out
+
+
+def synth_unit(voice, cfg, text):
+    """einen Satz/Absatz sprechen: Abschnitte einzeln erzeugen, Stille kürzen, mit Pausen verbinden"""
+    sr = voice.config.sample_rate
+    parts = []
+    for piece, gap in pieces(text):
+        for k, ch in enumerate(voice.synthesize(piece, syn_config=cfg)):
+            g = gap if k == 0 else SENT_GAP
+            if parts and g > 0:
+                parts.append(np.zeros(int(g * sr), dtype=np.float32))
+            parts.append(trim(ch.audio_float_array.astype(np.float32), sr))
+    return np.concatenate(parts) if parts else np.zeros(int(0.2 * sr), dtype=np.float32)
+
+
 def envelope(x, sr, hop=0.05):
     """Mundöffnung 0–9 je 50 ms: Stille = 0, Sprache je Datei auf 1–9 skaliert (10.–97. Perzentil)."""
     n = int(hop * sr)
@@ -59,12 +112,8 @@ def run_job(voice, cfg, spec, job):
         if gap > 0:
             pieces.append(np.zeros(int(gap * sr), dtype=np.float32)); t += gap
         start = t
-        chunks = list(voice.synthesize(u['text'], syn_config=cfg))
-        for k, ch in enumerate(chunks):
-            a = trim(ch.audio_float_array.astype(np.float32), sr)
-            if k > 0:
-                pieces.append(np.zeros(int(SENT_GAP * sr), dtype=np.float32)); t += SENT_GAP
-            pieces.append(a); t += len(a) / sr
+        a = synth_unit(voice, cfg, u['text'])
+        pieces.append(a); t += len(a) / sr
         times.append([round(max(0, start - EDGE), 3), round(t + EDGE, 3)])
     pieces.append(np.zeros(int(0.5 * sr), dtype=np.float32))
     audio = np.concatenate(pieces)
