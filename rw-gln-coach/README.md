@@ -66,6 +66,32 @@ Kontonummern werden nicht auswendig gelernt – in der GLN gibt es den Kontenrah
 
 Erledigte Blöcke werden abgehakt, Liegengebliebenes kommt am nächsten Tag zuerst. Das GLN-Datum ist auf **Dienstag, 1.12.2026** voreingestellt und lässt sich im Lernplan ändern.
 
+## Klausurtrainer Kapitel 5 (Startseite)
+Beim Öffnen startet die App jetzt direkt im **Klausurtrainer** (`#klausur`). Ziel ist, die Aufgaben aus Kapitel 5 selbstständig zu lösen.
+
+- **12 Themen** sind sortiert nach Häufigkeit in den Prüfungen 2014/2015 und 2023–2025. Ganz oben stehen Anlagevermögen, sonstige Forderungen/Verbindlichkeiten und Rückstellungen.
+- **1 Einfach erklärt:**
+  - Ein Schritt nach dem anderen: worum es geht, Alltagsbeispiel, einfache Fassung, Fachbegriffe, Regel, Vorgehen, Beispiel mit kleinen Zahlen, typische Fehler.
+  - Mit „Vorlesen“.
+- **2 Regeln und Merksätze:** alle Regeln, Formeln und typischen Fehler, wichtigste zuerst.
+- **3 Buchungssätze verstehen:**
+  - Immer 6 Schritte: Was ist passiert? Welche Konten? Soll? Haben? Warum? Buchungssatz mit Kontrolle.
+  - Wahlweise zum Mitlesen oder selbst buchen.
+- **4 Aufgaben:**
+  - Je Thema 3 einfache, 3 mittlere und 2 Prüfungsaufgaben.
+  - Ablauf: selbst antworten, prüfen, Fehler erklärt, vollständiger Lösungsweg, ähnliche Aufgabe mit neuen Zahlen.
+  - Ergebnisse und Fehler werden gespeichert.
+- **5 Prüfungsaufgaben:** die Originalaufgaben zum Jahresabschluss, nach Prüfung und Jahr.
+- **6 Wiederholen:** alles, was falsch war, dazu deine häufigsten Fehlerarten und die Themen, die du noch üben solltest.
+- **7 Prüfungssimulation:**
+  - Kurz (4 Aufgaben, 30 min) oder voll (10 Aufgaben, 90 min).
+  - Gemischte Reihenfolge, Zeit, Punkte und keine Hilfen.
+  - Danach Note, Fehler mit Lösung und was du noch lernen musst.
+- **Lernplan:**
+  - Sonntag 2 h, Montag gut 4½ h, wichtigste Prüfungsthemen zuerst.
+  - Jeder Block hat einen Timer (Start, Pause, Fertig); dazu gibt es eine Fortschrittsanzeige je Tag.
+- **Deine Daten:** Alle bisherigen Bereiche und gespeicherten Daten bleiben erhalten. Die Themenübersicht mit Quellen steht in `docs/06_klausurtrainer_kapitel5.md`.
+
 ## Kapitel 5 – Erklärvideos: Bedienung
 - **Themenliste** (`#k5`): alle 36 Videos nach 5.1–5.6, mit ✓ für angesehene Videos, Trefferquote und nächstem Wiederholungstermin.
 - **Player:** großer Knopf oder Leertaste, ← / → springt einen Teil zurück/vor, ↺ wiederholt, UT schaltet Untertitel, ⛶ Vollbild. Auf dem Handy steht das Tafelbild (T-Konten, Buchungssätze, Rechnungen) lesbar unter der Bühne.

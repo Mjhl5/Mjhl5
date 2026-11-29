@@ -428,7 +428,8 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { location.hash = '#klausur/sim'; }); await page.waitForSelector('[data-sim="mini"]'); await page.click('[data-sim="mini"]'); await page.waitForSelector('#ex-tasks .task');
   check(await page.evaluate(() => document.querySelectorAll('#ex-tasks .task').length === 4 && !document.querySelector('#ex-tasks [data-act="hint"]')), 'Prüfungssimulation: 4 Aufgaben gemischt, Zeit läuft, keine Hilfen');
   await page.evaluate(() => { document.querySelector('[data-cancel]').click(); }); await page.waitForTimeout(200);
-  const cf = await page.$('.dlg [data-ok], .modal [data-ok], dialog [data-ok]'); if (cf) await cf.click();
+  await page.waitForSelector('.modal [data-x="1"]'); await page.click('.modal [data-x="1"]'); await page.waitForTimeout(200);
+  check(await page.evaluate(() => !RW.Views.examRunning()), 'Simulation abgebrochen (mit Bestätigung)');
   await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(300);
   await page.reload(); await page.waitForSelector('.ledger');
 
