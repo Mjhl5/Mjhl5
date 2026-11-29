@@ -80,7 +80,8 @@ def run_job(voice, cfg, spec, job):
     x = decode(out, sr)
     dur = len(x) / sr
     os.remove(tmp)
-    res = {'id': job['id'], 'dur': round(dur, 2), 'u': [[s, min(e, round(dur, 3))] for s, e in times], 'env': envelope(x, sr), 'chars': sum(len(u['text']) for u in job['units'])}
+    res = {'id': job['id'], 'dur': round(dur, 2), 'u': [[s, min(e, round(dur, 3))] for s, e in times], 'env': envelope(x, sr), 'chars': sum(len(u['text']) for u in job['units']),
+           'keys': [u['key'] for u in job['units']], 'texts': [u['text'] for u in job['units']]}
     with open(os.path.join(OUTDIR, job['id'] + '.json'), 'w') as f:
         json.dump(res, f, ensure_ascii=False)
     return res
@@ -101,7 +102,8 @@ def main():
         done = os.path.join(OUTDIR, job['id'] + '.json')
         if not force and os.path.exists(done) and os.path.exists(os.path.join(ROOT, job['out'])):
             prev = json.load(open(done))
-            if prev.get('chars') == sum(len(u['text']) for u in job['units']) and len(prev['u']) == len(job['units']):
+            same = prev.get('texts') == [u['text'] for u in job['units']] if prev.get('texts') else prev.get('chars') == sum(len(u['text']) for u in job['units'])
+            if same and len(prev['u']) == len(job['units']):
                 continue
         t0 = time.time()
         r = run_job(voice, cfg, spec, job)

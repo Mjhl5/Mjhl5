@@ -2,6 +2,7 @@
 """Gezielte Neuaufnahme einzelner Sätze („best of N“).
 
 Aufruf: python3 tools/voice-retake.py build/voice/spec-k5.json --from-qa build/voice/qa-k5.json [--tries 5]
+        python3 tools/voice-retake.py build/voice/spec-tafel.json --changed   (nur Sätze mit geändertem Sprechtext neu)
         python3 tools/voice-retake.py build/voice/spec-k5.json --units k5-55b:33,k5-533b:29
 
 Für jeden Satz werden N Varianten erzeugt (die Stimme variiert leicht von Durchgang zu Durchgang), gleich nachbearbeitet
@@ -65,6 +66,17 @@ def main():
     if '--units' in sys.argv:
         for t in arg('--units').split(','):
             j, i = t.rsplit(':', 1); targets.setdefault(j, []).append(int(i))
+    forced = {}
+    if '--changed' in sys.argv:
+        for jid, job in jobs.items():
+            f = os.path.join(OUT, jid + '.json')
+            if not os.path.exists(f): continue
+            r = json.load(open(f))
+            if not r.get('keys') or not r.get('texts'): continue
+            now = {u['key']: u['text'] for u in job['units']}
+            for i, (k, t) in enumerate(zip(r['keys'], r['texts'])):
+                if k in now and now[k] != t:
+                    targets.setdefault(jid, []).append(i); forced[(jid, i)] = now[k]
     tries = int(arg('--tries', '5'))
     from faster_whisper import WhisperModel
     asr = WhisperModel(arg('--model', 'small'), device='cpu', compute_type='int8', cpu_threads=int(arg('--threads', '4')))
@@ -86,9 +98,10 @@ def main():
         for i in sorted(set(idxs), reverse=True):  # von hinten, damit frühere Zeitmarken gültig bleiben
             s, e = res['u'][i]; a, b = int(s * sr), int(e * sr)
             old = x[a:b]
-            text = job['units'][i]['text']
+            keyed = res.get('keys') and {u['key']: u['text'] for u in job['units']}
+            text = forced.get((jid, i)) or (keyed[res['keys'][i]] if keyed and res['keys'][i] in keyed else job['units'][i]['text'])
             old_score, old_hyp = score(old, text)
-            best = (old_score, None, old_hyp)
+            best = (-1.0, None, old_hyp) if (jid, i) in forced else (old_score, None, old_hyp)
             for t in range(tries):
                 chunks = list(voice.synthesize(text, syn_config=cfg))
                 parts = []
@@ -101,10 +114,11 @@ def main():
                 sc, hyp = score(cand, text)
                 if sc > best[0] + 0.05:
                     best = (sc, cand, hyp)
-                if best[0] >= 0.97:
+                if best[0] >= 0.97 or ((jid, i) in forced and t >= 1 and best[0] >= 0.85):
                     break
             if best[1] is None:
                 print('%-10s Satz %3d bleibt (%.2f): %s' % (jid, i, old_score, old_hyp[:70]), flush=True); continue
+            if res.get('texts'): res['texts'][i] = text
             new = np.clip(best[1], -0.99, 0.99).astype(np.float32)
             delta = (len(new) - (b - a)) / sr
             x = np.concatenate([x[:a], new, x[b:]])
@@ -126,6 +140,7 @@ def main():
         res['dur'] = round(len(y) / sr, 2)
         res['u'] = [[s, min(e, res['dur'])] for s, e in res['u']]
         res['env'] = synth.envelope(y, sr)
+        if res.get('texts'): res['chars'] = sum(len(t) for t in res['texts'])
         json.dump(res, open(res_f, 'w'), ensure_ascii=False)
         print('%-10s %d Satz/Sätze ersetzt, neue Dauer %.1f s' % (jid, changed, res['dur']), flush=True)
 

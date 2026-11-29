@@ -68,6 +68,10 @@
     [/\bNr\.\s?/g, 'Nummer '], [/\bS\.\s?(?=\d)/g, 'Seite '], [/\bAbs\.\s?/g, 'Absatz '], [/\bz\.\s?B\./g, 'zum Beispiel'], [/\bd\.\s?h\./g, 'das heißt'], [/\bu\.\s?a\./g, 'unter anderem'],
     [/\bbzw\./g, 'beziehungsweise'], [/\busw\./g, 'und so weiter'], [/\bca\./g, 'circa'], [/\bggf\./g, 'gegebenenfalls'], [/\binkl\./g, 'inklusive'], [/\bzzgl\./g, 'zuzüglich'],
     [/\babzgl\./g, 'abzüglich'], [/\bMio\./g, 'Millionen'], [/\bMrd\./g, 'Milliarden'], [/\bTsd\./g, 'tausend'], [/\bStk\./g, 'Stück'], [/\bvgl\./g, 'vergleiche'], [/\bgem\./g, 'gemäß'],
+    [/\bSonst\.\s?/g, 'Sonstige '], [/\bVerbindl\./g, 'Verbindlichkeiten'], [/\bAbschr\./g, 'Abschreibungen'], [/\bSachanl\./g, 'Sachanlagen'], [/\bAufw\./g, 'Aufwendungen'], [/\bAufwend\./g, 'Aufwendungen'],
+    [/\bZinsaufwend\./g, 'Zinsaufwendungen'], [/\bZweifelh\./g, 'Zweifelhafte'], [/\bFord\./g, 'Forderungen'], [/\bPeriodenfr\./g, 'Periodenfremde'], [/\bAußerplanm\./g, 'Außerplanmäßige'], [/\bDr\.\s?/g, 'Doktor '], [/\bvs\./g, 'versus'],
+    [/\bJan\b\.?/g, 'Januar'], [/\bFeb\b\.?/g, 'Februar'], [/\bMär\b\.?/g, 'März'], [/\bApr\b\.?/g, 'April'], [/\bJun\b\.?/g, 'Juni'], [/\bJul\b\.?/g, 'Juli'], [/\bAug\b\.?/g, 'August'], [/\bSept?\b\.?/g, 'September'], [/\bOkt\b\.?/g, 'Oktober'], [/\bNov\b\.?/g, 'November'], [/\bDez\b\.?/g, 'Dezember'],
+    [/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s?[–-]\s?(?=Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/g, '$1 bis '],
     [/\bmind\./g, 'mindestens'], [/\bmax\./g, 'maximal'], [/\bevtl\./g, 'eventuell'], [/\bsog\./g, 'sogenannte'], [/\bJh\./g, 'Jahrhundert']
   ];
   // Aussprache-Hilfen: Fugen-s vor „sp“/„st“ (sonst „Vorsicht-schprinzip“), Wörter, die das Wörterbuch falsch betont
@@ -101,7 +105,12 @@
       return Say.cardinal(e) + ' ' + cur + (ct ? ' ' + Say.cardinal(ct) : '');
     });
     // Dezimalzahlen: 1,3580 → „eins Komma drei fünf acht null“
-    s = s.replace(/(\d{1,3}(?:\.\d{3})+|\d+),(\d+)/g, function (m, a, d) { return Say.cardinal(num(a)) + ' Komma ' + Say.digits(d); });
+    // ,00 entfällt („32.700,00“ → „zweiunddreißigtausendsiebenhundert“), zwei Stellen als Zahl („Komma einundachtzig“), sonst Ziffer für Ziffer
+    s = s.replace(/(\d{1,3}(?:\.\d{3})+|\d+),(\d+)/g, function (m, a, d) {
+      if (/^0+$/.test(d)) return Say.cardinal(num(a));
+      if (d.length === 2 && d[0] !== '0') return Say.cardinal(num(a)) + ' Komma ' + Say.cardinal(+d);
+      return Say.cardinal(num(a)) + ' Komma ' + Say.digits(d);
+    });
     // Gliederungsnummern: 5.2.1 / 4.1 → „fünf Punkt zwei Punkt eins“ (nicht Tausender mit drei Ziffern)
     s = s.replace(/\b(\d{1,2}(?:\.\d{1,2}){1,3})\b(?!\.?\d)/g, function (m) { return m.split('.').map(function (x) { return Say.cardinal(+x); }).join(' Punkt '); });
     // Datum mit Monatsnamen (schon aus 31.12. erzeugt): „am 31. Dezember“ → „am einunddreißigsten Dezember“
@@ -130,7 +139,7 @@
   /** HTML einer Tafel in vorlesbare Absätze zerlegen (Tabellen und Grafiken werden nicht vorgelesen) */
   Say.blocks = function (html) {
     let h = String(html || '').replace(/<(table|svg|script|style)\b[\s\S]*?<\/\1>/gi, '\n');
-    h = h.replace(/<\s*(br|hr)\b[^>]*>/gi, '\n').replace(/<\/?(p|li|h[1-6]|div|blockquote|dd|dt|dl|ul|ol|figcaption|section|tr)\b[^>]*>/gi, '\n').replace(/<[^>]+>/g, '');
+    h = h.replace(/<\s*(br|hr)\b[^>]*>/gi, '\n').replace(/<\/?(p|li|h[1-6]|div|blockquote|dd|dt|dl|ul|ol|figcaption|section|tr)\b[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ');
     h = h.replace(/&(#\d+|[a-z]+);/gi, function (m, e) { if (e[0] === '#') return String.fromCharCode(+e.slice(1)); const v = ENT[e.toLowerCase()]; return v !== undefined ? v : ' '; });
     return h.split('\n').map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(function (x) { return x.length > 1 && /[A-Za-zÄÖÜäöü0-9]/.test(x); });
   };

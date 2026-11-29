@@ -70,11 +70,13 @@ function writeTafel() {
     const f = path.join(BUILD, 'out', j.id + '.json');
     if (!fs.existsSync(f) || !fs.existsSync(path.join(ROOT, j.out))) { miss += j.units.length; return; }
     const r = JSON.parse(fs.readFileSync(f, 'utf8'));
-    if (r.u.length !== j.units.length) { miss += j.units.length; return; }
+    // Zuordnung immer aus der Aufnahme selbst (Schlüssel in Aufnahme-Reihenfolge), nie neu berechnet
+    if (!r.keys || r.keys.length !== r.u.length) { miss += j.units.length; console.warn('ohne Schlüssel, ausgelassen:', j.id); return; }
     const idx = files.length;
     files.push({ src: j.out, dur: r.dur, env: r.env });
-    j.units.forEach((u, i) => { clips[u.key] = [idx, r.u[i][0], r.u[i][1]]; have++; });
+    r.keys.forEach((k, i) => { clips[k] = [idx, r.u[i][0], r.u[i][1]]; });
   });
+  jobs.forEach(j => j.units.forEach(u => { if (clips[u.key]) have++; else miss++; }));
   const A = { voice: K.VOICE.name + ' (' + K.VOICE.by + ')', files: files, clips: clips };
   const header = '/* RW GLN Coach – Sprachbank des Tafel-Videokurses (automatisch erzeugt von tools/voice.mjs, nicht von Hand ändern).\n * clips[RW.Speech.bankKey(Satz)] = [Datei, Start, Ende]; files[i].env = Mundöffnung 0–9 je 50 ms. */\n';
   fs.writeFileSync(path.join(ROOT, 'src/js/content/tafelaudio.js'), header + '(function (RW) {\n  \'use strict\';\n  RW.TafelAudio = ' + JSON.stringify(A) + ';\n})(typeof window !== \'undefined\' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));\n');

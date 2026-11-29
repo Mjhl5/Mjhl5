@@ -739,6 +739,7 @@ test('Vorlesen im Unterricht: Tafeltexte in Absätze zerlegt, Tabellen ausgelass
   const Y = RW.Say, S = RW.Speech, B = RW.TafelAudio;
   const bl = Y.blocks('<p>Links steht, <b>was</b> das Unternehmen hat.</p><table><tr><td>Bank</td><td>20.000</td></tr></table><ul><li>Soll &rarr; links</li><li>Haben</li></ul>');
   assert.deepEqual(bl, ['Links steht, was das Unternehmen hat.', 'Soll → links', 'Haben']);
+  assert.deepEqual(Y.blocks('<p><span>gibt Geld ab</span><b>HABEN</b></p>'), ['gibt Geld ab HABEN'], 'keine verklebten Wörter');
   RW.Topics.list.filter(T => RW.Lessons[T.id]).forEach(T => {
     const L = Y.lessonLines(T.id);
     assert.equal(L.steps.length, RW.Lessons[T.id].steps.length, T.id);
@@ -747,4 +748,13 @@ test('Vorlesen im Unterricht: Tafeltexte in Absätze zerlegt, Tabellen ausgelass
   // vollständige Sprachbank: jeder vorlesbare Satz ist aufgenommen
   const complete = B && B.files.some(f => /lesson-/.test(f.src)) && B.files.filter(f => /lesson-/.test(f.src)).length >= 21;
   if (complete) RW.Topics.list.filter(T => RW.Lessons[T.id]).forEach(T => { const L = Y.lessonLines(T.id); [L.intro].concat(L.steps, Object.values(L.alt)).forEach(a => a.forEach(t => assert.ok(S.has(t), T.id + ': ' + t.slice(0, 50)))); });
+});
+
+test('Sprechtext: Nachkommastellen und Buchungs-Abkürzungen', () => {
+  const t = s => RW.Say.tts(RW.K5.spoken(s));
+  assert.equal(t('#0700 32.700,00 an #4400'), 'null sieben null null zweiunddreißigtausendsiebenhundert an vierundvierzig null null');
+  assert.ok(/hundertfünfzehntausenddreihundertneun Komma einundachtzig/.test(t('115.309,81')));
+  assert.ok(/eins Komma drei fünf acht null/.test(t('1,3580')));
+  assert.ok(/Sonstige Verbindlichkeiten plus/.test(t('Sonst. Verbindl. plus')) && /Abschreibungen auf Sachanlagen/.test(t('Abschr. auf Sachanl.')));
+  assert.ok(/November bis Februar/.test(t('Leistung Nov–Feb')) && /versus/.test(t('Fifo vs. Lifo')));
 });
