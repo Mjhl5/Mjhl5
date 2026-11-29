@@ -6,3 +6,6 @@ build/k5/spec.json
 build/k5/units.json
 dist/audio/
 build/k5/takes.json
+build/k5/api/
+build/k5/tests/
+.env

@@ -653,3 +653,46 @@ test('Kapitel 5: Tonspur passt zum Drehbuch (Zeitmarken je Satz, Standardsätze)
   });
   if (A.common) K.COMMON.forEach(c => assert.ok(A.common.u[c[0]], 'Standardsatz ' + c[0]));
 });
+
+test('Kapitel 5: ElevenLabs – Sprechtext-Positionen und Zeitmarken aus der Zeichen-Ausrichtung', () => {
+  const K = RW.K5, v = K.byId['k5-522d'], units = K.units(v);
+  const parts = K.ttsParts(units);
+  assert.equal(parts.text, K.ttsPrompt(v));
+  assert.equal(parts.pos.length, units.length);
+  parts.pos.forEach((p, i) => assert.equal(parts.text.slice(p.a, p.b), units[i].text, 'Ausschnitt ' + i));
+  // künstliche Ausrichtung: jedes Zeichen 0,05 s, "[pause]" und Absätze dazwischen wie bei der API
+  const chars = parts.text.split('');
+  const al = { characters: chars, character_start_times_seconds: chars.map((c, i) => i * 0.05), character_end_times_seconds: chars.map((c, i) => i * 0.05 + 0.05) };
+  const dur = chars.length * 0.05 + 0.4;
+  const t = K.timesFromAlignment(parts, al, dur);
+  assert.equal(t.length, units.length);
+  t.forEach((r, i) => {
+    assert.ok(r[1] > r[0], 'Länge ' + i);
+    assert.ok(Math.abs(r[0] - Math.max(0, parts.pos[i].a * 0.05 - 0.08)) < 0.09, 'Start ' + i);
+    if (i) assert.ok(r[0] >= t[i - 1][1], 'keine Überlappung ' + i);
+    assert.ok(r[1] <= dur);
+  });
+  // Ende wird auf die Dateidauer begrenzt
+  const short = K.timesFromAlignment(parts, al, 1);
+  assert.ok(short.every(r => r[1] <= 1));
+  // Standardsätze und Stimmprobe
+  assert.equal(K.ttsParts(K.commonUnits()).pos.length, K.COMMON.length);
+  assert.ok(K.SAMPLE.length > 100 && !/[{}#~|]/.test(K.SAMPLE));
+  assert.equal(K.VOICE.by, 'ElevenLabs');
+});
+
+test('ElevenLabs: kein API-Schlüssel im Quellcode, nur Umgebungsvariable', () => {
+  const fs = require('fs'), path = require('path');
+  const root = path.join(__dirname, '..');
+  const files = [];
+  (function walk(d) { fs.readdirSync(d, { withFileTypes: true }).forEach(e => { if (['node_modules', '.git', 'build', 'dist', 'audio'].includes(e.name)) return; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(js|mjs|py|json|html|md)$/.test(e.name)) files.push(p); }); })(root);
+  files.forEach(f => {
+    const s = fs.readFileSync(f, 'utf8');
+    assert.ok(!/sk_[0-9a-f]{32,}/.test(s), 'ElevenLabs-Schlüssel in ' + path.relative(root, f));
+    assert.ok(!/xi-api-key['"]?\s*[:=]\s*['"][A-Za-z0-9_]{20,}/.test(s), 'fester Schlüssel in ' + path.relative(root, f));
+  });
+  const tool = fs.readFileSync(path.join(root, 'tools/elevenlabs.mjs'), 'utf8');
+  assert.ok(tool.includes('process.env.ELEVENLABS_API_KEY'));
+  const ui = fs.readFileSync(path.join(root, 'src/js/ui/views-k5.js'), 'utf8');
+  assert.ok(!/speechSynthesis|silent: voiceMode|S\.label\(\)/.test(ui), 'keine Gerätestimme im Kapitel-5-Kurs');
+});

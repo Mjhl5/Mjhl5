@@ -319,6 +319,12 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { RW.Speech.fast = true; location.hash = '#k5'; });
   await page.waitForSelector('.k5-list');
   check((await page.$$('.k5-list .trow')).length === 36 && (await page.$$('.k5-list .stage-h')).length === 6, 'Themenliste: 36 Videos, gegliedert nach 5.1 bis 5.6');
+  check(await page.evaluate(() => Array.from(document.querySelectorAll('#k5-vsel option')).map(x => x.value).join() === 'rec,mute' && !/Gerätestimme/.test(document.body.innerText)), 'Stimme: nur ElevenLabs oder ohne Ton – keine Computerstimme');
+  await page.click('#k5set summary'); await page.click('#k5-test');
+  check(/ElevenLabs/.test(await page.textContent('#k5-test-n')), 'Stimme und Tempo testen: zeigt Sprecher und Tempo');
+  await page.evaluate(() => { location.hash = '#k5/k5-511'; });
+  await page.waitForSelector('#k5-big');
+  check(/ElevenLabs-Aufnahme fehlt noch/.test(await page.textContent('#k5-voice')) || await page.evaluate(() => RW.K5.audioReady('k5-511')), 'Video ohne Aufnahme: klarer Hinweis, Untertitel ohne Ton statt Computerstimme');
   await page.evaluate(() => { location.hash = '#k5/k5-522d'; });
   await page.waitForSelector('#k5-big');
   check(await page.$('.ast svg') !== null && (await page.$$('#k5-tl .vseg')).length === 12 && (await page.$$('#k5-list [data-j]')).length === 12, 'Player: Bühne, Zeitleiste und 12 Abschnitte (10 Teile + Quiz)');

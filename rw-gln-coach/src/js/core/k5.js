@@ -12,7 +12,8 @@
   'use strict';
   const K = RW.K5 = RW.K5 || {};
   K.videos = []; K.byId = {};
-  K.VOICE = { name: 'Hans – Calm German Explainer', id: 'yamcvgNdKmgh0Ron7Bsz', model: 'eleven_v4', by: 'ElevenLabs' };
+  // Einzige Stimme des Kurses (ElevenLabs). Der API-Schlüssel steht nie im Code – nur in der Umgebungsvariablen ELEVENLABS_API_KEY (tools/elevenlabs.mjs).
+  K.VOICE = { name: 'Hans – Calm German Explainer', id: 'yamcvgNdKmgh0Ron7Bsz', model: 'eleven_v4', by: 'ElevenLabs', lang: 'de' };
   K.PARTS = [
     ['hook', 'Einstieg'], ['intro', 'Worum geht es?'], ['explain', 'Einfach erklärt'], ['story', 'Die Geschichte'], ['example', 'Beispiel mit echten Zahlen'],
     ['steps', 'Schritt für Schritt'], ['booking', 'Buchungssätze und Konten'], ['mistakes', 'Typische Fehler'], ['summary', 'Die Regeln'], ['exam', 'Prüfungsfrage']];
@@ -140,10 +141,38 @@
     return out;
   };
   /** Text für die Sprachaufnahme (Absätze zwischen Abschnitten werden zu Pausen) */
-  K.ttsPrompt = function (v) {
-    let out = '', last = -1;
-    K.units(v).forEach(function (u) { out += (out ? (u.first ? '\n\n[pause] ' : ' ') : '') + u.text; last = u.seg; });
-    return out;
+  /** Sprechtext + Zeichenposition jeder Einheit (für die Zeitmarken der ElevenLabs-API) */
+  K.ttsParts = function (units) {
+    let out = '';
+    const pos = units.map(function (u) {
+      if (out) out += u.first ? '\n\n[pause] ' : ' ';
+      const a = out.length; out += u.text;
+      return { key: u.key, a: a, b: out.length };
+    });
+    return { text: out, pos: pos };
+  };
+  K.ttsPrompt = function (v) { return K.ttsParts(K.units(v)).text; };
+  /**
+   * Zeitmarken je Einheit aus der Zeichen-Ausrichtung der ElevenLabs-API (with-timestamps):
+   * alignment = { characters, character_start_times_seconds, character_end_times_seconds } (bezogen auf den gesendeten Text).
+   * Ergebnis: [[start, ende], …] mit kleinem Rand (vorne 0,08 s, hinten 0,12 s), ohne Überlappung, höchstens bis dur.
+   */
+  K.timesFromAlignment = function (parts, al, dur) {
+    const st = al.character_start_times_seconds, en = al.character_end_times_seconds, n = st.length;
+    const raw = parts.pos.map(function (p) {
+      let a = p.a, b = Math.min(p.b, n) - 1;
+      while (a < b && /\s/.test(al.characters[a])) a++;
+      while (b > a && /\s/.test(al.characters[b])) b--;
+      return [st[Math.min(a, n - 1)], en[Math.max(0, b)]];
+    });
+    const D = dur || (n ? en[n - 1] + 0.3 : 0);
+    return raw.map(function (r, i) {
+      let s = Math.max(0, r[0] - 0.08), e = r[1] + 0.12;
+      if (i + 1 < raw.length) e = Math.min(e, raw[i + 1][0] - 0.06);
+      if (i > 0) s = Math.max(s, raw[i - 1][1] + 0.02);
+      e = Math.min(Math.max(e, s + 0.1), D);
+      return [Math.round(s * 100) / 100, Math.round(e * 100) / 100];
+    });
   };
   K.chars = function (v) { return K.ttsPrompt(v).length; };
   /** Kurze, wiederkehrende Sätze (eigene Tonspur „common“) */
@@ -153,7 +182,10 @@
     ['after', 'Das Video ist geschafft. Jetzt prüfen wir, ob du alles verstanden hast.'], ['practice', 'Und jetzt eine Aufgabe wie in der Prüfung. Nimm dir Zeit.'],
     ['test', 'Willkommen zum Abschlusstest von Kapitel fünf. Jede Frage hat einen Countdown. Viel Erfolg!'], ['testend', 'Der Test ist fertig. Schau dir deine Auswertung in Ruhe an.'],
     ['rep', 'Zeit für eine kurze Wiederholung. So bleibt es im Langzeitgedächtnis.'], ['done', 'Stark! Weiter so.']];
-  K.commonPrompt = function () { return K.COMMON.map(function (c) { return c[1]; }).join('\n\n[pause] '); };
+  K.commonUnits = function () { return K.COMMON.map(function (c, i) { return { key: c[0], text: c[1], first: i > 0 }; }); };
+  K.commonPrompt = function () { return K.ttsParts(K.commonUnits()).text; };
+  /** Stimmprobe für „Stimme und Tempo testen“ */
+  K.SAMPLE = 'Hallo, ich bin Herr Hansen, dein Lehrer für Rechnungswesen. Am 31. Dezember grenzen wir die Versicherung ab: neunundzwanzig null null an neunundsechzig null null, 900 Euro. Und merke dir: Nicht realisierte Verluste müssen ausgewiesen werden – das ist das Imparitätsprinzip.';
 
   /* ---------- Tonspur (Zeitmarken aus tools/k5-audio.mjs) ---------- */
   K.audio = function (vid) { const A = RW.K5Audio; return A && A.files && A.files[vid] ? A.files[vid] : null; };

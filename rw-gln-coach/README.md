@@ -64,7 +64,8 @@ Erledigte Blöcke werden abgehakt, Liegengebliebenes kommt am nächsten Tag zuer
 ## Kapitel 5 – Erklärvideos: Bedienung
 - **Themenliste** (`#k5`): alle 36 Videos nach 5.1–5.6, mit ✓ für angesehene Videos, Trefferquote und nächstem Wiederholungstermin.
 - **Player:** großer Knopf oder Leertaste, ← / → springt einen Teil zurück/vor, ↺ wiederholt, UT schaltet Untertitel, ⛶ Vollbild. Auf dem Handy steht das Tafelbild (T-Konten, Buchungssätze, Rechnungen) lesbar unter der Bühne.
-- **Ton:** Für 5.2.2 d und die kurzen Rückmeldungen gibt es eine echte Sprecheraufnahme (ElevenLabs, Stimme „Hans“, wortgenau synchronisiert). Die übrigen Videos spricht vorerst die Gerätestimme, weil das ElevenLabs-Kontingent (10.000 Credits) aufgebraucht ist; für alle 36 Videos werden rund 125.000 Credits je Take gebraucht. Unter „Sprecher und Einstellungen“ kannst du Aufnahme, Gerätestimme oder „ohne Ton“ wählen.
+- **Ton:** Der Kurs spricht nur mit ElevenLabs (Stimme „Hans“, tief, ruhig, Hochdeutsch, wortgenau synchronisiert). Eine Computerstimme gibt es nicht. Aufgenommen sind bisher 5.2.2 d und die kurzen Rückmeldungen. Bei den übrigen Videos steht „ElevenLabs-Aufnahme fehlt noch“, und sie laufen mit Untertiteln ohne Ton. Unter „Sprecher und Einstellungen“ wählst du ElevenLabs oder „ohne Ton“, stellst das Tempo ein und kannst mit **Stimme und Tempo testen** probehören.
+- **Aufnahmen erzeugen:** Setze den API-Schlüssel nur als Umgebungsvariable (`export ELEVENLABS_API_KEY=…`, nie in den Code). Dann `node tools/elevenlabs.mjs generate all` und danach `node tools/build.mjs`. Für Hans braucht das ElevenLabs-Konto ein bezahltes Abo und rund 122.000 Credits. Alle Befehle stehen in `docs/05_kapitel5_videos.md` (Abschnitt 4).
 - **Nach dem Video:** 3–5 Verständnisfragen, eine Praxisaufgabe (meist aus Prüfungen), Zusammenfassung. Unter 80 % oder Praxisaufgabe nicht geschafft → das Video kommt nach 1, 3 und 7 Tagen als Kurz-Wiederholung (`#k5/wdh`, auch auf der Startseite).
 - **Abschlusstest Kapitel 5** (`#k5/test`): mindestens eine Frage zu jedem der 36 Unterpunkte, Note nach deinem Notenschlüssel, Auswertung je Unterkapitel, alle Fehler mit Rechenweg.
 
@@ -94,7 +95,7 @@ Fehler werden eingeordnet als: Soll/Haben vertauscht, Kontonummer vertippt (z. B
 ## Für Entwickler
 ```
 node tools/build.mjs          # baut dist/RW-GLN-Coach.html und dist/artifact.html
-node --test tests/unit.test.js  # 23 Fachtests (u. a. 10.000+ erzeugte Aufgaben)
+node --test tests/unit.test.js  # 47 Tests (Fachlogik, 10.000+ erzeugte Aufgaben, Kapitel 5, ElevenLabs-Zeitmarken, kein API-Schlüssel im Code)
 node tests/e2e.js             # Browser-Test (Playwright): alle Bereiche, Eingaben, Speicherung, GLN, 390/720/1280/1440 px
 ```
 Aufbau: `src/js/core` (Fachlogik), `src/js/content` (Unterrichtsinhalte), `src/js/ui` (Oberfläche), `docs/` (Materialanalyse, Planung, Testprotokoll).
