@@ -88,6 +88,13 @@
     });
   }
   V.examRunning = function () { return !!G.exam; };
+  /** Simulation direkt starten (Klausurtrainer): opts wie RW.Exam.build */
+  V.glnStart = function (opts) {
+    St.state.settings.examMinutes = opts.minutes; St.touch();
+    G.exam = RW.Exam.build(opts); G.end = Date.now() + opts.minutes * 60000; G.views = null; G.result = null;
+    if (location.hash === '#gln') RW.App.render(); else location.hash = '#gln';
+    window.scrollTo(0, 0);
+  };
 
   /* ================= KI-TUTOR ================= */
   const CHAT = { history: [], ctx: null, busy: false };

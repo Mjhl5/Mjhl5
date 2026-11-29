@@ -37,6 +37,7 @@
       t.examNo = i + 1;
       tasks.push(t);
     });
+    if (opts.shuffle) { r.shuffle(tasks); tasks.forEach(function (t, i) { t.examNo = i + 1; }); }
     let max = 0;
     tasks.forEach(function (t) { t.parts.forEach(function (p) { p.pts = C.points(p); max += p.pts; }); });
     return { id: U.uid(), created: Date.now(), tasks: tasks, minutes: opts.minutes || (opts.size === 'mini' ? 30 : 90), max: max, opts: opts };

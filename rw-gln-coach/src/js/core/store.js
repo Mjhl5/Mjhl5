@@ -12,7 +12,7 @@
   function fresh() {
     return { v: 1, created: Date.now(), updatedAt: 0,
       settings: { theme: 'auto', glnDate: '', minutesPerDay: 30, daysPerWeek: 5, gradeKey: DEFAULT_GRADES.slice(), sizeClasses: 'skript', examMinutes: 90, name: '' },
-      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, video: {}, k5: {}, onboarded: false };
+      days: {}, items: {}, topics: {}, errStats: {}, errors: [], exams: [], feynman: {}, custom: { cards: [], tasks: [] }, seen: {}, lessons: {}, video: {}, k5: {}, k5t: { plan: {}, sets: {}, run: null, seen: {} }, onboarded: false };
   }
   function migrate(s) {
     const f = fresh();

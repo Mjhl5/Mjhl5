@@ -758,3 +758,36 @@ test('Sprechtext: Nachkommastellen und Buchungs-Abkürzungen', () => {
   assert.ok(/Sonstige Verbindlichkeiten plus/.test(t('Sonst. Verbindl. plus')) && /Abschreibungen auf Sachanlagen/.test(t('Abschr. auf Sachanl.')));
   assert.ok(/November bis Februar/.test(t('Leistung Nov–Feb')) && /versus/.test(t('Fifo vs. Lifo')));
 });
+
+test('Klausurtrainer Kapitel 5: Themen nach Prüfungsquellen, je Thema 3 einfach / 3 mittel / 2 Prüfung, lösbar; Lernplan', () => {
+  const T = RW.K5T, C = RW.Checker;
+  const tops = T.topics();
+  assert.equal(tops.length, 12, 'alle 12 Themen von Kapitel 5');
+  assert.ok(T.prio(tops[0].id) === 'hoch' && T.sources(tops[0].id).years.length >= 2, 'wichtigstes Thema kommt in mehreren Prüfungen vor');
+  tops.forEach(t => {
+    const set = T.set(t.id);
+    assert.deepEqual(set.map(x => x.kind).join(''), 'eeemmmpp', t.id);
+    set.forEach(it => {
+      const task = T.make(it);
+      assert.ok(task && task.parts.length, t.id + ' ' + it.i);
+      // jede Aufgabe ist mit ihrer eigenen Lösung lösbar (Prüfung funktioniert)
+      task.parts.forEach(p => {
+        const input = p.type === 'booking' ? { lines: (p.sol[0] || []).map(l => ({ s: l[0], k: l[1], b: String(l[2]).replace('.', ',') })), none: !(p.sol[0] || []).length }
+          : p.type === 'number' ? String(p.answer).replace('.', ',') : p.type === 'choice' ? p.answer : p.type === 'text' ? (p.model || '') : null;
+        if (input !== null && p.type !== 'text' && p.type !== 'grid') assert.ok(C.check(p, input).correct, t.id + ' ' + it.label + ': ' + p.label);
+      });
+      const sim = T.similar(it); assert.ok(sim && sim.parts.length, 'ähnliche Aufgabe ' + t.id);
+    });
+  });
+  const days = T.planDays();
+  const min = d => d.blocks.reduce((n, b) => n + b.min, 0);
+  assert.equal(min(days[0]), 120, 'Sonntag 2 Stunden');
+  assert.ok(min(days[1]) >= 240 && min(days[1]) <= 300, 'Montag 4–5 Stunden');
+  assert.ok(days[0].blocks.some(b => b.topic === tops[0].id), 'wichtigstes Thema am Sonntag');
+  // Zeitmessung und Speichern
+  T.startBlock('so-0'); T.pauseBlock(); T.doneBlock('so-0');
+  assert.ok(T.blockState('so-0').done && T.dayProgress(days[0]).done === 10);
+  T.markSet('lg5-av', 0, true); assert.equal(T.setProgress('lg5-av').ok, 1);
+  // Buchungssatz erklären: Kontenart und Begründung
+  const a = T.accountInfo('3900', 'H'); assert.ok(/Passiv/.test(a.kind) && a.what === 'nimmt zu');
+});

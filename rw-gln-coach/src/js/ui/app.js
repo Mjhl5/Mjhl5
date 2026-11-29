@@ -3,10 +3,10 @@
   'use strict';
   const U = RW.U, D = RW.DOM, St = RW.Store, V = RW.Views;
   const NAV = [
-    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['k5', 'Kapitel 5 – Videos', 'play'], ['video', 'Videokurs (Tafel)', 'play'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
+    ['klausur', 'Klausurtrainer K5', 'exam'], ['start', 'Übersicht', 'home'], ['unterricht', 'Unterricht', 'teach'], ['k5', 'Kapitel 5 – Videos', 'play'], ['video', 'Videokurs (Tafel)', 'play'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
     ['buchung', 'Buchungssätze', 'ledger'], ['aufgaben', 'Aufgaben-Trainer', 'tasks'], ['karten', 'Karteikarten', 'cards'], ['fehler', 'Fehleranalyse', 'error'],
     ['gln', 'GLN-Simulation', 'exam'], ['tutor', 'KI-Tutor', 'tutor'], ['plan', 'Lernplan', 'plan'], ['optionen', 'Optionen', 'gear']];
-  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['k5', 'Videos', 'play'], ['heute', 'Heute', 'today'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
+  const TABS = [['klausur', 'Klausur', 'exam'], ['unterricht', 'Lernen', 'teach'], ['k5', 'Videos', 'play'], ['heute', 'Heute', 'today'], ['gln', 'Simulation', 'exam'], ['menu', 'Mehr', 'menu']];
   const App = {};
   let lastInteract = Date.now();
 
@@ -14,7 +14,7 @@
     let root = document.getElementById('root');
     if (!root) { root = document.createElement('div'); root.id = 'root'; document.body.appendChild(root); }
     root.innerHTML = '<div class="app"><nav class="spine" id="spine" aria-label="Hauptnavigation"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 6v22M6 12h22" stroke="currentColor" stroke-width="2"/><path d="M9 17h5M9 21h4M20 17h5M20 21h3" stroke="currentColor" stroke-width="1.6" opacity=".8"/></svg><span>RW GLN Coach<small>Lerngebiet 5 · Jahresabschluss</small></span></div>' +
-      '<div class="nav">' + NAV.map(function (n, i) { return (i === 7 || i === 12 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
+      '<div class="nav">' + NAV.map(function (n, i) { return (i === 1 || i === 8 || i === 13 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
       '<div class="main"><header class="topbar"><button id="menu-btn" aria-label="Menü öffnen">' + D.icon('menu') + '</button><span class="t" id="top-t">RW GLN Coach</span></header><main class="content" id="content" tabindex="-1"></main></div>' +
       '<nav class="tabbar" aria-label="Schnellnavigation">' + TABS.map(function (n) { return '<a href="' + (n[0] === 'menu' ? '#' : '#' + n[0]) + '" data-tab="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</nav></div>';
     D.$('#menu-btn').addEventListener('click', function () { D.$('#spine').classList.toggle('open'); });
@@ -24,16 +24,17 @@
   }
 
   App.render = function () {
-    const full = (location.hash || '#start').slice(1);
+    const full = (location.hash || '#klausur').slice(1);
     const anchor = full.split('#')[1] || '';
     const raw = full.split('#')[0];
     const parts = raw.split('/');
     let route = parts[0] || 'start';
-    if (!V[route] && route !== 'thema' && route !== 'ueben') route = 'start';
+    if (!V[route] && route !== 'thema' && route !== 'ueben') route = 'klausur';
     if (route === 'lernen' && !parts[1]) route = 'unterricht';
     if (V.examRunning && V.examRunning() && route !== 'gln') { location.hash = '#gln'; D.toast('Die Prüfung läuft noch – erst abgeben oder abbrechen.'); return; }
     if (V.videoStop) V.videoStop();
     if (V.k5Stop) V.k5Stop();
+    if (V.k5tStop) V.k5tStop();
     const content = D.$('#content');
     content.innerHTML = '';
     const host = document.createElement('div');
@@ -43,6 +44,7 @@
       else if (route === 'lernen') V.lernen(host, parts[1]);
       else if (route === 'video') V.video(host, parts[1]);
       else if (route === 'k5') V.k5(host, parts[1]);
+      else if (route === 'klausur') V.klausur(host, parts[1], parts[2], parts[3]);
       else if (route === 'ueben') RW.Session.render(host);
       else V[route](host);
     } catch (err) {
@@ -117,7 +119,7 @@
     if (RW.Speech) RW.Speech.init();
     RW.Tutor.onReady(function () { if ((location.hash || '').indexOf('#tutor') === 0) App.render(); });
     St.on(function (what) { if (what === 'remote') syncLabel(); });
-    St.connectRemote().then(function (ok) { if (App.presetGln() || presetPending) St.touch(); syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#start').match(/^#(start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
+    St.connectRemote().then(function (ok) { if (App.presetGln() || presetPending) St.touch(); syncLabel(); if (ok) { App.registerCustom(); App.applyTheme(); if (!(V.examRunning && V.examRunning()) && (location.hash || '#klausur').match(/^#(klausur|start|plan|heute|fehler|karten|optionen|unterricht|grundlagen|lg5)?$/)) App.render(); } });
     // Lernzeit: zählt nur, wenn die Seite sichtbar ist und du in den letzten 2 Minuten aktiv warst
     ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (ev) { document.addEventListener(ev, function () { lastInteract = Date.now(); }, { passive: true }); });
     setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - lastInteract < 120000) St.addTime(30); }, 30000);

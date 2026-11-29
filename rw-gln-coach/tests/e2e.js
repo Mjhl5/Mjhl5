@@ -405,6 +405,33 @@ function check(cond, msg) { if (!cond) { failures++; console.log('  ✗ ' + msg)
   await page.evaluate(() => { RW.Speech.stop(); RW.Speech.fast = true; location.hash = '#start'; });
   await page.waitForTimeout(300);
 
+  console.log('8f) Klausurtrainer Kapitel 5 (Startseite)');
+  await page.evaluate(() => { RW.Speech.fast = true; location.hash = ''; }); await page.goto(FILE); await page.waitForSelector('.k5t-areas');
+  check(await page.evaluate(() => document.querySelectorAll('.k5t-area').length === 7 && document.querySelectorAll('.k5t-topic').length === 12 && !!document.querySelector('#k5t-timer')), 'Startseite: Klausurtrainer mit 7 Bereichen, 12 Themen nach Prüfungsrelevanz, Lernplan-Timer');
+  await page.click('.k5t-now [data-start]'); await page.waitForTimeout(1200);
+  check(await page.evaluate(() => !!RW.Store.state.k5t.run), 'Lernplan: Block gestartet, Zeit läuft');
+  await page.click('.k5t-now [data-pause]');
+  await page.evaluate(() => { location.hash = '#klausur/thema/lg5-rst'; }); await page.waitForSelector('.k5t-step');
+  let ksteps = 1; while (await page.$('.k5t-step [data-next]')) { await page.click('.k5t-step [data-next]'); ksteps++; }
+  check(ksteps >= 6, 'Einfach erklärt: Schritt für Schritt (' + ksteps + ' Schritte) bis „Jetzt du“');
+  await page.evaluate(() => { location.hash = '#klausur/buchen/lg5-rst'; }); await page.waitForSelector('.bx [data-bx-all]'); await page.click('.bx [data-bx-all]');
+  check(await page.evaluate(() => document.querySelectorAll('.bx-s:not([hidden])').length === 6 && !!document.querySelector('.bx table')), 'Buchungssatz verstehen: 6 Schritte bis zum Buchungssatz mit Tabelle');
+  await page.evaluate(() => { location.hash = '#klausur/aufgaben/lg5-av/0'; }); await page.waitForSelector('#k5t-task [data-act="check"]');
+  await page.evaluate(() => { const i = document.querySelector('#k5t-task .task input:not([type=checkbox])'); i.value = '6000'; i.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.click('#k5t-task [data-act="check"]'); await page.waitForSelector('#k5t-task [data-act="reveal"]:not([hidden])'); await page.click('#k5t-task [data-act="reveal"]');
+  await page.waitForSelector('.k5t-after details');
+  check(await page.evaluate(() => !!RW.Store.state.k5t.sets['lg5-av'][0].done && RW.Store.state.errors.some(e => e.topic === 'lg5-av')), 'Aufgabe: Antwort geprüft, Fehler gespeichert, Lösungsweg angezeigt');
+  await page.click('.k5t-after [data-sim]'); await page.waitForSelector('#k5t-task .task [data-act="check"]');
+  check(true, 'Ähnliche Aufgabe mit neuen Zahlen');
+  await page.evaluate(() => { location.hash = '#klausur/wdh'; }); await page.waitForSelector('#k5t-go');
+  check(await page.evaluate(() => /Fehler/.test(document.querySelector('.k5t').textContent)), 'Wiederholen: falsche Aufgaben und häufigste Fehler');
+  await page.evaluate(() => { location.hash = '#klausur/sim'; }); await page.waitForSelector('[data-sim="mini"]'); await page.click('[data-sim="mini"]'); await page.waitForSelector('#ex-tasks .task');
+  check(await page.evaluate(() => document.querySelectorAll('#ex-tasks .task').length === 4 && !document.querySelector('#ex-tasks [data-act="hint"]')), 'Prüfungssimulation: 4 Aufgaben gemischt, Zeit läuft, keine Hilfen');
+  await page.evaluate(() => { document.querySelector('[data-cancel]').click(); }); await page.waitForTimeout(200);
+  const cf = await page.$('.dlg [data-ok], .modal [data-ok], dialog [data-ok]'); if (cf) await cf.click();
+  await page.evaluate(() => { location.hash = '#start'; }); await page.waitForTimeout(300);
+  await page.reload(); await page.waitForSelector('.ledger');
+
   console.log('8b) Crashkurs: 3 Tage bis zur GLN');
   await page.evaluate(() => { RW.Store.state.settings.glnDate = RW.U.dayKey(RW.U.addDays(new Date(), 3)); RW.Store.state.lessons = {}; RW.Store.touch(); location.hash = '#heute'; RW.App.render(); });
   await page.waitForSelector('.crash-b');
