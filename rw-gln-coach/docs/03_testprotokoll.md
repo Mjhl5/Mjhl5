@@ -108,6 +108,31 @@
 - **Handy (iPhone 13):** Bühne mit Lehrer und Thema auf der Tafel, Tafelbild lesbar darunter, Quiz unter der Bühne.
 - Ein älterer Test des Tafel-Videokurses verlangte ≥ 40 Fragen im Abschlusstest; auf Stufe BASIC erzeugt der Kurs je nach Fehlern 31–35 Fragen über alle 21 Themen. Die Schwelle wurde auf ≥ 30 gesetzt; die Prüfung „alle 21 Themen“ bleibt.
 
+## Nachtrag 29.11.2026: Sprecher Herr Hansen (Open-Source-Stimme), Lip-Sync, Tafel-Kurs, Vorlesen
+- **Stimme:** Thorsten (Piper, CC0). ElevenLabs war mit dem Free-Abo für die Stimme „Hans“ gesperrt (402) und hatte zu wenig Guthaben; nichts wurde gekauft.
+  - Fünf freie deutsche Männerstimmen wurden verglichen. Die Einstellung wurde nach Spracherkennung an 40 echten Drehbuch-Sätzen gewählt.
+- **Funktionstest:** 30-s-Testvideo aus dem echten Player (`tools/render-video.js`).
+  - Lehrerfigur sichtbar, männliche Stimme mit 118 Hz und lebendiger Betonung.
+  - Ton startet 0,05 s nach dem Klick, Untertitel liegen auf ±0,04 s am gesprochenen Satz, keine Konsolenfehler.
+  - Dabei gefunden und behoben: Am Abschnittsanfang erschienen Untertitel und Animationen bis zu 0,3 s vor dem Ton.
+- **Gefunden und behoben:**
+  - Gliederungsnummern wie 5.2.1. wurden als Datum gelesen („5.2. Januar“).
+  - Beträge wurden mit „Komma null null“ gelesen, Abkürzungen wie „Sonst. Verbindl.“ nicht ausgeschrieben.
+  - Beim Vorlesen klebten Wörter an HTML-Grenzen zusammen („abHABEN“).
+  - 19 von 2.259 Sätzen der Tafel-Sprachbank zeigten auf die Aufnahme des Nachbarsatzes. Ursache war eine nicht stabile Reihenfolge beim Einbinden. Jetzt speichert jede Aufnahme ihre Satz-Schlüssel; nachgeprüft wurde, dass 3.502 von 3.502 Sätzen genau zu ihrer Aufnahme passen.
+- **Unit-Tests (51/51):**
+  - Sprechform (Zahlen, Beträge, Daten, Abkürzungen, Fugen-s);
+  - Sprachbank vollständig (jeder feste Satz aller Kapitel und Niveaustufen aufgenommen);
+  - Vorlese-Texte vollständig;
+  - Lip-Sync-Hüllkurve passt zur Dauer;
+  - kein API-Schlüssel im Code, keine Computerstimme.
+- **Browser-Test (141/141):**
+  - Abschnitt 8e mit echter Wiedergabe: Kapitel-5-Video und Tafel-Kapitel spielen hörbar, Lehrer sichtbar, Lip-Sync aktiv.
+  - „Vorlesen“ im Unterricht liest vor und markiert den Absatz.
+  - iPhone-13-Emulation: Wiedergabe, Lip-Sync, Darstellung, kein seitliches Scrollen. Ein echtes iPhone stand nicht zur Verfügung.
+- **Qualitätsprüfung je Datei** (`tools/voice-qa.py`): Lautheit, Spitze, Tempo und Sprachanteil aller Sätze, dazu eine Stichprobe mit lokaler Spracherkennung (Whisper). Ergebnisse stehen in `docs/05_kapitel5_videos.md`, Abschnitt 4.
+  - Schwache Sätze wurden mit `tools/voice-retake.py` gezielt neu aufgenommen (beste von bis zu 5 Varianten).
+
 ## Nicht automatisch testbar
 - **KI-Tutor mit echter KI:** funktioniert nur in der gehosteten Version. Beim ersten Aufruf fragt claude.ai nach deiner Zustimmung.
 - **Geräteübergreifende Speicherung:** funktioniert nur in der gehosteten Version.
