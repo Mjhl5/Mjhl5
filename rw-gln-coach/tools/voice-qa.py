@@ -5,7 +5,8 @@ Aufruf: python3 tools/voice-qa.py build/voice/spec-k5.json [--asr 8] [--model sm
 
 1) Alle Sätze (ohne Spracherkennung): Länge, Sprechtempo (Zeichen/s), Sprachanteil (findet stumme oder abgebrochene Sätze),
    Lautheit und Übersteuerung der Datei.
-2) Stichprobe je Datei (--asr N Sätze, fester Zufall): lokale Spracherkennung (faster-whisper) und Wortgenauigkeit gegen den Soll-Text.
+2) Stichprobe je Datei (--asr N Sätze, fester Zufall): lokale Spracherkennung (faster-whisper) und Wortgenauigkeit gegen den Soll-Text,
+   zusätzlich ohne Zahlwörter (die Erkennung schreibt Kontonummern als Ziffern, z. B. „achtundzwanzig achtzig“ → „2880“; maßgeblich für „OK“).
    Zahlen, die die Erkennung als Ziffern schreibt, werden vorher in Wörter umgesetzt (num2words).
 """
 import json, os, random, re, subprocess, sys, difflib
@@ -44,8 +45,18 @@ def words(t):
     return out
 
 
-def accuracy(ref, hyp):
+NUMW = None
+
+
+def is_num(w):
+    import re as _re
+    return bool(_re.fullmatch(r'[0-9]+|(null|eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|und|hundert|tausend|zig|ssig|zehn|komma|millionen?|erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt|st|t|e|en|er)+', w))
+
+
+def accuracy(ref, hyp, skip_numbers=False):
     r, h = words(ref), words(hyp)
+    if skip_numbers:
+        r, h = [w for w in r if not is_num(w)], [w for w in h if not is_num(w)]
     sm = difflib.SequenceMatcher(a=r, b=h, autojunk=False)
     return sum(b.size for b in sm.get_matching_blocks()) / max(1, len(r))
 
@@ -90,13 +101,15 @@ def main():
                 segs, _ = model.transcribe(seg, language='de', beam_size=5, vad_filter=False, condition_on_previous_text=False)
                 hyp = ' '.join(t.text.strip() for t in segs)
                 acc = accuracy(job['units'][i]['text'], hyp)
-                asr.append({'i': i, 'acc': round(acc, 3), 'hyp': hyp, 'ref': job['units'][i]['text']})
+                acc_w = accuracy(job['units'][i]['text'], hyp, True)
+                asr.append({'i': i, 'acc': round(acc, 3), 'acc_words': round(acc_w, 3), 'hyp': hyp, 'ref': job['units'][i]['text']})
         mean_acc = round(float(np.mean([a['acc'] for a in asr])), 3) if asr else None
-        low = [a for a in asr if a['acc'] < 0.75]
-        ok = not flags and (lufs is None or -18.5 <= lufs <= -13.5) and (peak is None or peak <= -0.3) and (mean_acc is None or (mean_acc >= 0.85 and not low))
-        report.append({'id': job['id'], 'status': 'ok' if ok else 'prüfen', 'dur': res['dur'], 'units': len(units), 'lufs': lufs, 'peak': peak, 'flags': flags, 'asr_mean': mean_acc, 'asr': asr})
+        mean_w = round(float(np.mean([a['acc_words'] for a in asr])), 3) if asr else None
+        low = [a for a in asr if a['acc_words'] < 0.75]
+        ok = not flags and (lufs is None or -18.5 <= lufs <= -13.5) and (peak is None or peak <= -0.3) and (mean_w is None or (mean_w >= 0.85 and not low))
+        report.append({'id': job['id'], 'status': 'ok' if ok else 'prüfen', 'dur': res['dur'], 'units': len(units), 'lufs': lufs, 'peak': peak, 'flags': flags, 'asr_mean': mean_acc, 'asr_words': mean_w, 'asr': asr})
         print('%-24s %-6s %7.1f s  %3d Sätze  %6s LUFS  Spitze %5s dB  Stichprobe %s %s' % (job['id'], 'OK' if ok else 'PRÜFEN', res['dur'], len(units), lufs, peak,
-              ('%.1f %%' % (mean_acc * 100)) if mean_acc is not None else '–', ('· ' + str(len(flags)) + ' auffällige Sätze' if flags else '') + ('· ' + str(len(low)) + ' unklare Sätze' if low else '')), flush=True)
+              ('%.1f %% (Wörter ohne Zahlen %.1f %%)' % (mean_acc * 100, mean_w * 100)) if mean_acc is not None else '–', ('· ' + str(len(flags)) + ' auffällige Sätze' if flags else '') + ('· ' + str(len(low)) + ' unklare Sätze' if low else '')), flush=True)
     json.dump(report, open(out_path, 'w'), ensure_ascii=False, indent=1)
     good = sum(1 for r in report if r['status'] == 'ok')
     print('Ergebnis: %d von %d Dateien in Ordnung · Bericht: %s' % (good, len(report), os.path.relpath(out_path, ROOT)))
