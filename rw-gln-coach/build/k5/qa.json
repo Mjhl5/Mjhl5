@@ -1,0 +1,62 @@
+{
+ "common": {
+  "chosen": "A",
+  "takes": [
+   {
+    "take": "A",
+    "dur": 39.5,
+    "lufs": -18.9,
+    "peak": -1.1,
+    "longSilences": 0,
+    "rate": 12.74,
+    "dev": 0,
+    "outliers": 0,
+    "score": 0.23
+   },
+   {
+    "take": "B",
+    "dur": 40.1,
+    "lufs": -18.9,
+    "peak": -1.4,
+    "longSilences": 0,
+    "rate": 12.56,
+    "dev": 0,
+    "outliers": 0,
+    "score": 0.28
+   }
+  ],
+  "final": {
+   "dur": 39.5,
+   "lufs": -16.9,
+   "peak": -1.3,
+   "dev": 0,
+   "kb": 309
+  },
+  "units": 12
+ },
+ "k5-522d": {
+  "chosen": "A",
+  "takes": [
+   {
+    "take": "A",
+    "dur": 328,
+    "lufs": -18.8,
+    "peak": -1,
+    "longSilences": 0,
+    "rate": 12.43,
+    "dev": 0.476,
+    "outliers": 0,
+    "score": 1.27
+   }
+  ],
+  "final": {
+   "dur": 328,
+   "lufs": -16.9,
+   "peak": -1.2,
+   "dev": 0,
+   "method": "Transkription (100 % der Wörter zugeordnet)",
+   "kb": 2562
+  },
+  "units": 39
+ }
+}

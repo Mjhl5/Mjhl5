@@ -3,10 +3,10 @@
   'use strict';
   const U = RW.U, D = RW.DOM, St = RW.Store, V = RW.Views;
   const NAV = [
-    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['video', 'Videokurs', 'play'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
+    ['start', 'Start', 'home'], ['unterricht', 'Unterricht', 'teach'], ['k5', 'Kapitel 5 – Videos', 'play'], ['video', 'Videokurs (Tafel)', 'play'], ['heute', 'Heute lernen', 'today'], ['grundlagen', 'Grundlagen', 'book'], ['lg5', 'Lerngebiet 5', 'folder'],
     ['buchung', 'Buchungssätze', 'ledger'], ['aufgaben', 'Aufgaben-Trainer', 'tasks'], ['karten', 'Karteikarten', 'cards'], ['fehler', 'Fehleranalyse', 'error'],
     ['gln', 'GLN-Simulation', 'exam'], ['tutor', 'KI-Tutor', 'tutor'], ['plan', 'Lernplan', 'plan'], ['optionen', 'Optionen', 'gear']];
-  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['video', 'Video', 'play'], ['heute', 'Heute', 'today'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
+  const TABS = [['start', 'Start', 'home'], ['unterricht', 'Lernen', 'teach'], ['k5', 'Videos', 'play'], ['heute', 'Heute', 'today'], ['gln', 'GLN', 'exam'], ['menu', 'Mehr', 'menu']];
   const App = {};
   let lastInteract = Date.now();
 
@@ -14,7 +14,7 @@
     let root = document.getElementById('root');
     if (!root) { root = document.createElement('div'); root.id = 'root'; document.body.appendChild(root); }
     root.innerHTML = '<div class="app"><nav class="spine" id="spine" aria-label="Hauptnavigation"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 6v22M6 12h22" stroke="currentColor" stroke-width="2"/><path d="M9 17h5M9 21h4M20 17h5M20 21h3" stroke="currentColor" stroke-width="1.6" opacity=".8"/></svg><span>RW GLN Coach<small>Lerngebiet 5 · Jahresabschluss</small></span></div>' +
-      '<div class="nav">' + NAV.map(function (n, i) { return (i === 6 || i === 11 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
+      '<div class="nav">' + NAV.map(function (n, i) { return (i === 7 || i === 12 ? '<div class="sep"></div>' : '') + '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div><div class="foot" id="sync-st"></div></nav>' +
       '<div class="main"><header class="topbar"><button id="menu-btn" aria-label="Menü öffnen">' + D.icon('menu') + '</button><span class="t" id="top-t">RW GLN Coach</span></header><main class="content" id="content" tabindex="-1"></main></div>' +
       '<nav class="tabbar" aria-label="Schnellnavigation">' + TABS.map(function (n) { return '<a href="' + (n[0] === 'menu' ? '#' : '#' + n[0]) + '" data-tab="' + n[0] + '">' + D.icon(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</nav></div>';
     D.$('#menu-btn').addEventListener('click', function () { D.$('#spine').classList.toggle('open'); });
@@ -33,6 +33,7 @@
     if (route === 'lernen' && !parts[1]) route = 'unterricht';
     if (V.examRunning && V.examRunning() && route !== 'gln') { location.hash = '#gln'; D.toast('Die Prüfung läuft noch – erst abgeben oder abbrechen.'); return; }
     if (V.videoStop) V.videoStop();
+    if (V.k5Stop) V.k5Stop();
     const content = D.$('#content');
     content.innerHTML = '';
     const host = document.createElement('div');
@@ -41,6 +42,7 @@
       if (route === 'thema') V.thema(host, parts[1], anchor);
       else if (route === 'lernen') V.lernen(host, parts[1]);
       else if (route === 'video') V.video(host, parts[1]);
+      else if (route === 'k5') V.k5(host, parts[1]);
       else if (route === 'ueben') RW.Session.render(host);
       else V[route](host);
     } catch (err) {
@@ -51,7 +53,7 @@
     D.$$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     D.$$('[data-tab]').forEach(function (a) { if (a.getAttribute('data-tab') === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const n = NAV.filter(function (x) { return x[0] === navKey; })[0];
-    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : (route === 'lernen' || route === 'video') && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : n ? n[1] : 'RW GLN Coach';
+    D.$('#top-t').textContent = route === 'ueben' ? 'Üben' : (route === 'lernen' || route === 'video') && RW.Topics.byId[parts[1]] ? RW.Topics.byId[parts[1]].short : route === 'k5' && RW.K5.byId[parts[1]] ? RW.K5.byId[parts[1]].nr + ' ' + RW.K5.byId[parts[1]].title : n ? n[1] : 'RW GLN Coach';
     document.title = 'RW GLN Coach';
   };
 

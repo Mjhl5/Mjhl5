@@ -1,3 +1,8 @@
 tests/shots/
 src/dev.html
 node_modules/
+build/k5/raw/
+build/k5/spec.json
+build/k5/units.json
+dist/audio/
+build/k5/takes.json

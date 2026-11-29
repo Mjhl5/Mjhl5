@@ -1,0 +1,29 @@
+Hallo, ich bin Herr Hansen. Willkommen zu Kapitel fünf: dem Jahresabschluss. Wir sind bei der Sonnenrad AG, einem Fahrradhersteller. Das Geschäftsjahr ist gerade zu Ende. Alle wollen wissen: Wie lief das Jahr? Aber wer kümmert sich eigentlich um den Abschluss?
+
+[pause] In diesem Video lernst du, wer bei einer Aktiengesellschaft am Jahresabschluss beteiligt ist. Es gibt fünf Stationen: Vorstand, Abschlussprüfer, Aufsichtsrat, Hauptversammlung und die Veröffentlichung.
+
+[pause] Stell dir einen Staffellauf vor: Jeder trägt den Jahresabschluss ein Stück weiter. Der Vorstand stellt ihn auf: Bilanz, Gewinn- und Verlustrechnung und Lagebericht. Der Abschlussprüfer prüft alles und schreibt einen Prüfungsbericht. Dann prüft der Aufsichtsrat. Billigt er den Abschluss, ist er festgestellt. Die Hauptversammlung beschließt, was mit dem Bilanzgewinn passiert. Zum Schluss veröffentlicht der Vorstand.
+
+[pause] Wer stellt bei einer AG den Jahresabschluss auf?
+
+[pause] Der Vorstand stellt den Jahresabschluss auf. Der Aufsichtsrat prüft und billigt ihn, die Hauptversammlung entscheidet über den Gewinn.
+
+[pause] In den ersten drei Monaten lässt Vorstand Herr Klein Bilanz, G-u-V und Lagebericht aufstellen. Dann kommt die Wirtschaftsprüferin Dr. Aydin. Sie prüft Zahl für Zahl und schreibt ihren Prüfungsbericht. Herr Klein legt dem Aufsichtsrat alles vor: Abschluss, Lagebericht, Prüfungsbericht und einen Vorschlag für den Gewinn. Frau Berg prüft und billigt den Abschluss. Damit ist er festgestellt. Später stimmen die Aktionäre in der Hauptversammlung über den Gewinn ab. Danach veröffentlicht der Vorstand den Abschluss.
+
+[pause] Die Sonnenrad AG hat einen Bilanzgewinn von 400.000 Euro. Der Vorstand schlägt vor: 250.000 Euro Dividende für die Aktionäre und 150.000 Euro in die Gewinnrücklagen. Entscheiden darf das aber nur die Hauptversammlung, also die Aktionäre. Und die Frist? Endet das Geschäftsjahr am 31. Dezember, muss bis 31. März aufgestellt sein, bei einer kleinen Kapitalgesellschaft bis 30. Juni.
+
+[pause] Schritt eins: Der Vorstand stellt Bilanz, G-u-V und Lagebericht auf. Schritt zwei: Der Abschlussprüfer prüft und berichtet. Schritt drei: Der Vorstand legt dem Aufsichtsrat alles vor, mit dem Vorschlag zur Gewinnverwendung. Schritt vier: Der Aufsichtsrat prüft und billigt, damit ist der Abschluss festgestellt. Bei der GmbH stellen die Gesellschafter fest. Schritt fünf: Die Hauptversammlung beschließt über den Bilanzgewinn. Schritt sechs: Der Vorstand veröffentlicht, laut Skript im Handelsregister und Bundesanzeiger.
+
+[pause] In diesem Unterpunkt wird nicht gebucht. Aber woher kommen die Zahlen für Bilanz und G-u-V? Alle Bestandskonten werden über das Schlussbilanzkonto achtzig zehn abgeschlossen, zum Beispiel achtzig zehn an achtundzwanzig null null für den Bankbestand. Alle Aufwands- und Ertragskonten laufen über das G-u-V-Konto achtzig zwanzig. Sein Saldo ist der Gewinn oder Verlust des Jahres. Aus diesen beiden Konten stellt der Vorstand Bilanz und Gewinn- und Verlustrechnung auf.
+
+[pause] Das Geschäftsjahr endet am 31. Dezember. Bis wann muss eine kleine Kapitalgesellschaft den Jahresabschluss aufstellen?
+
+[pause] Kleine Kapitalgesellschaften haben sechs Monate Zeit, also bis 30. Juni. Alle anderen haben drei Monate, also bis 31. März.
+
+[pause] Fehler eins: Vorstand und Hauptversammlung verwechseln. Der Vorstand stellt auf, die Hauptversammlung entscheidet über den Gewinn. Fehler zwei: Der Abschlussprüfer stellt nichts auf und billigt nichts. Er prüft nur und berichtet. Fehler drei: Bei der GmbH gibt es keinen Aufsichtsrat, der feststellt. Dort stellen die Gesellschafter den Abschluss fest.
+
+[pause] Der Vorstand stellt den Jahresabschluss auf: in drei Monaten, als kleine Kapitalgesellschaft in sechs. Der Abschlussprüfer prüft, der Aufsichtsrat prüft und billigt, damit ist er festgestellt. Die Hauptversammlung beschließt über den Bilanzgewinn, der Vorstand veröffentlicht. Bei der GmbH stellen die Gesellschafter fest.
+
+[pause] Prüfungsfrage: Wer stellt bei einer GmbH den Jahresabschluss fest?
+
+[pause] Bei der GmbH stellen die Gesellschafter den Jahresabschluss fest, nach Paragraf zweiundvierzig a des GmbH-Gesetzes. Bei der AG billigt ihn der Aufsichtsrat.

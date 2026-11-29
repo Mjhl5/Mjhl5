@@ -1,0 +1,29 @@
+Lena kauft für ihre Möbelfirma Holzform einen Lieferwagen im Autohaus Brenner. Am 1. Oktober zahlt sie gleich die Versicherung: 1.200 Euro für zwölf Monate im Voraus. Aber am 31. Dezember sind erst drei der zwölf Monate vorbei. Ist der ganze Betrag wirklich Aufwand des alten Jahres?
+
+[pause] Heute geht es um die aktive Rechnungsabgrenzung, kurz A-Rap, auf dem Konto neunundzwanzig null null. Du brauchst sie, wenn das Geld schon im alten Jahr fließt, der Aufwand aber ganz oder teilweise ins neue Jahr gehört.
+
+[pause] Jedes Geschäftsjahr bekommt nur den Aufwand, der wirklich zu ihm gehört. Die Versicherung schützt uns von Oktober bis September: drei Monate im alten Jahr, neun im neuen. Für neun Monate haben wir also bezahlt, aber den Schutz noch nicht bekommen. Dieser Anspruch ist wie eine Forderung, deshalb steht er auf der Aktivseite der Bilanz. Daher der Name: aktive Rechnungsabgrenzung.
+
+[pause] Am 1. Oktober zahlst du 1.200 Euro Versicherung für 12 Monate im Voraus. Welcher Teil gehört ins neue Jahr?
+
+[pause] Oktober bis Dezember sind drei Monate im alten Jahr. Die restlichen neun Monate, also 900 Euro, gehören ins neue Jahr.
+
+[pause] Im Büro hat Frau Schulz aus der Buchhaltung die Zahlung am 1. Oktober ganz normal gebucht. Das Konto Versicherungsbeiträge zeigt deshalb 1.200 Euro Aufwand. Am 31. Dezember schaut sie auf den Kalender und stutzt. Sie nimmt den Teil des neuen Jahres aus dem Aufwand heraus und parkt ihn auf dem Konto neunundzwanzig null null. Am 1. Januar holt sie ihn wieder heraus. Jetzt wird er Aufwand des neuen Jahres.
+
+[pause] Gezahlt wurden 1.200 Euro für zwölf Monate. Pro Monat sind das 1.200 Euro geteilt durch 12 gleich 100 Euro. Altes Jahr, Oktober bis Dezember: 3 mal 100 Euro gleich 300 Euro. Neues Jahr, Januar bis September: 9 mal 100 Euro gleich 900 Euro. Diese 900 Euro werden abgegrenzt.
+
+[pause] Schritt eins, am 1. Oktober: Die Zahlung wird voll als Aufwand gebucht. Schritt zwei, am 31. Dezember: Der Anteil des neuen Jahres kommt aus dem Aufwand heraus und auf die aktive Rechnungsabgrenzung. Schritt drei, am 1. Januar: Die Abgrenzung wird aufgelöst und Aufwand des neuen Jahres. Ergebnis: Das alte Jahr trägt nur 300 Euro Aufwand, das neue Jahr 900 Euro.
+
+[pause] Am 1. Oktober: neunundsechzig null null Versicherungsbeiträge an achtundzwanzig null null Bank, 1.200 Euro. Am 31. Dezember: neunundzwanzig null null an neunundsechzig null null, 900 Euro. Im Soll steht neunundzwanzig null null, weil unser Anspruch, ein Aktivkonto, zunimmt. Im Haben steht neunundsechzig null null, weil der Aufwand des alten Jahres sinkt. Im Konto bleiben genau 300 Euro. Am 1. Januar wird aufgelöst: neunundsechzig null null an neunundzwanzig null null, 900 Euro.
+
+[pause] Welcher Buchungssatz ist am 31. Dezember richtig?
+
+[pause] Am 31. Dezember wird der Anteil des neuen Jahres abgegrenzt: neunundzwanzig null null an neunundsechzig null null, 900 Euro. neunundzwanzig null null steht im Soll, weil der Anspruch zunimmt, neunundsechzig null null im Haben, weil der Aufwand sinkt.
+
+[pause] Fehler eins: den Anteil des alten Jahres abgrenzen. Abgegrenzt wird immer der Teil, der ins neue Jahr gehört. Fehler zwei: neunundzwanzig null null mit sechsundzwanzig neunzig verwechseln. sechsundzwanzig neunzig nimmst du nur, wenn noch gar kein Geld geflossen ist. Fehler drei: die Auflösung am 1. Januar vergessen. Dann fehlt dem neuen Jahr der Aufwand.
+
+[pause] Geld im alten Jahr bezahlt, Aufwand ganz oder teilweise im neuen Jahr: aktive Rechnungsabgrenzung, Konto neunundzwanzig null null. Am 31. Dezember buchst du neunundzwanzig null null an das Aufwandskonto, nur mit dem Anteil des neuen Jahres. Am 1. Januar löst du auf: Aufwandskonto an neunundzwanzig null null. Und gerechnet wird über Monate: Betrag durch Laufzeit, mal Monate im neuen Jahr.
+
+[pause] Prüfung 2024: Am 3. April wurde die Kfz-Steuer für den Transporter bezahlt, für die Zeit vom 1. April bis 31. März des Folgejahres: 408 Euro, Konto siebzig dreißig. Wie lautet die Buchung am 31. Dezember?
+
+[pause] Januar bis März des Folgejahres, also drei Monate, gehören ins neue Jahr: 408 Euro geteilt durch 12 mal 3 gleich 102 Euro. Der Aufwand wird gekürzt und aktiv abgegrenzt: neunundzwanzig null null an siebzig dreißig, 102 Euro.

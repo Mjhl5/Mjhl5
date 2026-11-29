@@ -115,20 +115,21 @@
       phase = 'reveal'; box.querySelector('.vq').classList.remove('counting'); num.textContent = '';
       if (stopListen) { stopListen(); stopListen = null; } if (mic) { mic.disabled = true; mic.classList.remove('on'); }
       btns.forEach(function (b, i) { b.disabled = true; if (i === mc.ans) b.classList.add('right'); else if (i === chosen) b.classList.add('wrong'); });
-      const res = C.answer(mc, chosen === null ? -1 : chosen, { retry: opt.retry, level: opt.level });
+      const res = opt.record ? opt.record(mc, chosen === null ? -1 : chosen) : C.answer(mc, chosen === null ? -1 : chosen, { retry: opt.retry, level: opt.level });
       S.beep(res.ok ? 'ok' : 'bad');
       const right = LETTER[mc.ans] + ': ' + strip(mc.opts[mc.ans]);
       const wrongWhy = chosen !== null && chosen !== mc.ans ? (mc.wrong[chosen] || '') : '';
       fb.hidden = false;
       fb.className = 'vq-fb ' + (res.ok ? 'ok' : 'bad');
       fb.innerHTML = '<b>' + (res.ok ? '✓ Richtig! +' + res.pts + ' Punkte' : chosen === null ? '⏱ Zeit abgelaufen.' : '✗ Leider falsch.') + '</b> ' + (res.ok ? '' : 'Richtig ist ' + esc(right) + '. ') +
-        (wrongWhy ? '<br><span class="vq-err">Dein Fehler: ' + esc(wrongWhy) + '</span>' : '') + '<br><span class="vq-why">' + esc(mc.why) + '</span>';
+        (wrongWhy ? '<br><span class="vq-err">Dein Fehler: ' + esc(wrongWhy) + '</span>' : '') + '<br><span class="vq-why">' + esc(mc.why) + '</span>' +
+        (mc.calc && mc.calc.length ? '<div class="vq-calc"><b>Rechenweg</b>' + mc.calc.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div>' : '');
       const lines = res.ok ? ['Richtig!', mc.why] : [chosen === null ? 'Die Zeit ist abgelaufen. Richtig ist ' + right + '.' : 'Leider falsch. Richtig ist ' + right + '.'].concat(wrongWhy ? ['Dein Fehler: ' + wrongWhy] : []).concat([mc.why]);
       const short = opt.mode === 'test' ? [res.ok ? 'Richtig.' : 'Falsch. Richtig ist ' + right + '.'] : lines;
-      opt.say(short).then(function () { if (!finished) { finished = true; opt.onDone({ ok: res.ok, chosen: chosen, mc: mc }); } });
+      (opt.sayReveal ? opt.sayReveal(res, chosen, wrongWhy) : opt.say(short)).then(function () { if (!finished) { finished = true; opt.onDone({ ok: res.ok, chosen: chosen, mc: mc }); } });
     }
     // Frage vorlesen, dann Countdown
-    opt.say([mc.q]).then(function () { if (!finished && phase === 'read') tick(false); });
+    (opt.sayQuestion ? opt.sayQuestion(mc) : opt.say([mc.q])).then(function () { if (!finished && phase === 'read') tick(false); });
     return api;
   }
   /** gesprochene Antwort einer Option zuordnen (A/B/C, eins/zwei/drei, Kontonummer, Stichwort) */
@@ -494,4 +495,6 @@
     P = new Player(host, sub);
   };
   V.videoPlayer = function () { return P; }; // für Tests
+  V.videoQuiz = quiz; // wird vom Kapitel-5-Kurs mitbenutzt
+  V.videoSettings = settingsPanel;
 })(typeof window !== 'undefined' ? (window.RW = window.RW || {}) : (globalThis.RW = globalThis.RW || {}));
