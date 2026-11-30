@@ -247,7 +247,7 @@
       return { title: 'Zwei Kassendifferenzen', text: 'Inventurdifferenzen bei der Kasse (kein Nachweis durch Belege möglich): a) + ' + e(plus) + ' &nbsp; b) − ' + e(minus) + '. Buche beide Fälle getrennt.',
         parts: [bk('a) Kassenüberschuss', [['S', '2880', plus], ['H', '5430', plus]]), bk('b) Kassenfehlbetrag', [['S', '6940', minus], ['H', '2880', minus]])],
         hints: ['Zwei getrennte Fälle – nicht verrechnen!', 'Überschuss: Kasse nimmt zu, Ertrag. Fehlbetrag: Kasse nimmt ab, Aufwand.', 'Konten: 5430 bzw. 6940.'],
-        explain: 'a) 2880 an 5430 ' + n(plus) + ' (sonstiger Ertrag). b) 6940 an 2880 ' + n(minus) + ' (sonstiger Aufwand, Kassenfehlbetrag). Achtung: Nicht 2.000 − 800 rechnen – jeder Fall wird mit seinem vollen Betrag gebucht.' };
+        explain: 'a) 2880 an 5430 ' + n(plus) + ' (sonstiger Ertrag). b) 6940 an 2880 ' + n(minus) + ' (sonstiger Aufwand, Kassenfehlbetrag). Achtung: Nicht ' + n(plus) + ' − ' + n(minus) + ' verrechnen – jeder Fall wird mit seinem vollen Betrag gebucht.' };
     }
     const ist = soll - d;
     const givenTxt = lv === 1 ? 'Inventurdifferenz: ' + e(d) : 'Sollbestand lt. Buchführung: ' + e(soll) + ', Istbestand lt. Inventur: ' + e(ist);
