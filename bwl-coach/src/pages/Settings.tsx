@@ -19,6 +19,14 @@ export function SettingsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const recheck = () => void detectAi(() => useStore.getState().settings);
+  // "Verbindung testen" also saves a code or address that was typed but not saved yet.
+  const testConnection = () => {
+    const patch: Partial<Settings> = {};
+    if (code.trim() !== settings.accessCode) patch.accessCode = code.trim();
+    if (url.trim() !== settings.serverUrl) patch.serverUrl = url.trim();
+    if (Object.keys(patch).length) update(patch);
+    setTimeout(recheck, 0);
+  };
   const set = (patch: Partial<Settings>, recheckAi = false) => {
     update(patch);
     if (recheckAi) setTimeout(recheck, 0);
@@ -130,6 +138,7 @@ export function SettingsPage() {
                 type="password"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && set({ accessCode: code.trim() }, true)}
                 autoComplete="current-password"
                 placeholder="Den Code aus APP_ACCESS_CODE"
               />
@@ -167,7 +176,7 @@ export function SettingsPage() {
             </div>
           </details>
           <div className="row" style={{ marginTop: 6 }}>
-            <button className="btn sm" onClick={recheck}>
+            <button className="btn sm" onClick={testConnection}>
               <Icon name="refresh" size={16} /> Verbindung testen
             </button>
           </div>

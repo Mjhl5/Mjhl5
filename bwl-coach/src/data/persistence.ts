@@ -1,5 +1,5 @@
 // Persistence adapters. Default: localStorage on this device (private, no server).
-// Inside a Claude artifact, the artifact's private per-user database can be used instead (see artifactDb.ts).
+// The Persistence interface keeps storage swappable (e.g. a sync server later) without touching the store.
 import type { PersistedState } from "./types";
 
 export interface Persistence {

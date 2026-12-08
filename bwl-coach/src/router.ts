@@ -61,5 +61,4 @@ export const paths = {
   tutor: () => "/tutor",
   settings: () => "/einstellungen",
   simulator: () => "/simulator",
-  progress: () => "/fortschritt",
 };

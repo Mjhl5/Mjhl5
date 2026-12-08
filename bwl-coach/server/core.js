@@ -250,7 +250,13 @@ function jsonResponse(status, obj) {
  */
 export async function handleAiRequest(request, ctx) {
   const cfg = ctx.cfg ?? readConfig();
-  if (request.method === "GET") return jsonResponse(200, healthInfo(cfg));
+  if (request.method === "GET") {
+    // With a code in the header the health check also says whether it is right (rate-limited against guessing).
+    const provided = request.headers.get("x-access-code");
+    if (!cfg.accessCode || !provided) return jsonResponse(200, healthInfo(cfg));
+    if (!rateLimit("code:" + ctx.ip, 20)) return jsonResponse(429, { error: "Zu viele Versuche. Bitte warte ein paar Minuten." });
+    return jsonResponse(200, { ...healthInfo(cfg), codeOk: checkAccess(cfg, provided, false).ok });
+  }
   if (request.method !== "POST") return jsonResponse(405, { error: "Nur GET und POST sind erlaubt." });
 
   const access = checkAccess(cfg, request.headers.get("x-access-code"), ctx.isLoopback);

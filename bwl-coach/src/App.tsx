@@ -1,20 +1,24 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useAi } from "./ai/provider";
 import { Icon } from "./components/Icon";
-import { Toasts } from "./components/ui";
+import { Spinner, Toasts } from "./components/ui";
 import { dueMistakes, useStore } from "./data/store";
 import { Dashboard } from "./pages/Dashboard";
-import { ExamPage } from "./pages/Exam";
-import { LearnPage, TopicPage } from "./pages/Learn";
-import { PracticePage } from "./pages/Practice";
-import { ReviewPage } from "./pages/Review";
-import { SettingsPage } from "./pages/Settings";
-import { SimulatorPage } from "./pages/Simulator";
-import { TaskFlowPage } from "./pages/TaskFlow";
-import { TutorPage } from "./pages/Tutor";
-import { UploadPage } from "./pages/Upload";
-import { WorksheetDetail, WorksheetList } from "./pages/Worksheets";
 import { href, paths, useRoute, type Route } from "./router";
+
+// Pages other than the start page are loaded on first use (smaller first download; the PWA caches all of them).
+const ExamPage = lazy(() => import("./pages/Exam").then((m) => ({ default: m.ExamPage })));
+const LearnPage = lazy(() => import("./pages/Learn").then((m) => ({ default: m.LearnPage })));
+const TopicPage = lazy(() => import("./pages/Learn").then((m) => ({ default: m.TopicPage })));
+const PracticePage = lazy(() => import("./pages/Practice").then((m) => ({ default: m.PracticePage })));
+const ReviewPage = lazy(() => import("./pages/Review").then((m) => ({ default: m.ReviewPage })));
+const SettingsPage = lazy(() => import("./pages/Settings").then((m) => ({ default: m.SettingsPage })));
+const SimulatorPage = lazy(() => import("./pages/Simulator").then((m) => ({ default: m.SimulatorPage })));
+const TaskFlowPage = lazy(() => import("./pages/TaskFlow").then((m) => ({ default: m.TaskFlowPage })));
+const TutorPage = lazy(() => import("./pages/Tutor").then((m) => ({ default: m.TutorPage })));
+const UploadPage = lazy(() => import("./pages/Upload").then((m) => ({ default: m.UploadPage })));
+const WorksheetList = lazy(() => import("./pages/Worksheets").then((m) => ({ default: m.WorksheetList })));
+const WorksheetDetail = lazy(() => import("./pages/Worksheets").then((m) => ({ default: m.WorksheetDetail })));
 
 const NAV = [
   { to: paths.dashboard(), label: "Start", icon: "home", match: [""] },
@@ -127,7 +131,15 @@ export function App() {
           </div>
         </header>
         <main className={"content" + (wide ? " wide" : "")} id="main">
-          <Page route={route} />
+          <Suspense
+            fallback={
+              <div className="center" style={{ padding: 40 }}>
+                <Spinner />
+              </div>
+            }
+          >
+            <Page route={route} />
+          </Suspense>
         </main>
       </div>
 

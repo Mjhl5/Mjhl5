@@ -50,6 +50,17 @@ describe("server core", () => {
     expect(JSON.stringify(j)).not.toContain("geheim");
   });
 
+  it("health check can verify a code, without revealing it and with a guessing limit", async () => {
+    const get = (code: string, ip: string) => handleAiRequest(new Request("http://x/api/ai", { headers: { "x-access-code": code } }), { ip, isLoopback: false, cfg });
+    expect(((await (await get("geheim123", "h1")).json()) as { codeOk?: boolean }).codeOk).toBe(true);
+    const wrong = (await (await get("falsch", "h1")).json()) as { codeOk?: boolean };
+    expect(wrong.codeOk).toBe(false);
+    expect(JSON.stringify(wrong)).not.toContain("geheim");
+    let last = 200;
+    for (let i = 0; i < 25; i++) last = (await get("rate" + i, "h2")).status;
+    expect(last).toBe(429);
+  });
+
   it("rejects wrong or missing access codes", async () => {
     const r1 = await handleAiRequest(post({ messages: [{ role: "user", content: "Hi" }] }), { ip: "2", isLoopback: false, cfg });
     expect(r1.status).toBe(401);

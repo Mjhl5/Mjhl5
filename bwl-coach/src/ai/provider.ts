@@ -155,11 +155,14 @@ export function serverProvider(getSettings: () => Settings, model = ""): AiProvi
   };
 }
 
-export async function checkServer(settings: Settings): Promise<{ ok: boolean; configured: boolean; needsCode: boolean; model: string } | null> {
+export async function checkServer(
+  settings: Settings,
+): Promise<{ ok: boolean; configured: boolean; needsCode: boolean; codeOk?: boolean; model: string } | null> {
   try {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 6000);
-    const res = await fetch(apiUrl(settings), { signal: ctl.signal, cache: "no-store" });
+    const headers: Record<string, string> = settings.accessCode ? { "x-access-code": settings.accessCode } : {};
+    const res = await fetch(apiUrl(settings), { signal: ctl.signal, cache: "no-store", headers });
     clearTimeout(t);
     if (!res.ok) return null;
     const ct = res.headers.get("content-type") || "";
@@ -304,6 +307,9 @@ export async function detectAi(getSettings: () => Settings): Promise<void> {
   }
   if (health.needsCode && !settings.accessCode) {
     return set({ state: "needs-code", provider: null, message: "Bitte gib in den Einstellungen den Zugangscode ein." });
+  }
+  if (health.needsCode && health.codeOk === false) {
+    return set({ state: "needs-code", provider: null, message: "Der Zugangscode ist falsch. Prüfe ihn in den Einstellungen." });
   }
   set({ state: "ready", provider: serverProvider(getSettings, health.model), message: "" });
 }
