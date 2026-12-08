@@ -224,6 +224,16 @@ export interface ChatMessage {
   ts: number;
 }
 
+/** AI-generated lesson for a free topic (cached so it is not paid for twice). */
+export interface TopicLesson {
+  topicName: string;
+  area: AreaId;
+  explanation: Explanation;
+  example: WorkedExample;
+  quiz: QuizQuestion[];
+  createdAt: number;
+}
+
 export interface PersistedState {
   version: number;
   settings: Settings;
@@ -233,4 +243,5 @@ export interface PersistedState {
   activity: ActivityEntry[];
   exams: ExamResult[];
   chat: ChatMessage[];
+  lessons: Record<string, TopicLesson>;
 }

@@ -42,3 +42,11 @@ export function dayKey(ts: number): string {
   const d = new Date(ts);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+
+/** Future time as text: "heute", "morgen", "in 3 Tagen". */
+export function inTime(ts: number, now = Date.now()): string {
+  const days = Math.round((ts - now) / 86400000);
+  if (days <= 0) return "heute";
+  if (days === 1) return "morgen";
+  return `in ${days} Tagen`;
+}

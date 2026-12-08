@@ -26,7 +26,12 @@ export const localPersistence: Persistence = {
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) {
       // Quota exceeded: drop old activity/chat and retry once
-      const slim: PersistedState = { ...state, activity: state.activity.slice(-150), chat: state.chat.slice(-30) };
+      const slim: PersistedState = {
+        ...state,
+        activity: state.activity.slice(-150),
+        chat: state.chat.slice(-30),
+        lessons: Object.fromEntries(Object.entries(state.lessons || {}).sort((a, b) => b[1].createdAt - a[1].createdAt).slice(0, 8)),
+      };
       try {
         localStorage.setItem(KEY, JSON.stringify(slim));
       } catch {
@@ -56,9 +61,17 @@ export const memoryPersistence = (): Persistence => {
 };
 
 export function exportState(state: PersistedState): Blob {
-  const { settings, ...rest } = state;
-  // never export the access code
-  return new Blob([JSON.stringify({ ...rest, settings: { ...settings, accessCode: "" } }, null, 2)], {
-    type: "application/json",
-  });
+  // only data (no functions / UI flags), and never the access code
+  const clean: PersistedState = {
+    version: state.version,
+    settings: { ...state.settings, accessCode: "" },
+    worksheets: state.worksheets,
+    topics: state.topics,
+    mistakes: state.mistakes,
+    activity: state.activity,
+    exams: state.exams,
+    chat: state.chat,
+    lessons: state.lessons,
+  };
+  return new Blob([JSON.stringify(clean, null, 1)], { type: "application/json" });
 }

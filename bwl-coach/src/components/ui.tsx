@@ -1,0 +1,165 @@
+import { memo, useEffect, useState, type ReactNode } from "react";
+import { create } from "zustand";
+import { renderMarkdown } from "../lib/markdown";
+import { Icon } from "./Icon";
+
+/** Markdown with KaTeX formulas. */
+export const Md = memo(function Md({ text, inline, className }: { text: string; inline?: boolean; className?: string }) {
+  const html = renderMarkdown(text || "", inline);
+  if (inline) return <span className={"md " + (className ?? "")} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={"md " + (className ?? "")} dangerouslySetInnerHTML={{ __html: html }} />;
+});
+
+/** LaTeX formula (without $). */
+export function Tex({ tex, display }: { tex: string; display?: boolean }) {
+  return <Md text={display ? `$$${tex}$$` : `$${tex}$`} inline={!display} />;
+}
+
+export function Progress({ value, tone, label }: { value: number; tone?: "good" | "warn" | "bad"; label?: string }) {
+  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  return (
+    <div className={"progress " + (tone ?? "")} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+export function masteryTone(m: number): "good" | "warn" | "bad" {
+  return m >= 0.75 ? "good" : m >= 0.45 ? "warn" : "bad";
+}
+
+export function Spinner() {
+  return <span className="spinner" aria-hidden="true" />;
+}
+
+export function Thinking({ label = "Die KI denkt nach …", preview, onCancel }: { label?: string; preview?: string; onCancel?: () => void }) {
+  return (
+    <div className="card soft" role="status" aria-live="polite">
+      <div className="row between">
+        <div className="thinking">
+          <Spinner />
+          <span>{label}</span>
+        </div>
+        {onCancel && (
+          <button className="btn sm ghost" onClick={onCancel}>
+            <Icon name="stop" size={16} /> Abbrechen
+          </button>
+        )}
+      </div>
+      {preview ? <div className="stream-preview">{preview.slice(-600)}</div> : null}
+    </div>
+  );
+}
+
+export function Callout({ tone, title, icon, children }: { tone?: "good" | "warn" | "bad" | "primary"; title?: ReactNode; icon?: string; children?: ReactNode }) {
+  return (
+    <div className={"callout " + (tone ?? "")}>
+      {title && (
+        <div className="callout-title">
+          {icon && <Icon name={icon} size={18} />}
+          {title}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+export function Empty({ icon = "📭", title, children }: { icon?: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="big" aria-hidden="true">
+        {icon}
+      </div>
+      <h3>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+export function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label?: string }) {
+  return (
+    <div className="seg" role="radiogroup" aria-label={label}>
+      {options.map((o) => (
+        <button key={o.value} role="radio" aria-checked={value === o.value} className={value === o.value ? "active" : ""} onClick={() => onChange(o.value)} type="button">
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Tabs<T extends string>({ value, tabs, onChange }: { value: T; tabs: { value: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="tabs" role="tablist">
+      {tabs.map((t) => (
+        <button key={t.value} role="tab" aria-selected={value === t.value} className={value === t.value ? "active" : ""} onClick={() => onChange(t.value)} type="button">
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ toasts
+
+interface ToastState {
+  items: { id: number; text: string }[];
+  push: (text: string) => void;
+}
+let toastId = 0;
+export const useToasts = create<ToastState>()((set) => ({
+  items: [],
+  push: (text) => {
+    const id = ++toastId;
+    set((s) => ({ items: [...s.items, { id, text }] }));
+    setTimeout(() => set((s) => ({ items: s.items.filter((i) => i.id !== id) })), 2600);
+  },
+}));
+export const toast = (text: string) => useToasts.getState().push(text);
+
+export function Toasts() {
+  const items = useToasts((s) => s.items);
+  return (
+    <div className="toast-wrap" aria-live="polite">
+      {items.map((i) => (
+        <div key={i.id} className="toast">
+          {i.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("In die Zwischenablage kopiert");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      toast("In die Zwischenablage kopiert");
+    } catch {
+      toast("Kopieren nicht möglich");
+    }
+    ta.remove();
+  }
+}
+
+/** Reveals content after a short delay to avoid flashing spinners for instant results. */
+export function useDelayed(flag: boolean, ms = 250) {
+  const [v, setV] = useState(false);
+  useEffect(() => {
+    if (!flag) {
+      setV(false);
+      return;
+    }
+    const t = setTimeout(() => setV(true), ms);
+    return () => clearTimeout(t);
+  }, [flag, ms]);
+  return v;
+}

@@ -11,6 +11,7 @@ import type {
   PersistedState,
   Settings,
   Task,
+  TopicLesson,
   TopicStat,
   Worksheet,
 } from "./types";
@@ -37,6 +38,7 @@ export function initialState(): PersistedState {
     activity: [],
     exams: [],
     chat: [],
+    lessons: {},
   };
 }
 
@@ -70,6 +72,7 @@ interface Actions {
   removeMistake: (id: string) => void;
   addExam: (r: ExamResult) => void;
   setChat: (msgs: ChatMessage[]) => void;
+  saveLesson: (key: string, lesson: TopicLesson) => void;
   resetProgress: () => void;
   resetAll: () => void;
   importState: (s: PersistedState) => void;
@@ -90,6 +93,7 @@ function snapshot(s: AppStore): PersistedState {
     activity: s.activity,
     exams: s.exams,
     chat: s.chat,
+    lessons: s.lessons,
   };
 }
 
@@ -122,6 +126,7 @@ export function migrate(loaded: PersistedState): PersistedState {
     activity: loaded.activity || [],
     exams: loaded.exams || [],
     chat: loaded.chat || [],
+    lessons: loaded.lessons || {},
     version: STATE_VERSION,
   };
   // refresh built-in worksheet content but keep the student's progress
@@ -256,6 +261,13 @@ export const useStore = create<AppStore>()((set, get) => {
     addExam: (r) => mut((s) => ({ exams: [r, ...s.exams].slice(0, 50) })),
 
     setChat: (msgs) => mut(() => ({ chat: msgs.slice(-60) })),
+    saveLesson: (key, lesson) =>
+      mut((s) => {
+        const entries = Object.entries({ ...s.lessons, [key]: lesson });
+        // keep the 40 most recent lessons
+        entries.sort((a, b) => b[1].createdAt - a[1].createdAt);
+        return { lessons: Object.fromEntries(entries.slice(0, 40)) };
+      }),
 
     resetProgress: () =>
       mut((s) => {

@@ -1,12 +1,42 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+// pdf.js needs its wasm image decoders (scanned PDFs: JBIG2/JPEG2000) and standard fonts at runtime.
+// They are served from ./pdfjs/ in dev and copied into the build output.
+function pdfjsAssets(): Plugin {
+  const root = resolve("node_modules/pdfjs-dist");
+  const dirs = ["wasm", "standard_fonts"];
+  return {
+    name: "pdfjs-assets",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const m = req.url?.match(/\/pdfjs\/(wasm|standard_fonts)\/([\w.-]+)$/);
+        const file = m && join(root, m[1], m[2]);
+        if (!file || !existsSync(file)) return next();
+        res.setHeader("content-type", file.endsWith(".wasm") ? "application/wasm" : file.endsWith(".js") ? "text/javascript" : "application/octet-stream");
+        res.end(readFileSync(file));
+      });
+    },
+    generateBundle() {
+      for (const d of dirs) {
+        for (const f of readdirSync(join(root, d))) {
+          if (f.startsWith("LICENSE") || f.startsWith("quickjs")) continue;
+          this.emitFile({ type: "asset", fileName: `pdfjs/${d}/${f}`, source: readFileSync(join(root, d, f)) });
+        }
+      }
+    },
+  };
+}
 
 // Relative base: the build works on any host path (Vercel, GitHub Pages, local server, Claude artifact).
 export default defineConfig({
   base: "./",
   plugins: [
     react(),
+    pdfjsAssets(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: false, // registered manually in src/main.tsx (skipped inside iframes)
@@ -30,6 +60,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,mjs}"],
+        globIgnores: ["pdfjs/**"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
       },
