@@ -8,6 +8,7 @@ import { readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import Anthropic from "@anthropic-ai/sdk";
 import { handleAiRequest, readConfig, LIMITS } from "./core.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -99,7 +100,7 @@ async function handleApi(req, res) {
   });
   const addr = req.socket.remoteAddress || "";
   const isLoopback = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(addr);
-  const response = await handleAiRequest(request, { ip: addr || "?", isLoopback, cfg: readConfig() });
+  const response = await handleAiRequest(request, { ip: addr || "?", isLoopback, cfg: { ...readConfig(), signIn } });
   /** @type {Record<string, string>} */
   const outHeaders = { ...SECURITY_HEADERS };
   response.headers.forEach((v, k) => (outHeaders[k] = v));
@@ -178,14 +179,33 @@ const server = createServer((req, res) => {
   handleStatic(req, res);
 });
 
-server.listen(port, host, () => {
+/**
+ * Without ANTHROPIC_API_KEY the local server can use the developer's `ant auth login` sign-in.
+ * Listing models is free and shows whether that sign-in works.
+ */
+let signIn = false;
+async function checkSignIn() {
+  if (readConfig().apiKey) return false;
+  try {
+    await new Anthropic({ maxRetries: 0, timeout: 8000 }).models.list({ limit: 1 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+server.listen(port, host, async () => {
   const cfg = readConfig();
   const where = `http://${host === "0.0.0.0" ? "localhost" : host}:${port}`;
   console.log(`BWL-Coach läuft auf ${where}${apiOnly ? " (nur API)" : ""}`);
+  signIn = await checkSignIn();
+  const code = cfg.accessCode ? ", Zugangscode erforderlich" : ", nur lokal ohne Zugangscode";
   console.log(
     cfg.apiKey
-      ? `KI aktiv (Modell ${cfg.model})${cfg.accessCode ? ", Zugangscode erforderlich" : ", nur lokal ohne Zugangscode"}`
-      : "Hinweis: Kein ANTHROPIC_API_KEY gesetzt – die App läuft, aber nur mit den eingebauten Inhalten (ohne KI).",
+      ? `KI aktiv (Modell ${cfg.model}, API-Schlüssel)${code}`
+      : signIn
+        ? `KI aktiv (Modell ${cfg.model}, Anmeldung über ant auth login)${code}`
+        : "Hinweis: Keine KI-Zugangsdaten – die App läuft nur mit den eingebauten Inhalten. Für die KI: `ant auth login` (oder ANTHROPIC_API_KEY in .env) und neu starten.",
   );
   if (!apiOnly && !existsSync(join(dist, "index.html"))) console.log("Hinweis: dist/ fehlt – erst `npm run build` ausführen.");
 });

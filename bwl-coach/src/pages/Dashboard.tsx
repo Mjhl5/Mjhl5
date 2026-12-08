@@ -1,4 +1,5 @@
 import { useAi } from "../ai/provider";
+import { markdownToPlain } from "../lib/markdown";
 import { Icon } from "../components/Icon";
 import { masteryTone, Progress } from "../components/ui";
 import { AREA_BY_ID, areaName } from "../content/areas";
@@ -199,7 +200,7 @@ export function Dashboard() {
                 <div className="list-item" key={i}>
                   <span className={"status-dot " + (a.correct === true ? "geloest" : a.correct === false ? "" : "in-arbeit")} style={a.correct === false ? { background: "var(--bad)" } : undefined} />
                   <div className="grow">
-                    <div className="small">{a.label}</div>
+                    <div className="small">{markdownToPlain(a.label).replace(/\*\*|\$/g, "")}</div>
                   </div>
                   <span className="tiny muted">{relTime(a.ts)}</span>
                 </div>

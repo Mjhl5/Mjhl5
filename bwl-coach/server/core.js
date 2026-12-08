@@ -26,7 +26,13 @@ import { BASE_SYSTEM_PROMPT, JSON_RULES } from "../shared/basePrompt.js";
  *   | { type: "done", stopReason: string | null, model: string, usage: { input: number, output: number } }
  *   | { type: "error", code: string, message: string }} AiEvent
  */
-/** @typedef {{ apiKey: string | undefined, accessCode: string | undefined, model: string }} ServerConfig */
+/**
+ * @typedef {Object} ServerConfig
+ * @property {string | undefined} apiKey
+ * @property {string | undefined} accessCode
+ * @property {string} model
+ * @property {boolean} [signIn] local server only: no key, but the developer is signed in with `ant auth login`
+ */
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
 
@@ -144,11 +150,12 @@ function buildMessages(body) {
  * @returns {AsyncGenerator<AiEvent>}
  */
 export async function* runAi(body, cfg, signal, client) {
-  if (!cfg.apiKey && !client) {
+  if (!cfg.apiKey && !cfg.signIn && !client) {
     yield { type: "error", code: "not_configured", message: "Auf dem Server ist kein ANTHROPIC_API_KEY hinterlegt." };
     return;
   }
-  const anthropic = client ?? new Anthropic({ apiKey: cfg.apiKey, maxRetries: 2 });
+  // Without a key the SDK uses the local `ant auth login` sign-in (only enabled by the local server).
+  const anthropic = client ?? new Anthropic(cfg.apiKey ? { apiKey: cfg.apiKey, maxRetries: 2 } : { maxRetries: 2 });
   const rest = [body.mode === "json" ? JSON_RULES : "", body.instructions].filter(Boolean).join("\n\n");
   // The base prompt is identical for every request, so it is cached (cheaper repeated calls).
   /** @type {import("@anthropic-ai/sdk").default.Beta.BetaTextBlockParam[]} */
@@ -199,7 +206,10 @@ export async function* runAi(body, cfg, signal, client) {
 /** @param {unknown} err @returns {AiEvent} */
 function errorEvent(err) {
   if (err instanceof Anthropic.AuthenticationError) {
-    return { type: "error", code: "auth", message: "Der API-Schlüssel auf dem Server ist ungültig." };
+    return { type: "error", code: "auth", message: "Der API-Schlüssel bzw. die Anmeldung auf dem Server ist ungültig oder abgelaufen." };
+  }
+  if (err instanceof Anthropic.CredentialsError) {
+    return { type: "error", code: "auth", message: "Keine Anmeldung gefunden: `ant auth login` ausführen oder ANTHROPIC_API_KEY in .env eintragen." };
   }
   if (err instanceof Anthropic.RateLimitError) {
     return { type: "error", code: "rate_limited", message: "Der KI-Dienst ist gerade ausgelastet – bitte kurz warten und erneut versuchen." };
@@ -231,7 +241,7 @@ export function rateLimit(key, max = 40, windowMs = 10 * 60 * 1000) {
 
 /** @param {ServerConfig} cfg */
 export function healthInfo(cfg) {
-  return { ok: true, configured: Boolean(cfg.apiKey), needsCode: Boolean(cfg.accessCode), model: cfg.model };
+  return { ok: true, configured: Boolean(cfg.apiKey || cfg.signIn), needsCode: Boolean(cfg.accessCode), model: cfg.model };
 }
 
 /** @param {number} status @param {unknown} obj */

@@ -187,9 +187,10 @@ export function SettingsPage() {
                   Die App auf Vercel (kostenlos) oder lokal mit <code>npm start</code> betreiben – Anleitung in der README.
                 </li>
                 <li>
-                  Auf dem Server <code>ANTHROPIC_API_KEY</code> und einen selbst gewählten <code>APP_ACCESS_CODE</code> eintragen.
+                  Am eigenen PC: einmal <code>ant auth login</code> ausführen und den Server neu starten. Auf Vercel: <code>ANTHROPIC_API_KEY</code> und einen
+                  selbst gewählten <code>APP_ACCESS_CODE</code> eintragen.
                 </li>
-                <li>Hier den gleichen Zugangscode eingeben – fertig.</li>
+                <li>Hier den gleichen Zugangscode eingeben (lokal am PC nicht nötig) – fertig.</li>
               </ol>
               <p className="small" style={{ margin: "8px 0 0" }}>
                 Ohne KI funktionieren die eingebauten Aufgaben (Übung 12 + 13) und alle LG-5-Themen trotzdem vollständig.
