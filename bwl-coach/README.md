@@ -27,6 +27,21 @@ Auch ohne KI kann die App aus PDFs mit Textebene, Word-Dateien und eingefügtem 
 (Theorie und abgedruckte Lösungen lässt sie weg). Bei Break-Even-Aufgaben liest sie die Zahlen aus dem Text
 und baut daraus die Rechenschritte. Für Fotos, Handschrift, andere Themen und den Tutor braucht sie die KI.
 
+## Am schnellsten: als Claude-Artefakt (ohne Server, ohne API-Schlüssel)
+
+Die App läuft auch direkt in Claude, als privates Artefakt. Auf dem iPhone öffnest du sie in der Claude-App.
+
+- Die **KI läuft über dein Claude-Konto**. Du brauchst weder einen Server noch einen API-Schlüssel oder Zugangscode.
+- Dein **Fortschritt wird privat in deinem Claude-Konto gespeichert** (nur für dich sichtbar). Am PC und auf dem
+  iPhone hast du denselben Stand. Änderungen von einem anderen Gerät übernimmt die App automatisch, solange sie offen ist.
+- Die Sicherung („Sicherung herunterladen“) läuft über den Speichern-Dialog von Claude.
+- Einschränkungen dort: kein Drucken (Lösungen lassen sich kopieren), keine Installation als eigene App,
+  ohne Internet keine KI.
+
+Neu veröffentlichen nach Änderungen: `npm run build`, dann den Inhalt von `dist/` ohne `sw.js` und
+`workbox-*.js` hochladen (Claude führt dort keine Service Worker aus). Die `.pfb`-Schriftdateien von PDF.js
+werden dort nicht ausgeliefert. Sie werden nur für seltene PDFs ohne eingebettete Schriften gebraucht.
+
 ## Am PC starten
 
 Voraussetzung: [Node.js](https://nodejs.org) ab Version 20.12.
@@ -85,6 +100,9 @@ dein Tarif erlaubt (z. B. 60).
   liegt nur dort und kommt nie in den Browser.
 - Der Server prüft den Zugangscode zeitkonstant, begrenzt Anfragen pro IP und Anfragegröße und speichert nichts.
 - Die Sicherungsdatei enthält deinen Zugangscode nicht.
+- Als Claude-Artefakt liegt der Fortschritt in deinem privaten Bereich der App in deinem Claude-Konto
+  (`data/users/<deine ID>`). Andere, mit denen du die App teilst, sehen ihn nicht. Zugangscode und Server-Adresse
+  werden dort nie gespeichert.
 
 ## Für Entwickler
 

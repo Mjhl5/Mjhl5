@@ -293,6 +293,14 @@ export async function detectAi(getSettings: () => Settings): Promise<void> {
     if (settings.aiMode === "artifact") {
       return set({ state: "unavailable", provider: null, message: "Claude ist hier nicht verfügbar (die App läuft nicht als Claude-Artefakt)." });
     }
+    // Inside an artifact there is no server at the page's own address: only ask one that was set explicitly.
+    if (inArtifact() && !settings.serverUrl.trim()) {
+      return set({
+        state: "unavailable",
+        provider: null,
+        message: "Die KI über dein Claude-Konto ist gerade nicht erreichbar (bist du angemeldet?). Die eingebauten Lerninhalte funktionieren trotzdem vollständig.",
+      });
+    }
   }
   const health = await checkServer(settings);
   if (!health) {
