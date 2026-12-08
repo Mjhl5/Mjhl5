@@ -6,15 +6,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "node server/server.ts --api-only",
+    "dev:api": "node server/server.js --api-only",
     "build": "tsc -b && vite build",
-    "start": "node server/server.ts",
+    "start": "node server/server.js",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b"
   },
   "engines": {
-    "node": ">=22.18"
+    "node": ">=20.12"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
