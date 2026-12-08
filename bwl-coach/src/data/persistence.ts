@@ -40,7 +40,11 @@ export const localPersistence: Persistence = {
     }
   },
   async clear() {
-    localStorage.removeItem(KEY);
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* storage unavailable (e.g. blocked in an embedded view) */
+    }
   },
 };
 

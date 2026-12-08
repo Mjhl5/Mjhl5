@@ -82,6 +82,8 @@ export type AppStore = PersistedState & Actions;
 
 let persistence: Persistence = localPersistence;
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let lastChangeAt = 0;
+let hadSavedState = false;
 
 function snapshot(s: AppStore): PersistedState {
   return {
@@ -94,7 +96,26 @@ function snapshot(s: AppStore): PersistedState {
     exams: s.exams,
     chat: s.chat,
     lessons: s.lessons,
+    savedAt: lastChangeAt,
   };
+}
+
+/** The current state as it is saved (also used by the Claude-account sync). */
+export function currentSnapshot(): PersistedState {
+  return snapshot(useStore.getState());
+}
+
+/** Whether this device had a saved state at start, and when the state last changed. */
+export function saveInfo() {
+  return { hadSavedState, savedAt: lastChangeAt };
+}
+
+/** Replace the state with a copy from elsewhere (e.g. the Claude account) and keep that copy's time stamp. */
+export function applyExternalState(s: PersistedState) {
+  const { accessCode, serverUrl } = useStore.getState().settings;
+  useStore.setState({ ...migrate({ ...s, settings: { ...s.settings, accessCode, serverUrl } }) });
+  lastChangeAt = s.savedAt ?? Date.now();
+  scheduleSave();
 }
 
 function scheduleSave() {
@@ -158,6 +179,7 @@ export function migrate(loaded: PersistedState): PersistedState {
 export const useStore = create<AppStore>()((set, get) => {
   const mut = (fn: (s: AppStore) => Partial<AppStore>) => {
     set((s) => fn(s));
+    lastChangeAt = Date.now();
     scheduleSave();
   };
 
@@ -171,6 +193,8 @@ export const useStore = create<AppStore>()((set, get) => {
     async hydrate(p) {
       if (p) persistence = p;
       const loaded = await persistence.load();
+      hadSavedState = !!loaded;
+      lastChangeAt = loaded?.savedAt ?? (loaded ? 1 : 0);
       if (loaded) set({ ...migrate(loaded), hydrated: true });
       else set({ hydrated: true });
     },

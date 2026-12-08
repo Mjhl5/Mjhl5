@@ -1,4 +1,4 @@
-import { memo, useEffect, useState, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { create } from "zustand";
 import { renderMarkdown } from "../lib/markdown";
 import { Icon } from "./Icon";
@@ -162,4 +162,82 @@ export function useDelayed(flag: boolean, ms = 250) {
     return () => clearTimeout(t);
   }, [flag, ms]);
   return v;
+}
+
+// ------------------------------------------------------------ in-app dialogs
+// Browser dialogs (confirm/alert) are blocked inside embedded views such as a Claude artifact,
+// so the app uses its own. confirmDialog resolves true for "OK", false for cancel/Escape/backdrop.
+
+interface DialogRequest {
+  id: number;
+  message: string;
+  okLabel: string;
+  cancelLabel: string | null;
+  danger: boolean;
+  resolve: (ok: boolean) => void;
+}
+interface DialogState {
+  queue: DialogRequest[];
+  open: (r: Omit<DialogRequest, "id">) => void;
+  close: (id: number, ok: boolean) => void;
+}
+let dialogId = 0;
+const useDialogs = create<DialogState>()((set, get) => ({
+  queue: [],
+  open: (r) => set((s) => ({ queue: [...s.queue, { ...r, id: ++dialogId }] })),
+  close: (id, ok) => {
+    const r = get().queue.find((d) => d.id === id);
+    set((s) => ({ queue: s.queue.filter((d) => d.id !== id) }));
+    r?.resolve(ok);
+  },
+}));
+
+export function confirmDialog(message: string, opts: { okLabel?: string; cancelLabel?: string; danger?: boolean } = {}): Promise<boolean> {
+  return new Promise((resolve) =>
+    useDialogs.getState().open({ message, okLabel: opts.okLabel ?? "OK", cancelLabel: opts.cancelLabel ?? "Abbrechen", danger: !!opts.danger, resolve }),
+  );
+}
+
+export function alertDialog(message: string): Promise<void> {
+  return new Promise((resolve) => useDialogs.getState().open({ message, okLabel: "OK", cancelLabel: null, danger: false, resolve: () => resolve() }));
+}
+
+export function Dialogs() {
+  const current = useDialogs((s) => s.queue[0]);
+  const close = useDialogs((s) => s.close);
+  const okRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!current) return;
+    const prev = document.activeElement as HTMLElement | null;
+    okRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close(current.id, false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      prev?.focus?.();
+    };
+  }, [current, close]);
+  if (!current) return null;
+  return (
+    <div className="dialog-backdrop" role="presentation" onClick={() => close(current.id, false)}>
+      <div className="dialog" role={current.cancelLabel ? "alertdialog" : "dialog"} aria-modal="true" aria-labelledby="dlg-msg" onClick={(e) => e.stopPropagation()}>
+        <p id="dlg-msg">{current.message}</p>
+        <div className="row" style={{ justifyContent: "flex-end", gap: 8 }}>
+          {current.cancelLabel && (
+            <button className="btn ghost" type="button" onClick={() => close(current.id, false)}>
+              {current.cancelLabel}
+            </button>
+          )}
+          <button ref={okRef} className={"btn " + (current.danger ? "danger" : "primary")} type="button" onClick={() => close(current.id, true)}>
+            {current.okLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }

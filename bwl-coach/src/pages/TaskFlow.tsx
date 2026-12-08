@@ -10,7 +10,7 @@ import { ExampleView, ExplanationView } from "../components/LessonViews";
 import { QuizRunner } from "../components/QuizRunner";
 import { SolutionView } from "../components/SolutionView";
 import { StepSolver } from "../components/StepSolver";
-import { Callout, Md, Spinner, Thinking } from "../components/ui";
+import { Callout, confirmDialog, Md, Spinner, Thinking } from "../components/ui";
 import { areaName, AREA_BY_ID } from "../content/areas";
 import { useStore } from "../data/store";
 import type { ChatMessage, GuidedStep, QuizQuestion, Task, TaskProgress, WorkedExample } from "../data/types";
@@ -509,8 +509,8 @@ function TaskFlow({ wsId, task, wsTitle, siblings, startStep }: { wsId: string; 
                 </button>
                 <button
                   className="btn ghost"
-                  onClick={() => {
-                    if (confirm("Musterlösung jetzt anzeigen? Die Aufgabe zählt dann als „mit Hilfe gelöst“.")) {
+                  onClick={async () => {
+                    if (await confirmDialog("Musterlösung jetzt anzeigen? Die Aufgabe zählt dann als „mit Hilfe gelöst“.", { okLabel: "Anzeigen" })) {
                       setProgress({ solutionRevealed: true }, "mit-hilfe");
                       logActivity({ kind: "step", topicId: topic.id, label: `Musterlösung angesehen: ${task.number}` });
                     }

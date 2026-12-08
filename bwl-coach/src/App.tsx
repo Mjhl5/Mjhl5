@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useAi } from "./ai/provider";
 import { Icon } from "./components/Icon";
-import { Spinner, Toasts } from "./components/ui";
+import { Dialogs, Spinner, Toasts } from "./components/ui";
 import { dueMistakes, useStore } from "./data/store";
 import { Dashboard } from "./pages/Dashboard";
 import { href, paths, useRoute, type Route } from "./router";
@@ -172,6 +172,7 @@ export function App() {
         </div>
       )}
       <Toasts />
+      <Dialogs />
     </div>
   );
 }

@@ -244,4 +244,6 @@ export interface PersistedState {
   exams: ExamResult[];
   chat: ChatMessage[];
   lessons: Record<string, TopicLesson>;
+  /** When the state last changed (ms). Decides which copy wins when two copies meet (browser vs. Claude account). */
+  savedAt?: number;
 }

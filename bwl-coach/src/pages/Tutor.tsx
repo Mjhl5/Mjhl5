@@ -1,5 +1,6 @@
 import { ChatPanel } from "../components/ChatPanel";
 import { Icon } from "../components/Icon";
+import { confirmDialog } from "../components/ui";
 import { useStore } from "../data/store";
 
 export function TutorPage() {
@@ -13,7 +14,7 @@ export function TutorPage() {
           <p>Frag alles zu BWL – dein Tutor erklärt Schritt für Schritt, mit Beispielen und Rückfragen.</p>
         </div>
         {chat.length > 0 && (
-          <button className="btn ghost" onClick={() => confirm("Gespräch löschen?") && setChat([])}>
+          <button className="btn ghost" onClick={async () => (await confirmDialog("Gespräch löschen?", { okLabel: "Löschen", danger: true })) && setChat([])}>
             <Icon name="trash" size={18} /> Neues Gespräch
           </button>
         )}

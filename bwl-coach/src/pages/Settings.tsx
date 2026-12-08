@@ -1,11 +1,17 @@
 // Settings: profile, theme, learning level, AI connection (with access code), data export/import/reset.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { detectAi, inArtifact, useAi } from "../ai/provider";
 import { Icon } from "../components/Icon";
-import { Callout, Seg, toast } from "../components/ui";
+import { alertDialog, Callout, confirmDialog, copyText, Seg, toast } from "../components/ui";
+import { useSync } from "../data/artifactSync";
+import { isFramed } from "../lib/embed";
 import { exportState } from "../data/persistence";
 import { useStore } from "../data/store";
 import type { PersistedState, Settings } from "../data/types";
+
+interface DownloadsCap {
+  save(req: { filename: string; data: Blob | string }): Promise<unknown>;
+}
 
 export function SettingsPage() {
   const settings = useStore((s) => s.settings);
@@ -17,6 +23,18 @@ export function SettingsPage() {
   const [code, setCode] = useState(settings.accessCode);
   const [url, setUrl] = useState(settings.serverUrl);
   const fileRef = useRef<HTMLInputElement>(null);
+  const art = inArtifact();
+  const sync = useSync();
+  const showServer = !art || settings.aiMode === "server";
+  // In a Claude artifact files are saved through the platform (asked for early, so a click can save at once).
+  const downloads = useRef<DownloadsCap | null>(null);
+  useEffect(() => {
+    if (!art) return;
+    void (window.claude?.use("downloads") as Promise<DownloadsCap | null> | undefined)?.then(
+      (d) => (downloads.current = d ?? null),
+      () => (downloads.current = null),
+    );
+  }, [art]);
 
   const recheck = () => void detectAi(() => useStore.getState().settings);
   // "Verbindung testen" also saves a code or address that was typed but not saved yet.
@@ -32,24 +50,43 @@ export function SettingsPage() {
     if (recheckAi) setTimeout(recheck, 0);
   };
 
-  const doExport = () => {
+  const doExport = async () => {
     const blob = exportState(useStore.getState());
+    const filename = `bwl-coach-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
+    if (downloads.current) {
+      try {
+        await downloads.current.save({ filename, data: blob });
+        toast("Sicherung gespeichert");
+      } catch (e) {
+        const code = (e as { code?: string })?.code;
+        if (code === "declined") return;
+        if (code === "rate_limited") return toast("Bitte kurz warten und noch einmal tippen");
+        await copyBackup(blob);
+      }
+      return;
+    }
+    // Embedded views block normal downloads: offer the backup as text instead.
+    if (isFramed()) return copyBackup(blob);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `bwl-coach-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const copyBackup = async (blob: Blob) => {
+    await copyText(await blob.text());
+    void alertDialog("Herunterladen geht hier nicht. Die Sicherung wurde stattdessen kopiert: Füge sie in eine Notiz oder Textdatei ein und speichere sie als .json-Datei.");
   };
 
   const doImport = async (f: File) => {
     try {
       const data = JSON.parse(await f.text()) as PersistedState;
       if (!data || !Array.isArray(data.worksheets) || typeof data.settings !== "object") throw new Error("format");
-      if (!confirm("Sicherung laden? Dein aktueller Stand wird ersetzt.")) return;
+      if (!(await confirmDialog("Sicherung laden? Dein aktueller Stand wird ersetzt.", { okLabel: "Laden" }))) return;
       importState({ ...data, settings: { ...data.settings, accessCode: settings.accessCode } });
       toast("Sicherung geladen");
     } catch {
-      alert("Diese Datei ist keine gültige BWL-Coach-Sicherung.");
+      void alertDialog("Diese Datei ist keine gültige BWL-Coach-Sicherung.");
     }
   };
 
@@ -69,7 +106,7 @@ export function SettingsPage() {
       <div className="page-head">
         <div>
           <h1>Einstellungen</h1>
-          <p>Alles wird nur auf diesem Gerät gespeichert.</p>
+          <p>{art && sync.state === "on" ? "Dein Fortschritt wird privat in deinem Claude-Konto gespeichert." : "Alles wird nur auf diesem Gerät gespeichert."}</p>
         </div>
       </div>
 
@@ -129,38 +166,45 @@ export function SettingsPage() {
               ]}
             />
           </div>
-          <div className="field">
-            <label htmlFor="st-code">Zugangscode</label>
-            <div className="row" style={{ flexWrap: "nowrap" }}>
-              <input
-                id="st-code"
-                className="input"
-                type="password"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && set({ accessCode: code.trim() }, true)}
-                autoComplete="current-password"
-                placeholder="Den Code aus APP_ACCESS_CODE"
-              />
-              <button className="btn" onClick={() => set({ accessCode: code.trim() }, true)}>
-                Speichern
-              </button>
+          {art && settings.aiMode !== "server" && (
+            <p className="small muted">Hier in Claude nutzt die App dein Claude-Konto. Du brauchst keinen Schlüssel und keinen Zugangscode.</p>
+          )}
+          {showServer && (
+            <div className="field">
+              <label htmlFor="st-code">Zugangscode</label>
+              <div className="row" style={{ flexWrap: "nowrap" }}>
+                <input
+                  id="st-code"
+                  className="input"
+                  type="password"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && set({ accessCode: code.trim() }, true)}
+                  autoComplete="current-password"
+                  placeholder="Den Code aus APP_ACCESS_CODE"
+                />
+                <button className="btn" onClick={() => set({ accessCode: code.trim() }, true)}>
+                  Speichern
+                </button>
+              </div>
+              <span className="hint">Schützt deinen Server, damit niemand sonst auf deine Kosten die KI nutzt.</span>
             </div>
-            <span className="hint">Schützt deinen Server, damit niemand sonst auf deine Kosten die KI nutzt.</span>
-          </div>
+          )}
           <details>
             <summary className="small muted" style={{ cursor: "pointer" }}>
               Erweitert
             </summary>
-            <div className="field" style={{ marginTop: 10 }}>
-              <label htmlFor="st-url">Server-Adresse (leer = diese Seite)</label>
-              <div className="row" style={{ flexWrap: "nowrap" }}>
-                <input id="st-url" className="input" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://mein-bwl-coach.vercel.app" inputMode="url" />
-                <button className="btn" onClick={() => set({ serverUrl: url.trim() }, true)}>
-                  Speichern
-                </button>
+            {showServer && (
+              <div className="field" style={{ marginTop: 10 }}>
+                <label htmlFor="st-url">Server-Adresse (leer = diese Seite)</label>
+                <div className="row" style={{ flexWrap: "nowrap" }}>
+                  <input id="st-url" className="input" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://mein-bwl-coach.vercel.app" inputMode="url" />
+                  <button className="btn" onClick={() => set({ serverUrl: url.trim() }, true)}>
+                    Speichern
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
             <div className="field">
               <span className="label">Gründlichkeit der KI</span>
               <Seg
@@ -180,32 +224,45 @@ export function SettingsPage() {
               <Icon name="refresh" size={16} /> Verbindung testen
             </button>
           </div>
-          <div style={{ marginTop: 14 }}>
-            <Callout title="So richtest du die KI ein" icon="info">
-              <ol className="small" style={{ margin: 0, paddingLeft: "1.2em" }}>
-                <li>
-                  Die App auf Vercel (kostenlos) oder lokal mit <code>npm start</code> betreiben – Anleitung in der README.
-                </li>
-                <li>
-                  Am eigenen PC: einmal <code>ant auth login</code> ausführen und den Server neu starten. Auf Vercel: <code>ANTHROPIC_API_KEY</code> und einen
-                  selbst gewählten <code>APP_ACCESS_CODE</code> eintragen.
-                </li>
-                <li>Hier den gleichen Zugangscode eingeben (lokal am PC nicht nötig) – fertig.</li>
-              </ol>
-              <p className="small" style={{ margin: "8px 0 0" }}>
-                Ohne KI funktionieren die eingebauten Aufgaben (Übung 12 + 13) und alle LG-5-Themen trotzdem vollständig.
-              </p>
-            </Callout>
-          </div>
+          {showServer && (
+            <div style={{ marginTop: 14 }}>
+              <Callout title="So richtest du die KI ein" icon="info">
+                <ol className="small" style={{ margin: 0, paddingLeft: "1.2em" }}>
+                  <li>
+                    Die App auf Vercel (kostenlos) oder lokal mit <code>npm start</code> betreiben – Anleitung in der README.
+                  </li>
+                  <li>
+                    Am eigenen PC: einmal <code>ant auth login</code> ausführen und den Server neu starten. Auf Vercel: <code>ANTHROPIC_API_KEY</code> und einen
+                    selbst gewählten <code>APP_ACCESS_CODE</code> eintragen.
+                  </li>
+                  <li>Hier den gleichen Zugangscode eingeben (lokal am PC nicht nötig) – fertig.</li>
+                </ol>
+                <p className="small" style={{ margin: "8px 0 0" }}>
+                  Ohne KI funktionieren die eingebauten Aufgaben (Übung 12 + 13) und alle LG-5-Themen trotzdem vollständig.
+                </p>
+              </Callout>
+            </div>
+          )}
         </div>
 
         <div className="card">
           <h2>💾 Daten</h2>
-          <p className="small muted">
-            Dein Fortschritt liegt nur in diesem Browser. Mit einer Sicherung kannst du ihn auf ein anderes Gerät mitnehmen (z. B. vom PC aufs iPhone).
-          </p>
+          {art && sync.state !== "off" ? (
+            <p className="small muted">
+              {sync.state === "on"
+                ? "✅ Dein Fortschritt wird privat in deinem Claude-Konto gespeichert. Nur du siehst ihn, auch in der Claude-App auf dem iPhone."
+                : sync.state === "loading"
+                  ? "⏳ Dein Claude-Speicher wird geladen …"
+                  : "⚠️ " + sync.note}
+              {sync.state === "on" && sync.note && <><br />{sync.note}</>}
+            </p>
+          ) : (
+            <p className="small muted">
+              Dein Fortschritt liegt nur in diesem Browser. Mit einer Sicherung kannst du ihn auf ein anderes Gerät mitnehmen (z. B. vom PC aufs iPhone).
+            </p>
+          )}
           <div className="row">
-            <button className="btn" onClick={doExport}>
+            <button className="btn" onClick={() => void doExport()}>
               <Icon name="download" size={18} /> Sicherung herunterladen
             </button>
             <button className="btn" onClick={() => fileRef.current?.click()}>
@@ -224,10 +281,10 @@ export function SettingsPage() {
             />
           </div>
           <div className="row" style={{ marginTop: 14 }}>
-            <button className="btn ghost danger" onClick={() => confirm("Fortschritt zurücksetzen? Deine Uploads bleiben erhalten.") && (resetProgress(), toast("Fortschritt zurückgesetzt"))}>
+            <button className="btn ghost danger" onClick={async () => (await confirmDialog("Fortschritt zurücksetzen? Deine Uploads bleiben erhalten.", { okLabel: "Zurücksetzen", danger: true })) && (resetProgress(), toast("Fortschritt zurückgesetzt"))}>
               Fortschritt zurücksetzen
             </button>
-            <button className="btn ghost danger" onClick={() => confirm("Wirklich ALLES löschen (Uploads, Fortschritt, Einstellungen)?") && (resetAll(), toast("Alles gelöscht"))}>
+            <button className="btn ghost danger" onClick={async () => (await confirmDialog("Wirklich ALLES löschen (Uploads, Fortschritt, Einstellungen)?", { okLabel: "Alles löschen", danger: true })) && (resetAll(), toast("Alles gelöscht"))}>
               Alles löschen
             </button>
           </div>
@@ -236,9 +293,18 @@ export function SettingsPage() {
         <div className="card">
           <h2>🔒 Datenschutz</h2>
           <ul className="small" style={{ margin: 0, paddingLeft: "1.2em" }}>
-            <li>Kein Konto, keine Werbung, kein Tracking. Alle Daten bleiben auf deinem Gerät.</li>
-            <li>Nur wenn du die KI nutzt, werden die nötigen Texte/Bilder an die KI geschickt (über deinen Server, verschlüsselt). Der Server speichert nichts.</li>
-            <li>Der API-Schlüssel liegt nur auf dem Server – nie im Browser.</li>
+            {art ? (
+              <>
+                <li>Keine Werbung, kein Tracking. Dein Fortschritt liegt in deinem privaten Bereich dieser App in deinem Claude-Konto – auch wer dir die App teilt, kann ihn nicht sehen.</li>
+                <li>Nur wenn du die KI nutzt, werden die nötigen Texte/Bilder an Claude geschickt – über dein eigenes Konto.</li>
+              </>
+            ) : (
+              <>
+                <li>Kein Konto, keine Werbung, kein Tracking. Alle Daten bleiben auf deinem Gerät.</li>
+                <li>Nur wenn du die KI nutzt, werden die nötigen Texte/Bilder an die KI geschickt (über deinen Server, verschlüsselt). Der Server speichert nichts.</li>
+                <li>Der API-Schlüssel liegt nur auf dem Server – nie im Browser.</li>
+              </>
+            )}
             <li>Lade keine Dokumente mit fremden persönlichen Daten hoch.</li>
           </ul>
         </div>

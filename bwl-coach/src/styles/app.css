@@ -340,6 +340,31 @@ p {
   margin: 0 auto 10px;
 }
 
+/* in-app confirm / alert (browser dialogs are blocked in embedded views) */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.5);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+  width: min(420px, 100%);
+}
+.dialog p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
 /* ------------------------------------------------------------ primitives */
 .page-head {
   display: flex;

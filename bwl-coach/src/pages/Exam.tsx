@@ -5,7 +5,7 @@ import { useAi } from "../ai/provider";
 import { aiExam, aiExamGrade, type ExamQuestion } from "../ai/tutor";
 import { AnswerInput } from "../components/Answer";
 import { Icon } from "../components/Icon";
-import { Callout, Md, Thinking } from "../components/ui";
+import { Callout, confirmDialog, Md, Thinking } from "../components/ui";
 import { normalizeArea } from "../content/areas";
 import { TOPIC_BY_ID, TOPICS } from "../content/lg5/topics";
 import { useStore } from "../data/store";
@@ -119,7 +119,7 @@ export function ExamPage() {
 
   const submit = async (timeUp = false) => {
     if (phase !== "running") return;
-    if (!timeUp && answers.some((a) => !a.trim()) && !confirm("Es sind noch Fragen offen. Trotzdem abgeben?")) return;
+    if (!timeUp && answers.some((a) => !a.trim()) && !(await confirmDialog("Es sind noch Fragen offen. Trotzdem abgeben?", { okLabel: "Abgeben" }))) return;
     setPhase("grading");
     const res: Graded[] = [];
     const textItems: { index: number; question: string; modelAnswer: string; keywords: string[]; answer: string; maxPoints: number }[] = [];

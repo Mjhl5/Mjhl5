@@ -2,13 +2,14 @@
 // (learning mode, worksheet mode, printable solution sheet, editing recognised tasks).
 import { useState } from "react";
 import { Icon } from "../components/Icon";
-import { Callout, copyText, Empty, Md, Progress, Seg } from "../components/ui";
+import { Callout, confirmDialog, copyText, Empty, Md, Progress, Seg } from "../components/ui";
 import { AREA_BY_ID, AREAS, areaName } from "../content/areas";
 import { aiReady } from "../ai/provider";
 import { offlineBreakEvenPlan } from "../content/lg5/fromText";
 import { matchBuiltinTopic } from "../content/lg5/topics";
 import { emptyProgress } from "../content/lg5/worksheet";
 import { useStore } from "../data/store";
+import { isFramed } from "../lib/embed";
 import type { AreaId, Task, Worksheet } from "../data/types";
 import { uid } from "../lib/id";
 import { builtinLessonFor } from "../upload/toWorksheet";
@@ -68,7 +69,7 @@ export function WorksheetList() {
                     {!ws.builtIn && (
                       <button
                         className="btn sm ghost danger"
-                        onClick={() => confirm(`„${ws.title}“ wirklich löschen? Dein Fortschritt bei diesen Aufgaben geht verloren.`) && removeWorksheet(ws.id)}
+                        onClick={async () => (await confirmDialog(`„${ws.title}“ wirklich löschen? Dein Fortschritt bei diesen Aufgaben geht verloren.`, { okLabel: "Löschen", danger: true })) && removeWorksheet(ws.id)}
                         aria-label="Löschen"
                       >
                         <Icon name="trash" size={16} />
@@ -269,9 +270,11 @@ function SolutionSheet({ ws, showAll, onShowAll }: { ws: Worksheet; showAll: boo
         <button className="btn sm" onClick={() => copyText(all)} disabled={!visible.length}>
           <Icon name="copy" size={16} /> Alles kopieren
         </button>
-        <button className="btn sm" onClick={() => window.print()} disabled={!visible.length}>
-          <Icon name="print" size={16} /> Drucken / als PDF
-        </button>
+        {!isFramed() && (
+          <button className="btn sm" onClick={() => window.print()} disabled={!visible.length}>
+            <Icon name="print" size={16} /> Drucken / als PDF
+          </button>
+        )}
       </div>
       <div className="card">
         <h2 className="print-only">{ws.title} – Lösungen</h2>
@@ -292,8 +295,8 @@ function SolutionSheet({ ws, showAll, onShowAll }: { ws: Worksheet; showAll: boo
           <p>Am meisten lernst du, wenn du sie zuerst selbst löst.</p>
           <button
             className="btn sm"
-            onClick={() => {
-              if (!confirm("Alle Lösungen anzeigen? Die noch offenen Aufgaben zählen dann als „mit Hilfe gelöst“.")) return;
+            onClick={async () => {
+              if (!(await confirmDialog("Alle Lösungen anzeigen? Die noch offenen Aufgaben zählen dann als „mit Hilfe gelöst“.", { okLabel: "Alle anzeigen" }))) return;
               for (const t of locked) updateTask(ws.id, t.id, (x) => ({ ...x, progress: { ...x.progress, solutionRevealed: true }, status: "mit-hilfe" }));
               onShowAll();
             }}
@@ -383,8 +386,8 @@ function TaskEditor({ ws, task, onClose }: { ws: Worksheet; task: Task; onClose:
         <span className="spacer" />
         <button
           className="btn ghost danger"
-          onClick={() => {
-            if (confirm(`Aufgabe ${task.number} löschen?`)) {
+          onClick={async () => {
+            if (await confirmDialog(`Aufgabe ${task.number} löschen?`, { okLabel: "Löschen", danger: true })) {
               removeTask(ws.id, task.id);
               onClose();
             }

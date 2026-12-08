@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "katex/dist/katex.min.css";
 import "./styles/app.css";
 import { App } from "./App";
-import { detectAi } from "./ai/provider";
+import { detectAi, inArtifact } from "./ai/provider";
 import { flushSave, useStore } from "./data/store";
 import type { ThemePref } from "./data/types";
 
@@ -38,6 +38,9 @@ async function boot() {
       <App />
     </StrictMode>,
   );
+
+  // In a Claude artifact the progress is also kept in the viewer's private Claude storage (same on every device).
+  if (inArtifact()) void import("./data/artifactSync").then((m) => m.startArtifactSync());
 
   // Offline support / installable app. Not inside frames (e.g. Claude artifact viewer).
   if ("serviceWorker" in navigator && window.top === window.self && import.meta.env.PROD) {
