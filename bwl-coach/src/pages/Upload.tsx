@@ -13,7 +13,8 @@ import { uid } from "../lib/id";
 import { href, navigate, paths } from "../router";
 import { fileKind, prepareImage, readDocx, readTextFile, type FileKind } from "../upload/files";
 import { formatPageRange, openPdf, parsePageRange, type PdfFile } from "../upload/pdf";
-import { splitTextIntoTasks, worksheetFromExtraction } from "../upload/toWorksheet";
+import { worksheetFromExtraction } from "../upload/toWorksheet";
+import { cleanFileTitle, splitOffline } from "../upload/offlineSplit";
 
 interface Item {
   id: string;
@@ -37,7 +38,7 @@ export function UploadPage() {
   const [phase, setPhase] = useState<Phase>("select");
   const [progress, setProgress] = useState({ done: 0, total: 0, preview: "", label: "" });
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ ex: Extraction; source: string; include: boolean[] } | null>(null);
+  const [result, setResult] = useState<{ ex: Extraction; source: string; include: boolean[]; offline: boolean } | null>(null);
   const [over, setOver] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const camInput = useRef<HTMLInputElement>(null);
@@ -146,6 +147,7 @@ export function UploadPage() {
     try {
       const pages = await collectPages();
       let ex: Extraction;
+      let include: boolean[] | null = null;
       if (aiOk) {
         ex = await aiExtract(pages, {
           sourceLabel: sourceLabel(),
@@ -157,16 +159,19 @@ export function UploadPage() {
       } else {
         const all = pages.map((p) => p.text).join("\n\n").trim();
         if (!all) throw new Error("Ohne KI kann ich Fotos nicht lesen. Verbinde die KI in den Einstellungen oder füge den Aufgabentext ein.");
-        const tasks = splitTextIntoTasks(all);
+        const split = splitOffline(all);
+        const notes = ["Ohne KI erkannt: Die Aufgaben wurden anhand von Überschriften wie „Übungsaufgabe 12“, „4.“ oder „a)“ getrennt. Theorie-Abschnitte und abgedruckte Lösungen habe ich weggelassen, Beispiele aus dem Skript sind nicht angehakt. Bitte prüfe die Aufteilung."];
+        if (split.knownBuiltin) notes.unshift("Übung 12 und 13 aus LG 5 sind schon fertig eingebaut – mit Schritt-für-Schritt-Hilfe auch ohne KI. Du findest sie unter „Aufgaben“.");
         ex = {
-          title: items[0]?.file.name.replace(/\.[^.]+$/, "") || "Eingefügte Aufgaben",
+          title: items[0] ? cleanFileTitle(items[0].file.name) : "Eingefügte Aufgaben",
           subject: "",
-          area: tasks[0]?.area ?? "sonstiges",
-          notes: ["Ohne KI erkannt: Die Aufgaben wurden anhand von Überschriften wie „Aufgabe 1“ oder „a)“ getrennt. Bitte prüfe die Aufteilung."],
+          area: split.tasks[0]?.area ?? "sonstiges",
+          notes,
           unreadable: [],
           questions: [],
-          tasks,
+          tasks: split.tasks,
         };
+        include = split.include;
       }
       if (!ex.tasks.length) {
         throw new Error(
@@ -175,7 +180,7 @@ export function UploadPage() {
             "Ich habe keine Aufgaben gefunden. Prüfe, ob du die richtigen Seiten ausgewählt hast, oder füge den Aufgabentext direkt ein.",
         );
       }
-      setResult({ ex, source: sourceLabel(), include: ex.tasks.map(() => true) });
+      setResult({ ex, source: sourceLabel(), include: include ?? ex.tasks.map(() => true), offline: !aiOk });
       setPhase("review");
     } catch (e) {
       if (e instanceof AiError && e.code === "cancelled") setError("Abgebrochen.");
@@ -187,7 +192,7 @@ export function UploadPage() {
   const save = () => {
     if (!result) return;
     const ex: Extraction = { ...result.ex, tasks: result.ex.tasks.filter((_, i) => result.include[i]) };
-    const ws = worksheetFromExtraction(ex, result.source);
+    const ws = worksheetFromExtraction(ex, result.source, result.offline);
     addWorksheet(ws);
     navigate(paths.worksheet(ws.id));
   };

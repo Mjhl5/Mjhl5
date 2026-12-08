@@ -175,7 +175,7 @@ export const TOPICS: BuiltinTopic[] = [
     example: G.exampleGewinnschwelle,
     quiz: makeQuiz("gewinnschwelle"),
     practice: G.practiceGewinnschwelle,
-    aliases: ["gewinnschwelle", "break even", "break-even", "nutzschwelle", "kritische punkte", "kritische menge"],
+    aliases: ["gewinnschwelle", "break even", "break-even", "nutzschwelle", "kritische punkte", "kritische menge", "schnittpunkt", "kosten zu decken", "kosten decken"],
   },
   {
     id: "gewinnmaximum",
@@ -240,6 +240,7 @@ export const TOPIC_BY_ID: Record<string, BuiltinTopic> = Object.fromEntries(TOPI
 export function matchBuiltinTopic(name: string): BuiltinTopic | null {
   const n = name
     .toLowerCase()
+    .replace(/\s+/g, " ")
     .replace(/ä/g, "ae")
     .replace(/ö/g, "oe")
     .replace(/ü/g, "ue")

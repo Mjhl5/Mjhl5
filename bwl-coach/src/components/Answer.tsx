@@ -137,7 +137,7 @@ export function FeedbackBox({ result, modelAnswer, explanation }: { result: Grad
   return (
     <div className={"callout " + tone} role="status" aria-live="polite">
       <div className="callout-title">{title}</div>
-      {result.feedback && <Md text={result.feedback} />}
+      {result.feedback && result.feedback.replace(/[!.\s]/g, "") !== "Richtig" && <Md text={result.feedback.replace(/^Richtig!\s*/, "")} />}
       {result.correction && result.verdict !== "correct" && (
         <div style={{ marginTop: 6 }}>
           <b>So wäre es richtig:</b> <Md text={result.correction} />

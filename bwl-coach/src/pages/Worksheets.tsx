@@ -4,11 +4,14 @@ import { useState } from "react";
 import { Icon } from "../components/Icon";
 import { Callout, copyText, Empty, Md, Progress, Seg } from "../components/ui";
 import { AREA_BY_ID, AREAS, areaName } from "../content/areas";
+import { aiReady } from "../ai/provider";
+import { offlineBreakEvenPlan } from "../content/lg5/fromText";
 import { matchBuiltinTopic } from "../content/lg5/topics";
 import { emptyProgress } from "../content/lg5/worksheet";
 import { useStore } from "../data/store";
 import type { AreaId, Task, Worksheet } from "../data/types";
 import { uid } from "../lib/id";
+import { builtinLessonFor } from "../upload/toWorksheet";
 import { markdownToPlain } from "../lib/markdown";
 import { relTime } from "../lib/format";
 import { href, navigate, paths } from "../router";
@@ -303,6 +306,20 @@ function SolutionSheet({ ws, showAll, onShowAll }: { ws: Worksheet; showAll: boo
   );
 }
 
+/**
+ * Text or topic changed → content made for the old text is dropped. Built-in topic content stays; without AI,
+ * break-even style tasks get new guided steps from the numbers in the new text.
+ */
+function freshContent(taskId: string, statement: string, context: string, topicId: string | null): Pick<Task, "lesson" | "chart" | "progress" | "status"> {
+  const lesson = builtinLessonFor(topicId, 1);
+  const plan = aiReady() ? null : offlineBreakEvenPlan(taskId, statement, context);
+  if (plan) {
+    lesson.steps = plan.steps;
+    lesson.solution = plan.solution;
+  }
+  return { lesson, chart: plan?.chart ?? null, progress: emptyProgress(), status: "neu" };
+}
+
 function TaskEditor({ ws, task, onClose }: { ws: Worksheet; task: Task; onClose: () => void }) {
   const updateTask = useStore((s) => s.updateTask);
   const removeTask = useStore((s) => s.removeTask);
@@ -316,8 +333,7 @@ function TaskEditor({ ws, task, onClose }: { ws: Worksheet; task: Task; onClose:
       topicId: match ? match.id : null,
       area: match ? match.area : d.area,
       unclear: d.statement !== task.statement ? [] : t.unclear,
-      // text or topic changed → AI content must be prepared again
-      lesson: changedText ? {} : t.lesson,
+      ...(changedText ? freshContent(t.id, d.statement, d.context, match ? match.id : null) : {}),
     }));
     onClose();
   };

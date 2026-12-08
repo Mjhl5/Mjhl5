@@ -179,7 +179,7 @@ export function normExtraction(raw: unknown): Extraction {
   const r = rec(raw);
   const area = normalizeArea(s(r.area));
   return {
-    title: s(r.title, "Hochgeladenes Material"),
+    title: s(r.title).trim() || "Hochgeladenes Material",
     subject: s(r.subject),
     area,
     notes: sa(r.notes),

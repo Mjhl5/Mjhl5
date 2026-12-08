@@ -555,7 +555,7 @@ function NoContent({ aiMissing, onGenerate, what }: { aiMissing: boolean; onGene
     return (
       <Callout title="Dafür brauche ich die KI" icon="info">
         <p>
-          Für dieses Thema gibt es keine eingebauten Inhalte. Sobald die KI verbunden ist, erstellt sie {what} passend zu deiner Aufgabe.
+          Für diese Aufgabe gibt es keine eingebauten Inhalte. Sobald die KI verbunden ist, erstellt sie {what} passend zu deiner Aufgabe.
         </p>
         <a className="btn sm" href={href(paths.settings())}>
           KI einrichten

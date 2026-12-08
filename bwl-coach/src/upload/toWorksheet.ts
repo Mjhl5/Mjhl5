@@ -1,10 +1,10 @@
 // Turns recognised tasks into a worksheet. Tasks whose topic matches built-in content get the offline
 // explanation, example and quiz right away (no AI cost); everything else is prepared by the AI on demand.
 import type { Extraction, ExtractedTask } from "../ai/normalize";
-import { normalizeArea } from "../content/areas";
+import { offlineBreakEvenPlan } from "../content/lg5/fromText";
 import { matchBuiltinTopic, TOPIC_BY_ID } from "../content/lg5/topics";
 import { emptyProgress } from "../content/lg5/worksheet";
-import type { AreaId, Task, Worksheet } from "../data/types";
+import type { Task, Worksheet } from "../data/types";
 import { uid } from "../lib/id";
 
 export function builtinLessonFor(topicId: string | null, seed = 0): Task["lesson"] {
@@ -13,10 +13,21 @@ export function builtinLessonFor(topicId: string | null, seed = 0): Task["lesson
   return { explanation: tp.explanation, example: tp.example(seed), quiz: tp.quiz(seed) };
 }
 
-export function taskFromExtracted(t: ExtractedTask, worksheetId: string): Task {
+/**
+ * offline: no AI is connected, so break-even style tasks get guided steps computed from the numbers in
+ * their text right away. With AI the plan is generated for the exact wording of the task instead.
+ */
+export function taskFromExtracted(t: ExtractedTask, worksheetId: string, offline = false): Task {
   const match = matchBuiltinTopic(`${t.topicName} ${t.title}`);
+  const id = uid("t-");
+  const plan = offline ? offlineBreakEvenPlan(id, t.statement, t.context) : null;
+  const lesson = builtinLessonFor(match ? match.id : null, 1);
+  if (plan) {
+    lesson.steps = plan.steps;
+    lesson.solution = plan.solution;
+  }
   return {
-    id: uid("t-"),
+    id,
     worksheetId,
     number: t.number,
     title: t.title,
@@ -26,17 +37,17 @@ export function taskFromExtracted(t: ExtractedTask, worksheetId: string): Task {
     topicId: match ? match.id : null,
     topicName: match ? match.name : t.topicName,
     kind: t.kind,
-    givens: t.givens,
+    givens: t.givens.length ? t.givens : (plan?.givens ?? []),
     unclear: t.unclear,
-    chart: t.chart,
+    chart: t.chart ?? plan?.chart ?? null,
     builtIn: false,
-    lesson: builtinLessonFor(match ? match.id : null, 1),
+    lesson,
     progress: emptyProgress(),
     status: "neu",
   };
 }
 
-export function worksheetFromExtraction(ex: Extraction, source: string): Worksheet {
+export function worksheetFromExtraction(ex: Extraction, source: string, offline = false): Worksheet {
   const id = uid("ws-");
   const notes = [
     ...ex.notes,
@@ -51,51 +62,6 @@ export function worksheetFromExtraction(ex: Extraction, source: string): Workshe
     source,
     builtIn: false,
     notes,
-    tasks: ex.tasks.map((t) => taskFromExtracted(t, id)),
+    tasks: ex.tasks.map((t) => taskFromExtracted(t, id, offline)),
   };
-}
-
-/**
- * Offline fallback (no AI): splits pasted text at "Aufgabe 3", "Übung 12.1", "3.)" or "a)" style headings.
- * Each block becomes a task; the topic is guessed from keywords.
- */
-export function splitTextIntoTasks(text: string): ExtractedTask[] {
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
-  const head = /^\s*((?:Aufgabe|Übung|Uebung|Ü)\s*\d+(?:[.,]\d+)*\s*[a-z]?\)?|\d+(?:\.\d+)*\s*[.)]|[a-h]\))\s*/i;
-  const blocks: { number: string; lines: string[] }[] = [];
-  let intro: string[] = [];
-  for (const line of lines) {
-    const m = line.match(head);
-    if (m && line.trim().length > 1) {
-      blocks.push({ number: m[1].replace(/[.)]\s*$/, "").trim(), lines: [line.slice(m[0].length)] });
-    } else if (blocks.length) {
-      blocks[blocks.length - 1].lines.push(line);
-    } else {
-      intro.push(line);
-    }
-  }
-  const context = intro.join("\n").trim();
-  if (!blocks.length) {
-    intro = [];
-    blocks.push({ number: "1", lines });
-  }
-  return blocks
-    .map((b, i) => {
-      const statement = b.lines.join("\n").trim();
-      const match = matchBuiltinTopic(statement);
-      const area: AreaId = match ? match.area : normalizeArea(statement);
-      return {
-        number: b.number || String(i + 1),
-        title: statement.split(/[.?!\n]/)[0].slice(0, 60) || `Aufgabe ${i + 1}`,
-        statement,
-        context: blocks.length > 1 ? context : "",
-        area,
-        topicName: match ? match.name : "Allgemeine BWL",
-        kind: /berechn|ermittl|rechne|bestimm/i.test(statement) ? ("rechnen" as const) : ("erklaeren" as const),
-        givens: [],
-        unclear: [],
-        chart: null,
-      };
-    })
-    .filter((t) => t.statement);
 }
