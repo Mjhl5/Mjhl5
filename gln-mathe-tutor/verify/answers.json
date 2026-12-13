@@ -1,0 +1,1637 @@
+{
+ "ila-1/1/a": {
+  "kind": "choice",
+  "options": [
+   "Der Graph von f schneidet die x-Achse.",
+   "Der Graph von f hat eine waagerechte Tangente (Hoch-, Tief- oder Sattelpunkt).",
+   "Der Graph von f ist dort am steilsten.",
+   "Der Graph von f schneidet die y-Achse."
+  ],
+  "correct": 1
+ },
+ "ila-1/1/b": {
+  "kind": "nums",
+  "values": [
+   -3,
+   0,
+   3
+  ],
+  "tol": 0.25
+ },
+ "ila-1/1/c": {
+  "kind": "choice",
+  "options": [
+   "Er schneidet sie (Vorzeichenwechsel von − nach +).",
+   "Er berührt sie nur (kein Vorzeichenwechsel)."
+  ],
+  "correct": 0
+ },
+ "ila-2/2.1.1/a": {
+  "kind": "choice",
+  "options": [
+   "einfache Nullstelle",
+   "doppelte Nullstelle",
+   "dreifache Nullstelle"
+  ],
+  "correct": 1
+ },
+ "ila-2/2.1.1/b": {
+  "kind": "choice",
+  "options": [
+   "$f(x) = a(x-3)(x-9,75)$",
+   "$f(x) = a(x-3)^2(x-9,75)$",
+   "$f(x) = a(x+3)^2(x+9,75)$",
+   "$f(x) = (x-3)^2(x-9,75)$"
+  ],
+  "correct": 1
+ },
+ "ila-2/2.1.1/c": {
+  "kind": "num",
+  "value": -0.017094017094017096,
+  "tol": 0.0003
+ },
+ "ila-2/2.1.1/d": {
+  "kind": "expr",
+  "expr": "x^2-6x+9",
+  "show": "x² − 6x + 9"
+ },
+ "ila-2/2.1.1/e": {
+  "kind": "expr",
+  "expr": "x^3-15.75x^2+67.5x-87.75",
+  "show": "x³ − 15,75x² + 67,5x − 87,75"
+ },
+ "ila-2/2.1.1/f": {
+  "kind": "num",
+  "value": -1.1538461538461537,
+  "tol": 0.002
+ },
+ "ila-2/2.1.2/a": {
+  "kind": "choice",
+  "options": [
+   "Alle Vorzeichen des Funktionsterms drehen sich um: −f(x)",
+   "x wird durch −x ersetzt: f(−x)",
+   "Nur das Absolutglied ändert das Vorzeichen"
+  ],
+  "correct": 0
+ },
+ "ila-2/2.1.2/b": {
+  "kind": "num",
+  "value": 2.5
+ },
+ "ila-2/2.2.1/a": {
+  "kind": "num",
+  "value": 2.5,
+  "tol": 0.1,
+  "unit": "m"
+ },
+ "ila-2/2.2.1/b": {
+  "kind": "num",
+  "value": 3,
+  "tol": 0.25
+ },
+ "ila-2/2.2.1/c": {
+  "kind": "num",
+  "value": 4,
+  "tol": 0.15,
+  "unit": "m"
+ },
+ "ila-2/2.2.1/d": {
+  "kind": "num",
+  "value": 9.3,
+  "tol": 0.15,
+  "unit": "m"
+ },
+ "ila-2/2.3.1/a": {
+  "kind": "num",
+  "value": 2.5
+ },
+ "ila-2/2.3.1/b": {
+  "kind": "choice",
+  "options": [
+   "Am Pfosten H (x = 0) ist das Dach 2,5 m hoch – das ist die Einfahrtshöhe.",
+   "Das Dach ist 2,5 m lang.",
+   "Das Dach steigt um 2,5 m pro Meter.",
+   "Das Dach ist an seiner höchsten Stelle 2,5 m hoch."
+  ],
+  "correct": 0
+ },
+ "ila-2/2.3.2/a": {
+  "kind": "choice",
+  "options": [
+   "d'(x) = 0",
+   "d''(x) = 0 (Wendestelle)",
+   "d(x) = 0"
+  ],
+  "correct": 1
+ },
+ "ila-2/2.3.2/b": {
+  "kind": "expr",
+  "expr": "2/39x^2-7/13x+15/13",
+  "show": "2/39 x² − 7/13 x + 15/13"
+ },
+ "ila-2/2.3.2/c": {
+  "kind": "expr",
+  "expr": "4/39x-7/13",
+  "show": "4/39 x − 7/13"
+ },
+ "ila-2/2.3.2/d": {
+  "kind": "num",
+  "value": 5.25
+ },
+ "ila-2/2.3.2/e": {
+  "kind": "num",
+  "value": 0.10256410256410256,
+  "tol": 0.002
+ },
+ "ila-2/2.3.3/a": {
+  "kind": "num",
+  "value": -0.25961538461538464,
+  "tol": 0.002
+ },
+ "ila-2/2.3.3/b": {
+  "kind": "num",
+  "value": 14.554,
+  "tol": 0.06,
+  "abs": true,
+  "unit": "°"
+ },
+ "ila-3/3.1/a": {
+  "kind": "nums",
+  "values": [
+   -2,
+   3
+  ]
+ },
+ "ila-3/3.1/b": {
+  "kind": "choice",
+  "options": [
+   "Nein – zwischen −2 und 3 liegt der Graph komplett unter der x-Achse.",
+   "Ja, bei x ≈ 2,4 schneidet der Graph die x-Achse."
+  ],
+  "correct": 0
+ },
+ "ila-3/3.1/c": {
+  "kind": "expr",
+  "expr": "-1/16x^4+1/4x^3+3/8x^2-7/2x",
+  "anti": true,
+  "show": "−1/16 x⁴ + 1/4 x³ + 3/8 x² − 7/2 x"
+ },
+ "ila-3/3.1/d": {
+  "kind": "num",
+  "value": -5.4375
+ },
+ "ila-3/3.1/e": {
+  "kind": "num",
+  "value": 5.5
+ },
+ "ila-3/3.1/f": {
+  "kind": "num",
+  "value": -10.9375
+ },
+ "ila-3/3.1/g": {
+  "kind": "num",
+  "value": 10.9375,
+  "area": true
+ },
+ "ila-3/3.2/a": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-3/3.2/b": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-3/3.2/c": {
+  "kind": "tf",
+  "correct": false
+ },
+ "ila-3/3.3/a": {
+  "kind": "num",
+  "value": 3.5
+ },
+ "ila-3/3.3/b": {
+  "kind": "expr",
+  "expr": "1/4x^3-3/4x^2-3/4x+1/2",
+  "show": "1/4 x³ − 3/4 x² − 3/4 x + 1/2"
+ },
+ "ila-4/4/a": {
+  "kind": "choice",
+  "options": [
+   "Nein, der Graph liegt komplett über der x-Achse (Tiefpunkte bei y ≈ 0,47).",
+   "Ja, bei x ≈ ±2."
+  ],
+  "correct": 0
+ },
+ "ila-4/4/b": {
+  "kind": "expr",
+  "expr": "1/40x^5-3/8x^3+3x",
+  "anti": true,
+  "show": "1/40 x⁵ − 3/8 x³ + 3x"
+ },
+ "ila-4/4/c": {
+  "kind": "num",
+  "value": 4.95
+ },
+ "ila-4/4/d": {
+  "kind": "num",
+  "value": -3.8
+ },
+ "ila-4/4/e": {
+  "kind": "num",
+  "value": 8.75,
+  "area": true
+ },
+ "ila-5/5.1/a": {
+  "kind": "nums",
+  "values": [
+   -3,
+   3
+  ]
+ },
+ "ila-5/5.1/b": {
+  "kind": "expr",
+  "expr": "-1/45x^5+2/3x^3-9x",
+  "anti": true,
+  "show": "−1/45 x⁵ + 2/3 x³ − 9x"
+ },
+ "ila-5/5.1/c": {
+  "kind": "num",
+  "value": -14.4
+ },
+ "ila-5/5.1/d": {
+  "kind": "num",
+  "value": 14.4
+ },
+ "ila-5/5.1/e": {
+  "kind": "num",
+  "value": -28.8
+ },
+ "ila-5/5.1/f": {
+  "kind": "num",
+  "value": 28.8,
+  "area": true
+ },
+ "ila-5/5.2/a": {
+  "kind": "choice",
+  "options": [
+   "Der Graph ist achsensymmetrisch zur y-Achse (nur gerade Exponenten).",
+   "Der Graph ist punktsymmetrisch zum Ursprung."
+  ],
+  "correct": 0
+ },
+ "ila-5/5.2/b": {
+  "kind": "num",
+  "value": -5.022222222222222
+ },
+ "ila-5/5.2/c": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-6/a/a": {
+  "kind": "expr",
+  "expr": "1/3x^3",
+  "anti": true,
+  "show": "1/3 x³ + C"
+ },
+ "ila-6/a/b": {
+  "kind": "nums",
+  "values": [
+   -1,
+   1
+  ]
+ },
+ "ila-6/a/c": {
+  "kind": "num",
+  "value": -0.3333333333333333
+ },
+ "ila-6/a/d": {
+  "kind": "num",
+  "value": 0.3333333333333333
+ },
+ "ila-6/b/a": {
+  "kind": "expr",
+  "expr": "-3/2x^2+4x",
+  "anti": true,
+  "show": "−3/2 x² + 4x + C₁"
+ },
+ "ila-6/b/b": {
+  "kind": "num",
+  "value": 0
+ },
+ "ila-6/b/c": {
+  "kind": "expr",
+  "expr": "-1/2x^3+2x^2",
+  "anti": true,
+  "show": "−1/2 x³ + 2x² + C₂"
+ },
+ "ila-6/b/d": {
+  "kind": "num",
+  "value": -2
+ },
+ "ila-7/7.1/a": {
+  "kind": "expr",
+  "expr": "6/5x^2-18/5",
+  "show": "6/5 x² − 18/5"
+ },
+ "ila-7/7.1/b": {
+  "kind": "expr",
+  "expr": "12/5x",
+  "show": "12/5 x"
+ },
+ "ila-7/7.1/c": {
+  "kind": "num",
+  "value": 0
+ },
+ "ila-7/7.1/d": {
+  "kind": "num",
+  "value": 0
+ },
+ "ila-7/7.1/e": {
+  "kind": "num",
+  "value": -3.6
+ },
+ "ila-7/7.1/f": {
+  "kind": "expr",
+  "expr": "-18/5x",
+  "show": "t(x) = −3,6x"
+ },
+ "ila-7/7.2/a": {
+  "kind": "num",
+  "value": -3.6
+ },
+ "ila-7/7.2/b": {
+  "kind": "num",
+  "value": 0.2777777777777778,
+  "tol": 0.003
+ },
+ "ila-7/7.2/c": {
+  "kind": "expr",
+  "expr": "5/18x",
+  "show": "n(x) = 5/18 x"
+ },
+ "ila-8/8.1.1/a": {
+  "kind": "tf",
+  "correct": false
+ },
+ "ila-8/8.1.1/b": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-8/8.1.1/c": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-8/8.1.1/d": {
+  "kind": "tf",
+  "correct": true
+ },
+ "ila-8/8.1.2/a": {
+  "kind": "num",
+  "value": -5
+ },
+ "ila-8/8.1.2/b": {
+  "kind": "num",
+  "value": -2
+ },
+ "ila-8/8.1.2/c": {
+  "kind": "num",
+  "value": 1
+ },
+ "ila-8/8.2.1/a": {
+  "kind": "choice",
+  "options": [
+   "h'(x) = −1/96 x² + 2ax",
+   "h'(x) = −1/288 x² + ax",
+   "h'(x) = −1/96 x² + 2a"
+  ],
+  "correct": 0
+ },
+ "ila-8/8.2.1/b": {
+  "kind": "num",
+  "value": 0.0625,
+  "tol": 0.001
+ },
+ "ila-8/8.2.2/a": {
+  "kind": "expr",
+  "expr": "-1/96x^2+1/8x",
+  "show": "−1/96 x² + 1/8 x"
+ },
+ "ila-8/8.2.2/b": {
+  "kind": "num",
+  "value": 0.3645833333333333,
+  "tol": 0.002
+ },
+ "ila-8/8.2.2/c": {
+  "kind": "num",
+  "value": 20.03,
+  "tol": 0.06,
+  "unit": "°"
+ },
+ "ila-8/8.2.3/a": {
+  "kind": "num",
+  "value": 2.53125,
+  "unit": "m"
+ },
+ "ila-8/8.2.3/b": {
+  "kind": "choice",
+  "options": [
+   "Ja, 2,53 m > 2 m – etwa 0,53 m darüber.",
+   "Nein, der Ball trifft die Mauer."
+  ],
+  "correct": 0
+ },
+ "x-carport-extrem/e/a": {
+  "kind": "num",
+  "value": 39
+ },
+ "x-carport-extrem/e/b": {
+  "kind": "nums",
+  "values": [
+   3,
+   7.5
+  ]
+ },
+ "x-carport-extrem/e/c": {
+  "kind": "choice",
+  "options": [
+   "Hochpunkt",
+   "Tiefpunkt",
+   "Sattelpunkt"
+  ],
+  "correct": 0
+ },
+ "x-carport-extrem/e/d": {
+  "kind": "num",
+  "value": 4
+ },
+ "x-carport-extrem/e/e": {
+  "kind": "num",
+  "value": 3.2211538461538476
+ },
+ "x-h5-kurve/k/a": {
+  "kind": "expr",
+  "expr": "-4/9x^3+4x",
+  "show": "−4/9 x³ + 4x"
+ },
+ "x-h5-kurve/k/b": {
+  "kind": "nums",
+  "values": [
+   -3,
+   0,
+   3
+  ]
+ },
+ "x-h5-kurve/k/c": {
+  "kind": "choice",
+  "options": [
+   "Hochpunkt",
+   "Tiefpunkt",
+   "Sattelpunkt"
+  ],
+  "correct": 1
+ },
+ "x-h5-kurve/k/d": {
+  "kind": "nums",
+  "values": [
+   -1.7320508075688772,
+   1.7320508075688772
+  ],
+  "tol": 0.01
+ },
+ "x-h5-kurve/k/e": {
+  "kind": "num",
+  "value": -4
+ },
+ "x-f7/wp/a": {
+  "kind": "nums",
+  "values": [
+   -1.7320508075688772,
+   1.7320508075688772
+  ],
+  "tol": 0.01
+ },
+ "x-f7/wp/b": {
+  "kind": "num",
+  "value": 0
+ },
+ "x-f7/wp/c": {
+  "kind": "choice",
+  "options": [
+   "Ja, weil f''(0) = 0 ist.",
+   "Nein, weil f'(0) = −3,6 ≠ 0 ist (Tangente nicht waagerecht)."
+  ],
+  "correct": 1
+ },
+ "x-f7/winkel/a": {
+  "kind": "num",
+  "value": -3.6
+ },
+ "x-f7/winkel/b": {
+  "kind": "num",
+  "value": -74.47588900324574,
+  "tol": 0.06
+ },
+ "s1a/1-2/a": {
+  "kind": "nums",
+  "values": [
+   0,
+   3
+  ]
+ },
+ "s1a/1-2/b": {
+  "kind": "choice",
+  "options": [
+   "g (die Gerade)",
+   "f (die Parabel)"
+  ],
+  "correct": 0
+ },
+ "s1a/1-2/c": {
+  "kind": "num",
+  "value": 4.5,
+  "tol": 0.6
+ },
+ "s1a/3/a": {
+  "kind": "expr",
+  "expr": "x^2-3x",
+  "show": "x² − 3x"
+ },
+ "s1a/3/b": {
+  "kind": "nums",
+  "values": [
+   0,
+   3
+  ]
+ },
+ "s1a/3/c": {
+  "kind": "expr",
+  "expr": "1/3x^3-3/2x^2",
+  "anti": true,
+  "show": "1/3 x³ − 3/2 x²"
+ },
+ "s1a/3/d": {
+  "kind": "num",
+  "value": -4.5
+ },
+ "s1a/3/e": {
+  "kind": "num",
+  "value": 4.5,
+  "area": true
+ },
+ "s1b/1-2/a": {
+  "kind": "choice",
+  "options": [
+   "Ja, bei x = 0 – die Fläche besteht aus zwei Teilen.",
+   "Nein, die Fläche besteht aus einem Stück."
+  ],
+  "correct": 0
+ },
+ "s1b/1-2/b": {
+  "kind": "choice",
+  "options": [
+   "f (Parabel)",
+   "g (Gerade)"
+  ],
+  "correct": 0
+ },
+ "s1b/1-2/c": {
+  "kind": "num",
+  "value": 5.166666666666667,
+  "tol": 0.7
+ },
+ "s1b/3/a": {
+  "kind": "expr",
+  "expr": "1/3x^3-3/2x^2",
+  "anti": true,
+  "show": "1/3 x³ − 3/2 x²"
+ },
+ "s1b/3/b": {
+  "kind": "num",
+  "value": 1.8333333333333333
+ },
+ "s1b/3/c": {
+  "kind": "num",
+  "value": -3.3333333333333335
+ },
+ "s1b/3/d": {
+  "kind": "num",
+  "value": 5.166666666666667,
+  "area": true
+ },
+ "s2a/2/a": {
+  "kind": "nums",
+  "values": [
+   -1,
+   1
+  ]
+ },
+ "s2a/2/b": {
+  "kind": "expr",
+  "expr": "-x^2+1",
+  "show": "−x² + 1"
+ },
+ "s2a/2/c": {
+  "kind": "expr",
+  "expr": "-1/3x^3+x",
+  "anti": true,
+  "show": "−1/3 x³ + x"
+ },
+ "s2a/2/d": {
+  "kind": "num",
+  "value": 0.6666666666666666,
+  "area": true
+ },
+ "s2b/2/a": {
+  "kind": "nums",
+  "values": [
+   -2,
+   1
+  ]
+ },
+ "s2b/2/b": {
+  "kind": "expr",
+  "expr": "-x^2-x+2",
+  "show": "−x² − x + 2"
+ },
+ "s2b/2/c": {
+  "kind": "expr",
+  "expr": "-1/3x^3-1/2x^2+2x",
+  "anti": true,
+  "show": "−1/3 x³ − 1/2 x² + 2x"
+ },
+ "s2b/2/d": {
+  "kind": "num",
+  "value": -3.3333333333333335
+ },
+ "s2b/2/e": {
+  "kind": "num",
+  "value": 4.5,
+  "area": true
+ },
+ "s3/3.1/a": {
+  "kind": "num",
+  "value": 2
+ },
+ "s3/3.1/b": {
+  "kind": "num",
+  "value": 0
+ },
+ "s3/3.2/a": {
+  "kind": "expr",
+  "expr": "-1/8x^3+2x",
+  "show": "−1/8 x³ + 2x"
+ },
+ "s3/3.2/b": {
+  "kind": "nums",
+  "values": [
+   -4,
+   0,
+   4
+  ]
+ },
+ "s3/3.2/c": {
+  "kind": "expr",
+  "expr": "-1/32x^4+x^2",
+  "anti": true,
+  "show": "−1/32 x⁴ + x²"
+ },
+ "s3/3.2/d": {
+  "kind": "num",
+  "value": -8
+ },
+ "s3/3.2/e": {
+  "kind": "num",
+  "value": 8
+ },
+ "s3/3.2/f": {
+  "kind": "num",
+  "value": 16,
+  "area": true
+ },
+ "s3/3.3/a": {
+  "kind": "expr",
+  "expr": "-3/8x^2+3/2",
+  "show": "−3/8 x² + 3/2"
+ },
+ "s3/3.3/b": {
+  "kind": "num",
+  "value": 1.5
+ },
+ "s3/3.3/c": {
+  "kind": "num",
+  "value": -0.6666666666666666,
+  "tol": 0.005
+ },
+ "s3/3.3/d": {
+  "kind": "choice",
+  "options": [
+   "Ja, g ist die Normale.",
+   "Nein, weil −1/2 ≠ −2/3 ist."
+  ],
+  "correct": 1
+ },
+ "s-aktie/a/a": {
+  "kind": "num",
+  "value": 12,
+  "tol": 0.2
+ },
+ "s-aktie/a/b": {
+  "kind": "num",
+  "value": 5,
+  "tol": 0.2
+ },
+ "s-aktie/a/c": {
+  "kind": "choice",
+  "options": [
+   "Der Kurs steigt 12 Wochen lang (am stärksten in Woche 5), ist in Woche 12 am höchsten und fällt danach immer schneller.",
+   "Der Kurs steigt bis Woche 5 und fällt danach.",
+   "Der Kurs ist nach 12 Wochen 0 €."
+  ],
+  "correct": 0
+ },
+ "s-aktie/b/a": {
+  "kind": "expr",
+  "expr": "-1/24x^3+5/8x^2+3x",
+  "anti": true,
+  "v": "t",
+  "show": "−1/24 t³ + 5/8 t² + 3t"
+ },
+ "s-aktie/b/b": {
+  "kind": "num",
+  "value": 54
+ },
+ "s-aktie/b/c": {
+  "kind": "num",
+  "value": 87,
+  "unit": "€"
+ },
+ "s-aktie/b/d": {
+  "kind": "num",
+  "value": -23.333333333333332
+ },
+ "s-aktie/b/e": {
+  "kind": "num",
+  "value": 9.666666666666666,
+  "unit": "€"
+ },
+ "s-aktie/c/a": {
+  "kind": "choice",
+  "options": [
+   "R(t) = 0 (Gesamtänderung 0)",
+   "r(t) = 0",
+   "r(t) = 33"
+  ],
+  "correct": 0
+ },
+ "s-aktie/c/b": {
+  "kind": "num",
+  "value": 18.824751652906123,
+  "tol": 0.06
+ },
+ "s-pflanze/a/a": {
+  "kind": "choice",
+  "options": [
+   "Wie schnell die Pflanze wächst (Zuwachs in cm pro Woche).",
+   "Die Höhe der Pflanze in cm."
+  ],
+  "correct": 0
+ },
+ "s-pflanze/a/b": {
+  "kind": "num",
+  "value": 5,
+  "tol": 0.15
+ },
+ "s-pflanze/a/c": {
+  "kind": "num",
+  "value": 6.25
+ },
+ "s-pflanze/a/d": {
+  "kind": "choice",
+  "options": [
+   "Die Pflanze wächst immer. Bis Woche 5 immer schneller (6,25 cm/Woche), danach langsamer; nach 10 Wochen wächst sie nicht mehr.",
+   "Die Pflanze wächst bis Woche 5 und schrumpft dann wieder.",
+   "Die Pflanze ist nach 5 Wochen 6,25 cm hoch."
+  ],
+  "correct": 0
+ },
+ "s-pflanze/b/a": {
+  "kind": "expr",
+  "expr": "x^2-0.2x^3+0.01x^4",
+  "v": "t",
+  "show": "t² − 0,2t³ + 0,01t⁴"
+ },
+ "s-pflanze/b/b": {
+  "kind": "expr",
+  "expr": "1/3x^3-0.05x^4+0.002x^5",
+  "anti": true,
+  "v": "t",
+  "show": "1/3 t³ − 0,05t⁴ + 0,002t⁵"
+ },
+ "s-pflanze/b/c": {
+  "kind": "num",
+  "value": 33.333333333333336
+ },
+ "s-pflanze/b/d": {
+  "kind": "num",
+  "value": 113.33333333333334,
+  "unit": "cm"
+ },
+ "s-flaeche116/a/a": {
+  "kind": "nums",
+  "values": [
+   -1,
+   2
+  ]
+ },
+ "s-flaeche116/a/b": {
+  "kind": "num",
+  "value": 5.0625,
+  "tol": 0.6
+ },
+ "s-flaeche116/b/a": {
+  "kind": "choice",
+  "options": [
+   "f(x) = a(x+1)²(x−2)",
+   "f(x) = a(x−1)²(x+2)",
+   "f(x) = a(x+1)(x−2)"
+  ],
+  "correct": 0
+ },
+ "s-flaeche116/b/b": {
+  "kind": "num",
+  "value": 0.75
+ },
+ "s-flaeche116/b/c": {
+  "kind": "expr",
+  "expr": "0.75x^3-2.25x-1.5",
+  "show": "0,75x³ − 2,25x − 1,5"
+ },
+ "s-flaeche116/b/d": {
+  "kind": "num",
+  "value": 5.0625,
+  "area": true
+ },
+ "s-wasser/a/a": {
+  "kind": "nums",
+  "values": [
+   2,
+   6
+  ]
+ },
+ "s-wasser/a/b": {
+  "kind": "choice",
+  "options": [
+   "Zunahme in [2; 6], Abnahme in [0; 2] und [6; 7]",
+   "Zunahme in [0; 2] und [6; 7], Abnahme in [2; 6]",
+   "Zunahme in [0; 4], Abnahme in [4; 7]"
+  ],
+  "correct": 0
+ },
+ "s-wasser/b/a": {
+  "kind": "num",
+  "value": 2
+ },
+ "s-wasser/b/b": {
+  "kind": "num",
+  "value": 6
+ },
+ "s-wasser/c/a": {
+  "kind": "num",
+  "value": 4
+ },
+ "s-wasser/c/b": {
+  "kind": "num",
+  "value": 1
+ },
+ "s-wasser/I/a": {
+  "kind": "choice",
+  "options": [
+   "Die Gesamtänderung der Füllmenge von Stunde 0 bis Stunde 6 (in m³).",
+   "Die Füllmenge nach 6 Stunden.",
+   "Die größte Änderungsrate."
+  ],
+  "correct": 0
+ },
+ "s-wasser/I/b": {
+  "kind": "choice",
+  "options": [
+   "Die Summe aller Abnahmen und Zunahmen ohne Vorzeichen – um wie viel m³ sich die Füllmenge insgesamt verändert hat.",
+   "Die Füllmenge nach 7 Stunden.",
+   "Die Gesamtänderung von 0 bis 7 mit Vorzeichen."
+  ],
+  "correct": 0
+ },
+ "s-wasser/I/c": {
+  "kind": "num",
+  "value": 5.916666666666667
+ },
+ "s-wasser/d/a": {
+  "kind": "num",
+  "value": -3
+ },
+ "s-wasser/e/a": {
+  "kind": "expr",
+  "expr": "-1/12x^3+x^2-3x",
+  "anti": true,
+  "v": "t",
+  "show": "−1/12 t³ + t² − 3t"
+ },
+ "s-wasser/e/b": {
+  "kind": "num",
+  "value": 0
+ },
+ "s-wasser/e/c": {
+  "kind": "choice",
+  "options": [
+   "Nach 6 Stunden ist genauso viel Wasser im Becken wie am Anfang (10 m³).",
+   "Nach 6 Stunden ist das Becken leer (0 m³).",
+   "In den 6 Stunden ist kein Wasser geflossen."
+  ],
+  "correct": 0
+ },
+ "s-wasser/f/a": {
+  "kind": "num",
+  "value": -0.5833333333333334
+ },
+ "s-wasser/f/b": {
+  "kind": "num",
+  "value": 9.416666666666666,
+  "unit": "m³"
+ },
+ "s-rakete/I/a": {
+  "kind": "expr",
+  "expr": "-40/9x^3+20x^2",
+  "anti": true,
+  "v": "t",
+  "show": "−40/9 t³ + 20t²"
+ },
+ "s-rakete/I/b": {
+  "kind": "num",
+  "value": 0
+ },
+ "s-rakete/I/c": {
+  "kind": "choice",
+  "options": [
+   "Nach 4,5 s ist die Rakete wieder am Erdboden – die Höhenänderung ist 0 m.",
+   "Die Rakete ist 0 m geflogen.",
+   "Die Geschwindigkeit ist nach 4,5 s null."
+  ],
+  "correct": 0
+ },
+ "s-rakete/I/d": {
+  "kind": "num",
+  "value": 60,
+  "unit": "m"
+ },
+ "n-m1/1/a": {
+  "kind": "tf",
+  "correct": true
+ },
+ "n-m1/1/b": {
+  "kind": "tf",
+  "correct": false
+ },
+ "n-m1/1/c": {
+  "kind": "tf",
+  "correct": true
+ },
+ "n-m1/1/d": {
+  "kind": "tf",
+  "correct": false
+ },
+ "n-m1/1/e": {
+  "kind": "tf",
+  "correct": true
+ },
+ "n-m2/a/a": {
+  "kind": "choice",
+  "options": [
+   "f(x) = a(x+2)²(x−4)",
+   "f(x) = a(x−2)²(x+4)",
+   "f(x) = a(x+2)(x−4)²"
+  ],
+  "correct": 0
+ },
+ "n-m2/a/b": {
+  "kind": "num",
+  "value": 0.25
+ },
+ "n-m2/a/c": {
+  "kind": "expr",
+  "expr": "1/4x^3-3x-4",
+  "show": "1/4 x³ − 3x − 4"
+ },
+ "n-m2/b/a": {
+  "kind": "nums",
+  "values": [
+   -2,
+   2
+  ]
+ },
+ "n-m2/b/b": {
+  "kind": "num",
+  "value": -8
+ },
+ "n-m3/1/a": {
+  "kind": "expr",
+  "expr": "3x^2-6x+3"
+ },
+ "n-m3/1/b": {
+  "kind": "nums",
+  "values": [
+   1
+  ]
+ },
+ "n-m3/1/c": {
+  "kind": "num",
+  "value": 0
+ },
+ "n-m3/1/d": {
+  "kind": "num",
+  "value": 6
+ },
+ "n-m3/1/e": {
+  "kind": "num",
+  "value": 2
+ },
+ "n-m4/a/a": {
+  "kind": "num",
+  "value": 2
+ },
+ "n-m4/a/b": {
+  "kind": "num",
+  "value": 2
+ },
+ "n-m4/a/c": {
+  "kind": "expr",
+  "expr": "2x-4"
+ },
+ "n-m4/b/a": {
+  "kind": "num",
+  "value": -0.5
+ },
+ "n-m4/b/b": {
+  "kind": "expr",
+  "expr": "-1/2x+3.5"
+ },
+ "n-m4/c/a": {
+  "kind": "choice",
+  "options": [
+   "Ja, h geht durch P(3|2).",
+   "Nein, die Steigung −2 ist falsch (2 · (−2) ≠ −1)."
+  ],
+  "correct": 1
+ },
+ "n-m5/a/a": {
+  "kind": "num",
+  "value": 4
+ },
+ "n-m5/b/a": {
+  "kind": "expr",
+  "expr": "-1/9x^2+2/3x"
+ },
+ "n-m5/b/b": {
+  "kind": "num",
+  "value": 0.5555555555555556,
+  "tol": 0.003
+ },
+ "n-m5/b/c": {
+  "kind": "num",
+  "value": 29.054604099077146,
+  "tol": 0.06
+ },
+ "n-m5/c/a": {
+  "kind": "num",
+  "value": 3
+ },
+ "n-m5/c/b": {
+  "kind": "num",
+  "value": 45,
+  "tol": 0.06
+ },
+ "n-m6a/1/a": {
+  "kind": "nums",
+  "values": [
+   -2,
+   0,
+   2
+  ]
+ },
+ "n-m6a/1/b": {
+  "kind": "expr",
+  "expr": "1/4x^4-2x^2",
+  "anti": true
+ },
+ "n-m6a/1/c": {
+  "kind": "num",
+  "value": 4
+ },
+ "n-m6a/1/d": {
+  "kind": "num",
+  "value": -4
+ },
+ "n-m6a/1/e": {
+  "kind": "num",
+  "value": 8,
+  "area": true
+ },
+ "n-m6b/a/a": {
+  "kind": "num",
+  "value": -36
+ },
+ "n-m6b/a/b": {
+  "kind": "choice",
+  "options": [
+   "Um 6 Uhr nimmt die Zahl der Autos um 36 pro Stunde ab.",
+   "Um 6 Uhr stehen −36 Autos im Parkhaus."
+  ],
+  "correct": 0
+ },
+ "n-m6b/b/a": {
+  "kind": "nums",
+  "values": [
+   2,
+   6
+  ]
+ },
+ "n-m6b/b/b": {
+  "kind": "expr",
+  "expr": "-x^3+12x^2-36x",
+  "anti": true,
+  "v": "t"
+ },
+ "n-m6b/b/c": {
+  "kind": "num",
+  "value": 68
+ },
+ "n-m6b/c/a": {
+  "kind": "num",
+  "value": 0
+ },
+ "n-m6b/c/b": {
+  "kind": "choice",
+  "options": [
+   "Um 12 Uhr stehen wieder 100 Autos im Parkhaus (Änderung 0).",
+   "Um 12 Uhr ist das Parkhaus leer."
+  ],
+  "correct": 0
+ },
+ "n-m7a/1/a": {
+  "kind": "expr",
+  "expr": "1/2x^2-x-4"
+ },
+ "n-m7a/1/b": {
+  "kind": "nums",
+  "values": [
+   -2,
+   4
+  ]
+ },
+ "n-m7a/1/c": {
+  "kind": "expr",
+  "expr": "1/6x^3-1/2x^2-4x",
+  "anti": true
+ },
+ "n-m7a/1/d": {
+  "kind": "num",
+  "value": 18,
+  "area": true
+ },
+ "n-m7b/1/a": {
+  "kind": "expr",
+  "expr": "1/4x^3-4x"
+ },
+ "n-m7b/1/b": {
+  "kind": "nums",
+  "values": [
+   -4,
+   0,
+   4
+  ]
+ },
+ "n-m7b/1/c": {
+  "kind": "num",
+  "value": 16
+ },
+ "n-m7b/1/d": {
+  "kind": "num",
+  "value": 32,
+  "area": true
+ },
+ "quiz/m1/q1": {
+  "kind": "num",
+  "value": 0
+ },
+ "quiz/m1/q2": {
+  "kind": "choice",
+  "options": [
+   "positiv",
+   "negativ",
+   "null"
+  ],
+  "correct": 1
+ },
+ "quiz/m1/q3": {
+  "kind": "choice",
+  "options": [
+   "einen Hochpunkt",
+   "einen Wendepunkt",
+   "eine Nullstelle"
+  ],
+  "correct": 1
+ },
+ "quiz/m1/q4": {
+  "kind": "num",
+  "value": 1
+ },
+ "quiz/m1/q5": {
+  "kind": "num",
+  "value": 2.5
+ },
+ "quiz/m1/q6": {
+  "kind": "choice",
+  "options": [
+   "einen Hochpunkt",
+   "einen Tiefpunkt",
+   "einen Sattelpunkt"
+  ],
+  "correct": 2
+ },
+ "quiz/m1/q7": {
+  "kind": "tf",
+  "correct": true
+ },
+ "quiz/m1/q8": {
+  "kind": "choice",
+  "options": [
+   "$f$ hat Grad 3, $f''$ ist eine Gerade",
+   "$f$ hat Grad 1, $f''$ ist eine Parabel",
+   "$f$ hat Grad 3, $f''$ ist eine Parabel"
+  ],
+  "correct": 0
+ },
+ "explain/m1/0": {
+  "kind": "num",
+  "value": 0
+ },
+ "explain/m1/1": {
+  "kind": "choice",
+  "options": [
+   "über der x-Achse",
+   "unter der x-Achse"
+  ],
+  "correct": 1
+ },
+ "explain/m1/2": {
+  "kind": "tf",
+  "correct": false
+ },
+ "explain/m1/4": {
+  "kind": "num",
+  "value": 2
+ },
+ "quiz/m2/q1": {
+  "kind": "nums",
+  "values": [
+   -1,
+   3
+  ]
+ },
+ "quiz/m2/q2": {
+  "kind": "choice",
+  "options": [
+   "$(x - 3)$",
+   "$(x - 3)^2$",
+   "$(x + 3)^2$"
+  ],
+  "correct": 1
+ },
+ "quiz/m2/q3": {
+  "kind": "num",
+  "value": 1.5
+ },
+ "quiz/m2/q4": {
+  "kind": "num",
+  "value": -2
+ },
+ "quiz/m2/q5": {
+  "kind": "expr",
+  "expr": "x^3-3x+2"
+ },
+ "quiz/m2/q6": {
+  "kind": "choice",
+  "options": [
+   "$-f(x) + 2$",
+   "$f(-x) + 2$",
+   "$-f(x) - 2$",
+   "$f(x) + 2$"
+  ],
+  "correct": 0
+ },
+ "quiz/m2/q7": {
+  "kind": "num",
+  "value": 1
+ },
+ "quiz/m2/q8": {
+  "kind": "expr",
+  "expr": "-1/2x^3+2x^2+2x-8"
+ },
+ "explain/m2/0": {
+  "kind": "nums",
+  "values": [
+   -1,
+   3
+  ]
+ },
+ "explain/m2/1": {
+  "kind": "num",
+  "value": -2
+ },
+ "explain/m2/2": {
+  "kind": "expr",
+  "expr": "x^2+2x-3"
+ },
+ "quiz/m3/q1": {
+  "kind": "expr",
+  "expr": "3x^2-3"
+ },
+ "quiz/m3/q2": {
+  "kind": "choice",
+  "options": [
+   "$f'(x) = 0$",
+   "$f(x) = 0$",
+   "$f''(x) = 0$"
+  ],
+  "correct": 0
+ },
+ "quiz/m3/q3": {
+  "kind": "choice",
+  "options": [
+   "Hochpunkt",
+   "Tiefpunkt",
+   "Sattelpunkt"
+  ],
+  "correct": 0
+ },
+ "quiz/m3/q4": {
+  "kind": "nums",
+  "values": [
+   -1,
+   1
+  ]
+ },
+ "quiz/m3/q5": {
+  "kind": "num",
+  "value": 2
+ },
+ "quiz/m3/q6": {
+  "kind": "choice",
+  "options": [
+   "Ja, weil $f''(0) = 0$ ist.",
+   "Nein: $f'$ wechselt bei 0 von − nach + → Tiefpunkt."
+  ],
+  "correct": 1
+ },
+ "quiz/m3/q7": {
+  "kind": "num",
+  "value": -1
+ },
+ "quiz/m3/q8": {
+  "kind": "num",
+  "value": 3.2211538461538476,
+  "tol": 0.006
+ },
+ "explain/m3/0": {
+  "kind": "choice",
+  "options": [
+   "Hochpunkt",
+   "Tiefpunkt",
+   "Sattelpunkt"
+  ],
+  "correct": 0
+ },
+ "explain/m3/1": {
+  "kind": "num",
+  "value": 0
+ },
+ "quiz/m4/q1": {
+  "kind": "num",
+  "value": -0.5
+ },
+ "quiz/m4/q2": {
+  "kind": "choice",
+  "options": [
+   "$t(x) = f'(x_0)(x - x_0) + f(x_0)$",
+   "$t(x) = f(x_0)(x - x_0) + f'(x_0)$",
+   "$t(x) = f'(x_0) \\cdot x + f(x_0)$"
+  ],
+  "correct": 0
+ },
+ "quiz/m4/q3": {
+  "kind": "choice",
+  "options": [
+   "$m_1 \\cdot m_2 = -1$",
+   "$m_1 = m_2$",
+   "$m_1 + m_2 = 0$"
+  ],
+  "correct": 0
+ },
+ "quiz/m4/q4": {
+  "kind": "expr",
+  "expr": "2x-1"
+ },
+ "quiz/m4/q5": {
+  "kind": "expr",
+  "expr": "-1/2x+3/2"
+ },
+ "quiz/m4/q6": {
+  "kind": "expr",
+  "expr": "7.2x-21.6"
+ },
+ "quiz/m4/q7": {
+  "kind": "expr",
+  "expr": "-2/3x+2"
+ },
+ "quiz/m4/q8": {
+  "kind": "tf",
+  "correct": true
+ },
+ "explain/m4/0": {
+  "kind": "expr",
+  "expr": "2x-1"
+ },
+ "explain/m4/1": {
+  "kind": "num",
+  "value": -0.25
+ },
+ "quiz/m5/q1": {
+  "kind": "choice",
+  "options": [
+   "$\\tan$",
+   "$\\arctan$ ($\\tan^{-1}$)",
+   "$\\sin$"
+  ],
+  "correct": 1
+ },
+ "quiz/m5/q2": {
+  "kind": "num",
+  "value": 45,
+  "tol": 0.06
+ },
+ "quiz/m5/q3": {
+  "kind": "num",
+  "value": 3
+ },
+ "quiz/m5/q4": {
+  "kind": "num",
+  "value": 26.56505117707799,
+  "tol": 0.06
+ },
+ "quiz/m5/q5": {
+  "kind": "num",
+  "value": 71.56505117707799,
+  "tol": 0.06
+ },
+ "quiz/m5/q6": {
+  "kind": "num",
+  "value": 11.309932474020213,
+  "tol": 0.06,
+  "abs": true
+ },
+ "quiz/m5/q7": {
+  "kind": "num",
+  "value": 15.708637829015746,
+  "tol": 0.06
+ },
+ "quiz/m5/q8": {
+  "kind": "num",
+  "value": 49.08561677997488,
+  "tol": 0.06
+ },
+ "explain/m5/0": {
+  "kind": "num",
+  "value": 45,
+  "tol": 0.06
+ },
+ "explain/m5/1": {
+  "kind": "num",
+  "value": 71.56505117707799,
+  "tol": 0.06
+ },
+ "quiz/m6/q1": {
+  "kind": "expr",
+  "expr": "x^3",
+  "anti": true
+ },
+ "quiz/m6/q2": {
+  "kind": "expr",
+  "expr": "x^4-x^2+5x",
+  "anti": true
+ },
+ "quiz/m6/q3": {
+  "kind": "num",
+  "value": 8
+ },
+ "quiz/m6/q4": {
+  "kind": "num",
+  "value": 0
+ },
+ "quiz/m6/q5": {
+  "kind": "num",
+  "value": 10.666666666666666,
+  "area": true
+ },
+ "quiz/m6/q6": {
+  "kind": "num",
+  "value": 15
+ },
+ "quiz/m6/q7": {
+  "kind": "num",
+  "value": 10.25,
+  "area": true
+ },
+ "quiz/m6/q8": {
+  "kind": "num",
+  "value": -77.33333333333333,
+  "tol": 0.02
+ },
+ "explain/m6/0": {
+  "kind": "expr",
+  "expr": "x^4-x^2+5x",
+  "anti": true
+ },
+ "explain/m6/1": {
+  "kind": "num",
+  "value": 8
+ },
+ "explain/m6/2": {
+  "kind": "num",
+  "value": 6,
+  "area": true
+ },
+ "quiz/m7/q1": {
+  "kind": "nums",
+  "values": [
+   0,
+   1
+  ]
+ },
+ "quiz/m7/q2": {
+  "kind": "choice",
+  "options": [
+   "$A = \\left|\\int_a^b (f(x) - g(x))\\,dx\\right|$",
+   "$A = \\int_a^b f(x)\\,dx \\cdot \\int_a^b g(x)\\,dx$",
+   "$A = |f(b) - g(a)|$"
+  ],
+  "correct": 0
+ },
+ "quiz/m7/q3": {
+  "kind": "choice",
+  "options": [
+   "f",
+   "g"
+  ],
+  "correct": 1
+ },
+ "quiz/m7/q4": {
+  "kind": "num",
+  "value": 0.16666666666666666,
+  "tol": 0.003,
+  "area": true
+ },
+ "quiz/m7/q5": {
+  "kind": "expr",
+  "expr": "x^2-2x-3"
+ },
+ "quiz/m7/q6": {
+  "kind": "num",
+  "value": 10.666666666666666,
+  "area": true
+ },
+ "quiz/m7/q7": {
+  "kind": "num",
+  "value": 10.666666666666666,
+  "area": true
+ },
+ "quiz/m7/q8": {
+  "kind": "choice",
+  "options": [
+   "Die Teilflächen links und rechts von $x = 0$ haben verschiedene Vorzeichen und heben sich auf – man muss bei $x = 0$ aufteilen.",
+   "Die Graphen schneiden sich nicht.",
+   "Weil die Fläche in Wirklichkeit 0 FE groß ist."
+  ],
+  "correct": 0
+ },
+ "explain/m7/1": {
+  "kind": "expr",
+  "expr": "x^2-2x-3"
+ },
+ "explain/m7/2": {
+  "kind": "choice",
+  "options": [
+   "f",
+   "g"
+  ],
+  "correct": 1
+ }
+}

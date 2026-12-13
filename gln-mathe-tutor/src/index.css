@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: #0b0f14;
+  --color-panel: #111821;
+  --color-panel2: #16202b;
+  --color-line: #223043;
+  --color-ink: #e6edf3;
+  --color-mute: #94a3b8;
+  --color-acc: #60a5fa;
+  --color-tq: #2dd4bf;
+}
+
+html {
+  background: #0b0f14;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* math text */
+.tex {
+  line-height: 1.65;
+}
+.tex p + p,
+.tex p + ul,
+.tex ul + p,
+.tex p + ol,
+.tex ol + p {
+  margin-top: 0.6rem;
+}
+.tex-block {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+  max-width: 100%;
+}
+.tex-inline .katex {
+  white-space: nowrap;
+}
+.katex {
+  font-size: 1.12em;
+}
+.katex-display {
+  margin: 0.45em 0;
+}
+.formula-big .katex {
+  font-size: 1.3em;
+}
+
+.zoom-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: rgba(22, 32, 43, 0.92);
+  border: 1px solid #223043;
+  color: #e6edf3;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.zoom-btn:hover {
+  border-color: #60a5fa;
+}
+
+.fade-in {
+  animation: fadein 0.28s ease-out both;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 0.25s ease-out both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.97);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
